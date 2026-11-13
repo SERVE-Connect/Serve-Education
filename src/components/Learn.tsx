@@ -5,7 +5,8 @@ import {
   BookOpen, Sparkles, Brain, Compass, Clock, ChevronRight, ChevronDown, 
   ExternalLink, Trash2, ShieldCheck, Flame, RefreshCw, BarChart2, CheckSquare, 
   Download, Play, ArrowRight, Lightbulb, Target, Layers, Plus, X, Search, Lock,
-  LogIn, UserCheck, GraduationCap, ShieldAlert
+  LogIn, UserCheck, GraduationCap, ShieldAlert, Settings, Archive, Share2,
+  Maximize2, Minimize2
 } from 'lucide-react';
 import { Course, CourseFolder, UserLearningData, TestScore, Certificate, PrepItem } from '../types';
 import { 
@@ -14,6 +15,10 @@ import {
 } from '../services/courseService';
 import { User, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
+import { CourseShareModal } from './CourseShareModal';
+
+// In-memory cache for course HTML files loaded over network
+const courseHtmlCache: Record<string, string> = {};
 
 interface LearnProps {
   user: User | null;
@@ -21,9 +26,19 @@ interface LearnProps {
   onNavigateToExplore?: () => void;
   onNavigateToResources?: () => void;
   onRequireAuth?: () => void;
+  onPromptOnboarding?: () => void;
+  initialCourseId?: string | null;
 }
 
-export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateToResources, onRequireAuth }: LearnProps) {
+export function Learn({ 
+  user, 
+  userProfileName, 
+  onNavigateToExplore, 
+  onNavigateToResources, 
+  onRequireAuth, 
+  onPromptOnboarding,
+  initialCourseId 
+}: LearnProps) {
   const [folders, setFolders] = useState<CourseFolder[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [learningData, setLearningData] = useState<UserLearningData | null>(null);
@@ -38,18 +53,80 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
     }
   }, [user, activeTab]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [courseRawHtml, setCourseRawHtml] = useState<string>('');
+  const [loadingCourseHtml, setLoadingCourseHtml] = useState<boolean>(false);
+  const [iframeHeight, setIframeHeight] = useState<number>(1400);
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
+
+  // Synchronously or asynchronously resolve course HTML content (from inline htmlContent or static filePath)
+  useEffect(() => {
+    let active = true;
+    if (!activeCourse) {
+      setCourseRawHtml('');
+      setLoadingCourseHtml(false);
+      return;
+    }
+
+    if (activeCourse.htmlContent) {
+      setCourseRawHtml(activeCourse.htmlContent);
+      setLoadingCourseHtml(false);
+      return;
+    }
+
+    if (activeCourse.filePath) {
+      if (courseHtmlCache[activeCourse.id]) {
+        setCourseRawHtml(courseHtmlCache[activeCourse.id]);
+        setLoadingCourseHtml(false);
+        return;
+      }
+
+      setLoadingCourseHtml(true);
+      const bustUrl = `${activeCourse.filePath}${activeCourse.filePath.includes('?') ? '&' : '?'}v=${Date.now()}`;
+      fetch(bustUrl, { cache: 'no-store' })
+        .then(res => {
+          if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+          return res.text();
+        })
+        .then(html => {
+          if (active) {
+            courseHtmlCache[activeCourse.id] = html;
+            setCourseRawHtml(html);
+            setLoadingCourseHtml(false);
+          }
+        })
+        .catch(err => {
+          console.error("Failed to load course HTML content:", err);
+          if (active) {
+            setLoadingCourseHtml(false);
+          }
+        });
+
+      return () => {
+        active = false;
+      };
+    }
+
+    setCourseRawHtml('');
+    setLoadingCourseHtml(false);
+  }, [activeCourse?.id, activeCourse?.filePath, activeCourse?.htmlContent]);
 
   // Authentication Gating for unregistered or logged-out users
   const [showAuthGateModal, setShowAuthGateModal] = useState(false);
   const [authGateTargetCourse, setAuthGateTargetCourse] = useState<Course | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
 
-  // Sign In handler for Google Auth
-  const handleSignIn = async (targetCourse?: Course) => {
-    if (onRequireAuth) {
-      onRequireAuth();
-      return;
+  // Smooth scroll helper to align course player flush against sticky header
+  const scrollToPlayer = () => {
+    const el = document.getElementById('course-player-view');
+    if (el) {
+      const yOffset = -68; // 64px sticky navbar + 4px offset
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
+  };
+
+  // Sign In handler for Google Auth (Direct authentication for learners)
+  const handleSignIn = async (targetCourse?: Course) => {
     try {
       setIsSigningIn(true);
       const res = await signInWithPopup(auth, googleProvider);
@@ -61,9 +138,12 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
           setActiveCourse(courseToOpen);
           setSelectedFolderId(courseToOpen.folderId);
           setTimeout(() => {
-            document.getElementById('course-player-view')?.scrollIntoView({ behavior: 'smooth' });
+            scrollToPlayer();
           }, 150);
         }
+        setTimeout(() => {
+          sendLearnerHandshake(res.user);
+        }, 200);
       }
     } catch (err: any) {
       if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
@@ -75,19 +155,35 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
     }
   };
 
-  // Safe course selector: blocks logged-out/unregistered users and opens the registration prompt
-  const handleSelectCourse = (course: Course) => {
-    if (!user) {
-      setAuthGateTargetCourse(course);
-      setShowAuthGateModal(true);
-      return;
-    }
-    setActiveCourse(course);
-    setSelectedFolderId(course.folderId);
-    const player = document.getElementById('course-player-view');
-    player?.scrollIntoView({ behavior: 'smooth' });
-  };
-  
+  // Share Modal state
+  const [sharingCourse, setSharingCourse] = useState<Course | null>(null);
+  const [showShareModal, setShowShareModal] = useState(false);
+
+  // Intermediate Part Completion Goodies Modal
+  const [partCelebration, setPartCelebration] = useState<{
+    isOpen: boolean;
+    course: Course;
+    nextCourse?: Course;
+    earnedXp: number;
+    score: number;
+    unlockedPartTitle?: string;
+  } | null>(null);
+
+  // Admin Course Settings Modal
+  const [editingCourse, setEditingCourse] = useState<Course | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editFileName, setEditFileName] = useState('');
+  const [editFolderId, setEditFolderId] = useState('');
+  const [editDesc, setEditDesc] = useState('');
+  const [editDifficulty, setEditDifficulty] = useState<'Beginner' | 'Intermediate' | 'Advanced'>('Beginner');
+  const [editEstMinutes, setEditEstMinutes] = useState(30);
+  const [editIsPremium, setEditIsPremium] = useState(false);
+  const [editIsConcludingPart, setEditIsConcludingPart] = useState(false);
+  const [editPartNumber, setEditPartNumber] = useState<number>(1);
+  const [editTotalParts, setEditTotalParts] = useState<number>(1);
+  const [editCourseSeriesId, setEditCourseSeriesId] = useState('');
+  const [editIsArchived, setEditIsArchived] = useState(false);
+
   // Admin modals
   const [showAddFolderModal, setShowAddFolderModal] = useState(false);
   const [showUploadCourseModal, setShowUploadCourseModal] = useState(false);
@@ -108,35 +204,147 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
   const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Admin access check: user email is i.k.shaikh@gmail.com or preview admin override
   // Strict Admin access check via isUserAdmin
-  const isAdmin = isUserAdmin(user);
+  const isAdmin = Boolean(user && user.email && isUserAdmin(user));
   const currentUserId = user?.uid || 'guest-learner';
   const studentDisplayName = userProfileName || user?.displayName || 'Learner';
   const studentEmail = user?.email || 'student@margdarshak.org';
 
+  // Check if a course is locked for the current learner based on sequential prerequisites
+  const isCourseLocked = (course: Course): boolean => {
+    if (isAdmin) return false;
+    if (!course.partNumber || course.partNumber <= 1) return false;
+
+    const prevPartNum = course.partNumber - 1;
+    const prevCourse = courses.find(c => 
+      (course.courseSeriesId ? c.courseSeriesId === course.courseSeriesId : c.folderId === course.folderId) &&
+      c.partNumber === prevPartNum
+    );
+
+    if (!prevCourse) return false;
+
+    // Check if the learner passed the previous part (score >= 50%)
+    const prevScore = learningData?.testScores?.find(s => s.courseId === prevCourse.id);
+    return !(prevScore && (prevScore.passed || prevScore.percentage >= 50));
+  };
+
+  // Course selector: handles sequential prerequisite checks and scroll
+  const handleSelectCourse = (course: Course) => {
+    if (isCourseLocked(course)) {
+      notify(`🔒 Part ${course.partNumber} is locked! Complete and submit Part ${(course.partNumber || 2) - 1} first.`);
+      return;
+    }
+    setActiveCourse(course);
+    setSelectedFolderId(course.folderId);
+    setTimeout(() => {
+      scrollToPlayer();
+      sendLearnerHandshake();
+    }, 150);
+  };
+
+  const handleOpenCourseSettings = (course: Course, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!isAdmin) return;
+    setEditingCourse(course);
+    setEditTitle(course.title);
+    setEditFileName(course.fileName || '');
+    setEditFolderId(course.folderId);
+    setEditDesc(course.description || '');
+    setEditDifficulty(course.difficulty || 'Beginner');
+    setEditEstMinutes(course.estimatedMinutes || 30);
+    setEditIsPremium(Boolean(course.isPremium));
+    setEditIsConcludingPart(Boolean(course.isConcludingPart));
+    setEditPartNumber(course.partNumber || 1);
+    setEditTotalParts(course.totalParts || 1);
+    setEditCourseSeriesId(course.courseSeriesId || '');
+    setEditIsArchived(Boolean(course.isArchived));
+  };
+
+  const handleSaveCourseSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isAdmin || !editingCourse) return;
+
+    const updated: Course = {
+      ...editingCourse,
+      title: editTitle.trim(),
+      fileName: editFileName.trim(),
+      folderId: editFolderId,
+      description: editDesc.trim(),
+      difficulty: editDifficulty,
+      estimatedMinutes: editEstMinutes,
+      isPremium: editIsPremium,
+      isConcludingPart: editIsConcludingPart,
+      partNumber: editPartNumber,
+      totalParts: editTotalParts,
+      courseSeriesId: editCourseSeriesId.trim() || undefined,
+      isArchived: editIsArchived
+    };
+
+    await saveCourse(updated);
+    setCourses(prev => prev.map(c => c.id === updated.id ? updated : c));
+    if (activeCourse?.id === updated.id) {
+      setActiveCourse(updated);
+    }
+    setEditingCourse(null);
+    notify(`Saved settings for "${updated.title}"`);
+  };
+
+  // Deep Link Autologin & Smooth Scroll Handler (?autologin=1&scroll=player)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const autologin = params.get('autologin') === '1';
+    const scrollPlayer = params.get('scroll') === 'player';
+    const submission = params.get('submission');
+
+    if (autologin && !user) {
+      handleSignIn();
+    }
+
+    if (scrollPlayer) {
+      setTimeout(() => {
+        scrollToPlayer();
+      }, 350);
+    }
+
+    if (submission) {
+      try {
+        const decoded = JSON.parse(atob(decodeURIComponent(submission)));
+        setTimeout(() => {
+          window.postMessage({ type: 'serve-tutorial-result', payload: decoded }, '*');
+        }, 500);
+      } catch (err) {
+        console.warn("Failed to parse submission parameter:", err);
+      }
+    }
+  }, []);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const courseIframeRef = useRef<HTMLIFrameElement | null>(null);
 
-  // Send student handshake to embedded tutorial iframe so it activates embedded mode & hides legacy form
-  const sendLearnerHandshake = () => {
+  // Send student handshake to embedded tutorial iframe so it activates embedded mode & syncs auth state
+  const sendLearnerHandshake = (overrideUser?: User | null) => {
     try {
+      const targetUser = overrideUser !== undefined ? overrideUser : user;
+      const targetName = targetUser ? (userProfileName || targetUser.displayName || 'Learner') : '';
       courseIframeRef.current?.contentWindow?.postMessage({
         type: 'serve-learner',
-        name: studentDisplayName
+        authenticated: Boolean(targetUser),
+        name: targetName,
+        email: targetUser?.email || ''
       }, '*');
     } catch (err) {
       console.warn("Handshake message error:", err);
     }
   };
 
-  // Trigger handshake on active course change
+  // Trigger handshake on active course or user auth change
   useEffect(() => {
     if (activeCourse) {
-      const timer = setTimeout(sendLearnerHandshake, 350);
+      const timer = setTimeout(() => sendLearnerHandshake(user), 350);
       return () => clearTimeout(timer);
     }
-  }, [activeCourse, studentDisplayName]);
+  }, [activeCourse, user, studentDisplayName]);
 
   // Load folders & courses
   useEffect(() => {
@@ -157,10 +365,9 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
       setSelectedFolderId(f[0].id);
     }
     if (c.length > 0) {
-      if (user) {
-        if (!activeCourse) setActiveCourse(c[0]);
-      } else {
-        if (!authGateTargetCourse) setAuthGateTargetCourse(c[0]);
+      if (!activeCourse) {
+        const found = initialCourseId ? c.find(course => course.id === initialCourseId) : null;
+        setActiveCourse(found || c[0]);
       }
     }
   };
@@ -187,6 +394,27 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
   useEffect(() => {
     const handleMessage = async (event: MessageEvent) => {
       if (!event.data || typeof event.data !== 'object') return;
+
+      // 0. Handshake ping or Practice Auth request from embedded tutorial
+      if (event.data.type === 'serve-tutorial-ready') {
+        sendLearnerHandshake(user);
+        return;
+      }
+
+      if (event.data.type === 'serve-require-auth') {
+        if (!user) {
+          if (activeCourse) setAuthGateTargetCourse(activeCourse);
+          setShowAuthGateModal(true);
+        }
+        return;
+      }
+
+      // Handle dynamic auto-resize from course iframe to eliminate inner scrollbars
+      if (event.data.type === 'serve-course-resize' && typeof event.data.height === 'number') {
+        const h = Math.max(600, Math.ceil(event.data.height));
+        setIframeHeight(prev => (Math.abs(prev - h) > 5 ? h : prev));
+        return;
+      }
 
       // 1. SERVE Tutorial postMessage event (from house-price-prediction-tutorial_17f13d69.html)
       if (event.data.type === 'serve-tutorial-result') {
@@ -248,22 +476,74 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
           });
         }
 
-        // Award verified certificate if score is 70% or higher
+        // Check if this course is the concluding part of a series (or standalone course)
+        const isConcluding = Boolean(
+          activeCourse.isConcludingPart || 
+          (!activeCourse.partNumber && !activeCourse.courseSeriesId) || 
+          (activeCourse.partNumber && activeCourse.totalParts && activeCourse.partNumber >= activeCourse.totalParts)
+        );
+
         let updatedCerts = [...learningData.certificates];
-        if (percentage >= 70 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
-          const newCert: Certificate = {
-            id: `cert-${Date.now()}`,
-            courseId: activeCourse.id,
-            courseTitle: activeCourse.title,
-            recipientName: studentDisplayName,
-            issueDate: Date.now(),
-            score: percentage,
-            certificateNumber: `MRG-AI-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${new Date().getFullYear()}`
-          };
-          updatedCerts.push(newCert);
-          notify(`🎉 Score saved! Verified Certificate earned for ${activeCourse.title} (+${earnedXp} XP)`);
+
+        if (isConcluding) {
+          // Collate scores across all parts of this course series
+          const seriesScores = updatedScores.filter(s => {
+            const rel = courses.find(c => c.id === s.courseId);
+            if (activeCourse.courseSeriesId && rel?.courseSeriesId) {
+              return rel.courseSeriesId === activeCourse.courseSeriesId;
+            }
+            return s.courseId === activeCourse.id;
+          });
+          const totScore = seriesScores.reduce((acc, s) => acc + s.score, 0);
+          const totMax = seriesScores.reduce((acc, s) => acc + s.maxScore, 0);
+          const compositePct = totMax > 0 ? Math.round((totScore / totMax) * 100) : percentage;
+
+          if (compositePct >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
+            const newCert: Certificate = {
+              id: `cert-${Date.now()}`,
+              courseId: activeCourse.id,
+              courseTitle: activeCourse.courseSeriesId ? `${activeCourse.title} (Series Graduation)` : activeCourse.title,
+              recipientName: studentDisplayName,
+              issueDate: Date.now(),
+              score: compositePct,
+              certificateNumber: `MRG-AI-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${new Date().getFullYear()}`,
+              seriesId: activeCourse.courseSeriesId,
+              partScores: seriesScores.map((s, idx) => ({
+                partNumber: idx + 1,
+                score: s.score,
+                maxScore: s.maxScore,
+                quizTitle: s.quizTitle
+              }))
+            };
+            updatedCerts.push(newCert);
+            notify(`🎓 Course Completed! Collated Verified SERVE Certificate earned (+${earnedXp + 100} XP)`);
+          } else {
+            notify(`🎉 Concluding Part Submitted! Final composite score: ${compositePct}% (+${earnedXp} XP)`);
+          }
         } else {
-          notify(`🎉 Scoreboard updated! ${percentage}% saved to your ID (+${earnedXp} XP)`);
+          // Intermediate Part - trigger celebration goodies animation & unlock next part
+          const nextPartNum = (activeCourse.partNumber || 1) + 1;
+          const nextCourse = courses.find(c => 
+            (activeCourse.courseSeriesId ? c.courseSeriesId === activeCourse.courseSeriesId : c.folderId === activeCourse.folderId) &&
+            c.partNumber === nextPartNum
+          );
+
+          setPartCelebration({
+            isOpen: true,
+            course: activeCourse,
+            nextCourse,
+            earnedXp,
+            score: percentage,
+            unlockedPartTitle: nextCourse ? nextCourse.title : `Part ${nextPartNum}`
+          });
+          notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked (+${earnedXp} XP)`);
+        }
+
+        // If student profile details are incomplete/generic, prompt onboarding form
+        if (!userProfileName || userProfileName === 'Learner') {
+          setTimeout(() => {
+            onPromptOnboarding?.();
+          }, 1500);
         }
 
         const attemptCount = updatedScores.filter(s => s.courseId === activeCourse.id).length;
@@ -314,22 +594,54 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
           [activeCourse.id]: 100
         };
 
-        // If high score, award certificate
+        // Check if this course is the concluding part
+        const isConcluding = Boolean(
+          activeCourse.isConcludingPart || 
+          (!activeCourse.partNumber && !activeCourse.courseSeriesId) || 
+          (activeCourse.partNumber && activeCourse.totalParts && activeCourse.partNumber >= activeCourse.totalParts)
+        );
+
         let updatedCerts = [...learningData.certificates];
-        if (newScore.percentage >= 70 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
-          const newCert: Certificate = {
-            id: `cert-${Date.now()}`,
-            courseId: activeCourse.id,
-            courseTitle: activeCourse.title,
-            recipientName: studentDisplayName,
-            issueDate: Date.now(),
-            score: newScore.percentage,
-            certificateNumber: `MRG-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${new Date().getFullYear()}`
-          };
-          updatedCerts.push(newCert);
-          notify(`🎉 Score saved! Certificate earned for ${activeCourse.title} (+${earnedXp} XP)`);
+
+        if (isConcluding) {
+          if (newScore.percentage >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
+            const newCert: Certificate = {
+              id: `cert-${Date.now()}`,
+              courseId: activeCourse.id,
+              courseTitle: activeCourse.title,
+              recipientName: studentDisplayName,
+              issueDate: Date.now(),
+              score: newScore.percentage,
+              certificateNumber: `MRG-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${new Date().getFullYear()}`,
+              seriesId: activeCourse.courseSeriesId
+            };
+            updatedCerts.push(newCert);
+            notify(`🎉 Score saved! Certificate earned for ${activeCourse.title} (+${earnedXp} XP)`);
+          } else {
+            notify(`🎉 Scoreboard updated! ${newScore.percentage}% saved to your ID (+${earnedXp} XP)`);
+          }
         } else {
-          notify(`🎉 Scoreboard updated! ${newScore.percentage}% saved to your ID (+${earnedXp} XP)`);
+          const nextPartNum = (activeCourse.partNumber || 1) + 1;
+          const nextCourse = courses.find(c => 
+            (activeCourse.courseSeriesId ? c.courseSeriesId === activeCourse.courseSeriesId : c.folderId === activeCourse.folderId) &&
+            c.partNumber === nextPartNum
+          );
+
+          setPartCelebration({
+            isOpen: true,
+            course: activeCourse,
+            nextCourse,
+            earnedXp,
+            score: newScore.percentage,
+            unlockedPartTitle: nextCourse ? nextCourse.title : `Part ${nextPartNum}`
+          });
+          notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked (+${earnedXp} XP)`);
+        }
+
+        if (!userProfileName || userProfileName === 'Learner') {
+          setTimeout(() => {
+            onPromptOnboarding?.();
+          }, 1500);
         }
 
         const newData: UserLearningData = {
@@ -348,7 +660,7 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [activeCourse, learningData, currentUserId, studentDisplayName]);
+  }, [activeCourse, courses, learningData, currentUserId, studentDisplayName, userProfileName, onPromptOnboarding]);
 
   // Strip or hide user details form from HTML course before rendering in iframe
   const sanitizeCourseHtml = (rawHtml: string) => {
@@ -356,13 +668,56 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
 
     let processed = rawHtml;
 
-    // Injected CSS to hide legacy user details form and embed sleek authentication badge
-    const customInjection = `
-      <style>
-        #user-details-form, .user-details-form, form[id*="user"], form[class*="user"], .student-info-form, #student-info, .registration-form {
-          display: none !important;
-        }
-      </style>
+    // Guest Learner Mode card (warm yellow tint #fffdf0 with amber border)
+    const guestCardHtml = `
+      <div id="practice-auth-gate" class="guest-learner-card" style="position: sticky; top: 10px; z-index: 99; margin: 24px 0 16px; padding: 16px 20px; background: #fffdf0; border: 1.5px solid #f59e0b; border-radius: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.18);">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: #92400e; margin-bottom: 6px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Guest Learner Mode</span>
+        </div>
+        <p style="font-size: 13px; color: #b45309; line-height: 1.5; margin: 0 0 14px 0;">
+          Tutorial concepts are open to explore. Sign in with Google to attempt practice exercises, save test scores to your personal student profile, and earn certificates.
+        </p>
+        <button id="gate-signin-btn" type="button" onclick="window.parent && window.parent.postMessage({type:'serve-require-auth',action:'practice'},'*')" style="background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3); display: inline-flex; align-items: center; gap: 8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign In with Google
+        </button>
+      </div>
+      <script>
+        (function() {
+          var isAuthed = ${Boolean(user)};
+          if (!isAuthed) {
+            document.addEventListener('click', function(e) {
+              if (e.target.closest('#gate-signin-btn') || e.target.closest('#practice-auth-gate')) return;
+              var interactive = e.target.closest('button, input, select, textarea, .option, label:not(.help label), [data-quiz], [data-fill], [data-todo]');
+              if (interactive) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+                if (window.parent && window.parent.postMessage) {
+                  window.parent.postMessage({ type: 'serve-require-auth', action: 'practice' }, '*');
+                }
+              }
+            }, true);
+
+            document.addEventListener('focusin', function(e) {
+              if (e.target.closest('#gate-signin-btn') || e.target.closest('#practice-auth-gate')) return;
+              var focusable = e.target.closest('input, select, textarea');
+              if (focusable) {
+                e.preventDefault();
+                e.stopPropagation();
+                focusable.blur();
+                if (window.parent && window.parent.postMessage) {
+                  window.parent.postMessage({ type: 'serve-require-auth', action: 'practice' }, '*');
+                }
+              }
+            }, true);
+          }
+        })();
+      </script>
+    `;
+
+    const verifiedStudentBar = `
       <div style="margin: 28px 0; padding: 14px 18px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
         <div style="display: flex; align-items: center; gap: 12px;">
           <div style="width: 32px; height: 32px; border-radius: 50%; background: #16a34a; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">✓</div>
@@ -377,11 +732,114 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
       </div>
     `;
 
-    // Inject before </body> if present, otherwise append
-    if (processed.includes('</body>')) {
-      processed = processed.replace('</body>', `${customInjection}</body>`);
+    // Only inject guestCardHtml if not already present in the HTML file
+    const hasExistingGate = processed.includes('id="practice-auth-gate"') || processed.includes("id='practice-auth-gate'");
+    const authGateBlock = !user ? (hasExistingGate ? '' : guestCardHtml) : verifiedStudentBar;
+
+    // Injected CSS to hide legacy user details form
+    const customInjection = `
+      <style>
+        #user-details-form, .user-details-form, form[id*="user"], form[class*="user"], .student-info-form, #student-info, .registration-form {
+          display: none !important;
+        }
+      </style>
+      ${authGateBlock}
+    `;
+
+    // Helper: intelligently locate the Practice Zone section across varying formats and section numbers (e.g. s8, s10, s11)
+    const injectAtPracticeZone = (html: string, injection: string) => {
+      // 1. Explicit id="practice-zone" or id="practice"
+      if (/(<[^>]*id=["'](?:practice-zone|practice)["'][^>]*>)/i.test(html)) {
+        return html.replace(/(<[^>]*id=["'](?:practice-zone|practice)["'][^>]*>)/i, `$1${injection}`);
+      }
+      // 2. Section heading containing "Practice Zone" (e.g. <section id="s10"> ... <h2>Practice Zone</h2>)
+      const secHeadingMatch = html.match(/(<section[^>]*>)([\s\S]{0,300}?<h[1-4][^>]*>(?:<span[^>]*>.*?<\/span>)?\s*(?:\d+[\s·.-]*)?Practice\s+Zone<\/h[1-4]>)/i);
+      if (secHeadingMatch) {
+        return html.replace(secHeadingMatch[0], `${secHeadingMatch[1]}${secHeadingMatch[2]}${injection}`);
+      }
+      // 3. Any section numbered s8 to s15
+      if (/(<[^>]*id=["']s(?:8|9|10|11|12|13|14|15)["'][^>]*>)/i.test(html)) {
+        return html.replace(/(<[^>]*id=["']s(?:8|9|10|11|12|13|14|15)["'][^>]*>)/i, `$1${injection}`);
+      }
+      // 4. Right before the first interactive quiz element
+      if (/(<[^>]*data-quiz[^>]*>)/i.test(html)) {
+        return html.replace(/(<[^>]*data-quiz[^>]*>)/i, `${injection}$1`);
+      }
+      if (html.includes('<div class="quiz-box"')) {
+        return html.replace('<div class="quiz-box"', `${injection}<div class="quiz-box"`);
+      }
+      // 5. Fallback before </body>
+      if (html.includes('</body>')) {
+        return html.replace('</body>', `${injection}</body>`);
+      }
+      return html + injection;
+    };
+
+    // Detect Practice Zone section across formats and inject custom card/student bar cleanly
+    if (!user && !hasExistingGate) {
+      processed = injectAtPracticeZone(processed, customInjection);
+    } else if (user) {
+      processed = injectAtPracticeZone(processed, customInjection);
     } else {
-      processed += customInjection;
+      if (processed.includes('</body>')) {
+        processed = processed.replace('</body>', `${customInjection}</body>`);
+      } else {
+        processed += customInjection;
+      }
+    }
+
+    // Injected script to report course height dynamically to Margdarshak parent container
+    const autoResizeScript = `
+      <script>
+        (function() {
+          function postH() {
+            try {
+              var body = document.body;
+              var html = document.documentElement;
+              if (!body || !html) return;
+              var h = Math.max(
+                body.scrollHeight || 0,
+                html.scrollHeight || 0,
+                body.offsetHeight || 0,
+                html.offsetHeight || 0,
+                body.clientHeight || 0,
+                html.clientHeight || 0
+              );
+              if (h > 100 && window.parent && window.parent.postMessage) {
+                window.parent.postMessage({ type: 'serve-course-resize', height: h }, '*');
+              }
+            } catch(e) {}
+          }
+          if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            postH();
+          }
+          window.addEventListener('load', function() {
+            postH();
+            setTimeout(postH, 300);
+            setTimeout(postH, 1000);
+            setTimeout(postH, 2500);
+          });
+          window.addEventListener('resize', postH);
+          if (typeof ResizeObserver !== 'undefined' && document.body) {
+            try {
+              var ro = new ResizeObserver(function() { postH(); });
+              ro.observe(document.body);
+            } catch(e) {}
+          }
+          var pollCount = 0;
+          var pollTimer = setInterval(function() {
+            postH();
+            pollCount++;
+            if (pollCount > 10) clearInterval(pollTimer);
+          }, 800);
+        })();
+      </script>
+    `;
+
+    if (processed.includes('</body>')) {
+      processed = processed.replace('</body>', `${autoResizeScript}</body>`);
+    } else {
+      processed += autoResizeScript;
     }
 
     return processed;
@@ -700,8 +1158,8 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                           <CheckCircle size={13} /> Finished
                         </span>
                       ) : !user ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                          <Lock size={12} /> Log in to start
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                          Preview <ChevronRight size={13} />
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
@@ -718,7 +1176,7 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
           {/* Main 2-Column: Hierarchy Tree on Left, Course Player on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* LEFT COLUMN: Folders & Course Hierarchy */}
-            <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+            <div className={`${isFocusMode ? 'hidden' : 'lg:col-span-4'} lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Layers className="text-indigo-600" size={18} />
@@ -798,45 +1256,79 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                             folderCourses.map(course => {
                               const isActive = activeCourse?.id === course.id;
                               const isCompleted = learningData?.courseProgress[course.id] === 100;
+                              const isLocked = isCourseLocked(course);
                               return (
                                 <div
                                   key={course.id}
                                   onClick={() => handleSelectCourse(course)}
                                   className={`p-2.5 rounded-xl cursor-pointer flex items-center justify-between text-xs transition-all ${
-                                    isActive && user
+                                    isActive
                                       ? 'bg-indigo-600 text-white font-semibold shadow-xs' 
-                                      : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                                      : isLocked
+                                        ? 'bg-slate-50/60 dark:bg-slate-900/40 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-slate-200 dark:border-slate-800'
+                                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2 truncate pr-2">
-                                    <FileCode size={14} className={isActive && user ? "text-white" : "text-indigo-500"} />
+                                    {isLocked ? (
+                                      <Lock size={14} className={isActive ? "text-white" : "text-amber-500"} />
+                                    ) : (
+                                      <FileCode size={14} className={isActive ? "text-white" : "text-indigo-500"} />
+                                    )}
                                     <div className="truncate">
-                                      <div className="truncate">{course.title}</div>
-                                      <div className={`text-[10px] font-mono truncate ${isActive && user ? 'text-indigo-100' : 'text-slate-400'}`}>
+                                      <div className="flex items-center gap-1.5 truncate">
+                                        <span className="truncate">{course.title}</span>
+                                        {course.partNumber && (
+                                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
+                                            isActive 
+                                              ? 'bg-indigo-700 text-white' 
+                                              : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                                          }`}>
+                                            P{course.partNumber}
+                                          </span>
+                                        )}
+                                        {course.isConcludingPart && (
+                                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
+                                            isActive 
+                                              ? 'bg-amber-500 text-white' 
+                                              : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                                          }`}>
+                                            Graduation
+                                          </span>
+                                        )}
+                                      </div>
+                                      <div className={`text-[10px] font-mono truncate ${isActive ? 'text-indigo-100' : 'text-slate-400'}`}>
                                         {course.fileName}
                                       </div>
                                     </div>
                                   </div>
 
                                   <div className="flex items-center gap-1.5 shrink-0">
-                                    {!user ? (
-                                      <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 border border-amber-200/60 dark:border-amber-800/60">
-                                        <Lock size={10} /> Locked
-                                      </span>
-                                    ) : isCompleted ? (
+                                    {isCompleted ? (
                                       <CheckCircle size={14} className={isActive ? "text-white" : "text-emerald-500"} />
+                                    ) : isLocked ? (
+                                      <span className="text-[10px] text-amber-500 font-bold">Locked</span>
                                     ) : null}
                                     {isAdmin && (
-                                      <button 
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          handleDeleteCourse(course.id, course.title);
-                                        }}
-                                        className={`p-1 rounded-md opacity-70 hover:opacity-100 hover:text-rose-500`}
-                                        title="Delete file"
-                                      >
-                                        <Trash2 size={12} />
-                                      </button>
+                                      <>
+                                        <button 
+                                          onClick={(e) => handleOpenCourseSettings(course, e)}
+                                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-indigo-400"
+                                          title="Course Settings"
+                                        >
+                                          <Settings size={12} />
+                                        </button>
+                                        <button 
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleDeleteCourse(course.id, course.title);
+                                          }}
+                                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-rose-500"
+                                          title="Delete file"
+                                        >
+                                          <Trash2 size={12} />
+                                        </button>
+                                      </>
                                     )}
                                   </div>
                                 </div>
@@ -858,7 +1350,7 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                     Guest / Logged Out
                   </div>
                   <p className="text-amber-800/90 dark:text-amber-300/90 text-[11px] leading-relaxed mb-3">
-                    Course access and scoreboards are locked. Register or sign in to start learning and earn certificates.
+                    Tutorial concepts are open to explore. Sign in with Google to attempt practice exercises, save test scores, and earn certificates.
                   </p>
                   <button
                     onClick={() => handleSignIn()}
@@ -882,104 +1374,8 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
             </div>
 
             {/* RIGHT COLUMN: Active Interactive Course Viewer & Scoreboard */}
-            <div id="course-player-view" className="lg:col-span-8 space-y-6">
-              {!user ? (
-                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center relative overflow-hidden">
-                  <div className="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-                  <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-
-                  <div className="relative z-10 max-w-xl mx-auto">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-inner">
-                      <Lock size={30} />
-                    </div>
-
-                    <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 mb-3 border border-amber-200 dark:border-amber-800/60">
-                      Learner Registration Required
-                    </span>
-
-                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">
-                      Log In or Register to Access the Course
-                    </h2>
-
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                      Interactive tutorials, live in-browser Python execution, automated scoreboards, and verified SERVE completion certificates are exclusively accessible to registered students.
-                    </p>
-
-                    {(authGateTargetCourse || (courses.length > 0 && courses[0])) && (
-                      <div className="mb-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-left flex items-start gap-3">
-                        <div className="p-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
-                          <FileCode size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold truncate">
-                            Ready to unlock: {(authGateTargetCourse || courses[0]).fileName}
-                          </div>
-                          <div className="font-bold text-sm text-slate-900 dark:text-white truncate">
-                            {(authGateTargetCourse || courses[0]).title}
-                          </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {(authGateTargetCourse || courses[0]).estimatedMinutes} mins • {(authGateTargetCourse || courses[0]).difficulty} • In-browser Python sandbox & practice tests
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Features checklist */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left mb-8">
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                        <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5 mb-1">
-                          <Sparkles size={14} className="text-amber-500" />
-                          Interactive Labs
-                        </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
-                          In-browser Python code execution & real-time graphs.
-                        </p>
-                      </div>
-
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                        <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5 mb-1">
-                          <BarChart2 size={14} className="text-indigo-500" />
-                          Personal Scoreboard
-                        </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
-                          Quiz scores & progress saved to your learner account.
-                        </p>
-                      </div>
-
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                        <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5 mb-1">
-                          <Trophy size={14} className="text-yellow-500" />
-                          Verified Certificates
-                        </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
-                          Earn official verifiable certificates for your resume.
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={() => handleSignIn(authGateTargetCourse || courses[0])}
-                      disabled={isSigningIn}
-                      className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2.5 mx-auto transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70"
-                    >
-                      {isSigningIn ? (
-                        <>
-                          <RefreshCw size={16} className="animate-spin" />
-                          Signing In...
-                        </>
-                      ) : (
-                        <>
-                          <LogIn size={16} />
-                          Log In / Register with Google to Access
-                        </>
-                      )}
-                    </button>
-                    <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-3">
-                      Takes 5 seconds. Free for all learners with zero fees.
-                    </div>
-                  </div>
-                </div>
-              ) : activeCourse ? (
+            <div id="course-player-view" className={`${isFocusMode ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6 transition-all duration-300`}>
+              {activeCourse ? (
                 <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
                   {/* Course Header Bar */}
                   <div className="p-5 md:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/40">
@@ -998,9 +1394,43 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                     </div>
 
                     <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setIsFocusMode(!isFocusMode)}
+                        className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
+                        title={isFocusMode ? "Exit Focus Mode (Show Sidebar)" : "Focus Mode (Expand Full Width)"}
+                      >
+                        {isFocusMode ? (
+                          <>
+                            <Minimize2 size={14} className="text-indigo-600 dark:text-indigo-400" />
+                            <span className="hidden sm:inline">Normal View</span>
+                          </>
+                        ) : (
+                          <>
+                            <Maximize2 size={14} className="text-indigo-600 dark:text-indigo-400" />
+                            <span className="hidden sm:inline">Focus Mode</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setSharingCourse(activeCourse);
+                          setShowShareModal(true);
+                        }}
+                        className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
+                        title="Share Course Link or Standalone File"
+                      >
+                        <Share2 size={14} className="text-indigo-600 dark:text-indigo-400" />
+                        <span>Share</span>
+                      </button>
+
                       {learningData?.courseProgress[activeCourse.id] === 100 ? (
                         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
                           <CheckCircle size={15} /> Completed
+                        </div>
+                      ) : isCourseLocked(activeCourse) ? (
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                          <Lock size={13} /> Locked
                         </div>
                       ) : (
                         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
@@ -1009,29 +1439,86 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                       )}
 
                       {isAdmin && (
-                        <button
-                          onClick={() => handleDeleteCourse(activeCourse.id, activeCourse.title)}
-                          className="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors"
-                          title="Delete Course"
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        <>
+                          <button
+                            onClick={(e) => handleOpenCourseSettings(activeCourse, e)}
+                            className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                            title="Course Settings (Admin Only)"
+                          >
+                            <Settings size={16} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteCourse(activeCourse.id, activeCourse.title)}
+                            className="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors"
+                            title="Delete Course (Admin Only)"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
 
-                  {/* Sanitized Sandbox Frame (User details form at bottom automatically replaced) */}
-                  <div className="w-full bg-slate-100 dark:bg-slate-950 p-2 md:p-4">
-                    <iframe
-                      ref={courseIframeRef}
-                      title={activeCourse.title}
-                      src={activeCourse.filePath || undefined}
-                      srcDoc={activeCourse.filePath ? undefined : sanitizeCourseHtml(activeCourse.htmlContent)}
-                      onLoad={sendLearnerHandshake}
-                      className="w-full h-[740px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-inner"
-                      sandbox="allow-scripts allow-forms allow-same-origin allow-modals allow-downloads"
-                    />
-                  </div>
+                  {/* Sanitized Sandbox Frame or Sequential Lock Prerequisite Screen */}
+                  {isCourseLocked(activeCourse) ? (
+                    <div className="w-full bg-amber-50/60 dark:bg-amber-950/20 p-8 md:p-14 text-center rounded-2xl border-t border-b border-amber-200 dark:border-amber-800/60 my-2">
+                      <div className="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-4 shadow-xs">
+                        <Lock size={32} />
+                      </div>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                        Sequential Prerequisite Required
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto leading-relaxed">
+                        This interactive lab is locked. You must complete and pass <b>Part {(activeCourse.partNumber || 2) - 1}</b> with a score of 50% or higher to unlock this next stage.
+                      </p>
+                      <button
+                        onClick={() => {
+                          const prevPartCourse = courses.find(c => 
+                            (activeCourse.courseSeriesId ? c.courseSeriesId === activeCourse.courseSeriesId : c.folderId === activeCourse.folderId) &&
+                            c.partNumber === (activeCourse.partNumber || 2) - 1
+                          );
+                          if (prevPartCourse) {
+                            handleSelectCourse(prevPartCourse);
+                          }
+                        }}
+                        className="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm inline-flex items-center gap-2 shadow-md shadow-amber-600/20 transition-all"
+                      >
+                        <span>Go to Part {(activeCourse.partNumber || 2) - 1}</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="w-full bg-slate-100 dark:bg-slate-950 p-2 md:p-4 relative rounded-2xl">
+                      {loadingCourseHtml && (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100/80 dark:bg-slate-950/80 backdrop-blur-sm z-10 rounded-2xl min-h-[500px]">
+                          <RefreshCw className="w-8 h-8 text-amber-500 animate-spin mb-3" />
+                          <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Loading interactive course...</p>
+                        </div>
+                      )}
+                      <iframe
+                        ref={courseIframeRef}
+                        title={activeCourse.title}
+                        srcDoc={courseRawHtml ? sanitizeCourseHtml(courseRawHtml) : ''}
+                        onLoad={() => {
+                          sendLearnerHandshake();
+                          try {
+                            const doc = courseIframeRef.current?.contentDocument;
+                            if (doc) {
+                              const h = Math.max(
+                                doc.body?.scrollHeight || 0,
+                                doc.documentElement?.scrollHeight || 0
+                              );
+                              if (h > 400) setIframeHeight(h);
+                            }
+                          } catch (e) {}
+                        }}
+                        style={{ height: `${iframeHeight}px` }}
+                        scrolling="no"
+                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-inner transition-[height] duration-200 overflow-hidden"
+                        sandbox="allow-scripts allow-forms allow-same-origin allow-modals allow-downloads"
+                      />
+                    </div>
+                  )}
 
                   {/* Course Footer Info & Metadata */}
                   <div className="p-5 md:p-6 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
@@ -1732,10 +2219,10 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
               </div>
 
               <h3 className="text-xl font-black text-slate-900 dark:text-white mb-1.5">
-                Sign In to Access Course
+                🔒 Sign In Required to Practice &amp; Earn Certificates
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
-                Interactive tutorials, live in-browser labs, and verified certificates require student registration so your records and attempts are saved.
+                Sign in with Google to attempt practice exercises, save test scores to your personal student profile, and earn a verified SERVE certificate.
               </p>
 
               {authGateTargetCourse && (
@@ -1778,6 +2265,287 @@ export function Learn({ user, userProfileName, onNavigateToExplore, onNavigateTo
                   Cancel & Browse Preview
                 </button>
               </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL 4: SHARE INTERACTIVE COURSE & STANDALONE FILE */}
+      <CourseShareModal 
+        course={sharingCourse}
+        isOpen={showShareModal}
+        onClose={() => setShowShareModal(false)}
+        onNotify={notify}
+      />
+
+      {/* MODAL 5: INTERMEDIATE PART COMPLETION GOODIES MODAL */}
+      <AnimatePresence>
+        {partCelebration && partCelebration.isOpen && (
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 md:p-8 text-center shadow-2xl border border-slate-200 dark:border-slate-800 relative overflow-hidden"
+            >
+              <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -left-12 w-36 h-36 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30">
+                <Sparkles size={32} />
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">
+                <CheckCircle size={13} /> Score Saved ({partCelebration.score}%)
+              </div>
+
+              <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                🎉 Part {partCelebration.course.partNumber || 1} Complete!
+              </h3>
+
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-amber-950/40 border border-amber-200 dark:border-amber-800/80 mb-6 text-left">
+                <div className="text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <Trophy size={14} className="text-amber-600" />
+                  <span>Reward Goodies Unlocked</span>
+                </div>
+                <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                  ⚡ <b>+{partCelebration.earnedXp} XP</b> added to your student profile!
+                </p>
+                <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
+                  🚀 You can now access <b>{partCelebration.unlockedPartTitle || 'the next advanced hands-on lab'}</b>!
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                {partCelebration.nextCourse ? (
+                  <button
+                    onClick={() => {
+                      const next = partCelebration.nextCourse;
+                      setPartCelebration(null);
+                      if (next) {
+                        handleSelectCourse(next);
+                        setTimeout(() => scrollToPlayer(), 200);
+                      }
+                    }}
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-500/25 transition-all"
+                  >
+                    <span>Continue to Next Part</span>
+                    <ArrowRight size={16} />
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setPartCelebration(null)}
+                    className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm"
+                  >
+                    Continue
+                  </button>
+                )}
+                <button
+                  onClick={() => setPartCelebration(null)}
+                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 py-1 font-semibold"
+                >
+                  Stay on current course
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL 6: ADMIN COURSE SETTINGS MODAL */}
+      <AnimatePresence>
+        {editingCourse && isAdmin && (
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-auto max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-6">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                    <Settings size={18} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white">Course Settings</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Configure progression, series, and certificate parameters</p>
+                  </div>
+                </div>
+                <button onClick={() => setEditingCourse(null)} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                  <X size={18} />
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveCourseSettings} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                    Course Title
+                  </label>
+                  <input
+                    type="text"
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                      File Name
+                    </label>
+                    <input
+                      type="text"
+                      value={editFileName}
+                      onChange={(e) => setEditFileName(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                      Folder Directory
+                    </label>
+                    <select
+                      value={editFolderId}
+                      onChange={(e) => setEditFolderId(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                    >
+                      {folders.map(f => (
+                        <option key={f.id} value={f.id}>{f.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Multi-part Series Settings */}
+                <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 space-y-3">
+                  <div className="text-xs font-bold text-indigo-900 dark:text-indigo-200 uppercase tracking-wider flex items-center gap-1.5">
+                    <Layers size={14} className="text-indigo-600" />
+                    <span>Multi-Part Series & Progression</span>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                      Course Series ID (Groups parts into sequential syllabus)
+                    </label>
+                    <input
+                      type="text"
+                      value={editCourseSeriesId}
+                      onChange={(e) => setEditCourseSeriesId(e.target.value)}
+                      placeholder="e.g. series-ai-ml-intro"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                        Part Number
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={editPartNumber}
+                        onChange={(e) => setEditPartNumber(Number(e.target.value) || 1)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                        Total Parts in Series
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={editTotalParts}
+                        onChange={(e) => setEditTotalParts(Number(e.target.value) || 1)}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <input
+                      type="checkbox"
+                      id="edit-concluding-part"
+                      checked={editIsConcludingPart}
+                      onChange={(e) => setEditIsConcludingPart(e.target.checked)}
+                      className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                    />
+                    <label htmlFor="edit-concluding-part" className="text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer">
+                      Mark as Concluding Part of this Course (Issues Collated Certificate)
+                    </label>
+                  </div>
+                </div>
+
+                {/* Premium & Archive Flags */}
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                    <input
+                      type="checkbox"
+                      checked={editIsPremium}
+                      onChange={(e) => setEditIsPremium(e.target.checked)}
+                      className="w-4 h-4 rounded text-amber-600"
+                    />
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Premium Course</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                    <input
+                      type="checkbox"
+                      checked={editIsArchived}
+                      onChange={(e) => setEditIsArchived(e.target.checked)}
+                      className="w-4 h-4 rounded text-slate-600"
+                    />
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Archive File</span>
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                    Description
+                  </label>
+                  <textarea
+                    value={editDesc}
+                    onChange={(e) => setEditDesc(e.target.value)}
+                    rows={3}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs leading-relaxed"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (confirm(`Are you sure you want to delete course "${editingCourse.title}"?`)) {
+                        handleDeleteCourse(editingCourse.id, editingCourse.title);
+                        setEditingCourse(null);
+                      }
+                    }}
+                    className="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-bold transition-colors"
+                  >
+                    Delete Course
+                  </button>
+                  
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingCourse(null)}
+                      className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20"
+                    >
+                      Save Settings
+                    </button>
+                  </div>
+                </div>
+              </form>
             </motion.div>
           </div>
         )}

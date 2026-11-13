@@ -96,3 +96,47 @@ export function cleanObject(obj: any) {
   });
   return newObj;
 }
+
+export function computeProfileHash(profile: any): string {
+  if (!profile) return '';
+  const keyData = {
+    grade: profile.grade || '',
+    aspirations: (profile.aspirations || profile.careerAspirations || '').trim().toLowerCase(),
+    interests: [...(profile.interests || [])].sort(),
+    strengths: [...(profile.strengths || [])].sort(),
+    preferredSubjects: [...(profile.preferredSubjects || profile.academicPreferences || [])].sort(),
+    skills: [...(profile.skills || [])].sort(),
+    isFresher: !!profile.isFresher,
+    hasNoProjects: !!profile.hasNoProjects,
+    education: (profile.education || []).map((e: any) => `${e.school || ''}|${e.degree || ''}|${e.year || ''}`).sort(),
+    experience: (profile.experience || []).map((e: any) => `${e.company || ''}|${e.role || ''}|${e.duration || ''}`).sort(),
+    projects: (profile.projects || []).map((p: any) => `${p.name || ''}|${p.description || ''}`).sort()
+  };
+  return JSON.stringify(keyData);
+}
+
+export function getAssessmentCooldown(lastReportAt?: number): {
+  canGenerate: boolean;
+  hoursRemaining: number;
+  minutesRemaining: number;
+  formattedCooldown: string;
+} {
+  if (!lastReportAt) {
+    return { canGenerate: true, hoursRemaining: 0, minutesRemaining: 0, formattedCooldown: '' };
+  }
+  const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+  const elapsed = Date.now() - lastReportAt;
+  if (elapsed >= COOLDOWN_MS) {
+    return { canGenerate: true, hoursRemaining: 0, minutesRemaining: 0, formattedCooldown: '' };
+  }
+  const remaining = COOLDOWN_MS - elapsed;
+  const hours = Math.floor(remaining / (60 * 60 * 1000));
+  const minutes = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
+  const formatted = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+  return {
+    canGenerate: false,
+    hoursRemaining: hours,
+    minutesRemaining: minutes,
+    formattedCooldown: formatted
+  };
+}

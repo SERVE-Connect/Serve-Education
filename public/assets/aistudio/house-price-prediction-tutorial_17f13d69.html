@@ -81,9 +81,39 @@ footer a.wa{display:inline-block;background:#25d366;color:#052e16;padding:9px 14
 .h3{margin:14px 0 4px;font-size:17px}.form label{display:block;margin:10px 0;font-weight:600;font-size:14px}
 .form .name{display:block;margin-top:4px;font-weight:400;max-width:100%}.row{display:flex;gap:8px;flex-wrap:wrap}.row select{width:auto}.row input{flex:1;min-width:180px}
 .small{font-size:13px;color:var(--mute)}#prev{white-space:pre-wrap;margin-top:10px;font-size:12.5px}
-.app-only,#sendapp{display:none}.embed .app-only{display:block}.embed #sendapp{display:inline-block}
+#sendapp{display:inline-block}
 .embed .web-only,.embed #sendwa,.embed #sendmail,.embed #sendcopy,.embed #prev,.embed #s9 h3.h3,.embed #s9 .small,.embed #meta,.embed .form label:not(.nm){display:none}
 .embed.hasname .form{display:none}
+/* Guest Learner Mode Card in Practice Zone */
+.guest-learner-card{position:sticky;top:8px;z-index:99;background:#fffdf0;border:1.5px solid #f59e0b;border-radius:16px;padding:16px 20px;margin:18px 0;box-shadow:0 10px 25px -5px rgba(217,119,6,0.18),0 4px 6px -2px rgba(217,119,6,0.08);backdrop-filter:blur(10px);transition:all .2s ease}
+.guest-card-header{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#92400e}
+.guest-card-header .lock-icon{color:#d97706}
+.guest-card-body{font-size:13px;color:#b45309;line-height:1.5;margin:8px 0 14px}
+.guest-signin-btn{background:linear-gradient(135deg,#d97706,#b45309);color:#ffffff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 4px 12px rgba(180,83,9,0.3);display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease,background .15s ease}
+.guest-signin-btn:hover{background:linear-gradient(135deg,#b45309,#92400e);transform:translateY(-1px)}
+.guest-signin-btn:active{transform:scale(.98)}
+:root[data-theme=dark] .guest-learner-card,@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .guest-learner-card{background:#231604f2;border-color:#d97706;color:#fef3c7;box-shadow:0 10px 30px rgba(0,0,0,0.7)}:root:not([data-theme=light]) .guest-card-header{color:#fde68a}:root:not([data-theme=light]) .guest-card-body{color:#fef3c7}}
+.authenticated #practice-auth-gate,.embed.authenticated #practice-auth-gate,html.authenticated #practice-auth-gate{display:none!important}
+
+/* In-File Standalone Modal - Matched with Margdarshak Platform Style */
+.standalone-modal-overlay{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.standalone-modal-overlay[hidden]{display:none!important}
+.standalone-modal-card{position:relative;background:#0f172a;color:#f8fafc;width:100%;max-width:440px;border-radius:24px;padding:26px 24px 22px;text-align:left;box-shadow:0 25px 50px -12px rgba(0,0,0,0.65),0 0 0 1px rgba(255,255,255,0.06);border:1px solid #1e293b;animation:modalPopIn .2s ease-out;box-sizing:border-box}
+@keyframes modalPopIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-close-btn{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:transparent;border:none;color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:all .15s ease}
+.modal-close-btn:hover{background:#1e293b;color:#f8fafc}
+.standalone-modal-icon{width:46px;height:46px;border-radius:15px;background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.22);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.standalone-modal-card h3{font-size:18px;font-weight:800;color:#f8fafc;line-height:1.35;margin:0 0 8px}
+.standalone-modal-card p{font-size:12px;color:#94a3b8;line-height:1.55;margin:0 0 18px}
+.standalone-course-badge{background:rgba(30,41,59,0.7);border:1px solid rgba(51,65,85,0.75);border-radius:16px;padding:12px 14px;margin-bottom:20px}
+.standalone-course-badge .badge-label{display:block;font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:700;color:#818cf8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.standalone-course-badge .badge-title{display:block;font-size:14px;font-weight:800;color:#ffffff;line-height:1.3;margin-bottom:3px}
+.standalone-course-badge .badge-meta{display:block;font-size:11px;color:#64748b}
+.standalone-modal-btns{display:flex;flex-direction:column;gap:8px}
+.standalone-modal-btns .btn-primary{width:100%;background:#4f46e5;color:#ffffff;border:none;padding:12px 18px;border-radius:14px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(79,70,229,0.35);transition:transform .15s ease,background .15s ease}
+.standalone-modal-btns .btn-primary:hover{background:#4338ca;transform:translateY(-1px)}
+.standalone-modal-btns .btn-secondary{width:100%;background:transparent;color:#94a3b8;border:none;padding:8px;font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:color .15s ease}
+.standalone-modal-btns .btn-secondary:hover{color:#f8fafc}
 </style>
 </head>
 <body>
@@ -202,7 +232,24 @@ if st.button("Predict"):
 <p>Now prove it. The Practice Zone checks what you just learned.</p>
 </section>
 
-<section id="s8" data-step><h2><span class="n">8</span>Practice Zone</h2>
+<section id="practice-zone" data-step class="practice-zone-sec">
+<span id="s8" style="position:relative;top:-20px;"></span>
+<h2><span class="n">8</span>Practice Zone</h2>
+
+<!-- Guest Learner Mode Card for Practice Zone -->
+<div id="practice-auth-gate" class="guest-learner-card">
+  <div class="guest-card-header">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lock-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <span>Guest Learner Mode</span>
+  </div>
+  <p class="guest-card-body">
+    Tutorial concepts are open to explore. Sign in with Google to attempt practice exercises, save test scores to your personal student profile, and earn certificates.
+  </p>
+  <button id="gate-signin-btn" type="button" class="guest-signin-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+    Sign In with Google
+  </button>
+</div>
 <div class="callout">💡 <b>Hint:</b> keep these answers handy. Spotting the target variable, checking missing values, judging a model and launching Streamlit all come back in <b>Part 2: Spam Email Detector</b>.</div>
 <p>Answer everything. Each result is recorded on the <a href="#s9">scoreboard</a> below. For to-do items, tick the task and then write a short answer or paste a link; it only counts once you do.</p>
 
@@ -268,23 +315,50 @@ if st.button("Predict"):
 </div><div class="fb"></div></div>
 </section>
 
-<section id="s9"><h2><span class="n">9</span>Scoreboard &amp; Submit</h2>
-<h3 class="h3">Your details</h3>
-<div class="form">
-<label class="nm">Full name<input id="nm" class="name" maxlength="40" autocomplete="name"></label>
-<label>Contact (any one)<span class="row"><select id="ct" class="name"><option>Email</option><option>LinkedIn</option><option>GitHub</option></select><input id="cv" class="name" maxlength="120" placeholder="Email address or profile link"></span></label>
-<label>Qualification (pick one)<select id="ql" class="name"><option value="">Select…</option><option>SSC (10th)</option><option>HSC (12th)</option><option>Diploma</option><option>Undergraduate (pursuing)</option><option>Graduate (Bachelor's degree)</option><option>Master's degree</option><option>Other degree</option></select></label>
-<label>Pass-out year (expected year if you are still studying)<input id="py" class="name" type="number" min="1990" max="2040" placeholder="e.g. 2026"></label>
-</div>
-<div class="small">🔒 Your details stay on your device. They are shared only when you press a send button below.</div>
+<section id="scoreboard" class="scoreboard-sec">
+<span id="s9" style="position:relative;top:-20px;"></span>
+<h2><span class="n">9</span>Scoreboard &amp; Submit</h2>
+<input id="nm" type="hidden" value="">
 <div id="meta"></div>
 <table id="sb"><thead><tr><th>Exercise</th><th>Result</th><th>Points</th></tr></thead><tbody></tbody><tfoot><tr><th colspan="2">Total</th><th id="tot"></th></tr></tfoot></table>
-<div class="callout web-only">📤 Finished? Press a button to send your result to SERVE as a text message. You will see the full text before you send it.</div>
-<div class="callout app-only">📤 Finished? Press <b>Submit result</b>. Your answers are saved to your Margdarshak account.</div>
-<button class="btn alt" id="sendapp">✅ Submit result</button><button class="btn alt" id="sendwa">💬 Send on WhatsApp</button><button class="btn" id="sendmail">✉️ Send by email</button><button class="btn" id="sendcopy">📋 Copy text</button>
-<div class="fb" id="submsg"></div><pre id="prev" hidden></pre>
+<div class="callout">📤 Finished? Press <b>Submit result</b> to save your test score to your Margdarshak student profile and earn certificates.</div>
+<div style="margin: 16px 0;">
+  <button class="btn alt" id="sendapp" style="font-size:15px;padding:12px 24px;">✅ Submit result</button>
+</div>
+<div class="fb" id="submsg"></div>
 <p><button class="btn" id="retake">↻ Retake the test (counts as a new attempt)</button></p>
 </section>
+
+<!-- Standalone Auth Modal (Matched to Margdarshak Online Auth Gate) -->
+<div id="standalone-auth-modal" class="standalone-modal-overlay" hidden>
+  <div class="standalone-modal-card">
+    <button id="modal-close-x" type="button" class="modal-close-btn" aria-label="Close modal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    
+    <div class="standalone-modal-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    
+    <h3>🔒 Sign In Required to Practice &amp; Earn Certificates</h3>
+    
+    <p>Sign in with Google to attempt practice exercises, save test scores to your personal student profile, and earn a verified SERVE certificate.</p>
+    
+    <div class="standalone-course-badge">
+      <span class="badge-label">Course Module:</span>
+      <span class="badge-title">House Price Prediction App</span>
+      <span class="badge-meta">house-price-prediction-tutorial_17f13d69.html • 45 mins • Beginner</span>
+    </div>
+    
+    <div class="standalone-modal-btns">
+      <button id="modal-continue-btn" type="button" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign In / Register with Google
+      </button>
+      <button id="modal-cancel-btn" type="button" class="btn-secondary">Cancel &amp; Browse Preview</button>
+    </div>
+  </div>
+</div>
 
 <div class="badge" id="badge"><div style="font-size:40px">🏅</div><h2>Project #1 complete!</h2><p>You are now an AI builder. Add this to your portfolio.</p>
 <button class="btn alt" id="share">Share on WhatsApp</button><button class="btn" id="cert">🎓 Download certificate</button><div class="fb" id="certmsg"></div></div>
@@ -300,14 +374,127 @@ if st.button("Predict"):
 </div></footer>
 
 <script>
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-let S={n:0,name:""};const KEY="serve-tut-house-price-v2";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// --- STANDARDIZED COURSE CONFIGURATION ---
+const COURSE_ID = "course-house-price-pred";
+const COURSE_TITLE = "House Price Prediction App";
+const MARGDARSHAK_BASE_URL = "https://margdarshak.web.app";
+const IS_CONCLUDING_PART = true;
+const PART_NUMBER = 1;
+const TOTAL_PARTS = 1;
+
+let S={n:0,name:"",email:"",authenticated:false};const KEY="serve-tut-house-price-v2";
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function isEmbedded(){
+  try {
+    return window.parent && window.parent !== window;
+  } catch (e) {
+    return true;
+  }
+}
+
+function showStandaloneAuthModal(){
+  const modal = $("#standalone-auth-modal");
+  if(modal) {
+    modal.hidden = false;
+    modal.removeAttribute("hidden");
+    modal.style.display = "flex";
+  }
+}
+
+function closeStandaloneAuthModal(){
+  const modal = $("#standalone-auth-modal");
+  if(modal) {
+    modal.hidden = true;
+    modal.setAttribute("hidden", "");
+    modal.style.display = "none";
+  }
+}
+
+function redirectToPlatform(){
+  const targetUrl = `${MARGDARSHAK_BASE_URL}/c/${COURSE_ID}?autologin=1&scroll=player`;
+  try {
+    const w = window.open(targetUrl, "_blank");
+    if (!w || w.closed || typeof w.closed === "undefined") {
+      window.location.href = targetUrl;
+    }
+  } catch (e) {
+    window.location.href = targetUrl;
+  }
+}
+
+function checkPracticeAuth(action="practice"){
+ if(S.authenticated) return true;
+ if(isEmbedded()){
+  window.parent.postMessage({type:"serve-require-auth",action:action,payload:typeof payload==="function"?payload():null},"*");
+  return false;
+ } else {
+  showStandaloneAuthModal();
+  return false;
+ }
+}
+
+function syncAuthGate(){
+ const gate=$("#practice-auth-gate");
+ if(S.authenticated){
+  document.documentElement.classList.add("authenticated");
+  if(gate)gate.style.display="none";
+ }else{
+  document.documentElement.classList.remove("authenticated");
+  if(gate)gate.style.display="block";
+ }
+}
+
+function promptSignInForPractice(action="practice"){
+ if(checkPracticeAuth(action))return true;
+ const m=$("#submsg");
+ if(m){
+  m.textContent="🔒 Sign in with Google required to practice and save your score.";
+  m.className="fb no";
+ }
+ return false;
+}
+
+// Global click & focus capture on all practice exercises, scoreboard, and badge sections (independent of section number like s8, s10, s11)
+document.addEventListener('click', e => {
+ if(S.authenticated) return;
+ if(e.target.closest('#gate-signin-btn') || e.target.closest('#practice-auth-gate') || e.target.closest('#standalone-auth-modal') || e.target.closest('.modal-close-btn')) return;
+ const control = e.target.closest('button, input, select, textarea, label:not(.help label)');
+ if(!control) return;
+ const isPractice = control.closest('[data-quiz], [data-fill], [data-todo], #practice-zone, #scoreboard, #badge, [id^="s"]') || control.id === 'sendapp' || control.id === 'cert';
+ if(isPractice) {
+  e.preventDefault();
+  e.stopPropagation();
+  if(document.activeElement && document.activeElement !== document.body) {
+   document.activeElement.blur();
+  }
+  const isSubmit = control.id === 'sendapp' || control.closest('#sendapp');
+  const isCert = control.id === 'cert' || control.closest('#cert');
+  promptSignInForPractice(isCert ? 'cert' : (isSubmit ? 'submit' : 'practice'));
+ }
+}, true);
+
+document.addEventListener('focusin', e => {
+ if(S.authenticated) return;
+ if(e.target.closest('#gate-signin-btn') || e.target.closest('#practice-auth-gate') || e.target.closest('#standalone-auth-modal') || e.target.closest('.modal-close-btn')) return;
+ const control = e.target.closest('input, select, textarea');
+ if(!control) return;
+ const isPractice = control.closest('[data-quiz], [data-fill], [data-todo], #practice-zone, #scoreboard, #badge, [id^="s"]');
+ if(isPractice) {
+  e.preventDefault();
+  e.stopPropagation();
+  control.blur();
+  promptSignInForPractice('practice');
+ }
+}, true);
 const exs=$$("[data-quiz],[data-fill],[data-todo]");exs.forEach((e,i)=>e.dataset.id="e"+i);
 const MAX=exs.reduce((a,e)=>a+ +e.dataset.pts,0),R={};
 let started=false,t0=0,t1=0;
-function start(){if(started)return;started=true;t0=Date.now();S.n++;save()}
+function start(){if(!checkPracticeAuth("practice"))return false;if(started)return true;started=true;t0=Date.now();S.n++;save();return true}
 const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+"m "+s%60+"s"};
 function paint(){
  const done=exs.filter(e=>R[e.dataset.id]&&R[e.dataset.id].final).length;
@@ -321,16 +508,19 @@ function paint(){
 function why(e){const w=$(".why",e);if(w)w.hidden=false}
 // Quiz
 $$("[data-quiz]").forEach(q=>{$$(".opts button",q).forEach(b=>b.onclick=()=>{
- if(q.dataset.locked)return;start();q.dataset.locked=1;
+ if(!checkPracticeAuth("practice"))return;
+ if(q.dataset.locked)return;if(!start())return;q.dataset.locked=1;
  const ok=b.dataset.k===q.dataset.answer,pts=+q.dataset.pts,fb=$(".fb",q);
  if(ok){b.classList.add("right");fb.textContent="✅ Correct! +"+pts;fb.className="fb ok"}
  else{b.classList.add("wrong");$$(".opts button",q).forEach(x=>{if(x.dataset.k===q.dataset.answer)x.classList.add("right")});fb.textContent="❌ Not quite. The correct answer is highlighted.";fb.className="fb no"}
  why(q);R[q.dataset.id]={status:ok?"✅ Correct":"❌ Wrong",pts:ok?pts:0,final:1,detail:"   Answer given: "+b.textContent};paint()})});
 // Fill
-$$("[data-fill]").forEach(f=>{$(".check",f).onclick=()=>{if(f.dataset.locked)return;
+$$("[data-fill]").forEach(f=>{$(".check",f).onclick=()=>{
+ if(!checkPracticeAuth("practice"))return;
+ if(f.dataset.locked)return;
  const i=$("input",f),v=i.value.trim().toLowerCase(),a=i.dataset.a,fb=$(".fb",f);
  if(!v){fb.textContent="Type your answer first.";fb.className="fb";return}
- start();f.dataset.locked=1;i.disabled=true;const ok=v===a,pts=+f.dataset.pts;
+ if(!start())return;f.dataset.locked=1;i.disabled=true;const ok=v===a,pts=+f.dataset.pts;
  if(ok){i.className="blank right";fb.textContent="✅ Correct! +"+pts;fb.className="fb ok"}
  else{i.className="blank wrong";fb.innerHTML="❌ Answer: <b>"+a+"</b>";fb.className="fb no"}
  why(f);R[f.dataset.id]={status:ok?"✅ Correct":"❌ Wrong",pts:ok?pts:0,final:1,detail:"   Answer given: "+i.value.trim()};paint()}});
@@ -346,35 +536,27 @@ $$("[data-todo]").forEach(t=>{const its=$$(".ti",t);
   const pts=Math.floor(+t.dataset.pts*n/its.length),full=n===its.length,fb=$(":scope > .fb",t);
   fb.textContent=full?"✅ All done! +"+pts:n+" / "+its.length+" done with answers ("+pts+" pts)";fb.className="fb"+(full?" ok":"");
   R[t.dataset.id]={status:full?"☑ Done (answers given)":n+"/"+its.length+" items",pts,final:full,detail:lines.join("\n")};paint()}
- its.forEach(it=>{$("input[type=checkbox]",it).onchange=e=>{start();upd();if(e.target.checked)$(".ans",it).focus()};$(".ans",it).oninput=()=>{start();upd()}})});
-// Details form
-const SUBMIT_WA="";    // SERVE WhatsApp number with country code, digits only. Empty = learner picks the chat.
-const SUBMIT_EMAIL=""; // SERVE email address. Empty = learner types the recipient.
+ its.forEach(it=>{$("input[type=checkbox]",it).onchange=e=>{
+  if(!checkPracticeAuth("practice")){e.target.checked=false;return}
+  if(!start())return;upd();if(e.target.checked)$(".ans",it).focus()};
+  $(".ans",it).oninput=()=>{if(!checkPracticeAuth("practice"))return;if(!start())return;upd()}
+ })});
 const TITLE="AI Project #1: House Price Prediction App";
-[["nm","name"],["cv","cv"],["py","py"]].forEach(([id,k])=>{const e=$("#"+id);e.value=S[k]||"";e.oninput=()=>{S[k]=e.value;save()}});
-[["ct","ct"],["ql","ql"]].forEach(([id,k])=>{const e=$("#"+id);if(S[k])e.value=S[k];e.onchange=()=>{S[k]=e.value;save()}});
-function problems(){const p=[],cv=$("#cv").value.trim(),ct=$("#ct").value,y=+$("#py").value;
- if($("#nm").value.trim().length<2)p.push("your name");
- if(ct==="Email"?!/^\S+@\S+\.\S+$/.test(cv):!(/^https?:\/\/\S+\.\S+/i.test(cv)&&cv.toLowerCase().includes(ct.toLowerCase())))p.push(ct==="Email"?"a valid email address":"a valid "+ct+" link starting with https://");
- if(!$("#ql").value)p.push("your qualification");
- if(!(y>=1990&&y<=2040))p.push("your pass-out year (e.g. 2026)");
- return p}
-function snap(){const now=new Date(),F={dateStyle:"medium",timeStyle:"short"},
- tot=Object.values(R).reduce((a,r)=>a+r.pts,0),done=exs.filter(e=>R[e.dataset.id]&&R[e.dataset.id].final).length;
- const rows=exs.map((e,i)=>{const r=R[e.dataset.id]||{status:"Not attempted",pts:0};return (i+1)+". "+e.dataset.label+": "+r.status+" ("+r.pts+"/"+e.dataset.pts+")"+(r.detail?"\n"+r.detail:"")});
- return ["*SERVE Tutorial Submission*","Tutorial: "+TITLE,"",
-  "*Student*","Name: "+$("#nm").value.trim(),"Contact ("+$("#ct").value+"): "+$("#cv").value.trim(),"Qualification: "+$("#ql").value,"Pass-out year: "+$("#py").value,"",
-  "*Result*","Score: "+tot+"/"+MAX+" ("+Math.round(tot/MAX*100)+"%)","Exercises finished: "+done+"/"+exs.length,"Attempt: #"+S.n,
-  "Started: "+(started?new Date(t0).toLocaleString("en-IN",F):"not started"),"Submitted: "+now.toLocaleString("en-IN",F),
-  "Time taken: "+(started?fmt((t1||now.getTime())-t0)+(t1?"":" (not all finished)"):"-"),"","*Details*",...rows].join("\n")}
-function send(kind){const p=problems(),m=$("#submsg");
- if(p.length){m.textContent="Please fill in: "+p.join(", ")+".";m.className="fb no";return}
- const txt=snap(),pv=$("#prev");pv.textContent=txt;pv.hidden=false;m.className="fb ok";
- if(kind==="wa"){m.textContent="Opening WhatsApp. Choose the SERVE contact and press send.";open("https://wa.me/"+SUBMIT_WA+"?text="+encodeURIComponent(txt),"_blank")}
- else if(kind==="mail"){m.textContent="Opening your email app. Check the recipient and press send.";location.href="mailto:"+SUBMIT_EMAIL+"?subject="+encodeURIComponent("SERVE tutorial submission: "+$("#nm").value.trim())+"&body="+encodeURIComponent(txt)}
- else{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{m.textContent="Copied. Paste it into WhatsApp or email."},()=>{m.className="fb no";m.textContent="Could not copy automatically. Select the text below and copy it."})}}
-$("#sendwa").onclick=()=>send("wa");$("#sendmail").onclick=()=>send("mail");$("#sendcopy").onclick=()=>send("copy");
+const nmInput = $("#nm");
+if(nmInput && S.name) nmInput.value = S.name;
+
 $("#retake").onclick=()=>location.reload();
+
+// Modal button bindings
+const modalCont = $("#modal-continue-btn");
+if(modalCont) modalCont.onclick = () => { closeStandaloneAuthModal(); redirectToPlatform(); };
+const modalCanc = $("#modal-cancel-btn");
+if(modalCanc) modalCanc.onclick = () => closeStandaloneAuthModal();
+const modalCloseX = $("#modal-close-x");
+if(modalCloseX) modalCloseX.onclick = () => closeStandaloneAuthModal();
+const modalOverlay = $("#standalone-auth-modal");
+if(modalOverlay) modalOverlay.onclick = (e) => { if(e.target === modalOverlay) closeStandaloneAuthModal(); };
+
 // Embedded in the Margdarshak app: the parent page saves the result to the learner's account.
 const TUT_ID="house-price-prediction";
 function payload(){const tot=Object.values(R).reduce((a,r)=>a+r.pts,0),done=exs.filter(e=>R[e.dataset.id]&&R[e.dataset.id].final).length;
@@ -382,15 +564,65 @@ function payload(){const tot=Object.values(R).reduce((a,r)=>a+r.pts,0),done=exs.
   timeTakenSec:started?Math.round(((t1||Date.now())-t0)/1000):0,
   items:exs.map(e=>{const r=R[e.dataset.id]||{status:"Not attempted",pts:0};return {label:e.dataset.label,status:r.status,pts:r.pts,max:+e.dataset.pts,detail:(r.detail||"").trim().slice(0,2000)}})}}
 $("#sendapp").onclick=()=>{const m=$("#submsg");
+ if(!checkPracticeAuth("submit")){
+  m.textContent="Sign in with Google required to save your score.";m.className="fb no";
+  return;
+ }
  if(!started){m.textContent="Answer at least one exercise first.";m.className="fb no";return}
- m.textContent="Saving…";m.className="fb";parent.postMessage({type:"serve-tutorial-result",payload:payload()},location.origin)};
-addEventListener("message",e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data||{},m=$("#submsg");
+ m.textContent="Saving to Margdarshak…";m.className="fb";
+ if(isEmbedded()){
+  parent.postMessage({type:"serve-tutorial-result",payload:payload()},"*");
+ } else {
+  const submissionData = encodeURIComponent(btoa(JSON.stringify(payload())));
+  window.open(`${MARGDARSHAK_BASE_URL}/c/${COURSE_ID}?submission=${submissionData}&scroll=player`, "_blank");
+ }
+};
+addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{},m=$("#submsg");
  if(d.type==="serve-learner"){const r=document.documentElement;r.classList.add("embed");
-  if(d.name){S.name=String(d.name).slice(0,40);$("#nm").value=S.name;save();r.classList.add("hasname")}}
+  S.authenticated=Boolean(d.authenticated);
+  if(d.name){S.name=String(d.name).slice(0,40);$("#nm").value=S.name;save();r.classList.add("hasname")}
+  const gate=$("#practice-auth-gate");
+  syncAuthGate();
+ }
  else if(d.type==="serve-tutorial-saved"){m.textContent="✅ Saved to your account (attempt #"+d.attempt+").";m.className="fb ok";$("#sendapp").disabled=true}
  else if(d.type==="serve-tutorial-error"){m.textContent=String(d.message||"Could not save.").slice(0,200);m.className="fb no"}});
+const gb=$("#gate-signin-btn");
+if(gb){
+  gb.onclick=()=>{
+    if(isEmbedded()){
+      checkPracticeAuth("practice");
+    } else {
+      showStandaloneAuthModal();
+    }
+  };
+}
+syncAuthGate();
+function reportHeight() {
+  if (window.parent && window.parent !== window) {
+    try {
+      var h = Math.max(
+        document.body.scrollHeight || 0,
+        document.documentElement.scrollHeight || 0,
+        document.body.offsetHeight || 0,
+        document.documentElement.offsetHeight || 0
+      );
+      window.parent.postMessage({ type: "serve-course-resize", height: h }, "*");
+    } catch(e) {}
+  }
+}
+window.addEventListener("load", reportHeight);
+window.addEventListener("resize", reportHeight);
+if (window.ResizeObserver && document.body) {
+  try {
+    new ResizeObserver(reportHeight).observe(document.body);
+  } catch(e) {}
+}
+if(window.parent&&window.parent!==window){
+ window.parent.postMessage({type:"serve-tutorial-ready"},"*");
+}
 // Certificate
 $("#cert").onclick=()=>{const nm=(S.name||"").trim(),m=$("#certmsg");
+ if(!checkPracticeAuth("cert")){m.textContent="Please sign in with Google to generate and verify your completion certificate.";m.className="fb no";return}
  if(!nm){m.textContent="Type your name in the scoreboard first.";m.className="fb no";$("#nm").scrollIntoView({block:"center"});$("#nm").focus();return}
  m.textContent="";const tot=Object.values(R).reduce((a,r)=>a+r.pts,0);
  const c=document.createElement("canvas");c.width=1200;c.height=800;const x=c.getContext("2d");
@@ -431,10 +663,12 @@ $("#run").onclick=async()=>{const o=$("#out");o.textContent="Running…";
   await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);setTimeout(no,15000)});
   py=await loadPyodide();await py.loadPackage("numpy")}
   py.setStdout({batched:t=>buf+=t+"\n"});var buf="";await py.runPythonAsync($("#pg").value);o.textContent=buf||"(no output)"}
- catch(e){o.innerHTML=(py&&e.message?e.message:SIM)+"<small>"+(py?"":"Offline mode: showing pre-computed output for the original code.")+"</small>"}};
+ catch(e){o.innerHTML=(py&&e.message?e.message:SIM)+"<small>"+(py?"":"Offline mode: showing pre-computed output for the original code.")+"</small>"}
+ reportHeight()};
 // Share
 $("#share").onclick=()=>open("https://wa.me/?text="+encodeURIComponent("I just finished AI Project #1: House Price Prediction with SERVE Education & Counselling! 🏠🤖"));
 paint();
+reportHeight();
 </script>
 </body>
 </html>

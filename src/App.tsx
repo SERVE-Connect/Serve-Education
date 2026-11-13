@@ -14,11 +14,12 @@ import { ContactUs } from './components/ContactUs';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/Toast';
 import { GeneratingOverlay } from './components/GeneratingOverlay';
+import { CareerDetailModal } from './components/CareerDetailModal';
 import { StudentProfile, GuidanceResult } from './types';
 import { generateGuidance } from './services/geminiService';
 import { Sparkles, BookOpen, Users, ArrowRight, Star, User as UserIcon, Menu, X, Globe, Sun, Moon, Loader2, Brain, Atom, Dna, Rocket, Cpu, Compass, Zap, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { cn, isProfileComplete, cleanObject, getFirstIncompleteStep } from './lib/utils';
+import { cn, isProfileComplete, cleanObject, getFirstIncompleteStep, computeProfileHash, getAssessmentCooldown } from './lib/utils';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { doc, getDoc, updateDoc, setDoc, onSnapshot } from 'firebase/firestore';
@@ -26,10 +27,52 @@ import { useLanguage } from './contexts/LanguageContext';
 import { useTheme } from './contexts/ThemeContext';
 import { Language, translations } from './lib/translations';
 
+function parseInitialRoute(): { 
+  view: 'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'; 
+  courseId: string | null; 
+} {
+  try {
+    const path = window.location.pathname.toLowerCase();
+    const search = window.location.search;
+    const hash = window.location.hash;
+    const params = new URLSearchParams(search);
+
+    // 1. Check path: /c/<courseId> or /c/<courseId>.html
+    if (path.includes('/c/')) {
+      const parts = window.location.pathname.split(/\/c\//i);
+      const rawId = parts[1]?.replace(/\.html$/i, '').replace(/\/$/, '').trim();
+      if (rawId) {
+        return { view: 'learn', courseId: rawId };
+      }
+    }
+    if (path === '/learn') {
+      return { view: 'learn', courseId: null };
+    }
+
+    // 2. Check query params or hash: ?course=<courseId> or #course=<courseId>
+    const courseParam = params.get('course') || (hash.includes('course=') ? hash.split('course=')[1]?.split('&')[0] : null);
+    const tabParam = params.get('tab');
+
+    if (courseParam || tabParam === 'learn') {
+      return { view: 'learn', courseId: courseParam || null };
+    }
+
+    if (tabParam && ['explore', 'resources', 'success-stories', 'profile', 'open-schooling', 'privacy', 'terms', 'contact'].includes(tabParam)) {
+      return { view: tabParam as any, courseId: null };
+    }
+  } catch (e) {
+    console.error("Error parsing initial route:", e);
+  }
+  return { view: 'landing', courseId: null };
+}
+
 export default function App() {
   const { t, language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
-  const [view, setView] = useState<'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'>('landing');
+
+  const [initialNav] = useState(() => parseInitialRoute());
+  const [view, setView] = useState<'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'>(initialNav.view);
+  const [sharedCourseId, setSharedCourseId] = useState<string | null>(initialNav.courseId);
   const [isLoading, setIsLoading] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [result, setResult] = useState<GuidanceResult | null>(null);
@@ -43,6 +86,21 @@ export default function App() {
   });
   const [pendingIntent, setPendingIntent] = useState<'guide' | 'resume' | 'share' | null>(null);
   const [userDetailsStep, setUserDetailsStep] = useState<number | undefined>(undefined);
+  const [selectedCareerForDetail, setSelectedCareerForDetail] = useState<string | null>(null);
+
+  // Sync route on popstate or URL changes
+  React.useEffect(() => {
+    const handlePopState = () => {
+      const parsed = parseInitialRoute();
+      setView(parsed.view);
+      if (parsed.courseId) {
+        setSharedCourseId(parsed.courseId);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   React.useEffect(() => {
     if (userProfile) {
@@ -100,10 +158,12 @@ export default function App() {
     };
   }, [view]);
 
-  const handleStart = async () => {
-    if (userProfile && isProfileComplete(userProfile)) {
+  const handleStart = async (overrideProfile?: Partial<StudentProfile>) => {
+    const targetProfile = overrideProfile || userProfile;
+
+    if (targetProfile && isProfileComplete(targetProfile)) {
       let currentUser = user || auth.currentUser;
-      let currentProfile = { ...userProfile };
+      let currentProfile: StudentProfile = { ...(targetProfile as StudentProfile) };
 
       if (!currentUser) {
         try {
@@ -121,6 +181,7 @@ export default function App() {
             if (firestoreProfile.lastGuidanceResult && !currentProfile.lastGuidanceResult) {
               currentProfile.lastGuidanceResult = firestoreProfile.lastGuidanceResult;
               currentProfile.lastReportAt = firestoreProfile.lastReportAt;
+              currentProfile.lastReportProfileHash = firestoreProfile.lastReportProfileHash;
             }
           }
           
@@ -139,20 +200,45 @@ export default function App() {
         }
       }
 
-      const lastUpdate = currentProfile.updatedAt || 0;
-      const lastReport = currentProfile.lastReportAt || 0;
+      // Check if user already has an assessment report
+      if (currentProfile.lastGuidanceResult) {
+        const cooldown = getAssessmentCooldown(currentProfile.lastReportAt);
+        const currentHash = computeProfileHash(currentProfile);
+        const hasProfileChanged = !currentProfile.lastReportProfileHash || currentProfile.lastReportProfileHash !== currentHash;
 
-      if (currentProfile.lastGuidanceResult && lastReport >= lastUpdate) {
-        setResult(currentProfile.lastGuidanceResult);
-        setView('presentation');
-        setPendingIntent(null);
-      } else {
-        setPendingIntent(null);
-        handleSubmit(currentProfile as StudentProfile);
+        // Condition 1: Once a day limit (24-hour cooldown)
+        if (!cooldown.canGenerate) {
+          const changeNote = hasProfileChanged ? ` (Target career "${currentProfile.aspirations || 'Selected Career'}" is saved in your profile)` : '';
+          setToast({
+            message: `Assessment reports can be created once per day (${cooldown.formattedCooldown} cooldown remaining).${changeNote} Showing your existing report.`,
+            isVisible: true
+          });
+          setResult(currentProfile.lastGuidanceResult);
+          setView('presentation');
+          setPendingIntent(null);
+          setIsMenuOpen(false);
+          return;
+        }
+
+        // Condition 2: Profile must have changed
+        if (!hasProfileChanged) {
+          setToast({
+            message: "No profile changes detected since your last assessment. Viewing your existing roadmap. Update your profile to generate a refreshed assessment!",
+            isVisible: true
+          });
+          setResult(currentProfile.lastGuidanceResult);
+          setView('presentation');
+          setPendingIntent(null);
+          setIsMenuOpen(false);
+          return;
+        }
       }
+
+      setPendingIntent(null);
+      handleSubmit(currentProfile as StudentProfile);
     } else {
       setPendingIntent('guide');
-      setUserDetailsStep(getFirstIncompleteStep(userProfile) || 1);
+      setUserDetailsStep(getFirstIncompleteStep(targetProfile) || 1);
       setView('user-details');
     }
     setIsMenuOpen(false);
@@ -237,56 +323,88 @@ export default function App() {
         setUserDetailsStep(undefined);
         // We keep pendingIntent so Profile component can pick it up as initialAction
       } else {
-        // Default or 'guide' intent
+        // Enforce cooldown if called directly
+        if (profile.lastGuidanceResult) {
+          const cooldown = getAssessmentCooldown(profile.lastReportAt);
+          if (!cooldown.canGenerate) {
+            setToast({
+              message: `Profile updated! New assessment reports can be generated once per day (${cooldown.formattedCooldown} cooldown remaining). Showing your existing report.`,
+              isVisible: true
+            });
+            setResult(profile.lastGuidanceResult);
+            setView('presentation');
+            setPendingIntent(null);
+            setUserDetailsStep(undefined);
+            return;
+          }
+        }
+
+        // Default or 'guide' intent: generate guidance via Gemini API
         const guidance = await generateGuidance(profile);
         setResult(guidance);
+
+        const now = Date.now();
+        const profileHash = computeProfileHash(profile);
 
         // Cache the result in Firestore
         await updateDoc(profileRef, {
           lastGuidanceResult: guidance,
-          lastReportAt: Date.now()
+          lastReportAt: now,
+          lastReportProfileHash: profileHash
         });
+
+        // Update local state
+        setUserProfile(prev => prev ? {
+          ...prev,
+          lastGuidanceResult: guidance,
+          lastReportAt: now,
+          lastReportProfileHash: profileHash
+        } : null);
 
         setView('presentation');
         setPendingIntent(null);
         setUserDetailsStep(undefined);
       }
-    } catch (err) {
-      setError("Failed to generate guidance. Please try again.");
-      console.error(err);
+    } catch (err: any) {
+      setError(err?.message || "Failed to generate guidance. Please try again.");
+      console.error("Error in handleSubmit:", err);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleSelectRelatedCareer = async (career: string) => {
-    const baseProfile: StudentProfile = lastProfile || {
-      fullName: '',
-      email: '',
-      phone: '',
-      location: '',
-      linkedin: '',
-      birthDate: '',
-      summary: '',
-      grade: '',
-      interests: [],
-      strengths: [],
-      aspirations: '',
-      preferredSubjects: [],
-      isFresher: true,
-      hasNoProjects: true,
-      experience: [],
-      education: [],
-      skills: [],
-      projects: [],
-    };
-    
-    const newProfile: StudentProfile = {
+  const handleOpenCareerDetail = (career: string) => {
+    setSelectedCareerForDetail(career);
+  };
+
+  const handleSetCareerPath = async (career: string) => {
+    setSelectedCareerForDetail(null);
+
+    const baseProfile: Partial<StudentProfile> = userProfile || lastProfile || {};
+    const updatedProfile: Partial<StudentProfile> = {
       ...baseProfile,
-      aspirations: `I am interested in exploring ${career} as a career path. Please guide me specifically for this.`,
+      aspirations: career,
+      careerAspirations: career,
+      updatedAt: Date.now()
     };
     
-    handleSubmit(newProfile);
+    setUserProfile(updatedProfile);
+    localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
+
+    const currentUser = user || auth.currentUser;
+    if (currentUser) {
+      try {
+        const profileRef = doc(db, 'profiles', currentUser.uid);
+        await setDoc(profileRef, cleanObject(updatedProfile), { merge: true });
+      } catch (e) {
+        console.error("Error saving switched career to Firestore:", e);
+      }
+    }
+
+    setToast({
+      message: `Career path set to "${career}". Click "Start Your Journey" on the home page or "Start Guide" in your profile to create your roadmap!`,
+      isVisible: true
+    });
   };
 
   const handleReset = () => {
@@ -557,7 +675,7 @@ export default function App() {
                   ].map((career) => (
                     <div
                       key={career.name}
-                      onClick={() => handleSelectRelatedCareer(career.name)}
+                      onClick={() => handleOpenCareerDetail(career.name)}
                       className={`p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 ${career.border} hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between group`}
                     >
                       <div>
@@ -610,12 +728,30 @@ export default function App() {
           )}
 
           {view === 'presentation' && result && (
-            <div key="presentation">
+            <div key="presentation" className="space-y-4">
+              {(() => {
+                const cooldown = getAssessmentCooldown(userProfile?.lastReportAt);
+                const currentHash = computeProfileHash(userProfile);
+                const hasChanged = !userProfile?.lastReportProfileHash || userProfile?.lastReportProfileHash !== currentHash;
+                if (!cooldown.canGenerate && hasChanged && userProfile?.aspirations) {
+                  return (
+                    <div className="max-w-7xl mx-auto px-4 pt-4">
+                      <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs md:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold">Target career updated to "{userProfile.aspirations}":</span>
+                          <span>Daily report cooldown active ({cooldown.formattedCooldown} remaining). Showing your previous report in the meantime.</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                return null;
+              })()}
               <ErrorBoundary>
                 <Presentation 
                   result={result} 
                   onReset={handleReset} 
-                  onSelectRelatedCareer={handleSelectRelatedCareer}
+                  onSelectRelatedCareer={handleOpenCareerDetail}
                   username={userProfile?.fullName}
                 />
               </ErrorBoundary>
@@ -624,7 +760,7 @@ export default function App() {
 
           {view === 'explore' && (
             <ExploreCareers 
-              onSelectCareer={handleSelectRelatedCareer} 
+              onSelectCareer={handleOpenCareerDetail} 
               onNavigateToResources={goToResources}
             />
           )}
@@ -636,11 +772,16 @@ export default function App() {
               onNavigateToExplore={goToExplore}
               onNavigateToResources={goToResources}
               onRequireAuth={() => setView('user-details')}
+              onPromptOnboarding={() => {
+                setUserDetailsStep(1);
+                setView('user-details');
+              }}
+              initialCourseId={sharedCourseId}
             />
           )}
 
           {view === 'resources' && (
-            <Resources onSelectCareer={handleSelectRelatedCareer} />
+            <Resources onSelectCareer={handleOpenCareerDetail} />
           )}
 
           {view === 'success-stories' && (
@@ -707,6 +848,14 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {selectedCareerForDetail && (
+        <CareerDetailModal
+          careerName={selectedCareerForDetail}
+          onClose={() => setSelectedCareerForDetail(null)}
+          onSetCareerPath={handleSetCareerPath}
+          currentProfileAspiration={userProfile?.aspirations || userProfile?.careerAspirations || ''}
+        />
+      )}
       <Toast 
         message={toast.message} 
         isVisible={toast.isVisible} 

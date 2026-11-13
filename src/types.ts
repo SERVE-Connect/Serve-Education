@@ -22,6 +22,42 @@ export interface StudentProfile {
   lastGuidanceResult?: GuidanceResult;
   updatedAt?: number;
   lastReportAt?: number;
+  lastReportProfileHash?: string;
+}
+
+export interface CareerCourse {
+  title: string;
+  platform: string;
+  duration?: string;
+  level?: string;
+  link?: string;
+}
+
+export interface CareerExam {
+  name: string;
+  fullForm?: string;
+  description: string;
+}
+
+export interface CareerInstitution {
+  name: string;
+  location: string;
+  type?: 'India' | 'Global';
+}
+
+export interface CareerDetailInfo {
+  id: string;
+  name: string;
+  category: string;
+  isFrontier?: boolean;
+  recommendedStream: string;
+  overview: string;
+  courses: CareerCourse[];
+  exams: CareerExam[];
+  institutions: CareerInstitution[];
+  skills: string[];
+  marketOutlook: string;
+  salaryRange?: string;
 }
 
 export interface CareerSlide {
@@ -83,6 +119,7 @@ export interface CourseFolder {
   icon?: string;
   createdAt: number;
   createdBy?: string;
+  isArchived?: boolean;
 }
 
 export interface Course {
@@ -98,6 +135,12 @@ export interface Course {
   tags: string[];
   createdAt: number;
   createdBy?: string;
+  isPremium?: boolean;
+  isConcludingPart?: boolean;
+  partNumber?: number;
+  totalParts?: number;
+  courseSeriesId?: string;
+  isArchived?: boolean;
 }
 
 export interface TestScore {
@@ -139,6 +182,8 @@ export interface Certificate {
   issueDate: number;
   score: number;
   certificateNumber: string;
+  seriesId?: string;
+  partScores?: { partNumber: number; score: number; maxScore: number; quizTitle: string }[];
 }
 
 export interface UserLearningData {

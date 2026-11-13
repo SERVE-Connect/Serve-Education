@@ -412,8 +412,8 @@ export function ExploreCareers({ onSelectCareer, onNavigateToResources }: Explor
 
             {/* Card Footer action note */}
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Click to generate AI roadmap</span>
-              <span className="text-indigo-500 font-semibold group-hover:underline">Explore &rarr;</span>
+              <span>Click to view courses, exams & details</span>
+              <span className="text-indigo-500 font-semibold group-hover:underline">View Details &rarr;</span>
             </div>
           </motion.div>
         ))}

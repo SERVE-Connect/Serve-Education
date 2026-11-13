@@ -53,6 +53,26 @@ export const DEFAULT_FOLDERS: CourseFolder[] = [
 
 export const DEFAULT_COURSES: Course[] = [
   {
+    id: 'course-ml-detective',
+    folderId: 'folder-ai-ml',
+    title: 'Pune Realty Detective (Interactive ML Lab)',
+    fileName: 'ml-detective-house-price-lab.html',
+    filePath: '/assets/aistudio/ml-detective-house-price-lab.html',
+    description: 'Gamified ML discovery lab: click-to-drop scatter plot regression wobbler, "Tug-of-War" MSE loss minimizer, Data Clinic bad-data swatting game, Baner homebuyer detective case, and verified SERVE certificate.',
+    difficulty: 'Beginner',
+    estimatedMinutes: 40,
+    tags: ['Gamified', 'Interactive Lab', 'Machine Learning', 'Python', 'SERVE'],
+    createdAt: Date.now(),
+    createdBy: 'SERVE Education & Counselling',
+    htmlContent: '',
+    isConcludingPart: true,
+    partNumber: 1,
+    totalParts: 1,
+    courseSeriesId: 'series-ml-detective',
+    isPremium: false,
+    isArchived: false
+  },
+  {
     id: 'course-house-price-pred',
     folderId: 'folder-ai-ml',
     title: 'House Price Prediction App',
@@ -64,7 +84,13 @@ export const DEFAULT_COURSES: Course[] = [
     tags: ['Machine Learning', 'Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'SERVE'],
     createdAt: Date.now(),
     createdBy: 'SERVE Education & Counselling',
-    htmlContent: ''
+    htmlContent: '',
+    isConcludingPart: true,
+    partNumber: 1,
+    totalParts: 1,
+    courseSeriesId: 'series-house-price-pred',
+    isPremium: false,
+    isArchived: false
   },
   {
     id: 'course-agi-101',
@@ -335,6 +361,7 @@ export const DEFAULT_COURSES: Course[] = [
     estimatedMinutes: 35,
     tags: ['CRISPR', 'Bioengineering', 'Longevity', 'Genetics'],
     createdAt: Date.now() - 3600000 * 1,
+    isPremium: true,
     htmlContent: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -511,7 +538,15 @@ export async function getCourses(): Promise<Course[]> {
       merged.unshift(def);
     } else {
       // update filePath / metadata if needed
-      merged[existingIndex] = { ...def, ...merged[existingIndex], filePath: def.filePath || merged[existingIndex].filePath };
+      merged[existingIndex] = { 
+        ...def, 
+        ...merged[existingIndex], 
+        filePath: def.filePath || merged[existingIndex].filePath,
+        isConcludingPart: merged[existingIndex].isConcludingPart !== undefined ? merged[existingIndex].isConcludingPart : def.isConcludingPart,
+        partNumber: merged[existingIndex].partNumber !== undefined ? merged[existingIndex].partNumber : def.partNumber,
+        totalParts: merged[existingIndex].totalParts !== undefined ? merged[existingIndex].totalParts : def.totalParts,
+        courseSeriesId: merged[existingIndex].courseSeriesId || def.courseSeriesId
+      };
     }
   });
 
@@ -617,6 +652,19 @@ export async function getUserLearningData(userId: string): Promise<UserLearningD
     lastActivityAt: Date.now()
   };
 
+  // Guard against querying Firestore for guest learner or unauthenticated user
+  if (!userId || userId === 'guest-learner') {
+    const cached = localStorage.getItem(`margdarshak_learning_${userId || 'guest-learner'}`);
+    if (cached) {
+      try {
+        return { ...defaultData, ...JSON.parse(cached) };
+      } catch {
+        // Fallback
+      }
+    }
+    return defaultData;
+  }
+
   try {
     const docRef = doc(db, 'userLearningData', userId);
     const snap = await getDoc(docRef);
@@ -641,6 +689,9 @@ export async function getUserLearningData(userId: string): Promise<UserLearningD
 
 export async function saveUserLearningData(userId: string, data: UserLearningData): Promise<void> {
   localStorage.setItem(`margdarshak_learning_${userId}`, JSON.stringify(data));
+
+  // Skip Firestore synchronization for unauthenticated guest learners
+  if (!userId || userId === 'guest-learner') return;
 
   try {
     const docRef = doc(db, 'userLearningData', userId);

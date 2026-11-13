@@ -1,6 +1,6 @@
 [
   {
-    "path": "src/App.tsx",
+    "path": "src\\App.tsx",
     "exports": [
       "default"
     ],
@@ -21,6 +21,7 @@
       "./components/ErrorBoundary",
       "./components/Toast",
       "./components/GeneratingOverlay",
+      "./components/CareerDetailModal",
       "./types",
       "./services/geminiService",
       "lucide-react",
@@ -36,7 +37,7 @@
     "purpose": "Main Application Entry/Routing"
   },
   {
-    "path": "src/components/AdBanner.tsx",
+    "path": "src\\components\\AdBanner.tsx",
     "exports": [
       "AdBanner"
     ],
@@ -49,7 +50,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/BasicInfoForm.tsx",
+    "path": "src\\components\\BasicInfoForm.tsx",
     "exports": [
       "BasicInfoData",
       "BasicInfoForm"
@@ -62,7 +63,20 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ContactUs.tsx",
+    "path": "src\\components\\CareerDetailModal.tsx",
+    "exports": [
+      "CareerDetailModal"
+    ],
+    "imports": [
+      "react",
+      "motion/react",
+      "../data/careerData",
+      "../types"
+    ],
+    "purpose": "UI Component"
+  },
+  {
+    "path": "src\\components\\ContactUs.tsx",
     "exports": [
       "ContactUs"
     ],
@@ -75,7 +89,19 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/EducationForm.tsx",
+    "path": "src\\components\\CourseShareModal.tsx",
+    "exports": [
+      "CourseShareModal"
+    ],
+    "imports": [
+      "react",
+      "motion/react",
+      "../types"
+    ],
+    "purpose": "UI Component"
+  },
+  {
+    "path": "src\\components\\EducationForm.tsx",
     "exports": [
       "EducationData",
       "EducationForm"
@@ -89,7 +115,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ErrorBoundary.tsx",
+    "path": "src\\components\\ErrorBoundary.tsx",
     "exports": [
       "ErrorBoundary"
     ],
@@ -100,7 +126,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ExperienceForm.tsx",
+    "path": "src\\components\\ExperienceForm.tsx",
     "exports": [
       "ExperienceData",
       "ExperienceForm"
@@ -114,7 +140,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ExploreCareers.tsx",
+    "path": "src\\components\\ExploreCareers.tsx",
     "exports": [
       "ExploreCareers"
     ],
@@ -126,7 +152,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/GeneratingOverlay.tsx",
+    "path": "src\\components\\GeneratingOverlay.tsx",
     "exports": [
       "GeneratingOverlay"
     ],
@@ -139,7 +165,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/HowItWorks.tsx",
+    "path": "src\\components\\HowItWorks.tsx",
     "exports": [
       "HowItWorks"
     ],
@@ -152,7 +178,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/Learn.tsx",
+    "path": "src\\components\\Learn.tsx",
     "exports": [
       "Learn"
     ],
@@ -161,12 +187,13 @@
       "motion/react",
       "../types",
       "firebase/auth",
-      "../firebase"
+      "../firebase",
+      "./CourseShareModal"
     ],
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ModalShell.tsx",
+    "path": "src\\components\\ModalShell.tsx",
     "exports": [
       "ModalShell"
     ],
@@ -179,7 +206,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/OpenSchooling.tsx",
+    "path": "src\\components\\OpenSchooling.tsx",
     "exports": [
       "OpenSchooling"
     ],
@@ -191,7 +218,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/Presentation.tsx",
+    "path": "src\\components\\Presentation.tsx",
     "exports": [
       "Presentation"
     ],
@@ -209,7 +236,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/PrintLayout.tsx",
+    "path": "src\\components\\PrintLayout.tsx",
     "exports": [
       "PrintLayout"
     ],
@@ -222,7 +249,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/PrivacyPolicy.tsx",
+    "path": "src\\components\\PrivacyPolicy.tsx",
     "exports": [
       "PrivacyPolicy"
     ],
@@ -235,7 +262,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/Profile.tsx",
+    "path": "src\\components\\Profile.tsx",
     "exports": [
       "Profile"
     ],
@@ -267,7 +294,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ProfileProgressBar.tsx",
+    "path": "src\\components\\ProfileProgressBar.tsx",
     "exports": [
       "ProfileProgressBar"
     ],
@@ -281,7 +308,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ProjectsForm.tsx",
+    "path": "src\\components\\ProjectsForm.tsx",
     "exports": [
       "ProjectData",
       "ProjectsForm"
@@ -295,7 +322,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/Resources.tsx",
+    "path": "src\\components\\Resources.tsx",
     "exports": [
       "Resources"
     ],
@@ -308,7 +335,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/ResumePreview.tsx",
+    "path": "src\\components\\ResumePreview.tsx",
     "exports": [
       "ResumePreview"
     ],
@@ -319,7 +346,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/SelectionList.tsx",
+    "path": "src\\components\\SelectionList.tsx",
     "exports": [
       "SelectionList"
     ],
@@ -332,7 +359,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/SkillsForm.tsx",
+    "path": "src\\components\\SkillsForm.tsx",
     "exports": [
       "SkillsForm"
     ],
@@ -346,7 +373,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/SlideContent.tsx",
+    "path": "src\\components\\SlideContent.tsx",
     "exports": [
       "getIcon",
       "SlideContent"
@@ -364,7 +391,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/SuccessStories.tsx",
+    "path": "src\\components\\SuccessStories.tsx",
     "exports": [
       "SuccessStories"
     ],
@@ -378,7 +405,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/TermsOfService.tsx",
+    "path": "src\\components\\TermsOfService.tsx",
     "exports": [
       "TermsOfService"
     ],
@@ -391,7 +418,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/Toast.tsx",
+    "path": "src\\components\\Toast.tsx",
     "exports": [
       "Toast"
     ],
@@ -403,7 +430,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/components/UserDetailsForm.tsx",
+    "path": "src\\components\\UserDetailsForm.tsx",
     "exports": [
       "UserDetailsForm"
     ],
@@ -427,7 +454,7 @@
     "purpose": "UI Component"
   },
   {
-    "path": "src/contexts/LanguageContext.tsx",
+    "path": "src\\contexts\\LanguageContext.tsx",
     "exports": [
       "LanguageProvider",
       "useLanguage"
@@ -439,7 +466,7 @@
     "purpose": "React Context/State Management"
   },
   {
-    "path": "src/contexts/ThemeContext.tsx",
+    "path": "src\\contexts\\ThemeContext.tsx",
     "exports": [
       "ThemeProvider",
       "useTheme"
@@ -450,7 +477,18 @@
     "purpose": "React Context/State Management"
   },
   {
-    "path": "src/drafts/PrintLayoutCover.tsx",
+    "path": "src\\data\\careerData.ts",
+    "exports": [
+      "CAREER_CATALOG",
+      "getCareerDetails"
+    ],
+    "imports": [
+      "../types"
+    ],
+    "purpose": "General Logic"
+  },
+  {
+    "path": "src\\drafts\\PrintLayoutCover.tsx",
     "exports": [
       "PrintLayoutCoverDraft"
     ],
@@ -461,7 +499,7 @@
     "purpose": "General Logic"
   },
   {
-    "path": "src/firebase.ts",
+    "path": "src\\firebase.ts",
     "exports": [
       "auth",
       "db",
@@ -476,7 +514,7 @@
     "purpose": "General Logic"
   },
   {
-    "path": "src/lib/pdfExport.tsx",
+    "path": "src\\lib\\pdfExport.tsx",
     "exports": [],
     "imports": [
       "jspdf",
@@ -491,7 +529,7 @@
     "purpose": "Utility/Library functions"
   },
   {
-    "path": "src/lib/translations.ts",
+    "path": "src\\lib\\translations.ts",
     "exports": [
       "translations",
       "Language",
@@ -501,13 +539,15 @@
     "purpose": "Utility/Library functions"
   },
   {
-    "path": "src/lib/utils.ts",
+    "path": "src\\lib\\utils.ts",
     "exports": [
       "cn",
       "calculateCompletion",
       "getFirstIncompleteStep",
       "isProfileComplete",
-      "cleanObject"
+      "cleanObject",
+      "computeProfileHash",
+      "getAssessmentCooldown"
     ],
     "imports": [
       "clsx",
@@ -516,7 +556,7 @@
     "purpose": "Utility/Library functions"
   },
   {
-    "path": "src/main.tsx",
+    "path": "src\\main.tsx",
     "exports": [],
     "imports": [
       "react",
@@ -529,7 +569,7 @@
     "purpose": "General Logic"
   },
   {
-    "path": "src/services/courseService.ts",
+    "path": "src\\services\\courseService.ts",
     "exports": [
       "ADMIN_EMAIL",
       "ADMIN_EMAILS",
@@ -547,7 +587,7 @@
     "purpose": "API/External Service Logic"
   },
   {
-    "path": "src/services/geminiService.ts",
+    "path": "src\\services\\geminiService.ts",
     "exports": [],
     "imports": [
       "@google/genai",
@@ -556,9 +596,13 @@
     "purpose": "API/External Service Logic"
   },
   {
-    "path": "src/types.ts",
+    "path": "src\\types.ts",
     "exports": [
       "StudentProfile",
+      "CareerCourse",
+      "CareerExam",
+      "CareerInstitution",
+      "CareerDetailInfo",
       "CareerSlide",
       "GuidanceResult",
       "CourseFolder",
@@ -573,7 +617,7 @@
     "purpose": "Type Definitions"
   },
   {
-    "path": "src/vite-env.d.ts",
+    "path": "src\\vite-env.d.ts",
     "exports": [],
     "imports": [],
     "purpose": "General Logic"

@@ -18,6 +18,17 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
 
     Based on this, suggest the most suitable career path and educational stream (e.g., Science (PCM - Physics, Chemistry, Math & CS), Science (PCMB - Bio-Engineering & Biophysics), Science (PCB - Biomedical Sciences), Interdisciplinary Cognitive Sciences & AI, Commerce, Humanities, or Vocational).
     
+    CRITICAL: The slide titles in your response MUST be EXACTLY as follows (copy these verbatim):
+    1. "Eligibility Analysis"
+    2. "Skill Gap & Courses"
+    3. "Scholarships & Sponsorships"
+    4. "Internship Opportunities"
+    5. "Educational Roadmap"
+    6. "Current Scenario in India"
+    7. "Future Outlook (2030+)"
+    8. "Key Skills to Develop"
+    Do NOT rename, rephrase, or reorder these titles.
+
     Format the response as a JSON object with the following structure:
     {
       "recommendedCareer": "string",
@@ -94,11 +105,15 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
   `;
 
   try {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey || apiKey.trim() === '') {
+      throw new Error("Gemini API key is not configured. Please set GEMINI_API_KEY in your environment.");
+    }
+
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
+      model: "gemini-2.5-flash",
       contents: prompt,
       config: {
-        tools: [{ googleSearch: {} }],
         responseMimeType: "application/json",
       },
     });
@@ -110,8 +125,15 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
     }
     
     return result as GuidanceResult;
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error generating guidance:", error);
+    const errorMsg = String(error?.message || error || '');
+    if (errorMsg.includes("suspended") || error?.status === 403 || errorMsg.includes("403") || errorMsg.includes("PERMISSION_DENIED")) {
+      throw new Error("Google Cloud project is currently suspended or unauthorized. Please complete the project restoration appeal or update the API key.");
+    }
+    if (errorMsg.includes("RESOURCE_EXHAUSTED") || error?.status === 429 || errorMsg.includes("429")) {
+      throw new Error("API rate limit or quota exceeded. Please wait a few minutes before trying again.");
+    }
     throw error;
   }
 }

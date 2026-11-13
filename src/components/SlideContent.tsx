@@ -10,17 +10,93 @@ import { motion } from 'motion/react';
 const COLORS = ['#4f46e5', '#818cf8', '#c7d2fe'];
 
 export const getIcon = (type: CareerSlide['type'], title: string) => {
-  if (title === 'Eligibility Analysis') return <CheckCircle2 className="text-emerald-600 dark:text-emerald-400" />;
-  if (title === 'Skill Gap & Courses') return <AlertCircle className="text-amber-600 dark:text-amber-400" />;
-  if (title === 'Scholarships & Sponsorships') return <Gift className="text-rose-600 dark:text-rose-400" />;
-  if (title === 'Internship Opportunities') return <Briefcase className="text-emerald-600 dark:text-emerald-400" />;
+  const t = title.toLowerCase();
+  if (t.includes('eligib')) return <CheckCircle2 className="text-emerald-600 dark:text-emerald-400" size={24} />;
+  if (t.includes('skill') || t.includes('course')) return <AlertCircle className="text-amber-600 dark:text-amber-400" size={24} />;
+  if (t.includes('scholarship') || t.includes('sponsorship')) return <Gift className="text-rose-600 dark:text-rose-400" size={24} />;
+  if (t.includes('internship')) return <Briefcase className="text-emerald-600 dark:text-emerald-400" size={24} />;
   switch (type) {
-    case 'overview': return <Info className="text-indigo-600 dark:text-indigo-400" />;
-    case 'roadmap': return <Map className="text-emerald-600 dark:text-emerald-400" />;
-    case 'market': return <TrendingUp className="text-amber-600 dark:text-amber-400" />;
-    case 'future': return <Rocket className="text-rose-600 dark:text-rose-400" />;
-    case 'skills': return <Lightbulb className="text-indigo-600 dark:text-indigo-400" />;
+    case 'overview': return <Info className="text-indigo-600 dark:text-indigo-400" size={24} />;
+    case 'roadmap': return <Map className="text-teal-600 dark:text-teal-400" size={24} />;
+    case 'market': return <TrendingUp className="text-amber-600 dark:text-amber-400" size={24} />;
+    case 'future': return <Rocket className="text-rose-600 dark:text-rose-400" size={24} />;
+    case 'skills': return <Lightbulb className="text-indigo-600 dark:text-indigo-400" size={24} />;
+    default: return <BookOpen className="text-indigo-600 dark:text-indigo-400" size={24} />;
   }
+};
+
+const getHeaderTheme = (type: CareerSlide['type'], title: string) => {
+  const t = title.toLowerCase();
+  if (t.includes('eligib')) {
+    return {
+      gradient: 'from-emerald-500/15 via-emerald-500/5 to-transparent border-emerald-200/90 dark:border-emerald-800/50',
+      badgeBg: 'bg-emerald-100/90 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800',
+      tagText: 'text-emerald-700 dark:text-emerald-300',
+      tagLabel: 'Student Fit & Evaluation',
+      accentGlow: 'bg-emerald-500/20'
+    };
+  }
+  if (t.includes('skill') || t.includes('course')) {
+    return {
+      gradient: 'from-amber-500/15 via-amber-500/5 to-transparent border-amber-200/90 dark:border-amber-800/50',
+      badgeBg: 'bg-amber-100/90 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800',
+      tagText: 'text-amber-700 dark:text-amber-300',
+      tagLabel: 'Learning & Skill Enhancement',
+      accentGlow: 'bg-amber-500/20'
+    };
+  }
+  if (t.includes('scholarship') || t.includes('sponsorship')) {
+    return {
+      gradient: 'from-rose-500/15 via-rose-500/5 to-transparent border-rose-200/90 dark:border-rose-800/50',
+      badgeBg: 'bg-rose-100/90 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800',
+      tagText: 'text-rose-700 dark:text-rose-300',
+      tagLabel: 'Financial Support & Grants',
+      accentGlow: 'bg-rose-500/20'
+    };
+  }
+  if (t.includes('internship')) {
+    return {
+      gradient: 'from-teal-500/15 via-teal-500/5 to-transparent border-teal-200/90 dark:border-teal-800/50',
+      badgeBg: 'bg-teal-100/90 dark:bg-teal-950/70 border-teal-200 dark:border-teal-800',
+      tagText: 'text-teal-700 dark:text-teal-300',
+      tagLabel: 'Practical Industry Experience',
+      accentGlow: 'bg-teal-500/20'
+    };
+  }
+  if (type === 'market') {
+    return {
+      gradient: 'from-blue-500/15 via-blue-500/5 to-transparent border-blue-200/90 dark:border-blue-800/50',
+      badgeBg: 'bg-blue-100/90 dark:bg-blue-950/70 border-blue-200 dark:border-blue-800',
+      tagText: 'text-blue-700 dark:text-blue-300',
+      tagLabel: 'Market & Salary Outlook',
+      accentGlow: 'bg-blue-500/20'
+    };
+  }
+  if (type === 'roadmap') {
+    return {
+      gradient: 'from-teal-500/15 via-teal-500/5 to-transparent border-teal-200/90 dark:border-teal-800/50',
+      badgeBg: 'bg-teal-100/90 dark:bg-teal-950/70 border-teal-200 dark:border-teal-800',
+      tagText: 'text-teal-700 dark:text-teal-300',
+      tagLabel: 'Step-by-Step Milestones',
+      accentGlow: 'bg-teal-500/20'
+    };
+  }
+  if (type === 'future') {
+    return {
+      gradient: 'from-purple-500/15 via-purple-500/5 to-transparent border-purple-200/90 dark:border-purple-800/50',
+      badgeBg: 'bg-purple-100/90 dark:bg-purple-950/70 border-purple-200 dark:border-purple-800',
+      tagText: 'text-purple-700 dark:text-purple-300',
+      tagLabel: 'Future Industry Horizon',
+      accentGlow: 'bg-purple-500/20'
+    };
+  }
+  return {
+    gradient: 'from-indigo-500/15 via-indigo-500/5 to-transparent border-indigo-200/90 dark:border-indigo-800/50',
+    badgeBg: 'bg-indigo-100/90 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800',
+    tagText: 'text-indigo-700 dark:text-indigo-300',
+    tagLabel: 'Margdarshak Career Guidance',
+    accentGlow: 'bg-indigo-500/20'
+  };
 };
 
 interface SlideContentProps {
@@ -32,14 +108,38 @@ interface SlideContentProps {
 
 export function SlideContent({ slide, result, onSelectRelatedCareer, isExport = false }: SlideContentProps) {
   const { t } = useLanguage();
+  // Robust matching — handles minor title variations from Gemini responses
+  const titleIs = (keyword: string) => slide.title.toLowerCase().includes(keyword.toLowerCase());
+  const theme = getHeaderTheme(slide.type, slide.title);
 
   return (
     <>
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-lg">
-          {getIcon(slide.type, slide.title)}
+      {/* Page Title Background Container */}
+      <div className={`p-4 sm:p-5 rounded-2xl bg-gradient-to-r ${theme.gradient} border backdrop-blur-sm shadow-xs mb-6 flex items-center justify-between gap-4 relative overflow-hidden transition-all`}>
+        {/* Subtle decorative glow */}
+        <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full ${theme.accentGlow} blur-2xl pointer-events-none`} />
+
+        <div className="flex items-center gap-3.5 relative z-10 min-w-0">
+          <div className={`p-2.5 sm:p-3 rounded-xl ${theme.badgeBg} border shadow-xs flex items-center justify-center shrink-0`}>
+            {getIcon(slide.type, slide.title)}
+          </div>
+          <div className="min-w-0">
+            <div className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider ${theme.tagText} mb-0.5`}>
+              {theme.tagLabel}
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-800 dark:text-white tracking-tight leading-snug truncate sm:whitespace-normal">
+              {slide.title}
+            </h2>
+          </div>
         </div>
-        <h2 className="text-2xl font-bold text-slate-800 dark:text-white">{slide.title}</h2>
+
+        {/* Career indicator pill on larger screens */}
+        {result.recommendedCareer && (
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-600 dark:text-slate-300 text-xs font-semibold shadow-xs shrink-0 relative z-10">
+            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+            <span className="truncate max-w-[180px]">{result.recommendedCareer}</span>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -67,7 +167,7 @@ export function SlideContent({ slide, result, onSelectRelatedCareer, isExport = 
         </div>
 
         <div className="space-y-6">
-          {slide.title === 'Internship Opportunities' && (
+          {titleIs('internship') && (
             <div className="space-y-6">
               <div className="space-y-4">
                 <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-2">{t('featuredInternships')}</h3>
@@ -108,7 +208,7 @@ export function SlideContent({ slide, result, onSelectRelatedCareer, isExport = 
             </div>
           )}
 
-          {slide.title === 'Scholarships & Sponsorships' && (
+          {(titleIs('scholarship') || titleIs('sponsorship')) && (
             <div className="space-y-6">
               <div className="space-y-4">
                 <h3 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-2">{t('availableScholarships')}</h3>
@@ -167,7 +267,7 @@ export function SlideContent({ slide, result, onSelectRelatedCareer, isExport = 
             </div>
           )}
 
-          {slide.title === 'Skill Gap & Courses' && (
+          {(titleIs('skill gap') || titleIs('skill gap & courses') || titleIs('improvement') && titleIs('course')) && (
             <div className="space-y-6">
               <div className="bg-slate-900 p-6 rounded-3xl border border-slate-800">
                 <h3 className="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-4 flex items-center gap-2">
@@ -231,7 +331,7 @@ export function SlideContent({ slide, result, onSelectRelatedCareer, isExport = 
             </div>
           )}
 
-          {slide.title === 'Eligibility Analysis' && (
+          {titleIs('eligibility') && (
             <div className="bg-slate-50 dark:bg-slate-800/50 p-8 rounded-3xl flex flex-col items-center justify-center text-center">
               <div className="relative w-48 h-48 mb-6">
                 <svg className="w-full h-full transform -rotate-90">
