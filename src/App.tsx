@@ -19,7 +19,7 @@ import { StudentProfile, GuidanceResult } from './types';
 import { generateGuidance } from './services/geminiService';
 import { Sparkles, BookOpen, Users, ArrowRight, Star, User as UserIcon, Menu, X, Globe, Sun, Moon, Loader2, Brain, Atom, Dna, Rocket, Cpu, Compass, Zap, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { cn, isProfileComplete, cleanObject, getFirstIncompleteStep, computeProfileHash, getAssessmentCooldown } from './lib/utils';
+import { cn, isProfileComplete, cleanObject, getFirstIncompleteStep, computeProfileHash, getAssessmentCooldown, slugify } from './lib/utils';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { doc, getDoc, updateDoc, setDoc, onSnapshot } from 'firebase/firestore';
@@ -30,6 +30,7 @@ import { Language, translations } from './lib/translations';
 function parseInitialRoute(): { 
   view: 'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'; 
   courseId: string | null; 
+  careerSlug?: string;
 } {
   try {
     const path = window.location.pathname.toLowerCase();
@@ -45,8 +46,10 @@ function parseInitialRoute(): {
         return { view: 'learn', courseId: rawId };
       }
     }
-    if (path === '/learn') {
-      return { view: 'learn', courseId: null };
+    // /<page> and /explore/<careerSlug>
+    const [page, slug] = path.split('/').filter(Boolean);
+    if (['explore', 'learn', 'resources', 'success-stories', 'profile', 'open-schooling', 'privacy', 'terms', 'contact'].includes(page)) {
+      return { view: page as any, courseId: null, careerSlug: page === 'explore' ? slug : undefined };
     }
 
     // 2. Check query params or hash: ?course=<courseId> or #course=<courseId>
@@ -58,7 +61,7 @@ function parseInitialRoute(): {
     }
 
     if (tabParam && ['explore', 'resources', 'success-stories', 'profile', 'open-schooling', 'privacy', 'terms', 'contact'].includes(tabParam)) {
-      return { view: tabParam as any, courseId: null };
+      return { view: tabParam as any, courseId: null, careerSlug: params.get('career') || undefined };
     }
   } catch (e) {
     console.error("Error parsing initial route:", e);
@@ -88,11 +91,29 @@ export default function App() {
   const [userDetailsStep, setUserDetailsStep] = useState<number | undefined>(undefined);
   const [selectedCareerForDetail, setSelectedCareerForDetail] = useState<string | null>(null);
 
+  const [careerSlug, setCareerSlug] = useState<string | null>(initialNav.careerSlug || null);
+  const isFirstUrlSync = React.useRef(true);
+
+  // Keep the address bar in step with the page and the open career
+  React.useEffect(() => {
+    if (careerSlug) return; // wait until the career from the URL has opened
+    const current = window.location.pathname;
+    let path = view === 'landing' || view === 'user-details' || view === 'presentation' ? '/' : `/${view}`;
+    if (view === 'learn' && current.startsWith('/c/')) path = current;
+    if (selectedCareerForDetail) path = `/explore/${slugify(selectedCareerForDetail)}`;
+    if (path !== current) {
+      window.history[isFirstUrlSync.current ? 'replaceState' : 'pushState'](null, '', path);
+    }
+    isFirstUrlSync.current = false;
+  }, [view, selectedCareerForDetail, careerSlug]);
+
   // Sync route on popstate or URL changes
   React.useEffect(() => {
     const handlePopState = () => {
       const parsed = parseInitialRoute();
       setView(parsed.view);
+      setSelectedCareerForDetail(null);
+      setCareerSlug(parsed.careerSlug || null);
       if (parsed.courseId) {
         setSharedCourseId(parsed.courseId);
       }
@@ -762,6 +783,8 @@ export default function App() {
             <ExploreCareers 
               onSelectCareer={handleOpenCareerDetail} 
               onNavigateToResources={goToResources}
+              openSlug={careerSlug}
+              onSlugHandled={() => setCareerSlug(null)}
             />
           )}
 
