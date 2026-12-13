@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
   Code, Stethoscope, Scale, Palette, Briefcase, Microscope, 
@@ -6,10 +6,13 @@ import {
   Sparkles, Search, GraduationCap, ArrowRight 
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { slugify } from '../lib/utils';
 
 interface ExploreCareersProps {
   onSelectCareer: (career: string) => void;
   onNavigateToResources?: () => void;
+  openSlug?: string | null;
+  onSlugHandled?: () => void;
 }
 
 interface CareerItem {
@@ -30,7 +33,7 @@ interface Category {
   careers: CareerItem[];
 }
 
-export function ExploreCareers({ onSelectCareer, onNavigateToResources }: ExploreCareersProps) {
+export function ExploreCareers({ onSelectCareer, onNavigateToResources, openSlug, onSlugHandled }: ExploreCareersProps) {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string>('all');
@@ -171,6 +174,14 @@ export function ExploreCareers({ onSelectCareer, onNavigateToResources }: Explor
       ]
     }
   ];
+
+  // Open the career named in the URL (/explore/<slug>)
+  useEffect(() => {
+    if (!openSlug) return;
+    const match = CATEGORIES.flatMap(c => c.careers).find(c => slugify(c.name) === openSlug);
+    if (match) onSelectCareer(match.name);
+    onSlugHandled?.();
+  }, [openSlug]);
 
   const filteredCategories = useMemo(() => {
     return CATEGORIES.map(category => {

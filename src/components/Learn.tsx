@@ -236,6 +236,8 @@ export function Learn({
     }
     setActiveCourse(course);
     setSelectedFolderId(course.folderId);
+    const path = `/c/${encodeURIComponent(course.id)}`;
+    if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setTimeout(() => {
       scrollToPlayer();
       sendLearnerHandshake();
@@ -351,6 +353,20 @@ export function Learn({
     loadContent();
   }, []);
 
+  // Back / Forward between course URLs
+  useEffect(() => {
+    const onPopState = () => {
+      const id = window.location.pathname.match(/^\/c\/([^/]+?)(?:\.html)?\/?$/i)?.[1];
+      const found = courses.find(course => course.id === id);
+      if (found) {
+        setActiveCourse(found);
+        setSelectedFolderId(found.folderId);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [courses]);
+
   // Load user learning data
   useEffect(() => {
     loadUserProgress();
@@ -368,6 +384,10 @@ export function Learn({
       if (!activeCourse) {
         const found = initialCourseId ? c.find(course => course.id === initialCourseId) : null;
         setActiveCourse(found || c[0]);
+        if (found) {
+          setSelectedFolderId(found.folderId);
+          setTimeout(scrollToPlayer, 350);
+        }
       }
     }
   };
