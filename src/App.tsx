@@ -224,8 +224,8 @@ export default function App() {
     }
   };
 
-  const handleStart = async (overrideProfile?: Partial<StudentProfile>) => {
-    const targetProfile = overrideProfile || userProfile;
+  const handleStart = async () => {
+    const targetProfile = userProfile;
 
     if (targetProfile && isProfileComplete(targetProfile)) {
       let currentUser = user || auth.currentUser;
@@ -421,6 +421,7 @@ export default function App() {
         setUserDetailsStep(undefined);
       }
     } catch (err: any) {
+      setToast({ message: 'Something went wrong. Please try again.', isVisible: true });
       setError(err?.message || "Failed to generate guidance. Please try again.");
       console.error("Error in handleSubmit:", err);
     } finally {
