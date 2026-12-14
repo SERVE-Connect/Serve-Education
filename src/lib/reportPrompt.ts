@@ -1,9 +1,6 @@
-import { GoogleGenAI } from "@google/genai";
-import { StudentProfile, GuidanceResult, CareerSlide } from "../types";
+import type { StudentProfile } from '../types';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-export async function generateGuidance(profile: StudentProfile): Promise<GuidanceResult> {
+export function buildReportPrompt(profile: StudentProfile, trends: string): string {
   const prompt = `
     As an expert educational and career counselor in India, provide comprehensive guidance for a student with the following profile:
     - Grade: ${profile.grade}
@@ -11,10 +8,10 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
     - Strengths: ${profile.strengths?.join(", ") || 'Not provided'}
     - Career Aspirations: ${profile.aspirations || 'Not provided'}
     - Preferred Subjects: ${profile.preferredSubjects?.join(", ") || 'Not provided'}
-    - Education: ${profile.education?.map(e => `${e.degree} from ${e.school} (${e.year})`).join(' | ') || 'Not provided'}
+    - Education: ${profile.education?.map(e => `${e.degree} (${e.year})`).join(' | ') || 'Not provided'}
     - Skills: ${profile.skills?.join(", ") || 'Not provided'}
     - Projects: ${profile.projects?.map(p => `${p.name}: ${p.description}`).join(' | ') || 'Not provided'}
-    - Experience: ${profile.isFresher ? 'Fresher (No formal experience)' : profile.experience?.map(e => `${e.role} at ${e.company} (${e.duration}): ${e.description}`).join(' | ')}
+    - Experience: ${profile.isFresher ? 'Fresher (No formal experience)' : profile.experience?.map(e => `${e.role} (${e.duration}): ${e.description}`).join(' | ')}
 
     Based on this, suggest the most suitable career path and educational stream (e.g., Science (PCM - Physics, Chemistry, Math & CS), Science (PCMB - Bio-Engineering & Biophysics), Science (PCB - Biomedical Sciences), Interdisciplinary Cognitive Sciences & AI, Commerce, Humanities, or Vocational).
     
@@ -48,7 +45,7 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
         { "title": "Critical Thinking & Logic", "platform": "Udemy", "link": "https://udemy.com", "duration": "10 hours" }
       ],
       "scholarships": [
-        { "name": "Kishore Vaigyanik Protsahan Yojana (KVPY)", "provider": "DST, Govt. of India", "amount": "₹5,000 - ₹7,000 pm", "eligibility": "Class 11 to 1st year UG in basic sciences", "link": "http://kvpy.iisc.ernet.in" }
+        { "name": "string", "provider": "string", "amount": "string", "eligibility": "string", "link": "official https link" }
       ],
       "sponsorships": [
         { "name": "Google Generation Scholarship", "company": "Google", "description": "For women in computer science.", "link": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship-apac" }
@@ -101,39 +98,13 @@ export async function generateGuidance(profile: StudentProfile): Promise<Guidanc
       ]
     }
 
-    Use Google Search to ensure the data about top colleges, salaries, and future trends in India is accurate and up-to-date.
+    Careers the student added to this report (cover each of them): ${profile.reportCareers?.join(", ") || 'None'}
+
+    Dated, sourced trend notes. Prefer these over your own memory and mention their date:
+    ${trends || 'None available. Say that trends may be out of date.'}
+
+    Do not invent scholarships, internships or links. If unsure, say so or leave the list empty.
   `;
 
-  try {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey || apiKey.trim() === '') {
-      throw new Error("Gemini API key is not configured. Please set GEMINI_API_KEY in your environment.");
-    }
-
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-      },
-    });
-
-    const result = JSON.parse(response.text || "{}");
-    
-    if (!result.slides || !Array.isArray(result.slides) || result.slides.length === 0) {
-      throw new Error("Invalid response format: missing slides");
-    }
-    
-    return result as GuidanceResult;
-  } catch (error: any) {
-    console.error("Error generating guidance:", error);
-    const errorMsg = String(error?.message || error || '');
-    if (errorMsg.includes("suspended") || error?.status === 403 || errorMsg.includes("403") || errorMsg.includes("PERMISSION_DENIED")) {
-      throw new Error("Google Cloud project is currently suspended or unauthorized. Please complete the project restoration appeal or update the API key.");
-    }
-    if (errorMsg.includes("RESOURCE_EXHAUSTED") || error?.status === 429 || errorMsg.includes("429")) {
-      throw new Error("API rate limit or quota exceeded. Please wait a few minutes before trying again.");
-    }
-    throw error;
-  }
+  return prompt;
 }

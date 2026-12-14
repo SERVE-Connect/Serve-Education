@@ -106,6 +106,7 @@ export function computeProfileHash(profile: any): string {
     strengths: [...(profile.strengths || [])].sort(),
     preferredSubjects: [...(profile.preferredSubjects || profile.academicPreferences || [])].sort(),
     skills: [...(profile.skills || [])].sort(),
+    reportCareers: [...(profile.reportCareers || [])].sort(),
     isFresher: !!profile.isFresher,
     hasNoProjects: !!profile.hasNoProjects,
     education: (profile.education || []).map((e: any) => `${e.school || ''}|${e.degree || ''}|${e.year || ''}`).sort(),
