@@ -44,5 +44,9 @@
     ],
     "cleanUrls": false,
     "trailingSlash": false
+  },
+  "firestore": {
+    "database": "ai-studio-7cc42468-316e-4b3a-bb18-580e656b5715",
+    "rules": "firestore.rules"
   }
 }

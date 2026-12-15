@@ -246,11 +246,12 @@ export function Profile({
         updatedAt: Date.now()
       };
       setProfile(profileToSave as any);
-      await setDoc(doc(db, 'profiles', currentUser.uid), cleanObject(profileToSave));
+      await setDoc(doc(db, 'profiles', currentUser.uid), cleanObject(profileToSave), { merge: true });
       setToast({ message: t('profileUpdated'), isVisible: true });
       setIsEditing(false);
     } catch (error) {
       console.error('Error saving profile:', error);
+      setToast({ message: 'Could not save your profile. Please try again.', isVisible: true });
     } finally {
       setSaving(false);
     }
