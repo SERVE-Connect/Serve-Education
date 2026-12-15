@@ -16,7 +16,7 @@ export function ReportTray({ careers, status, hasReport, needsSignIn, onRemove, 
     <div className="max-w-4xl mx-auto mb-6 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left">
       <p className="font-bold text-slate-900 dark:text-white">Your assessment report ({careers.length}/3 careers)</p>
       <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-        {waiting ? 'Your report is being prepared. We will email you when it is ready. Keep exploring meanwhile.'
+        {waiting ? 'Your report is being prepared. This can take 10-20 minutes. Keep exploring; it will appear here when ready.'
           : status === 'failed' ? 'We could not prepare your report. Please try again.'
           : status === 'limited' ? 'You can generate one report a day. Please try again tomorrow.'
           : status === 'done' ? 'Your latest report is ready.'

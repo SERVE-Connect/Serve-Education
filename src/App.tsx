@@ -181,10 +181,18 @@ export default function App() {
   const [reportStatus, setReportStatus] = useState<string | null>(null);
   const openReportLink = React.useRef(new URLSearchParams(window.location.search).get('report') === '1');
 
+  const lastStatus = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (!user) { setReportStatus(null); return; }
     return onSnapshot(doc(db, 'reportRequests', user.uid),
-      snap => setReportStatus(snap.data()?.status ?? null),
+      snap => {
+        const status = snap.data()?.status ?? null;
+        if (status === 'done' && (lastStatus.current === 'pending' || lastStatus.current === 'processing')) {
+          setToast({ message: 'Your report is ready. Open it from the report box on the Explore page.', isVisible: true });
+        }
+        lastStatus.current = status;
+        setReportStatus(status);
+      },
       err => console.error('Error listening to report request:', err));
   }, [user]);
 
@@ -414,7 +422,7 @@ export default function App() {
 
         // Ask for a report; the scheduled GitHub Action prepares it
         await setDoc(doc(db, 'reportRequests', currentUser.uid), { status: 'pending', requestedAt: serverTimestamp() }, { merge: true });
-        setToast({ message: 'Report requested. We will email you when it is ready.', isVisible: true });
+        setToast({ message: 'Report requested. Keep exploring; it will appear here when ready.', isVisible: true });
 
         setView('explore');
         setPendingIntent(null);
