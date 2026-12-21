@@ -31,7 +31,8 @@
       "firebase/firestore",
       "./contexts/LanguageContext",
       "./contexts/ThemeContext",
-      "./lib/translations"
+      "./lib/translations",
+      "./services/courseService"
     ],
     "purpose": "Main Application Entry/Routing"
   },
@@ -95,7 +96,8 @@
     "imports": [
       "react",
       "motion/react",
-      "../types"
+      "../types",
+      "../services/courseService"
     ],
     "purpose": "UI Component"
   },
@@ -580,6 +582,15 @@
       "ADMIN_EMAIL",
       "ADMIN_EMAILS",
       "isUserAdmin",
+      "isNewsFolder",
+      "isCourseExpired",
+      "folderSlug",
+      "courseSlug",
+      "uniqueCourseSlug",
+      "coursePath",
+      "isCoursePath",
+      "courseRefFromPath",
+      "findCourseByRef",
       "DEFAULT_FOLDERS",
       "DEFAULT_COURSES",
       "INITIAL_PREPS",
@@ -588,7 +599,8 @@
     "imports": [
       "firebase/firestore",
       "../firebase",
-      "../types"
+      "../types",
+      "../lib/utils"
     ],
     "purpose": "API/External Service Logic"
   },

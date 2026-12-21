@@ -1,6 +1,7 @@
 import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { Course, CourseFolder, UserLearningData, TestScore, Certificate } from '../types';
+import { slugify } from '../lib/utils';
 
 export const ADMIN_EMAIL = 'i.k.shaikh@gmail.com';
 export const ADMIN_EMAILS = [
@@ -11,6 +12,56 @@ export const isUserAdmin = (user: { email?: string | null } | null): boolean => 
   if (!user || !user.email) return false;
   const email = user.email.toLowerCase().trim();
   return ADMIN_EMAILS.some(adminEmail => adminEmail.toLowerCase() === email) || email.endsWith('@margdarshak.admin');
+};
+
+// First URL segments that belong to the app itself, so they can't be folder slugs
+const APP_PAGES = ['c', 'explore', 'learn', 'resources', 'success-stories', 'profile', 'open-schooling', 'privacy', 'terms', 'contact'];
+
+/** News and article folders hold read-only pages: no difficulty/minutes/score, but an end date */
+export const isNewsFolder = (folder?: CourseFolder | null): boolean =>
+  Boolean(folder && /news|article/i.test(folder.name));
+
+/** Expired once the end date (a calendar day) has fully passed */
+export const isCourseExpired = (course: Course, now: number = Date.now()): boolean =>
+  Boolean(course.endDate) && new Date(`${course.endDate}T23:59:59`).getTime() < now;
+
+export const folderSlug = (folder: CourseFolder): string => slugify(folder.name);
+export const courseSlug = (course: Course): string => course.slug || slugify(course.title) || course.id;
+
+/** Slug for a new course: title based, with -2, -3... if the folder already has it */
+export const uniqueCourseSlug = (title: string, folderId: string, existing: Course[]): string => {
+  const base = slugify(title) || 'page';
+  const taken = new Set(existing.filter(c => c.folderId === folderId).map(courseSlug));
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
+};
+
+/** Public path of a course: /<folder-slug>/<title-slug> */
+export const coursePath = (course: Course, folders: CourseFolder[]): string => {
+  const folder = folders.find(f => f.id === course.folderId);
+  return folder ? `/${folderSlug(folder)}/${courseSlug(course)}` : `/c/${encodeURIComponent(course.id)}`;
+};
+
+/** True for /c/<id> (older links) and /<folder-slug>/<title-slug> */
+export const isCoursePath = (pathname: string): boolean => {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts[0]?.toLowerCase() === 'c') return parts.length >= 2;
+  return parts.length === 2 && !APP_PAGES.includes(parts[0].toLowerCase());
+};
+
+/** Reference for a course path: a bare id for /c/<id>, or "<folder-slug>/<title-slug>" */
+export const courseRefFromPath = (pathname: string): string | null => {
+  if (!isCoursePath(pathname)) return null;
+  const parts = pathname.split('/').filter(Boolean).map(p => decodeURIComponent(p).replace(/\.html$/i, ''));
+  return parts[0].toLowerCase() === 'c' ? parts[1] : `${parts[0].toLowerCase()}/${parts[1].toLowerCase()}`;
+};
+
+export const findCourseByRef = (ref: string, courses: Course[], folders: CourseFolder[]): Course | undefined => {
+  if (!ref.includes('/')) return courses.find(c => c.id === ref);
+  const [fSlug, cSlug] = ref.split('/');
+  const folder = folders.find(f => folderSlug(f) === fSlug);
+  return folder && courses.find(c => c.folderId === folder.id && courseSlug(c) === cSlug);
 };
 
 export const DEFAULT_FOLDERS: CourseFolder[] = [
