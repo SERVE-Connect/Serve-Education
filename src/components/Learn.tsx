@@ -118,13 +118,13 @@ export function Learn({
 
   // Smooth scroll helper to align course player flush against sticky header
   // Retries because the header may not be rendered yet, and the page can still shift while content loads
-  const scrollToPlayer = () => {
+  const scrollToPlayer = (instant = false) => {
     const scroll = () => {
       const el = document.getElementById('course-header');
       if (!el) return;
       const yOffset = -68; // 64px sticky navbar + 4px offset
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      window.scrollTo({ top: Math.max(0, y), behavior: instant ? 'auto' : 'smooth' });
     };
     [0, 400, 1000].forEach(delay => setTimeout(scroll, delay));
   };
@@ -391,9 +391,17 @@ export function Learn({
     loadUserProgress();
   }, [currentUserId]);
 
+  // A shared link jumps straight to the header once the course has rendered, without the smooth scroll
+  const scrollOnLoadRef = useRef(false);
+  useEffect(() => {
+    if (scrollOnLoadRef.current && activeCourse) {
+      scrollOnLoadRef.current = false;
+      scrollToPlayer(true);
+    }
+  }, [activeCourse]);
+
   const loadContent = async () => {
-    const f = await getFolders();
-    const c = await getCourses();
+    const [f, c] = await Promise.all([getFolders(), getCourses()]);
     setFolders(f);
     setCourses(c);
     if (f.length > 0 && !selectedFolderId) {
@@ -405,7 +413,7 @@ export function Learn({
         setActiveCourse(found || c[0]);
         if (found) {
           setSelectedFolderId(found.folderId);
-          setTimeout(scrollToPlayer, 350);
+          scrollOnLoadRef.current = true;
         }
       }
     }
