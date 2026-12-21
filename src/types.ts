@@ -141,6 +141,10 @@ export interface Course {
   totalParts?: number;
   courseSeriesId?: string;
   isArchived?: boolean;
+  /** URL slug derived from the title, unique within the folder */
+  slug?: string;
+  /** Last day (YYYY-MM-DD) the page is shown to visitors; used by news and article folders */
+  endDate?: string;
 }
 
 export interface TestScore {

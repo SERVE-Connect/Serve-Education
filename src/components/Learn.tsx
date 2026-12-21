@@ -11,7 +11,8 @@ import {
 import { Course, CourseFolder, UserLearningData, TestScore, Certificate, PrepItem } from '../types';
 import { 
   getFolders, getCourses, saveFolder, saveCourse, deleteFolder, deleteCourse, 
-  getUserLearningData, saveUserLearningData, ADMIN_EMAIL, isUserAdmin 
+  getUserLearningData, saveUserLearningData, ADMIN_EMAIL, isUserAdmin,
+  isNewsFolder, isCourseExpired, uniqueCourseSlug, coursePath, courseRefFromPath, findCourseByRef
 } from '../services/courseService';
 import { User, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
@@ -116,13 +117,16 @@ export function Learn({
   const [isSigningIn, setIsSigningIn] = useState(false);
 
   // Smooth scroll helper to align course player flush against sticky header
+  // Retries because the header may not be rendered yet, and the page can still shift while content loads
   const scrollToPlayer = () => {
-    const el = document.getElementById('course-player-view');
-    if (el) {
+    const scroll = () => {
+      const el = document.getElementById('course-header');
+      if (!el) return;
       const yOffset = -68; // 64px sticky navbar + 4px offset
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }
+    };
+    [0, 400, 1000].forEach(delay => setTimeout(scroll, delay));
   };
 
   // Sign In handler for Google Auth (Direct authentication for learners)
@@ -183,6 +187,7 @@ export function Learn({
   const [editTotalParts, setEditTotalParts] = useState<number>(1);
   const [editCourseSeriesId, setEditCourseSeriesId] = useState('');
   const [editIsArchived, setEditIsArchived] = useState(false);
+  const [editEndDate, setEditEndDate] = useState('');
 
   // Admin modals
   const [showAddFolderModal, setShowAddFolderModal] = useState(false);
@@ -199,6 +204,7 @@ export function Learn({
   const [uploadEstMinutes, setUploadEstMinutes] = useState(30);
   const [uploadTags, setUploadTags] = useState('');
   const [uploadHtmlContent, setUploadHtmlContent] = useState('');
+  const [uploadEndDate, setUploadEndDate] = useState('');
 
   // Certificate Modal state
   const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
@@ -206,6 +212,17 @@ export function Learn({
 
   // Strict Admin access check via isUserAdmin
   const isAdmin = Boolean(user && user.email && isUserAdmin(user));
+
+  // Expired pages are hidden from visitors; admins still see them (marked) so they can edit or delete
+  const listedCourses = isAdmin ? courses : courses.filter(c => !isCourseExpired(c));
+  const isNewsCourse = (c: Course) => isNewsFolder(folders.find(f => f.id === c.folderId));
+
+  useEffect(() => {
+    if (activeCourse && !isAdmin && isCourseExpired(activeCourse)) {
+      setActiveCourse(listedCourses[0] || null);
+      notify('This page has expired and is no longer available.');
+    }
+  }, [activeCourse, isAdmin]);
   const currentUserId = user?.uid || 'guest-learner';
   const studentDisplayName = userProfileName || user?.displayName || 'Learner';
   const studentEmail = user?.email || 'student@margdarshak.org';
@@ -236,7 +253,7 @@ export function Learn({
     }
     setActiveCourse(course);
     setSelectedFolderId(course.folderId);
-    const path = `/c/${encodeURIComponent(course.id)}`;
+    const path = coursePath(course, folders);
     if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setTimeout(() => {
       scrollToPlayer();
@@ -260,6 +277,7 @@ export function Learn({
     setEditTotalParts(course.totalParts || 1);
     setEditCourseSeriesId(course.courseSeriesId || '');
     setEditIsArchived(Boolean(course.isArchived));
+    setEditEndDate(course.endDate || '');
   };
 
   const handleSaveCourseSettings = async (e: React.FormEvent) => {
@@ -279,7 +297,8 @@ export function Learn({
       partNumber: editPartNumber,
       totalParts: editTotalParts,
       courseSeriesId: editCourseSeriesId.trim() || undefined,
-      isArchived: editIsArchived
+      isArchived: editIsArchived,
+      endDate: isNewsFolder(folders.find(f => f.id === editFolderId)) ? editEndDate : ''
     };
 
     await saveCourse(updated);
@@ -356,8 +375,8 @@ export function Learn({
   // Back / Forward between course URLs
   useEffect(() => {
     const onPopState = () => {
-      const id = window.location.pathname.match(/^\/c\/([^/]+?)(?:\.html)?\/?$/i)?.[1];
-      const found = courses.find(course => course.id === id);
+      const ref = courseRefFromPath(window.location.pathname);
+      const found = ref ? findCourseByRef(ref, listedCourses, folders) : undefined;
       if (found) {
         setActiveCourse(found);
         setSelectedFolderId(found.folderId);
@@ -365,7 +384,7 @@ export function Learn({
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [courses]);
+  }, [courses, folders, isAdmin]);
 
   // Load user learning data
   useEffect(() => {
@@ -382,7 +401,7 @@ export function Learn({
     }
     if (c.length > 0) {
       if (!activeCourse) {
-        const found = initialCourseId ? c.find(course => course.id === initialCourseId) : null;
+        const found = initialCourseId ? findCourseByRef(initialCourseId, c, f) : null;
         setActiveCourse(found || c[0]);
         if (found) {
           setSelectedFolderId(found.folderId);
@@ -927,16 +946,20 @@ export function Learn({
     }
 
     const targetFolderId = uploadFolderId || selectedFolderId || folders[0]?.id || 'folder-default';
+    const isNews = isNewsFolder(folders.find(f => f.id === targetFolderId));
 
     const newCourse: Course = {
       id: `course-${Date.now()}`,
+      slug: uniqueCourseSlug(uploadTitle, targetFolderId, courses),
       folderId: targetFolderId,
       title: uploadTitle.trim(),
       fileName: uploadFileName.trim(),
       htmlContent: uploadHtmlContent,
       description: uploadDesc.trim() || `Comprehensive module on ${uploadTitle}`,
-      difficulty: uploadDifficulty,
-      estimatedMinutes: Number(uploadEstMinutes) || 30,
+      // News and article pages have no difficulty or duration; these are placeholders and are never shown
+      difficulty: isNews ? 'Beginner' : uploadDifficulty,
+      estimatedMinutes: isNews ? 0 : Number(uploadEstMinutes) || 30,
+      ...(isNews && uploadEndDate ? { endDate: uploadEndDate } : {}),
       tags: uploadTags.split(',').map(t => t.trim()).filter(Boolean),
       createdAt: Date.now(),
       createdBy: studentEmail
@@ -953,8 +976,13 @@ export function Learn({
     setUploadDesc('');
     setUploadHtmlContent('');
     setUploadTags('');
+    setUploadEndDate('');
+    setUploadFolderId('');
     setShowUploadCourseModal(false);
     notify(`Course "${newCourse.title}" uploaded to directory!`);
+    // Land on the new file's header once the modal has closed
+    window.history.pushState(null, '', coursePath(newCourse, folders));
+    setTimeout(scrollToPlayer, 300);
   };
 
   // Delete Course
@@ -985,7 +1013,7 @@ export function Learn({
   };
 
   // Filtered courses for current folder or search
-  const visibleCourses = courses.filter(c => {
+  const visibleCourses = listedCourses.filter(c => {
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       return c.title.toLowerCase().includes(q) || c.fileName.toLowerCase().includes(q) || c.description.toLowerCase().includes(q);
@@ -994,7 +1022,7 @@ export function Learn({
   });
 
   // Latest courses: 4 most recently added
-  const latestCourses = [...courses].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
+  const latestCourses = [...listedCourses].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
 
   // Overall stats
   const completedCount = learningData ? Object.values(learningData.courseProgress).filter(p => p === 100).length : 0;
@@ -1103,7 +1131,7 @@ export function Learn({
                   <FolderPlus size={15} /> Add Directory
                 </button>
                 <button
-                  onClick={() => setShowUploadCourseModal(true)}
+                  onClick={() => { setUploadFolderId(''); setShowUploadCourseModal(true); }}
                   className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md shadow-emerald-900/40"
                   title="Upload custom HTML course file"
                 >
@@ -1118,81 +1146,6 @@ export function Learn({
       {/* TAB 1: CATALOG & LABS */}
       {activeTab === 'catalog' && (
         <div className="space-y-8">
-          {/* Latest Courses Highlight Cards with Filenames */}
-          <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-1">
-                  <Flame size={14} /> Recently Added Courses
-                </div>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">Latest Interactive Modules</h3>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                Click any card to start lab
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {latestCourses.map((c) => {
-                const isSelected = activeCourse?.id === c.id;
-                const isCompleted = learningData?.courseProgress[c.id] === 100;
-                return (
-                  <div 
-                    key={c.id}
-                    onClick={() => handleSelectCourse(c)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group ${
-                      isSelected && user
-                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 shadow-md ring-2 ring-indigo-500/20' 
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-300 dark:hover:border-slate-700'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium truncate max-w-[150px]">
-                          {c.fileName}
-                        </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          c.difficulty === 'Beginner' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
-                          c.difficulty === 'Intermediate' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' :
-                          'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                        }`}>
-                          {c.difficulty}
-                        </span>
-                      </div>
-
-                      <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1 mb-1">
-                        {c.title}
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
-                        {c.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                        <Clock size={13} />
-                        <span>{c.estimatedMinutes} mins</span>
-                      </div>
-                      {isCompleted ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                          <CheckCircle size={13} /> Finished
-                        </span>
-                      ) : !user ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
-                          Preview <ChevronRight size={13} />
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
-                          Start <ChevronRight size={13} />
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Main 2-Column: Hierarchy Tree on Left, Course Player on Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* LEFT COLUMN: Folders & Course Hierarchy */}
@@ -1228,7 +1181,7 @@ export function Learn({
               {/* Folder list */}
               <div className="space-y-3">
                 {folders.map(folder => {
-                  const folderCourses = courses.filter(c => c.folderId === folder.id);
+                  const folderCourses = listedCourses.filter(c => c.folderId === folder.id);
                   const isFolderSelected = selectedFolderId === folder.id;
 
                   return (
@@ -1237,22 +1190,39 @@ export function Learn({
                       className="border border-slate-100 dark:border-slate-800 rounded-2xl overflow-hidden bg-slate-50/50 dark:bg-slate-900/60"
                     >
                       {/* Folder Header */}
-                      <button
-                        onClick={() => setSelectedFolderId(folder.id)}
-                        className={`w-full text-left p-3 flex items-center justify-between transition-colors ${
+                      <div
+                        className={`flex items-center transition-colors ${
                           isFolderSelected 
                             ? 'bg-indigo-50/80 dark:bg-indigo-950/40 font-bold text-indigo-900 dark:text-indigo-200' 
                             : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 truncate">
-                          <Folder size={17} className={isFolderSelected ? "text-indigo-600" : "text-amber-500"} />
-                          <span className="text-xs font-bold truncate">{folder.name}</span>
-                        </div>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                          {folderCourses.length}
-                        </span>
-                      </button>
+                        <button
+                          onClick={() => setSelectedFolderId(folder.id)}
+                          className="flex-1 min-w-0 text-left p-3 flex items-center justify-between"
+                        >
+                          <div className="flex items-center gap-2.5 truncate">
+                            <Folder size={17} className={isFolderSelected ? "text-indigo-600" : "text-amber-500"} />
+                            <span className="text-xs font-bold truncate">{folder.name}</span>
+                          </div>
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                            {folderCourses.length}
+                          </span>
+                        </button>
+                        {isAdmin && (
+                          <button
+                            onClick={() => {
+                              setSelectedFolderId(folder.id);
+                              setUploadFolderId(folder.id);
+                              setShowUploadCourseModal(true);
+                            }}
+                            className="mr-2 p-1 rounded-md bg-indigo-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-slate-700 transition-colors"
+                            title={`Add a file to ${folder.name}`}
+                          >
+                            <Plus size={14} />
+                          </button>
+                        )}
+                      </div>
 
                       {/* Folder Courses List */}
                       {isFolderSelected && (
@@ -1305,6 +1275,11 @@ export function Learn({
                                               : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
                                           }`}>
                                             P{course.partNumber}
+                                          </span>
+                                        )}
+                                        {isCourseExpired(course) && (
+                                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                                            Expired
                                           </span>
                                         )}
                                         {course.isConcludingPart && (
@@ -1396,17 +1371,19 @@ export function Learn({
             {/* RIGHT COLUMN: Active Interactive Course Viewer & Scoreboard */}
             <div id="course-player-view" className={`${isFocusMode ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6 transition-all duration-300`}>
               {activeCourse ? (
-                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+                <div className="-mx-4 sm:mx-0 bg-white dark:bg-slate-900 sm:rounded-3xl border-y sm:border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
                   {/* Course Header Bar */}
-                  <div className="p-5 md:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/40">
+                  <div id="course-header" className="p-5 md:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/40">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold">
                           {activeCourse.fileName}
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                          • {activeCourse.estimatedMinutes} mins • {activeCourse.difficulty}
-                        </span>
+                        {!isNewsCourse(activeCourse) && (
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                            • {activeCourse.estimatedMinutes} mins • {activeCourse.difficulty}
+                          </span>
+                        )}
                       </div>
                       <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white">
                         {activeCourse.title}
@@ -1508,7 +1485,7 @@ export function Learn({
                       </button>
                     </div>
                   ) : (
-                    <div className="w-full bg-slate-100 dark:bg-slate-950 p-2 md:p-4 relative rounded-2xl">
+                    <div className="w-full bg-white dark:bg-slate-950 relative">
                       {loadingCourseHtml && (
                         <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100/80 dark:bg-slate-950/80 backdrop-blur-sm z-10 rounded-2xl min-h-[500px]">
                           <RefreshCw className="w-8 h-8 text-amber-500 animate-spin mb-3" />
@@ -1534,13 +1511,14 @@ export function Learn({
                         }}
                         style={{ height: `${iframeHeight}px` }}
                         scrolling="no"
-                        className="w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-inner transition-[height] duration-200 overflow-hidden"
+                        className="block w-full border-0 bg-white transition-[height] duration-200 overflow-hidden"
                         sandbox="allow-scripts allow-forms allow-same-origin allow-modals allow-downloads"
                       />
                     </div>
                   )}
 
-                  {/* Course Footer Info & Metadata */}
+                  {/* Course Footer Info & Metadata (news and articles have no exercises or scores) */}
+                  {!isNewsCourse(activeCourse) && (
                   <div className="p-5 md:p-6 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <Sparkles size={14} className="text-amber-500" />
@@ -1558,6 +1536,7 @@ export function Learn({
                       )}
                     </div>
                   </div>
+                  )}
                 </div>
               ) : (
                 <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
@@ -1566,6 +1545,80 @@ export function Learn({
                   <p className="text-slate-500 text-sm mt-1">Select a course module from the directory on the left.</p>
                 </div>
               )}
+            </div>
+          </div>
+
+          {/* Latest Courses Highlight Cards with Filenames */}
+          <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-1">
+                  <Flame size={14} /> Recently Added Courses
+                </div>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white">Latest Interactive Modules</h3>
+              </div>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                Click any card to start lab
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {latestCourses.map((c) => {
+                const isSelected = activeCourse?.id === c.id;
+                const isCompleted = learningData?.courseProgress[c.id] === 100;
+                return (
+                  <div 
+                    key={c.id}
+                    onClick={() => handleSelectCourse(c)}
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between group ${
+                      isSelected && user
+                        ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 shadow-md ring-2 ring-indigo-500/20' 
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium truncate max-w-[150px]">
+                          {c.fileName}
+                        </span>
+                        {!isNewsCourse(c) && <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          c.difficulty === 'Beginner' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
+                          c.difficulty === 'Intermediate' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' :
+                          'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                        }`}>
+                          {c.difficulty}
+                        </span>}
+                      </div>
+
+                      <h4 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1 mb-1">
+                        {c.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
+                        {c.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        {!isNewsCourse(c) && <><Clock size={13} /><span>{c.estimatedMinutes} mins</span></>}
+                      </div>
+                      {isCompleted ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <CheckCircle size={13} /> Finished
+                        </span>
+                      ) : !user ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                          Preview <ChevronRight size={13} />
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                          Start <ChevronRight size={13} />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -2071,6 +2124,19 @@ export function Learn({
                   </div>
                 </div>
 
+                {isNewsFolder(folders.find(f => f.id === (uploadFolderId || selectedFolderId || folders[0]?.id))) ? (
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                      End Date (page is hidden after this day)
+                    </label>
+                    <input
+                      type="date"
+                      value={uploadEndDate}
+                      onChange={(e) => setUploadEndDate(e.target.value)}
+                      className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white"
+                    />
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
@@ -2099,6 +2165,7 @@ export function Learn({
                     />
                   </div>
                 </div>
+                )}
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
@@ -2293,6 +2360,7 @@ export function Learn({
       {/* MODAL 4: SHARE INTERACTIVE COURSE & STANDALONE FILE */}
       <CourseShareModal 
         course={sharingCourse}
+        folders={folders}
         isOpen={showShareModal}
         onClose={() => setShowShareModal(false)}
         onNotify={notify}
@@ -2407,7 +2475,7 @@ export function Learn({
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"
                   />
                 </div>
 
@@ -2420,7 +2488,7 @@ export function Learn({
                       type="text"
                       value={editFileName}
                       onChange={(e) => setEditFileName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono"
                     />
                   </div>
                   <div>
@@ -2430,7 +2498,7 @@ export function Learn({
                     <select
                       value={editFolderId}
                       onChange={(e) => setEditFolderId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
                     >
                       {folders.map(f => (
                         <option key={f.id} value={f.id}>{f.name}</option>
@@ -2455,7 +2523,7 @@ export function Learn({
                       value={editCourseSeriesId}
                       onChange={(e) => setEditCourseSeriesId(e.target.value)}
                       placeholder="e.g. series-ai-ml-intro"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-mono"
                     />
                   </div>
 
@@ -2469,7 +2537,7 @@ export function Learn({
                         min={1}
                         value={editPartNumber}
                         onChange={(e) => setEditPartNumber(Number(e.target.value) || 1)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold"
                       />
                     </div>
                     <div>
@@ -2481,7 +2549,7 @@ export function Learn({
                         min={1}
                         value={editTotalParts}
                         onChange={(e) => setEditTotalParts(Number(e.target.value) || 1)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold"
                       />
                     </div>
                   </div>
@@ -2499,6 +2567,20 @@ export function Learn({
                     </label>
                   </div>
                 </div>
+
+                {isNewsFolder(folders.find(f => f.id === editFolderId)) && (
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
+                      End Date (page is hidden after this day)
+                    </label>
+                    <input
+                      type="date"
+                      value={editEndDate}
+                      onChange={(e) => setEditEndDate(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+                    />
+                  </div>
+                )}
 
                 {/* Premium & Archive Flags */}
                 <div className="grid grid-cols-2 gap-3">
@@ -2531,7 +2613,7 @@ export function Learn({
                     value={editDesc}
                     onChange={(e) => setEditDesc(e.target.value)}
                     rows={3}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs leading-relaxed"
                   />
                 </div>
 

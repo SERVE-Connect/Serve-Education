@@ -5,16 +5,18 @@ import {
   ExternalLink, Sparkles, MessageCircle, Send, 
   Linkedin, Twitter, Facebook, Instagram, Download, FileCode
 } from 'lucide-react';
-import { Course } from '../types';
+import { Course, CourseFolder } from '../types';
+import { coursePath, isNewsFolder } from '../services/courseService';
 
 interface CourseShareModalProps {
   course: Course | null;
+  folders: CourseFolder[];
   isOpen: boolean;
   onClose: () => void;
   onNotify?: (message: string) => void;
 }
 
-export function CourseShareModal({ course, isOpen, onClose, onNotify }: CourseShareModalProps) {
+export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }: CourseShareModalProps) {
   const [copied, setCopied] = useState(false);
   const [copiedCaption, setCopiedCaption] = useState(false);
 
@@ -22,14 +24,16 @@ export function CourseShareModal({ course, isOpen, onClose, onNotify }: CourseSh
 
   // Build the permanent shareable direct link
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://margdarshak.web.app';
-  const shareUrl = `${origin}/c/${encodeURIComponent(course.id)}`;
+  const shareUrl = `${origin}${coursePath(course, folders)}`;
 
   // Rich description text for social sharing
   const shortDesc = course.description.length > 180 
     ? `${course.description.slice(0, 180)}...` 
     : course.description;
 
-  const socialCaption = `📚 *${course.title}*\n${shortDesc}\n\n⏱️ Duration: ${course.estimatedMinutes} mins | 🎯 Level: ${course.difficulty}\n\n👉 Learn free with hands-on practice on Margdarshak:\n${shareUrl}`;
+  // News and article pages have no duration or level
+  const isNews = isNewsFolder(folders.find(f => f.id === course.folderId));
+  const socialCaption = `📚 *${course.title}*\n${shortDesc}\n\n${isNews ? '' : `⏱️ Duration: ${course.estimatedMinutes} mins | 🎯 Level: ${course.difficulty}\n\n`}👉 Learn free with hands-on practice on Margdarshak:\n${shareUrl}`;
 
   // Copy Link to clipboard
   const handleCopyLink = async () => {
@@ -113,7 +117,7 @@ export function CourseShareModal({ course, isOpen, onClose, onNotify }: CourseSh
   const handleShare = (platform: 'whatsapp' | 'telegram' | 'linkedin' | 'twitter' | 'facebook' | 'threads' | 'native') => {
     switch (platform) {
       case 'whatsapp': {
-        const text = encodeURIComponent(`📚 *${course.title}*\n${shortDesc}\n\n⏱️ ${course.estimatedMinutes} mins | ${course.difficulty} Level\n👉 Start learning now:\n${shareUrl}`);
+        const text = encodeURIComponent(`📚 *${course.title}*\n${shortDesc}\n\n${isNews ? '' : `⏱️ ${course.estimatedMinutes} mins | ${course.difficulty} Level\n`}👉 Start learning now:\n${shareUrl}`);
         window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener,noreferrer');
         break;
       }
@@ -217,7 +221,7 @@ export function CourseShareModal({ course, isOpen, onClose, onNotify }: CourseSh
                 </p>
                 <div className="flex items-center gap-1.5 mt-2.5 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
                   <Globe size={12} />
-                  <span>margdarshak.web.app/c/{course.id}</span>
+                  <span>{shareUrl.replace(/^https?:\/\//, '')}</span>
                 </div>
               </div>
             </div>

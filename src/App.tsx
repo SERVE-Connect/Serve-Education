@@ -26,6 +26,7 @@ import { doc, getDoc, updateDoc, setDoc, onSnapshot } from 'firebase/firestore';
 import { useLanguage } from './contexts/LanguageContext';
 import { useTheme } from './contexts/ThemeContext';
 import { Language, translations } from './lib/translations';
+import { isCoursePath, courseRefFromPath } from './services/courseService';
 
 function parseInitialRoute(): { 
   view: 'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'; 
@@ -38,13 +39,10 @@ function parseInitialRoute(): {
     const hash = window.location.hash;
     const params = new URLSearchParams(search);
 
-    // 1. Check path: /c/<courseId> or /c/<courseId>.html
-    if (path.includes('/c/')) {
-      const parts = window.location.pathname.split(/\/c\//i);
-      const rawId = parts[1]?.replace(/\.html$/i, '').replace(/\/$/, '').trim();
-      if (rawId) {
-        return { view: 'learn', courseId: rawId };
-      }
+    // 1. Course paths: /<folder-slug>/<title-slug>, or /c/<courseId> from older links
+    const courseRef = courseRefFromPath(window.location.pathname);
+    if (courseRef) {
+      return { view: 'learn', courseId: courseRef };
     }
     // /<page> and /explore/<careerSlug>
     const [page, slug] = path.split('/').filter(Boolean);
@@ -99,7 +97,7 @@ export default function App() {
     if (careerSlug) return; // wait until the career from the URL has opened
     const current = window.location.pathname;
     let path = view === 'landing' || view === 'user-details' || view === 'presentation' ? '/' : `/${view}`;
-    if (view === 'learn' && current.startsWith('/c/')) path = current;
+    if (view === 'learn' && isCoursePath(current)) path = current;
     if (selectedCareerForDetail) path = `/explore/${slugify(selectedCareerForDetail)}`;
     if (path !== current) {
       window.history[isFirstUrlSync.current ? 'replaceState' : 'pushState'](null, '', path);
