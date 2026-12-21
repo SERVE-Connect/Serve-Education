@@ -1,6 +1,10 @@
 import os
+import sys
 import json
 from PIL import Image, ImageDraw, ImageFont
+
+# CI sets MARGDARSHAK_ROOT; the default is the original Windows folder
+ROOT = os.environ.get("MARGDARSHAK_ROOT", "c:/Users/Hp/antigravity/Margdarshak")
 
 COURSES = [
     {
@@ -205,9 +209,9 @@ def generate_html_landing(course, output_dirs):
     page_url = f"https://margdarshak.web.app/c/{course['id']}"
 
     # Prefer dist/index.html if available (for production build assets), otherwise index.html
-    base_html_path = "c:/Users/Hp/antigravity/Margdarshak/dist/index.html"
+    base_html_path = ROOT + "/dist/index.html"
     if not os.path.exists(base_html_path):
-        base_html_path = "c:/Users/Hp/antigravity/Margdarshak/index.html"
+        base_html_path = ROOT + "/index.html"
     
     with open(base_html_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -234,12 +238,16 @@ def generate_html_landing(course, output_dirs):
     print(f"Generated instant-loading SPA landing for {course['id']}")
 
 if __name__ == "__main__":
-    logo = "c:/Users/Hp/antigravity/Margdarshak/public/logo.png"
-    out_dir = "c:/Users/Hp/antigravity/Margdarshak/public/og-cards"
+    logo = ROOT + "/public/logo.png"
+    out_dir = ROOT + "/public/og-cards"
     c_dirs = [
-        "c:/Users/Hp/antigravity/Margdarshak/public/c",
-        "c:/Users/Hp/antigravity/Margdarshak/dist/c"
+        ROOT + "/public/c",
+        ROOT + "/dist/c"
     ]
+    # --pages-only (CI): rebuild only dist/c after a build; the cards are already committed
+    pages_only = "--pages-only" in sys.argv
+    if pages_only:
+        c_dirs = [ROOT + "/dist/c"]
     
     general_course = {
         "id": "general",
@@ -251,11 +259,13 @@ if __name__ == "__main__":
         "accent": (99, 102, 241)
     }
     
-    create_card(general_course, os.path.join(out_dir, "general.jpg"), logo)
-    create_card(general_course, "c:/Users/Hp/antigravity/Margdarshak/public/og-preview.jpg", logo)
+    if not pages_only:
+        create_card(general_course, os.path.join(out_dir, "general.jpg"), logo)
+        create_card(general_course, ROOT + "/public/og-preview.jpg", logo)
 
     for c in COURSES:
         out_file = os.path.join(out_dir, f"{c['id']}.jpg")
-        create_card(c, out_file, logo)
+        if not pages_only:
+            create_card(c, out_file, logo)
         generate_html_landing(c, c_dirs)
 

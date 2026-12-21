@@ -37,6 +37,22 @@ service cloud.firestore {
     }
 
     // ===============================================================
+    // Report requests: the app asks, GitHub Actions does the work
+    // ===============================================================
+    match /reportRequests/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['status', 'requestedAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedAt == request.time;
+      allow update: if isOwner(userId)
+        && resource.data.status != 'processing'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'requestedAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedAt == request.time;
+    }
+
+    // ===============================================================
     // User Learning Data & Progress
     // ===============================================================
     match /userLearningData/{userId} {
