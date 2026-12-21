@@ -20,10 +20,9 @@
       "./components/ContactUs",
       "./components/ErrorBoundary",
       "./components/Toast",
-      "./components/GeneratingOverlay",
+      "./components/ReportTray",
       "./components/CareerDetailModal",
       "./types",
-      "./services/geminiService",
       "lucide-react",
       "motion/react",
       "./lib/utils",
@@ -151,19 +150,6 @@
       "motion/react",
       "../contexts/LanguageContext",
       "../lib/utils"
-    ],
-    "purpose": "UI Component"
-  },
-  {
-    "path": "src/components/GeneratingOverlay.tsx",
-    "exports": [
-      "GeneratingOverlay"
-    ],
-    "imports": [
-      "react",
-      "motion/react",
-      "lucide-react",
-      "../contexts/LanguageContext"
     ],
     "purpose": "UI Component"
   },
@@ -322,6 +308,14 @@
       "lucide-react",
       "../lib/utils"
     ],
+    "purpose": "UI Component"
+  },
+  {
+    "path": "src/components/ReportTray.tsx",
+    "exports": [
+      "ReportTray"
+    ],
+    "imports": [],
     "purpose": "UI Component"
   },
   {
@@ -532,6 +526,16 @@
     "purpose": "Utility/Library functions"
   },
   {
+    "path": "src/lib/reportPrompt.ts",
+    "exports": [
+      "buildReportPrompt"
+    ],
+    "imports": [
+      "../types"
+    ],
+    "purpose": "Utility/Library functions"
+  },
+  {
     "path": "src/lib/translations.ts",
     "exports": [
       "translations",
@@ -597,15 +601,6 @@
       "../firebase",
       "../types",
       "../lib/utils"
-    ],
-    "purpose": "API/External Service Logic"
-  },
-  {
-    "path": "src/services/geminiService.ts",
-    "exports": [],
-    "imports": [
-      "@google/genai",
-      "../types"
     ],
     "purpose": "API/External Service Logic"
   },

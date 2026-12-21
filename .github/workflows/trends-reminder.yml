@@ -1,0 +1,17 @@
+name: Monthly trends refresh reminder
+
+on:
+  schedule:
+    - cron: '30 4 1 * *' # 10:00 IST on the 1st
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Refresh career trends ($(date +%B\ %Y))" --body 'Update src/data/careerTrends.json. Format per career: "Exact career name": {"updated": "YYYY-MM-DD", "points": ["..."], "sources": ["https://..."]}'
+        env:
+          GH_TOKEN: ${{ github.token }}

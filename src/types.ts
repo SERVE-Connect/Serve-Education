@@ -23,6 +23,7 @@ export interface StudentProfile {
   updatedAt?: number;
   lastReportAt?: number;
   lastReportProfileHash?: string;
+  reportCareers?: string[];
 }
 
 export interface CareerCourse {

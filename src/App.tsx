@@ -13,16 +13,15 @@ import { TermsOfService } from './components/TermsOfService';
 import { ContactUs } from './components/ContactUs';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/Toast';
-import { GeneratingOverlay } from './components/GeneratingOverlay';
+import { ReportTray } from './components/ReportTray';
 import { CareerDetailModal } from './components/CareerDetailModal';
 import { StudentProfile, GuidanceResult } from './types';
-import { generateGuidance } from './services/geminiService';
 import { Sparkles, BookOpen, Users, ArrowRight, Star, User as UserIcon, Menu, X, Globe, Sun, Moon, Loader2, Brain, Atom, Dna, Rocket, Cpu, Compass, Zap, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn, isProfileComplete, cleanObject, getFirstIncompleteStep, computeProfileHash, getAssessmentCooldown, slugify } from './lib/utils';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { doc, getDoc, updateDoc, setDoc, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc, updateDoc, setDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { useLanguage } from './contexts/LanguageContext';
 import { useTheme } from './contexts/ThemeContext';
 import { Language, translations } from './lib/translations';
@@ -177,8 +176,62 @@ export default function App() {
     };
   }, [view]);
 
-  const handleStart = async (overrideProfile?: Partial<StudentProfile>) => {
-    const targetProfile = overrideProfile || userProfile;
+  const [reportStatus, setReportStatus] = useState<string | null>(null);
+  const openReportLink = React.useRef(new URLSearchParams(window.location.search).get('report') === '1');
+
+  const lastStatus = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!user) { setReportStatus(null); return; }
+    return onSnapshot(doc(db, 'reportRequests', user.uid),
+      snap => {
+        const status = snap.data()?.status ?? null;
+        if (status === 'done' && (lastStatus.current === 'pending' || lastStatus.current === 'processing')) {
+          setToast({ message: 'Your report is ready. Open it from the report box on the Explore page.', isVisible: true });
+        }
+        lastStatus.current = status;
+        setReportStatus(status);
+      },
+      err => console.error('Error listening to report request:', err));
+  }, [user]);
+
+  const viewReport = () => {
+    if (!userProfile?.lastGuidanceResult) return;
+    setResult(userProfile.lastGuidanceResult);
+    setView('presentation');
+  };
+
+  // The "report is ready" email links to /?report=1
+  React.useEffect(() => {
+    if (openReportLink.current && user && userProfile?.lastGuidanceResult) {
+      openReportLink.current = false;
+      viewReport();
+    }
+  }, [user, userProfile]);
+
+  const signInForReport = async () => {
+    const { signInWithPopup } = await import('firebase/auth');
+    const { googleProvider } = await import('./firebase');
+    await signInWithPopup(auth, googleProvider).catch(err => console.error('Error signing in:', err));
+  };
+
+  const handleToggleReportCareer = async (career: string) => {
+    const current = userProfile?.reportCareers || [];
+    const reportCareers = current.includes(career) ? current.filter(c => c !== career) : [...current, career].slice(0, 3);
+    const updated = { ...(userProfile || {}), reportCareers };
+    setUserProfile(updated);
+    localStorage.setItem('userProfile', JSON.stringify(updated));
+    const currentUser = user || auth.currentUser;
+    if (currentUser) {
+      try {
+        await setDoc(doc(db, 'profiles', currentUser.uid), { reportCareers }, { merge: true });
+      } catch (e) {
+        console.error('Error saving report careers:', e);
+      }
+    }
+  };
+
+  const handleStart = async () => {
+    const targetProfile = userProfile;
 
     if (targetProfile && isProfileComplete(targetProfile)) {
       let currentUser = user || auth.currentUser;
@@ -276,6 +329,8 @@ export default function App() {
   const handleSubmit = async (profile: StudentProfile) => {
     setIsLoading(true);
     setError(null);
+    // The details form does not carry the chosen careers
+    profile = { ...profile, reportCareers: profile.reportCareers || userProfile?.reportCareers };
     setLastProfile(profile);
     
     // Update local state immediately for UI responsiveness
@@ -325,6 +380,7 @@ export default function App() {
         education: profile.education ?? [],
         skills: profile.skills ?? [],
         projects: profile.projects ?? [],
+        ...(profile.reportCareers ? { reportCareers: profile.reportCareers } : {}),
         updatedAt: Date.now()
       };
 
@@ -341,6 +397,10 @@ export default function App() {
         setView('profile');
         setUserDetailsStep(undefined);
         // We keep pendingIntent so Profile component can pick it up as initialAction
+      } else if (pendingIntent !== 'guide' && view === 'user-details') {
+        // Saving the profile alone never creates a report
+        setView('explore');
+        setUserDetailsStep(undefined);
       } else {
         // Enforce cooldown if called directly
         if (profile.lastGuidanceResult) {
@@ -358,33 +418,16 @@ export default function App() {
           }
         }
 
-        // Default or 'guide' intent: generate guidance via Gemini API
-        const guidance = await generateGuidance(profile);
-        setResult(guidance);
+        // Ask for a report; the scheduled GitHub Action prepares it
+        await setDoc(doc(db, 'reportRequests', currentUser.uid), { status: 'pending', requestedAt: serverTimestamp() }, { merge: true });
+        setToast({ message: 'Report requested. Keep exploring; it will appear here when ready.', isVisible: true });
 
-        const now = Date.now();
-        const profileHash = computeProfileHash(profile);
-
-        // Cache the result in Firestore
-        await updateDoc(profileRef, {
-          lastGuidanceResult: guidance,
-          lastReportAt: now,
-          lastReportProfileHash: profileHash
-        });
-
-        // Update local state
-        setUserProfile(prev => prev ? {
-          ...prev,
-          lastGuidanceResult: guidance,
-          lastReportAt: now,
-          lastReportProfileHash: profileHash
-        } : null);
-
-        setView('presentation');
+        setView('explore');
         setPendingIntent(null);
         setUserDetailsStep(undefined);
       }
     } catch (err: any) {
+      setToast({ message: 'Something went wrong. Please try again.', isVisible: true });
       setError(err?.message || "Failed to generate guidance. Please try again.");
       console.error("Error in handleSubmit:", err);
     } finally {
@@ -394,36 +437,6 @@ export default function App() {
 
   const handleOpenCareerDetail = (career: string) => {
     setSelectedCareerForDetail(career);
-  };
-
-  const handleSetCareerPath = async (career: string) => {
-    setSelectedCareerForDetail(null);
-
-    const baseProfile: Partial<StudentProfile> = userProfile || lastProfile || {};
-    const updatedProfile: Partial<StudentProfile> = {
-      ...baseProfile,
-      aspirations: career,
-      careerAspirations: career,
-      updatedAt: Date.now()
-    };
-    
-    setUserProfile(updatedProfile);
-    localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
-
-    const currentUser = user || auth.currentUser;
-    if (currentUser) {
-      try {
-        const profileRef = doc(db, 'profiles', currentUser.uid);
-        await setDoc(profileRef, cleanObject(updatedProfile), { merge: true });
-      } catch (e) {
-        console.error("Error saving switched career to Firestore:", e);
-      }
-    }
-
-    setToast({
-      message: `Career path set to "${career}". Click "Start Your Journey" on the home page or "Start Guide" in your profile to create your roadmap!`,
-      isVisible: true
-    });
   };
 
   const handleReset = () => {
@@ -777,6 +790,21 @@ export default function App() {
             </div>
           )}
 
+          {(view === 'explore' || (view === 'landing' && (userProfile?.reportCareers?.length || reportStatus || openReportLink.current))) && (
+            <div className="px-4 pt-4">
+              <ReportTray
+                careers={userProfile?.reportCareers || []}
+                status={reportStatus}
+                hasReport={!!userProfile?.lastGuidanceResult}
+                needsSignIn={openReportLink.current && !user}
+                onRemove={handleToggleReportCareer}
+                onGenerate={() => handleStart()}
+                onView={viewReport}
+                onSignIn={signInForReport}
+              />
+            </div>
+          )}
+
           {view === 'explore' && (
             <ExploreCareers 
               onSelectCareer={handleOpenCareerDetail} 
@@ -873,8 +901,8 @@ export default function App() {
         <CareerDetailModal
           careerName={selectedCareerForDetail}
           onClose={() => setSelectedCareerForDetail(null)}
-          onSetCareerPath={handleSetCareerPath}
-          currentProfileAspiration={userProfile?.aspirations || userProfile?.careerAspirations || ''}
+          onToggleReport={handleToggleReportCareer}
+          reportCareers={userProfile?.reportCareers || []}
         />
       )}
       <Toast 
@@ -882,7 +910,6 @@ export default function App() {
         isVisible={toast.isVisible} 
         onClose={() => setToast({ ...toast, isVisible: false })} 
       />
-      <GeneratingOverlay isVisible={isLoading && view !== 'user-details'} />
     </div>
   );
 }

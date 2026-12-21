@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React from 'react';
+import { motion } from 'motion/react';
 import { 
   X, Sparkles, BookOpen, GraduationCap, Award, Building2, 
-  TrendingUp, ArrowRight, CheckCircle2, AlertTriangle, ExternalLink, Zap 
+  TrendingUp, ArrowRight, CheckCircle2, ExternalLink, Zap 
 } from 'lucide-react';
 import { getCareerDetails } from '../data/careerData';
 import { CareerDetailInfo } from '../types';
@@ -10,43 +10,21 @@ import { CareerDetailInfo } from '../types';
 interface CareerDetailModalProps {
   careerName: string | null;
   onClose: () => void;
-  onSetCareerPath: (careerName: string) => void;
-  currentProfileAspiration?: string;
+  onToggleReport: (careerName: string) => void;
+  reportCareers: string[];
 }
 
 export function CareerDetailModal({
   careerName,
   onClose,
-  onSetCareerPath,
-  currentProfileAspiration = ''
+  onToggleReport,
+  reportCareers
 }: CareerDetailModalProps) {
-  const [showSwitchConfirm, setShowSwitchConfirm] = useState(false);
-
   if (!careerName) return null;
 
   const career: CareerDetailInfo = getCareerDetails(careerName);
-
-  // Check if user already has an active, different career aspiration
-  const trimmedCurrent = currentProfileAspiration.trim();
-  const hasExistingAspiration = trimmedCurrent.length > 0;
-  const isDifferentAspiration = hasExistingAspiration && 
-    !trimmedCurrent.toLowerCase().includes(career.name.toLowerCase()) &&
-    !career.name.toLowerCase().includes(trimmedCurrent.toLowerCase());
-
-  const handleSetPathClick = () => {
-    if (isDifferentAspiration) {
-      setShowSwitchConfirm(true);
-    } else {
-      onSetCareerPath(career.name);
-      onClose();
-    }
-  };
-
-  const handleConfirmSwitch = () => {
-    setShowSwitchConfirm(false);
-    onSetCareerPath(career.name);
-    onClose();
-  };
+  const isAdded = reportCareers.includes(career.name);
+  const isFull = !isAdded && reportCareers.length >= 3;
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 md:p-6 overflow-hidden">
@@ -238,65 +216,15 @@ export function CareerDetailModal({
               Close
             </button>
             <button
-              onClick={handleSetPathClick}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 dark:shadow-none transition-all"
+              onClick={() => onToggleReport(career.name)}
+              disabled={isFull}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md shadow-indigo-200 dark:shadow-none transition-all disabled:opacity-50"
             >
               <CheckCircle2 size={16} />
-              <span>Set as My Career Path</span>
+              <span>{isAdded ? 'Remove from my report' : isFull ? 'Report is full (3/3)' : 'Add to my report'}</span>
             </button>
           </div>
         </div>
-
-        {/* Career Switch Confirmation Dialog (Overlay within modal) */}
-        <AnimatePresence>
-          {showSwitchConfirm && (
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-4">
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-800 text-center space-y-4"
-              >
-                <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
-                  <AlertTriangle size={24} />
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Switch Your Target Career Path?
-                  </h4>
-                  <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">
-                    Your current profile is focused on: <br />
-                    <span className="font-semibold text-slate-800 dark:text-slate-200">
-                      "{currentProfileAspiration}"
-                    </span>
-                  </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Would you like to switch your target career to <strong>{career.name}</strong>?
-                  </p>
-                  <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium pt-1">
-                    You can generate your AI assessment roadmap anytime using <strong>"Start Your Journey"</strong> on the home page or <strong>"Start Guide"</strong> in your profile.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-2">
-                  <button
-                    onClick={() => setShowSwitchConfirm(false)}
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors"
-                  >
-                    Keep Current
-                  </button>
-                  <button
-                    onClick={handleConfirmSwitch}
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm"
-                  >
-                    Yes, Set Career Path
-                  </button>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
       </motion.div>
     </div>
   );
