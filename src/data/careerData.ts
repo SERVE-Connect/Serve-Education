@@ -597,6 +597,112 @@ export const CAREER_CATALOG: Record<string, CareerDetailInfo> = {
     skills: ['Unity / Unreal Engine & OpenXR', 'Spatial UI/UX Principles', 'Figma & 3D Prototyping (Blender/Spline)', 'Human-Centered Generative AI Workflows'],
     marketOutlook: 'Rising adoption of spatial computing hardware, enterprise simulation, and consumer immersive experiences.',
     salaryRange: '₹14 - 48+ LPA in India | $120k - $270k+ globally'
+  },
+
+  'AI Workflow Specialist': {
+    id: 'ai-workflow-specialist',
+    name: 'AI Workflow Specialist',
+    category: 'Frontier AI & Superintelligence',
+    isFrontier: true,
+    recommendedStream: 'Any Stream + Digital Literacy / CS / Commerce / Operations',
+    overview: 'Maps real business processes, designs reliable AI-assisted automations, and verifies that generated outputs are useful, accurate, and safe. Bridges everyday team operations with APIs, prompt engineering, and no-code/low-code orchestration tools.',
+    courses: [
+      { title: 'AI For Everyone', platform: 'Coursera (DeepLearning.AI)', duration: '4 weeks', level: 'Beginner' },
+      { title: 'Prompt Engineering & AI Workflows', platform: 'DeepLearning.AI Short Courses', duration: '3 weeks', level: 'Beginner' },
+      { title: 'Pune Realty Detective (Interactive ML Lab)', platform: 'SERVE Margdarshak', duration: '40 mins', level: 'Beginner' },
+      { title: 'Workflow Automation with Python & APIs', platform: 'freeCodeCamp / Coursera', duration: '6 weeks', level: 'Intermediate' }
+    ],
+    exams: [
+      { name: 'CUET (UG/PG)', fullForm: 'Common University Entrance Test', description: 'Entry to interdisciplinary undergraduate and postgraduate programs in Business, CS, and Data Applications.' },
+      { name: 'GATE (CS / DA)', fullForm: 'Graduate Aptitude Test in Engineering', description: 'Optional postgraduate pathway for advanced AI engineering and enterprise automation roles.' }
+    ],
+    institutions: [
+      { name: 'IIT Madras (BS in Data Science & Applications)', location: 'Chennai / Online, India', type: 'India' },
+      { name: 'IIMs (Business Analytics & Digital Operations)', location: 'India', type: 'India' },
+      { name: 'BITS Pilani (Work Integrated Learning Programs)', location: 'Pilani / Online, India', type: 'India' },
+      { name: 'MIT Sloan & Carnegie Mellon University', location: 'USA', type: 'Global' }
+    ],
+    skills: ['Process Mapping & Documentation', 'Prompt Engineering & Evaluation', 'APIs & No-Code Automation (n8n / Zapier / Make)', 'Python Basics & Spreadsheets', 'Human-in-the-Loop QA & Privacy Checks'],
+    marketOutlook: 'Fast-growing cross-industry role as organisations redesign finance, HR, sales, support, and operations workflows around AI agents.',
+    salaryRange: '₹8 - 28+ LPA in India | $85k - $165k+ globally'
+  },
+
+  'Robotics Technician': {
+    id: 'robotics-technician',
+    name: 'Robotics Technician',
+    category: 'Technology & Engineering',
+    recommendedStream: 'ITI / Diploma in Mechatronics, Electrical, Electronics or Mechanical / Science (PCM)',
+    overview: 'Installs, calibrates, maintains, and troubleshoots industrial robots, service robots, sensors, actuators, and control systems. Keeps Physical AI operating safely and reliably in factories, warehouses, hospitals, and labs.',
+    courses: [
+      { title: 'Robotics Foundations & Safety Diagnostics', platform: 'SWAYAM / NPTEL', duration: '8 weeks', level: 'Beginner' },
+      { title: 'PLC, SCADA & Industrial Automation', platform: 'Udemy / Coursera', duration: '6 weeks', level: 'Intermediate' },
+      { title: 'ROS 2 Basics & Hardware Interfacing', platform: 'The Construct / ROS.org', duration: '6 weeks', level: 'Intermediate' }
+    ],
+    exams: [
+      { name: 'State Polytechnic CET / ITI Admissions', fullForm: 'Diploma in Mechatronics / Electrical / Electronics', description: 'Direct hands-on vocational and diploma pathway into industrial robotics and maintenance.' },
+      { name: 'JEE Main', fullForm: 'Joint Entrance Examination Main', description: 'Entry to B.Tech programs in Mechatronics, Mechanical, Electrical, and Robotics Engineering.' }
+    ],
+    institutions: [
+      { name: 'Industrial Training Institutes (ITIs) & NSTIs', location: 'Pan-India', type: 'India' },
+      { name: 'COEP Technological University & PSG College of Technology', location: 'Pune / Coimbatore, India', type: 'India' },
+      { name: 'IIT Kanpur (Centre for Mechatronics)', location: 'Kanpur, India', type: 'India' },
+      { name: 'Fraunhofer IPA Training Programmes', location: 'Germany', type: 'Global' }
+    ],
+    skills: ['Electrical & Mechanical Diagnostics', 'Sensor & Actuator Calibration', 'PLC / Microcontroller Basics', 'Preventive Maintenance & Safety Protocols', 'Networking & Firmware Troubleshooting'],
+    marketOutlook: 'Strong practical demand driven by expanding warehouse automation, EV manufacturing, healthcare robotics, and facility service robots.',
+    salaryRange: '₹4 - 16+ LPA in India | $55k - $105k+ globally'
+  },
+
+  'Systems Integrator': {
+    id: 'systems-integrator',
+    name: 'Systems Integrator',
+    category: 'Technology & Engineering',
+    recommendedStream: 'Science (PCM) / Computer Science / Electronics / Mechatronics',
+    overview: 'Connects robots, cameras, edge sensors, software APIs, databases, and legacy enterprise platforms into a single reliable end-to-end workflow. Focuses on interoperability, uptime, latency, safety handoffs, and real-world deployment.',
+    courses: [
+      { title: 'REST APIs, Databases & System Architecture', platform: 'Coursera / freeCodeCamp', duration: '8 weeks', level: 'Intermediate' },
+      { title: 'Industrial IoT & Edge Computing', platform: 'NPTEL / edX', duration: '8 weeks', level: 'Intermediate' },
+      { title: 'House Price Prediction App (End-to-End ML Lab)', platform: 'SERVE Margdarshak', duration: '45 mins', level: 'Beginner' }
+    ],
+    exams: [
+      { name: 'JEE Main & JEE Advanced', fullForm: 'Joint Entrance Examination', description: 'Admission to B.Tech in CSE, ECE, Electrical, or Systems Engineering.' },
+      { name: 'GATE (CS / EC / IN)', fullForm: 'Graduate Aptitude Test in Engineering', description: 'Postgraduate entry to M.Tech in Control, Embedded Systems, and Computer Systems.' }
+    ],
+    institutions: [
+      { name: 'IIIT Hyderabad & NIT Surathkal / Trichy', location: 'India', type: 'India' },
+      { name: 'IIT Bombay, IIT Madras & IISc Bengaluru', location: 'India', type: 'India' },
+      { name: 'Georgia Tech & TU Munich', location: 'USA / Germany', type: 'Global' }
+    ],
+    skills: ['API & Database Integration (SQL / REST / MQTT)', 'Computer Vision & Camera Pipelines', 'Linux, Docker & Edge Networking', 'Testing, Telemetry & Reliability Engineering', 'Cybersecurity & Hardware Safety Standards'],
+    marketOutlook: 'Critical bridge role as organisations move from isolated AI demos to production systems combining physical hardware and cloud software.',
+    salaryRange: '₹10 - 36+ LPA in India | $95k - $190k+ globally'
+  },
+
+  'Human-AI Operations Lead': {
+    id: 'human-ai-operations-lead',
+    name: 'Human-AI Operations Lead',
+    category: 'Frontier AI & Superintelligence',
+    isFrontier: true,
+    recommendedStream: 'Any Stream / Management / Psychology / Computer Science',
+    overview: 'Redesigns team workflows around human–AI collaboration, trains staff on responsible tool usage, and establishes clear escalation rules for when a person must review, intervene, or take accountability for high-stakes outcomes.',
+    courses: [
+      { title: 'AGI Architecture & Alignment Lab', platform: 'SERVE Margdarshak', duration: '30 mins', level: 'Intermediate' },
+      { title: 'Managing AI Transformation & Change', platform: 'Coursera / Wharton Online', duration: '5 weeks', level: 'Intermediate' },
+      { title: 'AI Governance, Risk & Human Oversight', platform: 'edX (Linux Foundation)', duration: '6 weeks', level: 'Intermediate' }
+    ],
+    exams: [
+      { name: 'CAT / XAT', fullForm: 'Common Admission Test / Xavier Aptitude Test', description: 'Admission to MBA and Digital Transformation programs at IIMs and top B-schools.' },
+      { name: 'CUET (UG/PG)', fullForm: 'Common University Entrance Test', description: 'Entry to interdisciplinary programs in Management, Psychology, and Technology Policy.' }
+    ],
+    institutions: [
+      { name: 'IIM Ahmedabad, Bangalore & Calcutta', location: 'India', type: 'India' },
+      { name: 'ISB Hyderabad', location: 'Hyderabad, India', type: 'India' },
+      { name: 'IIT Delhi (Dept. of Management Studies)', location: 'New Delhi, India', type: 'India' },
+      { name: 'Stanford HAI & Oxford Saïd Business School', location: 'USA / UK', type: 'Global' }
+    ],
+    skills: ['Change Management & Team Training', 'Human-in-the-Loop Process Design', 'Risk Escalation & Accountability Frameworks', 'Quality Evaluation & Error Tracking', 'Cross-Functional Communication & Trust'],
+    marketOutlook: 'Rapidly emerging leadership role needed across healthcare, finance, retail, education, and logistics to turn AI tools into safe, measurable team performance.',
+    salaryRange: '₹15 - 50+ LPA in India | $125k - $250k+ globally'
   }
 };
 
