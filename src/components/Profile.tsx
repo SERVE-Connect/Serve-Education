@@ -434,7 +434,7 @@ export function Profile({
                   <motion.div
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 p-4 z-50"
+                    className="fixed inset-x-4 mx-auto top-28 max-w-xs sm:absolute sm:inset-x-auto sm:mx-0 sm:right-0 sm:top-auto sm:mt-2 sm:w-64 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 p-4 z-50"
                   >
                     <div className="space-y-6">
                       <div>

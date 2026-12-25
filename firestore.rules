@@ -58,5 +58,18 @@ service cloud.firestore {
     match /userLearningData/{userId} {
       allow read, write: if isOwner(userId);
     }
+
+    // ===============================================================
+    // Referrals: doc id = the invited learner; written once by them
+    // ===============================================================
+    match /referrals/{userId} {
+      allow read: if isAuthenticated() &&
+        (request.auth.uid == userId || resource.data.inviterUid == request.auth.uid);
+      allow create: if isOwner(userId) &&
+        request.resource.data.keys().hasOnly(['inviterUid', 'createdAt']) &&
+        request.resource.data.inviterUid is string &&
+        request.resource.data.inviterUid != userId;
+      allow update, delete: if false;
+    }
   }
 }

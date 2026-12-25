@@ -32,7 +32,8 @@
       "./contexts/LanguageContext",
       "./contexts/ThemeContext",
       "./lib/translations",
-      "./services/courseService"
+      "./services/courseService",
+      "./services/referralService"
     ],
     "purpose": "Main Application Entry/Routing"
   },
@@ -177,7 +178,9 @@
       "../types",
       "firebase/auth",
       "../firebase",
-      "./CourseShareModal"
+      "./CourseShareModal",
+      "../contexts/LanguageContext",
+      "../services/referralService"
     ],
     "purpose": "UI Component"
   },
@@ -601,6 +604,18 @@
       "../firebase",
       "../types",
       "../lib/utils"
+    ],
+    "purpose": "API/External Service Logic"
+  },
+  {
+    "path": "src/services/referralService.ts",
+    "exports": [
+      "captureReferral",
+      "inviteLink"
+    ],
+    "imports": [
+      "firebase/firestore",
+      "../firebase"
     ],
     "purpose": "API/External Service Logic"
   },

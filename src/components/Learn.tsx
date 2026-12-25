@@ -17,6 +17,8 @@ import {
 import { User, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { CourseShareModal } from './CourseShareModal';
+import { useLanguage } from '../contexts/LanguageContext';
+import { inviteLink, getJoinedCount } from '../services/referralService';
 
 // In-memory cache for course HTML files loaded over network
 const courseHtmlCache: Record<string, string> = {};
@@ -24,6 +26,7 @@ const courseHtmlCache: Record<string, string> = {};
 interface LearnProps {
   user: User | null;
   userProfileName?: string;
+  profileComplete?: boolean;
   onNavigateToExplore?: () => void;
   onNavigateToResources?: () => void;
   onRequireAuth?: () => void;
@@ -34,12 +37,14 @@ interface LearnProps {
 export function Learn({ 
   user, 
   userProfileName, 
+  profileComplete = false,
   onNavigateToExplore, 
   onNavigateToResources, 
   onRequireAuth, 
   onPromptOnboarding,
   initialCourseId 
 }: LearnProps) {
+  const { language } = useLanguage();
   const [folders, setFolders] = useState<CourseFolder[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [learningData, setLearningData] = useState<UserLearningData | null>(null);
@@ -352,7 +357,9 @@ export function Learn({
         type: 'serve-learner',
         authenticated: Boolean(targetUser),
         name: targetName,
-        email: targetUser?.email || ''
+        email: targetUser?.email || '',
+        language,
+        profileComplete: Boolean(targetUser) && profileComplete
       }, '*');
     } catch (err) {
       console.warn("Handshake message error:", err);
@@ -365,7 +372,7 @@ export function Learn({
       const timer = setTimeout(() => sendLearnerHandshake(user), 350);
       return () => clearTimeout(timer);
     }
-  }, [activeCourse, user, studentDisplayName]);
+  }, [activeCourse, user, studentDisplayName, language, profileComplete]);
 
   // Load folders & courses
   useEffect(() => {
@@ -448,7 +455,20 @@ export function Learn({
         return;
       }
 
-      if (event.data.type === 'serve-require-auth') {
+      if (event.data.type === 'serve-tutorial-invite-request') {
+        if (!user) return;
+        let joined = 0;
+        try { joined = await getJoinedCount(user.uid); } catch (err) { console.warn('Invite count failed:', err); }
+        (event.source as Window | null)?.postMessage({
+          type: 'serve-invite-status',
+          link: inviteLink(user.uid),
+          joined,
+          need: { exp: 2 }
+        }, '*');
+        return;
+      }
+
+      if (event.data.type === 'serve-require-auth' || event.data.type === 'serve-tutorial-signin') {
         if (!user) {
           if (activeCourse) setAuthGateTargetCourse(activeCourse);
           setShowAuthGateModal(true);
@@ -1380,6 +1400,38 @@ export function Learn({
             <div id="course-player-view" className={`${isFocusMode ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6 transition-all duration-300`}>
               {activeCourse ? (
                 <div className="-mx-4 sm:mx-0 bg-white dark:bg-slate-900 sm:rounded-3xl border-y sm:border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+                  {/* Course series dashboard */}
+                  {(() => {
+                    if (isNewsCourse(activeCourse) || !activeCourse.partNumber) return null;
+                    const parts = courses.filter(c => c.partNumber && (activeCourse.courseSeriesId
+                      ? c.courseSeriesId === activeCourse.courseSeriesId
+                      : c.folderId === activeCourse.folderId));
+                    const total = Math.max(activeCourse.totalParts || 0, parts.length);
+                    if (total < 2) return null;
+                    const done = Math.min(total, parts.filter(c =>
+                      learningData?.testScores?.some(s => s.courseId === c.id && (s.passed || s.percentage >= 50))).length);
+                    const pct = Math.round((done / total) * 100);
+                    return (
+                      <div id="course-dashboard" className="px-5 md:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/40 dark:to-amber-950/20">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                          <span className="text-xs font-black uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
+                            Course progress · Part {activeCourse.partNumber} of {total}
+                          </span>
+                          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            {user ? `${done} of ${total} parts done · ${pct}% completed · ${100 - pct}% to go` : 'Sign in to track your progress'}
+                          </span>
+                        </div>
+                        <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                          <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-amber-500 transition-all" style={{ width: `${user ? pct : 0}%` }} />
+                        </div>
+                        <p className="mt-2 text-[12px] text-slate-600 dark:text-slate-300">
+                          {user && done >= total
+                            ? '🎓 You completed every part. Your SERVE certificate is ready.'
+                            : `Pass every part (50% or more) to earn your SERVE certificate. ${total - done} part${total - done === 1 ? '' : 's'} to go.`}
+                        </p>
+                      </div>
+                    );
+                  })()}
                   {/* Course Header Bar */}
                   <div id="course-header" className="p-5 md:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/40">
                     <div>

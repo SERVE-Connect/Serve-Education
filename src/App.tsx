@@ -26,6 +26,9 @@ import { useLanguage } from './contexts/LanguageContext';
 import { useTheme } from './contexts/ThemeContext';
 import { Language, translations } from './lib/translations';
 import { isCoursePath, courseRefFromPath } from './services/courseService';
+import { captureReferral, claimReferral } from './services/referralService';
+
+captureReferral();
 
 function parseInitialRoute(): { 
   view: 'landing' | 'user-details' | 'presentation' | 'explore' | 'learn' | 'resources' | 'success-stories' | 'profile' | 'open-schooling' | 'privacy' | 'terms' | 'contact'; 
@@ -144,6 +147,7 @@ export default function App() {
 
     const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+      if (currentUser) claimReferral(currentUser.uid);
       if (unsubscribeProfile) {
         unsubscribeProfile();
         unsubscribeProfile = undefined;
@@ -818,6 +822,7 @@ export default function App() {
             <Learn 
               user={user}
               userProfileName={userProfile?.fullName}
+              profileComplete={isProfileComplete(userProfile)}
               onNavigateToExplore={goToExplore}
               onNavigateToResources={goToResources}
               onRequireAuth={() => setView('user-details')}
