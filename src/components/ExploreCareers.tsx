@@ -54,7 +54,9 @@ export function ExploreCareers({ onSelectCareer, onNavigateToResources, openSlug
         { name: 'Neuromorphic Computing & AI Chips', isFrontier: true, desc: 'Brain-inspired silicon, spiking neural networks & ultra-low power hardware', recommendedStream: 'Science (PCM) / Microelectronics' },
         { name: 'Autonomous Mobility & Drone Systems', isFrontier: true, desc: 'Self-driving perception stacks, aerial robotics & autonomous logistics', recommendedStream: 'Science (PCM) / Aerospace' },
         { name: 'AI Workflow Specialist', isFrontier: true, desc: 'Process mapping, API & no-code AI automations, output verification & safety checks', recommendedStream: 'Any Stream + Digital Literacy / CS' },
-        { name: 'Human-AI Operations Lead', isFrontier: true, desc: 'Team training, workflow redesign & human-in-the-loop accountability frameworks', recommendedStream: 'Management / CS / Psychology' }
+        { name: 'Human-AI Operations Lead', isFrontier: true, desc: 'Team training, workflow redesign & human-in-the-loop accountability frameworks', recommendedStream: 'Management / CS / Psychology' },
+        { name: 'AI Safety & Evaluation Engineer', isFrontier: true, desc: 'Red-teaming, model auditing, automated benchmarks & AI guardrail engineering', recommendedStream: 'Science (PCM) / CS / Math' },
+        { name: 'Digital Sensor & Chemosensory Engineer', isFrontier: true, desc: 'Electronic noses & tongues, MEMS chemical sensor arrays & molecular ML', recommendedStream: 'Science (PCM/PCMB) / ECE / Chem' }
       ]
     },
     {
@@ -86,7 +88,8 @@ export function ExploreCareers({ onSelectCareer, onNavigateToResources, openSlug
         { name: 'Material Science & Nanotech', isFrontier: true, desc: '2D materials, metamaterials, room-temperature superconductors & aerogels', recommendedStream: 'Science (PCM) / Materials' },
         { name: 'Commercial Spaceflight & Orbital Mechanics', isFrontier: true, desc: 'Launch vehicle trajectory optimization, satellite constellations & space habitats', recommendedStream: 'Science (PCM) / Aerospace' },
         { name: 'CleanTech, Hydrogen & Next-Gen Energy', isFrontier: true, desc: 'Solid-state batteries, green hydrogen electrolysis & grid-scale storage', recommendedStream: 'Science (PCM) / Chemical Eng' },
-        { name: 'Quantum Cryptography & Defense Systems', isFrontier: true, desc: 'Quantum key distribution (QKD), post-quantum cybersecurity & secure networks', recommendedStream: 'Science (PCM) / Quantum Info' }
+        { name: 'Quantum Cryptography & Defense Systems', isFrontier: true, desc: 'Quantum key distribution (QKD), post-quantum cybersecurity & secure networks', recommendedStream: 'Science (PCM) / Quantum Info' },
+        { name: 'Renewable Energy & Grid Engineer', isFrontier: true, desc: 'Solar parks, wind, battery storage (BESS), EV charging & AI smart grids', recommendedStream: 'Science (PCM) / Electrical / Energy' }
       ]
     },
     {
@@ -103,7 +106,9 @@ export function ExploreCareers({ onSelectCareer, onNavigateToResources, openSlug
         { name: 'Cybersecurity Specialist', desc: 'Threat intelligence, network defense & zero-trust security', recommendedStream: 'Science (PCM)' },
         { name: 'Cloud & Distributed Systems Architect', desc: 'High-availability infrastructure, Kubernetes & microservices', recommendedStream: 'Science (PCM)' },
         { name: 'Robotics Technician', desc: 'Installing, calibrating, maintaining & troubleshooting robots, sensors & motors', recommendedStream: 'ITI / Diploma / Science (PCM)' },
-        { name: 'Systems Integrator', desc: 'Connecting robots, cameras, APIs, databases & enterprise workflows reliably', recommendedStream: 'Science (PCM) / ECE / CS' }
+        { name: 'Systems Integrator', desc: 'Connecting robots, cameras, APIs, databases & enterprise workflows reliably', recommendedStream: 'Science (PCM) / ECE / CS' },
+        { name: 'Embedded Systems & IoT Engineer', desc: 'Firmware, microcontrollers, wireless telemetry & TinyML edge devices', recommendedStream: 'Science (PCM) / ECE / EE' },
+        { name: 'Semiconductor & Chip Verification Engineer', desc: 'RTL design, SystemVerilog/UVM verification & AI accelerator silicon', recommendedStream: 'Science (PCM) / ECE / VLSI' }
       ]
     },
     {
