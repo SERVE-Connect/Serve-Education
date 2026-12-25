@@ -124,26 +124,6 @@ export const DEFAULT_COURSES: Course[] = [
     isArchived: false
   },
   {
-    id: 'course-house-price-pred',
-    folderId: 'folder-ai-ml',
-    title: 'House Price Prediction App',
-    fileName: 'house-price-prediction-tutorial_17f13d69.html',
-    filePath: '/assets/aistudio/house-price-prediction-tutorial_17f13d69.html',
-    description: 'SERVE Tutorial (AI Project #1): Predict real estate prices with Python, Pandas, Scikit-learn, interactive regression visualizer, in-browser Pyodide playground, and practice zone with verified scoreboard.',
-    difficulty: 'Beginner',
-    estimatedMinutes: 45,
-    tags: ['Machine Learning', 'Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'SERVE'],
-    createdAt: Date.now(),
-    createdBy: 'SERVE Education & Counselling',
-    htmlContent: '',
-    isConcludingPart: true,
-    partNumber: 1,
-    totalParts: 1,
-    courseSeriesId: 'series-house-price-pred',
-    isPremium: false,
-    isArchived: false
-  },
-  {
     id: 'course-agi-101',
     folderId: 'folder-ai-superintelligence',
     title: 'AGI Architecture & Alignment Lab',
