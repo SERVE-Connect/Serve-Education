@@ -1,0 +1,94 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Spot the #1 ML Interview Sin!</h2>
+  <p>A student runs <code>scaler.fit_transform(X_all)</code> and <b>then</b> runs <code>train_test_split(X_scaled, y)</code>. Their validation score looks awesome — why will their production model disappoint?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope — scaling doesn't erase rows! The problem is statistical snooping between train and test.">Scaling deletes half the test rows</button>
+    <button type="button" class="opt" data-reply="Bingo! Fitting the scaler on X_all leaks the test set's mean &amp; std into training! ALWAYS split first, fit_transform(train), then transform(test)!">Data leakage — test stats leaked into the scaler!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Rescaling Morph</a><a href="#s2">2. Encoding &amp; Transforms</a><a href="#s3">3. Leak-Free Pipeline</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Speaking the Same Numeric Language</h2>
+  <p>In a Kirana dataset, <code>price</code> ranges <b>₹240–₹2,500</b> while <code>rating</code> ranges <b>1–5</b>. Distance-based models (KNN, SVM, K-Means) and gradient descent get completely blinded by the bigger number — unless you <b>scale, encode, and transform</b> features properly <em>inside a leak-free Pipeline</em>!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>KNN, SVM, और Neural Nets को <b>Scaling</b> ज़रूरी है (Trees को नहीं)। हमेशा पहले <code>train_test_split</code> करें, फिर <code>train</code> पर <code>fit_transform</code> और <code>test</code> पर केवल <code>transform</code> चलाएँ — ताकि <b>data leakage</b> न हो!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>KNN, SVM आणि Neural Nets साठी <b>Scaling</b> आवश्यक आहे (Trees साठी नाही). नेहमी आधी <code>train_test_split</code> करा, मग <code>train</code> वर <code>fit_transform</code> व <code>test</code> वर फक्त <code>transform</code> करा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>KNN، SVM اور Neural Nets کے لیے <b>Scaling</b> ضروری ہے (Trees کے لیے نہیں)۔ ہمیشہ پہلے <code>train_test_split</code> کریں، پھر <code>train</code> پر <code>fit_transform</code> اور <code>test</code> پر صرف <code>transform</code> چلائیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Feature-Space Rescaling Morph</h2>
+  <p>Switch scalers to watch an elongated, skewed cloud (price ₹240–₹99k × qty 1–5 × rating 1–5) morph smoothly into balanced coordinates — and watch why <b>RobustScaler</b> stays centered when an extreme outlier shows up!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-smode="raw">Raw (Price dwarfs Stars!)</button>
+        <button type="button" class="mode-btn" data-smode="std">StandardScaler (μ=0, σ=1)</button>
+        <button type="button" class="mode-btn" data-smode="mm">MinMaxScaler ([0, 1])</button>
+        <button type="button" class="mode-btn" data-smode="rob">RobustScaler (Median / IQR)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-scale-3d" aria-label="Interactive 3D feature scaling morph visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="scPill">Raw: X-axis (Price) is 500× wider than Z-axis (Rating)!</span>
+      <span class="hud-pill saf" id="scTip">Orange dot = outlier! Watch MinMax squash normal points into one tiny corner.</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Encoding, Dates, Text Cleaning &amp; Log Transforms</h2>
+  <div class="sim-grid">
+    <div class="card"><b>Nominal (City: Pune, Delhi)</b><p class="note">Use <b>One-Hot Encoding</b> (or high-cardinality <b>Target Encoding</b> fitted inside CV!). Never assign Pune=1, Delhi=2, Mumbai=3 — that fakes arithmetic order.</p></div>
+    <div class="card"><b>Ordinal (Tier: Bronze &lt; Silver &lt; Gold)</b><p class="note">Use <b>Ordinal Encoding</b> preserving real rank: Bronze→0, Silver→1, Gold→2, Platinum→3.</p></div>
+    <div class="card"><b>Skewed Amounts (Income, Price)</b><p class="note">Apply <code>np.log1p(x)</code>, <code>sqrt</code>, or <code>Box-Cox</code> / <code>Yeo-Johnson</code> to pull long tails into bell-like symmetry.</p></div>
+  </div>
+  <pre class="code" style="margin-top:10px"><code>import re, numpy as np, pandas as pd
+
+# Date feature extraction
+dt = pd.to_datetime(df["date"])
+df["year"], df["month"], df["dow"] = dt.dt.year, dt.dt.month, dt.dt.dayofweek
+df["is_weekend"] = (dt.dt.dayofweek &gt;= 5).astype(int)
+
+# Text cleaning
+def clean_text(s):
+    s = str(s).lower().strip()
+    return re.sub(r"[^a-z0-9\s]", "", s)
+
+# Log transform (safe for 0)
+df["log_price"] = np.log1p(df["price"])</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Leak-Free Scikit-learn ColumnTransformer (Copy-Ready)</h2>
+<pre class="code"><code>from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import RobustScaler, OneHotEncoder
+from sklearn.linear_model import LogisticRegression
+
+# 1. SPLIT FIRST — ZERO LEAKAGE!
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+
+prep = ColumnTransformer([
+    ("num", Pipeline([("imp", SimpleImputer(strategy="median")),
+                      ("sc",  RobustScaler())]), ["price", "qty", "mins"]),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), ["city", "cat"]),
+])
+pipe = Pipeline([("prep", prep), ("clf", LogisticRegression())])
+pipe.fit(X_tr, y_tr)          # learns medians, IQRs &amp; categories ONLY from train!
+score = pipe.score(X_te, y_te)</code></pre>
+</section>

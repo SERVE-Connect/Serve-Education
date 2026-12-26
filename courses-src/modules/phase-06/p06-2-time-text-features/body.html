@@ -1,0 +1,67 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The December–January Illusion!</h2>
+  <p>You pass <code>month</code> as a raw number (<code>1..12</code>) into a linear model or KNN. To the model, how far apart are <b>December (12)</b> and <b>January (1)</b>?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope! To raw math, |12 − 1| = 11 — as far apart as physically possible! Even though Dec 31 &amp; Jan 1 are 1 day apart!">1 unit apart</button>
+    <button type="button" class="opt" data-reply="Spot on! Raw numbers put Dec (12) &amp; Jan (1) 11 units apart. Mapping them to (sin, cos) puts them right next to each other on a circle!">11 units apart — we need sin/cos cyclical encoding!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Cyclical Helix</a><a href="#s2">2. Lag &amp; Leakage Trap</a><a href="#s3">3. Live N-Gram Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Teaching Models About Time &amp; Language</h2>
+  <p>Time repeats in cycles (hours, weekdays, monsoon/Diwali months), and raw text reviews hide huge signals (<code>"not fast"</code> flips <code>"fast"</code> completely!). This final Wave 2 module unlocks both — right before we jump into Machine Learning in Phase 7!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>समय के लिए <code>sin(2πm/12)</code> और <code>cos(2πm/12)</code> का उपयोग करें ताकि दिसंबर और जनवरी पास रहें। Rolling average बनाते समय पहले <code>shift(1)</code> लगाएँ वरना आज का उत्तर लीक हो जाएगा!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>वेळेसाठी <code>sin(2πm/12)</code> आणि <code>cos(2πm/12)</code> वापरा ज्यामुळे डिसेंबर आणि जानेवारी जवळ राहतात. Rolling average काढण्यापूर्वी नेहमी <code>shift(1)</code> वापरा, नाहीतर आजचे उत्तर लीक होईल!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>وقت کے لیے <code>sin(2πm/12)</code> اور <code>cos(2πm/12)</code> استعمال کریں تاکہ دسمبر اور جنوری ایک دوسرے کے قریب رہیں۔ Rolling average سے پہلے ہمیشہ <code>shift(1)</code> لگائیں ورنہ آج کا ہدف لیک ہو جائے گا!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Cyclical Sin / Cos Month Helix</h2>
+  <p>Compare how raw integers stretch the year into a broken stick versus how <code>(cos θ, sin θ)</code> wraps <b>Dec (12)</b> right beside <b>Jan (1)</b> — rising smoothly along time (Diwali peak in Oct–Nov!).</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-tmode="helix">3D Cyclical Helix (sin/cos)</button>
+        <button type="button" class="mode-btn" data-tmode="line">Broken Linear Line (1→12)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-helix-3d" aria-label="Interactive 3D cyclical sin cos month helix"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="hlxPill">Distance(Dec, Jan) on circle = 0.52 units (TRUE neighbor!)</span>
+      <span class="hud-pill saf" id="hlxNote">Drag to orbit! Gold peak = festive Diwali surge (Oct–Nov).</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Lag &amp; Rolling-Window Leakage Trap</h2>
+  <p>Spot the subtle production bug below — toggling shows why calling <code>.rolling(3).mean()</code> <em>without</em> <code>.shift(1)</code> secretly cheats by looking at today's target value!</p>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-lmode="safe">✅ Safe: shift(1).rolling(3).mean()</button>
+    <button type="button" class="mode-btn" data-lmode="leak">🚨 Leaky: rolling(3).mean() (Cheats!)</button>
+  </div>
+  <pre class="code" id="lagCode"><code># Safe: ONLY uses yesterday &amp; earlier!
+df["lag_1"] = df["sales"].shift(1)
+df["roll_3_prev"] = df["sales"].shift(1).rolling(3).mean()</code></pre>
+  <p class="note" id="lagExplain" aria-live="polite">Row t only sees sales from [t-3, t-2, t-1] — 100% realistic at prediction time!</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Live Text Feature &amp; Bigram Extractor</h2>
+  <p>Type or tweak an Indian delivery review below to watch engineered text features update live:</p>
+  <input type="text" id="txtFeatIn" class="blank" style="width:100%;max-width:600px" value="Not very fast delivery, but fresh Alphonso mangoes!" aria-label="Sample customer review">
+  <div id="txtFeatOut" class="sim-grid" style="margin-top:10px" aria-live="polite"></div>
+</section>

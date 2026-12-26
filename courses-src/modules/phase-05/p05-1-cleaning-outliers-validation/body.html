@@ -1,0 +1,75 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Mean vs Median Imputation!</h2>
+  <p>In <code>RAW_ORDERS</code>, 16 items cost ₹240–₹2,499, one item is missing (<code>None</code>), and order #17 has a typo of <b>₹99,999</b>! Which value should fill the missing price?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Ouch! The single ₹99,999 typo pulls the mean up to ~₹6,800 — way higher than any real charger!">Mean (~₹6,800)</button>
+    <button type="button" class="opt" data-reply="Smart! The median stays right around ₹850 — completely immune to the ₹99,999 typo!">Median (~₹850)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Outlier Lab</a><a href="#s2">2. Imputation &amp; Dedup</a><a href="#s3">3. Schema Validator</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Clean Data Beats Clever Algorithms</h2>
+  <p>A simple Linear Regression on clean, validated data will crush a giant Neural Network trained on duplicate rows and ₹99,999 typos! Phase 5 turns raw messy logs into trustworthy inputs.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>तिरछे (skewed) डेटा में missing values भरने के लिए <b>Median</b> चुनें। Duplicates हटाने से पहले text को <code>.strip().title()</code> से साफ करें। Production में <b>Validation Rules</b> लगाकर खराब डेटा को रोकें।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>असममित (skewed) डेटामधील रिक्त जागा भरण्यासाठी <b>Median</b> वापरा. Duplicates काढण्याआधी मजकूर <code>.strip().title()</code> ने स्वच्छ करा. Production मध्ये <b>Validation Rules</b> लावा.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ترچھے (skewed) ڈیٹا میں خالی قدریں بھرنے کے لیے <b>Median</b> استعمال کریں۔ Duplicates ہٹانے سے پہلے متن کو <code>.strip().title()</code> سے صاف کریں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Outlier Shift &amp; Winsorization Lab</h2>
+  <p>Drag the outlier strategy buttons to compare how <b>keeping</b>, <b>winsorizing (clipping to fence)</b>, or <b>dropping</b> extreme delivery times (like Delhi's 48-minute storm delay!) shifts the Mean vs Median towers!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-omode="raw">Raw (48m outlier active)</button>
+        <button type="button" class="mode-btn" data-omode="clip">Winsorize (Clip to 29m fence)</button>
+        <button type="button" class="mode-btn" data-omode="drop">Drop Outlier Row</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-out-3d" aria-label="Interactive 3D outlier boxplot and mean shift visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="outStats">Mean = 21.1 min · Median = 16.5 min · Spread = 38m</span>
+      <span class="hud-pill saf" id="outTip">Notice the Median barely budges while the Mean swings wildly!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Imputation &amp; Duplicate Removal (Copy-Ready)</h2>
+<pre class="code"><code>import pandas as pd
+
+# Missing values strategy (fit ONLY on train split to avoid leakage!)
+train["rating"] = train["rating"].fillna(train["rating"].median())
+train["city"]   = train["city"].fillna(train["city"].mode()[0])
+# Add missingness flag if "being missing" is itself informative (MNAR)!
+train["rating_was_missing"] = train["rating"].isna().astype(int)
+
+# Normalize BEFORE deduplicating
+df["city"] = df["city"].str.strip().str.title()
+df = df.drop_duplicates(subset=["city", "cat", "price", "qty", "date"])
+
+# IQR Winsorization (clip extremes safely)
+q1, q3 = df["mins"].quantile([0.25, 0.75])
+iqr = q3 - q1
+df["mins_clipped"] = df["mins"].clip(q1 - 1.5*iqr, q3 + 1.5*iqr)</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Interactive Data Validation Rule Runner</h2>
+  <p>Production pipelines run automated <b>data contracts</b> (like <code>Pandera</code> or <code>Great Expectations</code>) before every training job. Click <b>Run Audit</b> on our messy Kirana sample:</p>
+  <button type="button" class="btn em" id="runValBtn">🛡️ Run Kirana Schema Audit</button>
+  <div id="valOut" class="tw" style="margin-top:10px" aria-live="polite"></div>
+</section>

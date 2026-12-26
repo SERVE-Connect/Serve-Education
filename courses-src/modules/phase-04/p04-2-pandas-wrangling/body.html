@@ -1,0 +1,86 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: loc vs iloc!</h2>
+  <p>You filter a DataFrame down to Pune rows, leaving original index labels <code>[0, 5, 6, 10, 13]</code>. You want the <b>first row</b> of the filtered table. Which one returns it safely?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Careful! .loc[0] looks for label 0 — if row 0 wasn't in Pune, it throws a KeyError!">df.loc[0]</button>
+    <button type="button" class="opt" data-reply="Spot on! .iloc[0] selects by integer POSITION (0 = first row), while .loc uses index LABELS!">df.iloc[0]</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D GroupBy</a><a href="#s2">2. Pandas Cheat-Sheet</a><a href="#s3">3. Pivot &amp; Merge Matrix</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Pandas = Excel + SQL Inside Python</h2>
+  <p>Most Data Scientists spend <b>60–80% of their time</b> cleaning, joining, and summarizing tabular data with <b>Pandas</b>. A <code>DataFrame</code> holds labeled columns (<code>Series</code>) and lets you transform messy Indian Kirana orders into model-ready tables in 5 lines of readable code.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><code>.iloc</code> पोज़िशन (0, 1, 2…) से और <code>.loc</code> लेबल से चुनता है। <b>GroupBy</b> तीन चरणों में चलता है: <i>Split → Apply → Combine</i>। <code>pd.merge()</code> SQL के <code>JOIN</code> जैसा ही काम करता है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><code>.iloc</code> स्थानावरून (position) आणि <code>.loc</code> लेबलवरून निवडतो. <b>GroupBy</b> तीन टप्प्यांत चालतो: <i>Split → Apply → Combine</i>. <code>pd.merge()</code> अगदी SQL <code>JOIN</code> सारखे काम करतो.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>.iloc</code> پوزیشن سے اور <code>.loc</code> لیبل سے انتخاب کرتا ہے۔ <b>GroupBy</b> تین مراحل میں چلتا ہے: <i>Split → Apply → Combine</i>۔ <code>pd.merge()</code> بالکل SQL <code>JOIN</code> کی طرح دو ٹیبلز جوڑتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Split → Apply → Combine Visualizer</h2>
+  <p>Step through the three stages of <code>df.groupby('city')['revenue'].sum()</code> to see mixed order rows split into glowing city towers, summed up, and combined back into a tidy summary table!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-gb="0">0. Raw Orders (Mixed)</button>
+        <button type="button" class="mode-btn" data-gb="1">1. SPLIT by City</button>
+        <button type="button" class="mode-btn" data-gb="2">2. APPLY sum()</button>
+        <button type="button" class="mode-btn" data-gb="3">3. COMBINE Summary</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-gb-3d" aria-label="Interactive 3D Pandas Split-Apply-Combine GroupBy visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="gbStageLbl">Stage 0: 18 raw Kirana orders stacked in one unsorted DataFrame</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Production Pandas Cheat-Sheet (Copy-Ready)</h2>
+<pre class="code"><code>import pandas as pd
+
+# 1. Read &amp; inspect
+df = pd.read_csv("kirana_orders.csv")
+df.info()                       # dtypes + non-null counts
+df.isna().sum()                 # missing values per column
+
+# 2. Clean text &amp; missing values
+df["city"] = df["city"].str.strip().str.title()
+df["price"] = df["price"].fillna(df["price"].median())
+df = df.drop_duplicates(subset=["city", "cat", "price", "qty", "date"])
+df["rev"] = df["price"] * df["qty"]
+
+# 3. GroupBy with multiple aggregations
+summary = (df.groupby("city", as_index=False)
+             .agg(orders=("id", "count"),
+                  total_rev=("rev", "sum"),
+                  avg_mins=("mins", "mean")))
+
+# 4. Merge (SQL JOIN) &amp; Pivot Table
+merged = df.merge(cities_meta_df, on="city", how="left")
+piv = pd.pivot_table(df, values="rev", index="city",
+                     columns="cat", aggfunc="sum", fill_value=0)</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Interactive Pivot Table Explorer (Kirana Sample)</h2>
+  <p>Switch aggregation mode to see how <code>pivot_table(index='city', columns='cat')</code> reshapes raw orders into a clean executive grid:</p>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-piv="sum">aggfunc = sum (Revenue ₹)</button>
+    <button type="button" class="mode-btn" data-piv="cnt">aggfunc = count (Orders)</button>
+    <button type="button" class="mode-btn" data-piv="avg">aggfunc = mean (Avg Delivery Min)</button>
+  </div>
+  <div id="pivHost" class="tw" aria-live="polite"></div>
+</section>

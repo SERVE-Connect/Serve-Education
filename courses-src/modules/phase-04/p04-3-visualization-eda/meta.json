@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p04-3",
+  "fileName": "p04-3-visualization-eda.html",
+  "title": "Data Visualization & Exploratory Data Analysis",
+  "phaseBadge": "PHASE 4 · MODULE 3 OF 3 (PART 13/56)",
+  "heroTitle": "Visualization &amp; <span style=\"color:#a78bfa\">EDA</span>: See Patterns Before Modeling",
+  "heroSubtitle": "Master Matplotlib, Seaborn &amp; Plotly plus Univariate, Bivariate, Multivariate &amp; Correlation analysis — with a 3D Correlation Matrix Surface and Interactive Chart-Chooser Guide!",
+  "heroCanvasId": "canvas-p043-hero",
+  "chips": ["Week 7", "Matplotlib / Seaborn / Plotly", "3D Correlation Surface", "Chart-Chooser", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Correlation"],["#s2","Chart-Chooser"],["#s3","Plot Code Trio"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["UNIVARIATE","1 variable","Histogram, KDE & Boxplot reveal skew & outliers.","#s2"],
+    ["BIVARIATE","2 variables","Scatter, Bar & Violin show relationships & gaps.","#s2"],
+    ["MULTIVARIATE","3+ variables","Hue, size, PairPlot & FacetGrid uncover hidden groups.","#s2"],
+    ["CORRELATION","Linear strength","Heatmap measures r from -1 to +1 (never causation!).","#s1"],
+    ["OUTLIERS","Spot anomalies","IQR fences & scatter extremes before trusting means.","#s1"]
+  ],
+  "concepts": {
+    "eda": {"name":"Univariate, Bivariate & Multivariate EDA","step":"#s2","label":"Step 2"},
+    "corr": {"name":"Correlation & Causation Traps","step":"#s1","label":"Step 1"},
+    "viz": {"name":"Matplotlib, Seaborn & Plotly","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["eda","EDA (Exploratory Data Analysis)","Inspecting distributions, correlations, missingness & anomalies visually before fitting any ML model.","\\bEDA\\b"],
+    ["correlation","Pearson Correlation (r)","Measures LINEAR relationship strength from -1 (perfect negative) to +1 (perfect positive); 0 means no linear trend.","\\bcorrelation\\b"],
+    ["univariate","Univariate Analysis","Examining ONE column at a time (histogram, boxplot, value counts) to understand its spread and shape.","\\bunivariate\\b"],
+    ["bivariate","Bivariate Analysis","Comparing TWO columns together (scatter plot, grouped bar, box-by-category) to spot relationships.","\\bbivariate\\b"],
+    ["outlier","Outlier","An extreme data point far from the bulk of observations — could be a data typo OR a real fraud/whale event.","\\boutlier\\b"]
+  ],
+  "completeTitle": "Phase 4 Complete — Data Analysis Mastery!",
+  "completeMsg": "You can crunch arrays with NumPy, wrangle messy tables in Pandas, and explore datasets visually with EDA! Submit to unlock Phase 5: Data Preprocessing."
+}
