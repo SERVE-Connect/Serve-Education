@@ -1,0 +1,133 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Trust Your Gut</h2>
+  <p>In Baner, Pune, <b>1,000 sq ft</b> flats usually sell near <b>₹62–70 Lakh</b>, and <b>1,500 sq ft</b> flats near <b>₹88–98 Lakh</b>. A broker texts you: <em>"Urgent deal! 1,100 sq ft in Baner — ₹125 Lakh!"</em> What's your first instinct?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Wait — 1,100 sq ft for ₹125 L is nearly ₹11,360/sq ft, almost DOUBLE normal Baner rates! Let's prove it with data.">Looks like a steal — sign immediately</button>
+    <button type="button" class="opt" data-reply="Spot-on detective instinct! It's way above the local trend line. In this lab, we'll quantify *how* suspicious it is using residuals.">Suspiciously high — check it against past sales</button>
+    <button type="button" class="opt" data-reply="Fair question! Asking for locality & carpet area matters — that's literally feature engineering. Let's inspect the raw data first.">Impossible to tell without knowing more</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Mission Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc">
+    <a href="#goal">Briefing</a>
+    <a href="#clinic">1. Data Clinic</a>
+    <a href="#wobbler">2. 3D Regression &amp; Tug-of-War</a>
+    <a href="#case">3. Baner Case File</a>
+    <a href="#playground">4. Python Lab</a>
+    <a href="#practice">Practice (100 pts)</a>
+    <a href="#score">Scoreboard</a>
+  </div>
+  <details class="help" id="glossary"><summary>📖 Detective Glossary (tap underlined words anywhere too)</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Your Mission Briefing</h2>
+  <p>Before algorithms learn anything, a great Data Scientist acts like a detective. In this hands-on lab you'll learn why <b>Garbage In, Garbage Out</b> ruins real-world ML, feel the geometry of a <b>residual</b> and <b>MSE</b> in 3D, and crack three suspicious homebuyer quotes.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>अगर डेटा गंदा है (गलत इकाइयाँ, टाइपिंग की गलतियाँ या डुप्लिकेट पंक्तियाँ), तो सबसे अच्छा मॉडल भी गलत कीमत बताएगा। पहले डेटा साफ़ करें, फिर सीधी रेखा (Linear Regression) की त्रुटि (MAE/MSE) कम करें।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>डेटा अस्वच्छ असेल (चुकीची एकके, टायपिंगच्या चुका किंवा डुप्लिकेट नोंदी), तर सर्वोत्तम मॉडेलही चुकीची किंमत देईल. आधी डेटा स्वच्छ करा आणि नंतर MSE/MAE त्रुटी कमी करून योग्य डील ओळखा.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>اگر ڈیٹا گندا ہو (غلط یونٹس، ٹائپنگ کی غلطیاں یا ڈپلیکیٹ ریکارڈ)، تو بہترین ماڈل بھی غلط قیمت بتاتا ہے۔ پہلے ڈیٹا صاف کریں، پھر سیدھی لکیر کی غلطی (MAE/MSE) کم کریں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above to preview your mission.</div>
+</section>
+
+<section id="clinic">
+  <h2><span class="n">1</span>Data Clinic: Swat the Bad Listings</h2>
+  <p>We pulled 8 raw property listings from a local Pune portal. <b>5 rows are sabotaged</b> by common real-world data bugs (missing values, wrong units, impossible numbers, typos, duplicates) — <b>3 rows are genuinely clean</b>. Tap the <b>bad rows</b> to quarantine them!</p>
+  <div class="hook"><b>Rule of thumb:</b> Don't blindly delete rows — diagnose <em>what</em> went wrong (unit bug? typo? duplicate?) so you know whether to fix or drop it.</div>
+  <div class="hud-row" style="border-radius:12px;margin-bottom:10px">
+    <span class="hud-pill saf" id="clinicStatus">Bugs caught: 0 / 5 · False alarms: 0</span>
+    <button type="button" class="btn light small" id="clinicReset">Reset Clinic</button>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>ID</th><th>Locality</th><th>Area</th><th>Bath</th><th>Built</th><th>Price</th><th>Action</th></tr></thead>
+      <tbody id="clinicBody"></tbody>
+    </table>
+  </div>
+  <div class="why" id="clinicFeedback" aria-live="polite">Tap "Flag Bug" on suspicious rows. Look closely at units, years, duplicates, and missing fields!</div>
+</section>
+
+<section id="wobbler">
+  <h2><span class="n">2</span>3D Regression Wobbler &amp; Loss Tug-of-War</h2>
+  <p>Now that the data is clean, let's fit a straight line: <code>price = m × area + c</code>. Drag the <b>slope m</b> and <b>intercept c</b> sliders — OR click anywhere on the scatter plot to <b>drop your own mystery flat</b> and watch the <b>3D Error Bowl</b> bend live!</p>
+
+  <div class="two-col" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px">
+    <div class="lab-card" style="margin:0">
+      <h4 style="margin-bottom:6px">📍 Click-to-Drop Scatter Plot</h4>
+      <p class="note" style="margin-top:0">Tap anywhere on the grid to add a custom listing. Orange dashes = <b>residuals</b> (vertical misses).</p>
+      <div class="svg-wrap">
+        <svg id="detScatter" viewBox="0 0 360 245" role="img" aria-label="Interactive scatter plot of Pune flat area vs price. Click to add points." style="cursor:crosshair;background:rgba(5,12,28,.85);border-radius:12px;border:1px solid rgba(103,232,249,.28)"></svg>
+      </div>
+      <div class="row">
+        <button type="button" class="gd-btn" id="btnSnapOls">✨ Snap to Best Fit (OLS)</button>
+        <button type="button" class="btn light small" id="btnClearPts">Reset points</button>
+      </div>
+    </div>
+
+    <div class="viz3d-panel" style="margin:0">
+      <div class="viz3d-top">
+        <div class="viz3d-modes">
+          <button type="button" class="mode-btn on" data-dmode="bowl">3D Loss Bowl</button>
+          <button type="button" class="mode-btn" data-dmode="plane">3D Residual Bars</button>
+        </div>
+        <button type="button" class="outlier-btn" id="btnPenthouse">🐳 Add ₹220L Penthouse</button>
+      </div>
+      <div class="viz3d-stage" style="height:245px">
+        <canvas id="canvas-detective-3d" aria-label="Interactive 3D MSE loss bowl and residual bar plot. Drag to orbit."></canvas>
+      </div>
+      <div class="hud-row">
+        <span class="hud-pill saf" id="detRead">MAE: -- · MSE: --</span>
+        <button type="button" class="gd-btn" id="btnWatchGd">▶ Watch AI Learn</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider">
+        <label for="detM"><b>Slope m (₹ Lakh / sq ft)</b><span class="mono" id="detMv">0.030</span></label>
+        <input id="detM" type="range" min="0.015" max="0.085" step="0.001" value="0.030">
+      </div>
+      <div class="slider">
+        <label for="detC"><b>Intercept c (Base ₹ Lakh)</b><span class="mono" id="detCv">10.0</span></label>
+        <input id="detC" type="range" min="-25" max="45" step="0.5" value="10">
+      </div>
+    </div>
+    <div class="split-stats" id="detStats"></div>
+    <div class="callout" style="margin-bottom:0"><b>Try the Tug-of-War:</b> Click <b>Add ₹220L Penthouse</b>, then press <b>Snap to Best Fit (OLS)</b>. Watch how MSE pulls the line dramatically upward compared to the calm median-friendly MAE — because squaring turns a ₹130L miss into <b>16,900</b> squared error!</div>
+  </div>
+</section>
+
+<section id="case">
+  <h2><span class="n">3</span>Crack the Baner Homebuyer Detective Case</h2>
+  <p>A family shortlisted <b>3 Pune listings</b>. Use your cleaned model's baseline (<code>price ≈ 0.048 × area + 15</code> Lakh) plus the real locality adjustment below to flag which quote is <b>Fair</b>, <b>Overpriced</b>, or a <b>Too-Good-to-Be-True Trap</b>!</p>
+  <div class="lab-card">
+    <div class="row">
+      <b>Check locality baseline:</b>
+      <button type="button" class="mode-btn on" data-loc="baner">Baner (+₹8L)</button>
+      <button type="button" class="mode-btn" data-loc="wakad">Wakad (+₹2L)</button>
+      <button type="button" class="mode-btn" data-loc="hinjewadi">Hinjewadi (-₹4L)</button>
+      <button type="button" class="mode-btn" data-loc="kothrud">Kothrud (+₹16L)</button>
+    </div>
+    <p class="read" id="locNote">Baner model: price ≈ 0.048 × area + 23 Lakh (sample baseline for this case)</p>
+  </div>
+  <div id="caseCards" class="guess3-grid"></div>
+  <div class="why" id="caseResult" aria-live="polite">Classify all three broker quotes to crack the case and earn the 🧪 Explorer badge!</div>
+</section>
+
+<section id="playground">
+  <h2><span class="n">4</span>Python Detective Playground (Real Pyodide)</h2>
+  <p>Edit and run real Python right inside your browser to inspect residuals and spot the biggest outlier in our clean Pune dataset.</p>
+  <textarea class="editor" id="detPg" spellcheck="false" aria-label="Python detective playground"></textarea>
+  <div class="row">
+    <button type="button" class="btn" id="detPgRun">▶ Run Python</button>
+    <button type="button" class="btn light" id="detPgReset">Reset</button>
+    <span class="note" id="detPgState"></span>
+  </div>
+  <div class="out" id="detPgOut" aria-live="polite">Click "Run Python" to compute residuals…</div>
+</section>

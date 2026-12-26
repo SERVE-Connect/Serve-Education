@@ -1,0 +1,151 @@
+{
+  "core": [
+    {
+      "id": "dq1",
+      "type": "mcq",
+      "pts": 10,
+      "label": "Data Clinic: Mixed units",
+      "concept": "cleaning",
+      "heading": "Q1 · Spot the silent killer",
+      "promptHtml": "<p>One flat in your dataset lists Area as <code>102 sq m</code> while every other row uses <code>sq ft</code>. What happens if you feed it straight into Linear Regression?</p>",
+      "options": [
+        { "html": "Python automatically converts square meters to square feet" },
+        { "html": "The model treats it as a tiny 102 sq ft room, distorting the slope m", "ok": true },
+        { "html": "Linear Regression ignores strings and keeps going accurately" }
+      ],
+      "whyHtml": "Models only see raw numbers. 102 sq m is really ~1,098 sq ft — leaving it unconverted corrupts your slope!"
+    },
+    {
+      "id": "dq2",
+      "type": "fill",
+      "pts": 10,
+      "label": "Name the prediction error",
+      "concept": "regression",
+      "heading": "Q2 · Fill the blank",
+      "promptHtml": "<p>The vertical difference between a flat's actual sale price and the line's predicted price is called a <dfn class=\"gl\" data-g=\"residual\">________</dfn>.</p>",
+      "answers": ["residual", "error"],
+      "placeholder": "1 word",
+      "whyHtml": "<b>Residual</b> = actual − predicted. Positive residuals sit above the line; negative ones sit below it."
+    },
+    {
+      "id": "dq3",
+      "type": "mcq",
+      "pts": 15,
+      "label": "MSE vs MAE outlier sensitivity",
+      "concept": "loss",
+      "heading": "Q3 · Outlier Tug-of-War",
+      "promptHtml": "<p>Adding a single <b>₹220 L penthouse outlier</b> pulled the OLS line far upward. Why did <b>MSE</b> react so much more strongly than <b>MAE</b>?</p>",
+      "options": [
+        { "html": "MSE ignores small houses completely" },
+        { "html": "MSE squares every error, turning one giant miss into massive tug-of-war pull", "ok": true },
+        { "html": "MAE divides by the largest price in the dataset" }
+      ],
+      "whyHtml": "Squaring turns a ₹130 L miss into 16,900, whereas a normal ₹5 L miss becomes only 25."
+    },
+    {
+      "id": "dq4",
+      "type": "mcq",
+      "pts": 15,
+      "label": "Detective quote verdict",
+      "concept": "inference",
+      "heading": "Q4 · Reading the residual",
+      "promptHtml": "<p>Your Baner model predicts <b>₹75.8 L</b> for 1,100 sq ft (normal residual range ±₹5 L). A listing asks <b>₹34 L</b>. What's the smartest detective conclusion?</p>",
+      "options": [
+        { "html": "Buy without visiting — cheaper is always better" },
+        { "html": "Investigate immediately: huge negative residual (-₹41.8 L) signals a likely typo, bait ad, or hidden issue", "ok": true },
+        { "html": "Retrain the model until it predicts ₹34 L for everything" }
+      ],
+      "whyHtml": "Extreme residuals in <em>either</em> direction deserve investigation — never blindly trust a too-good-to-be-true number."
+    },
+    {
+      "id": "dc1",
+      "type": "code",
+      "pts": 20,
+      "label": "Write clean_listings()",
+      "concept": "cleaning",
+      "heading": "Code Lab 1 · Clean dirty rows",
+      "promptHtml": "<p>Write <code>clean_listings(rows)</code> taking a list of dicts <code>{\"area\": ..., \"bath\": ..., \"price\": ...}</code> and returning only valid rows where <code>area</code> and <code>price</code> are positive numbers and <code>bath &gt; 0</code> (ignoring <code>None</code>).</p>",
+      "starter": "def clean_listings(rows):\n    clean = []\n    for r in rows:\n        # keep only valid rows\n        pass\n    return clean\n",
+      "solution": "def clean_listings(rows):\n    clean = []\n    for r in rows:\n        a, b, p = r.get('area'), r.get('bath'), r.get('price')\n        if a is not None and b is not None and p is not None and a > 0 and b > 0 and p > 0:\n            clean.append(r)\n    return clean\n",
+      "hints": [
+        "Check that r.get('area'), r.get('bath'), and r.get('price') are not None first.",
+        "Then check a > 0 and b > 0 and p > 0 before calling clean.append(r)."
+      ],
+      "tests": "def _check():\n    f = globals().get('clean_listings')\n    if not callable(f):\n        return [['Could not find function clean_listings', False]]\n    sample = [{'area': 1100, 'bath': 2, 'price': 70}, {'area': None, 'bath': 2, 'price': 64}, {'area': 1300, 'bath': -1, 'price': 88}, {'area': 900, 'bath': 1, 'price': 0}]\n    got = f(sample)\n    r = [['Drops None, negative bath, and zero price', isinstance(got, list) and len(got) == 1 and got[0]['area'] == 1100]]\n    r.append([\"Empty input returns []\", f([]) == []])\n    return r\n_check()"
+    },
+    {
+      "id": "dc2",
+      "type": "code",
+      "pts": 15,
+      "label": "Write mse()",
+      "concept": "loss",
+      "heading": "Code Lab 2 · Mean Squared Error",
+      "promptHtml": "<p>Write <code>mse(actual, predicted)</code> returning the mean of squared differences <code>(a - p) ** 2</code>.</p>",
+      "starter": "def mse(actual, predicted):\n    # return the average squared error\n    pass\n",
+      "solution": "def mse(actual, predicted):\n    return sum((a - p) ** 2 for a, p in zip(actual, predicted)) / len(actual)\n",
+      "hints": [
+        "Use zip(actual, predicted) to pair each real price with its predicted price.",
+        "Compute (a - p) ** 2 for each pair, sum them, and divide by len(actual)."
+      ],
+      "tests": "def _check():\n    f = globals().get('mse')\n    if not callable(f):\n        return [['Could not find function mse', False]]\n    out = []\n    for a, p, want in [([50, 60, 70], [54, 57, 75], 16.6667), ([10, 20], [10, 20], 0.0)]:\n        try:\n            got = f(a, p)\n            ok = got is not None and abs(float(got) - want) < 0.05\n        except Exception:\n            got, ok = None, False\n        out.append([f'mse({a}, {p}) ≈ {round(want,2)} (got {got})', ok])\n    return out\n_check()"
+    },
+    {
+      "id": "dc3",
+      "type": "code",
+      "pts": 15,
+      "label": "Write flag_overpriced()",
+      "concept": "inference",
+      "heading": "Code Lab 3 · Spot overpriced quotes",
+      "promptHtml": "<p>Write <code>flag_overpriced(area, quote, m=0.048, c=23, limit=15)</code> that returns <code>True</code> if <code>quote - (m * area + c) &gt; limit</code>, else <code>False</code>.</p>",
+      "starter": "def flag_overpriced(area, quote, m=0.048, c=23, limit=15):\n    # return True if residual exceeds limit\n    pass\n",
+      "solution": "def flag_overpriced(area, quote, m=0.048, c=23, limit=15):\n    return (quote - (m * area + c)) > limit\n",
+      "hints": [
+        "Calculate expected = m * area + c first.",
+        "Return (quote - expected) > limit."
+      ],
+      "tests": "def _check():\n    f = globals().get('flag_overpriced')\n    if not callable(f):\n        return [['Could not find function flag_overpriced', False]]\n    return [\n        ['Baner 1100 sq ft at ₹125L is flagged True', f(1100, 125) is True],\n        ['Baner 1400 sq ft at ₹92L is Fair (False)', f(1400, 92) is False]\n    ]\n_check()"
+    }
+  ],
+  "advanced": [
+    {
+      "id": "da1",
+      "type": "mcq",
+      "pts": 10,
+      "label": "Why duplicates distort training",
+      "concept": "cleaning",
+      "bonusLabel": "ADVANCED +10",
+      "heading": "Bonus · Duplicate rows",
+      "promptHtml": "<p>If the same Baner flat appears <b>5 times</b> in your CSV, what happens when you split into Train and Test sets?</p>",
+      "options": [
+        { "html": "Data leakage: copies end up in both Train and Test, faking an artificially low error", "ok": true },
+        { "html": "Nothing — Linear Regression deduplicates automatically" },
+        { "html": "Scikit-learn throws a SyntaxError" }
+      ],
+      "whyHtml": "Duplicate rows cause both over-weighting and train/test leakage — always deduplicate before splitting!"
+    }
+  ],
+  "expert": [
+    {
+      "id": "dx1",
+      "type": "code",
+      "pts": 15,
+      "label": "Write r2_score()",
+      "concept": "regression",
+      "bonusLabel": "EXPERT +15",
+      "heading": "Expert Lab · Compute R² from scratch",
+      "promptHtml": "<p>Implement <code>r2_score(actual, predicted)</code> = <code>1 - SS_res / SS_tot</code>, where <code>SS_res = sum((a-p)**2)</code> and <code>SS_tot = sum((a-mean_a)**2)</code>.</p>",
+      "starter": "def r2_score(actual, predicted):\n    pass\n",
+      "solution": "def r2_score(actual, predicted):\n    mean_a = sum(actual) / len(actual)\n    ss_res = sum((a - p) ** 2 for a, p in zip(actual, predicted))\n    ss_tot = sum((a - mean_a) ** 2 for a in actual)\n    return 1.0 - (ss_res / ss_tot) if ss_tot else 1.0\n",
+      "hints": [
+        "Compute mean_a = sum(actual) / len(actual).",
+        "Divide ss_res by ss_tot and subtract from 1."
+      ],
+      "tests": "def _check():\n    f = globals().get('r2_score')\n    if not callable(f):\n        return [['Could not find r2_score', False]]\n    return [\n        ['Perfect prediction gives R² = 1.0', abs(f([10,20,30],[10,20,30]) - 1.0) < 1e-6],\n        ['Constant mean prediction gives R² = 0.0', abs(f([10,20,30],[20,20,20]) - 0.0) < 1e-6],\n        ['Good line gives R² > 0.9', f([42,58,74,90],[44,57,72,91]) > 0.9]\n    ]\n_check()"
+    }
+  ],
+  "recallBank": [
+    { "c": "cleaning", "q": "Why check for duplicate rows BEFORE train/test split?", "o": ["Duplicates speed up pandas", "To prevent data leakage between train and test", "To lower disk space only"], "a": 1, "w": "Duplicates split across train and test let the model peek at test answers." },
+    { "c": "loss", "q": "Which metric reacts more violently to a single huge outlier?", "o": ["MAE", "MSE", "Both react identically"], "a": 1, "w": "MSE squares errors, magnifying big misses dramatically." },
+    { "c": "inference", "q": "A residual of -₹40 Lakh means:", "o": ["Asking price is ₹40L below what the model expects", "Model error cannot be negative", "Area is negative"], "a": 0, "w": "Residual = actual − predicted, so negative means far below the expected trend." }
+  ]
+}

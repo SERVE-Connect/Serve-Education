@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-own-gate="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>{{TITLE}} | Margdarshak</title>
+<style>
+{{STYLES}}
+</style>
+</head>
+<body data-course-id="{{ID}}">
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="pts" id="ptsFloat" aria-live="polite">⭐ 0 pts</div>
+<div class="wrap">
+  <nav class="v3-nav" aria-label="Course sections">
+    <div class="v3-nav-links">{{NAV_LINKS}}</div>
+    <div class="v3-nav-tools">
+      <button type="button" class="icon-btn" id="v3MotionBtn" aria-label="Toggle 3D motion">⏯ <span id="v3MotionLbl">Pause</span></button>
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀️</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="top">
+          <span class="brand">SERVE · <b>Margdarshak</b></span>
+          <span class="chip" id="streakChip" hidden></span>
+        </div>
+        <span class="tag">{{PHASE_BADGE}}</span>
+        <h1>{{HERO_TITLE}}</h1>
+        <p>{{HERO_SUBTITLE}}</p>
+        <div>{{HERO_CHIPS}}</div>
+        <div class="lang" role="group" aria-label="Key takeaway language">
+          <button type="button" data-l="en" class="on">English</button>
+          <button type="button" data-l="hi">हिन्दी</button>
+          <button type="button" data-l="mr">मराठी</button>
+          <button type="button" data-l="ur">اردو</button>
+        </div>
+      </div>
+      <div class="viz3d-panel hero-viz">
+        <div class="viz3d-stage" style="height:260px">
+          <canvas id="{{HERO_CANVAS_ID}}" aria-label="Interactive 3D hero visual. Drag to rotate."></canvas>
+          <div class="hud-chip-overlay">
+            <div class="c3d-hud-chip">INTERACTIVE 3D<b>Drag to orbit</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="recallHost"></div>
+
+  {{BODY_HTML}}
+
+  <section id="practice">
+    <h2><span class="n">★</span>Practice Zone <span class="ctag">100 Core Pts</span></h2>
+    <p class="note">Guests get <b>1 free graded check</b> — sign in to Margdarshak to complete all exercises, save your score, and unlock the next module.</p>
+    {{PRACTICE_CORE_HTML}}
+
+    <div id="tiers" style="margin-top:20px">
+      <h3>Level Up: Advanced &amp; Expert <span class="note">(bonus points, beyond 100)</span></h3>
+      <div class="invite">
+        <div class="prog" aria-hidden="true"><i id="invBar"></i></div>
+        <p class="note" id="invTxt" aria-live="polite">Sign in to get your invite link.</p>
+        <div class="sec-tools">
+          <button type="button" class="btn saf small" id="invGet">Get my invite link</button>
+          <button type="button" class="btn em small" id="invShare" hidden>Share on WhatsApp</button>
+          <button type="button" class="btn light small" id="invCopy" hidden>Copy link</button>
+        </div>
+      </div>
+      <div class="tier" id="tAdv">
+        <h4>🚀 Advanced <span class="lock" id="lkAdv">🔒 Complete your profile to unlock</span></h4>
+        <div class="tbody" id="bAdv" hidden>{{PRACTICE_ADV_HTML}}</div>
+      </div>
+      <div class="tier" id="tExp">
+        <h4>🏆 Expert <span class="lock" id="lkExp">🔒 Invite <span id="needExp">2</span> friends to unlock</span></h4>
+        <div class="tbody" id="bExp" hidden>{{PRACTICE_EXP_HTML}}</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="score">
+    <h2><span class="n">✓</span>Scoreboard &amp; Submit</h2>
+    <p class="note" id="meta">Attempt #1 · not started</p>
+    <div class="tw"><table class="sb"><thead><tr><th>Exercise</th><th>Result</th><th>Points</th></tr></thead><tbody id="sbBody"></tbody><tfoot><tr><td colspan="2"><b>Total</b></td><td class="tot" id="sbTot">0 / 100 (0%)</td></tr></tfoot></table></div>
+    <div class="next" id="nextStep" aria-live="polite"></div>
+    <h3>Your badges</h3>
+    <div class="bdg" id="badges"></div>
+    <h3>Mastery by idea</h3>
+    <div class="mast" id="mast"></div>
+    <div class="sec-tools"><button type="button" class="btn saf small" id="second">🔁 Second look at my weak spots</button></div>
+    <div id="secondHost"></div>
+    <div id="submitBox" style="margin-top:14px">
+      <div class="callout"><span class="embed-only-i">Press <b>Submit score</b> to sync your verified score to your Margdarshak profile and unlock the next module (≥ 50% required).</span><span class="stand-only-i">Open this module inside <a href="https://margdarshak.web.app/learn" target="_blank" rel="noopener">margdarshak.web.app</a> to save your progress and earn certificates.</span></div>
+      <button type="button" class="btn saf" id="submitApp">Submit score</button>
+      <div class="msg" id="appMsg" aria-live="polite"></div>
+    </div>
+    <div class="badge" id="badge" hidden>
+      <div class="em">🏅</div>
+      <h3>{{COMPLETE_TITLE}}</h3>
+      <p>{{COMPLETE_MSG}}</p>
+      <button type="button" class="btn saf" id="cert">Save certificate PNG</button>
+      <div class="msg" id="certMsg"></div>
+    </div>
+  </section>
+
+  <p class="note" style="text-align:center;margin-top:18px">Official interactive course hosted on <b>margdarshak.web.app</b> · SERVE Education &amp; Counselling</p>
+</div>
+
+<div class="gls" id="glSheet" hidden role="dialog" aria-labelledby="glT"><h4 id="glT"></h4><p id="glD"></p><button type="button" class="btn light small" id="glX">Got it</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="dlg" id="signinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="siT">
+  <div class="dlgbox">
+    <h3 id="siT">🔒 Sign in to keep practising</h3>
+    <p>Your first practice check is free. Sign in to Margdarshak to unlock the full Practice Zone, save your score, and unlock the next phase.</p>
+    <div class="sec-tools">
+      <button type="button" class="btn saf" id="siGo">Sign in</button>
+      <button type="button" class="btn light" id="siNo">Not now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.SERVE_CFG = {{CONFIG_JSON}};
+window.SERVE_PRELUDES = {{PRELUDES_JSON}};
+</script>
+<script>
+{{HOST_BRIDGE_JS}}
+</script>
+<script>
+{{ENGINE_3D_JS}}
+</script>
+<script>
+{{ENGINE_PYODIDE_JS}}
+</script>
+<script>
+{{ENGINE_CORE_JS}}
+</script>
+<script>
+{{SCENES_JS}}
+</script>
+</body>
+</html>

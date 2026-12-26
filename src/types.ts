@@ -121,6 +121,10 @@ export interface CourseFolder {
   createdAt: number;
   createdBy?: string;
   isArchived?: boolean;
+  /** Optional parent folder id to nest phase folders inside track/category folders */
+  parentId?: string | null;
+  /** Optional explicit sort order inside its parent folder (or root) */
+  order?: number;
 }
 
 export interface Course {
@@ -146,6 +150,8 @@ export interface Course {
   slug?: string;
   /** Last day (YYYY-MM-DD) the page is shown to visitors; used by news and article folders */
   endDate?: string;
+  /** Optional explicit display order within its folder */
+  order?: number;
 }
 
 export interface TestScore {

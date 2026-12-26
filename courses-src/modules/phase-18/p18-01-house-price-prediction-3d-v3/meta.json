@@ -1,0 +1,50 @@
+{
+  "id": "course-ds-p18-01-house-price",
+  "fileName": "p18-01-house-price-prediction-3d-v3.html",
+  "title": "Project #1: House Price Prediction App (3D v3)",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #1",
+  "heroTitle": "House Price Prediction <span style=\"color:#ffbe55\">3D Edition</span>",
+  "heroSubtitle": "Build and deploy your first end-to-end Machine Learning web app. Explore a live 3D cutaway house, orbit the regression plane, watch gradient descent roll down the error bowl, run real Python, and ship with Streamlit.",
+  "heroCanvasId": "canvas-hero-ml",
+  "chips": ["Capstone #1", "~55 mins", "Python + Pandas", "Scikit-learn", "Streamlit Deploy"],
+  "nav": [
+    ["#warm", "Warm-up"],
+    ["#s1", "Data"],
+    ["#s2", "3D House"],
+    ["#s3", "Train"],
+    ["#s4", "Loss Bowl"],
+    ["#s5", "Deploy"],
+    ["#practice", "Practice"],
+    ["#score", "Scoreboard"]
+  ],
+  "sections": ["goal", "s1", "s2", "s3", "s4", "s5", "extras", "practice", "score"],
+  "flow": [
+    ["Data", "Rows of houses", "Collect examples with known sale prices.", "#s1"],
+    ["Clean", "Fix gaps", "Find missing or invalid entries first.", "#s1"],
+    ["Train", "Learn the line", "Find the best slope m and intercept c.", "#s3"],
+    ["Evaluate", "Measure error", "Check MAE/RMSE on unseen test houses.", "#s4"],
+    ["Deploy", "Share it live", "Wrap in Streamlit and publish to the web.", "#s5"]
+  ],
+  "concepts": {
+    "features": { "name": "Target vs Features", "step": "#s1", "label": "Step 1" },
+    "cleaning": { "name": "Cleaning Data", "step": "#s1", "label": "Step 1" },
+    "line": { "name": "The Straight Line", "step": "#s2", "label": "Step 2" },
+    "evaluation": { "name": "Measuring Error (MAE/RMSE)", "step": "#s4", "label": "Step 4" },
+    "deploy": { "name": "Building & Deploying the App", "step": "#s5", "label": "Step 5" }
+  },
+  "glossary": [
+    ["target", "Target Variable", "The value we want to predict — here, the house price in ₹ Lakh.", "\\btargets?\\b"],
+    ["features", "Feature", "An input clue the model uses to predict, such as area, bedrooms, bathrooms, or age.", "\\bfeatures?\\b"],
+    ["model", "Model", "A mathematical recipe learned from examples: pass in features, receive a prediction.", "\\bmodels?\\b"],
+    ["training", "Training", "Letting the algorithm adjust settings (like m and c) to fit past examples.", "\\btrain(?:ing|ed)?\\b"],
+    ["dataset", "Dataset", "A structured table of examples — one row per house.", "\\bdataset\\b"],
+    ["mae", "MAE (Mean Absolute Error)", "Average absolute gap between real and guessed prices in ₹ Lakh. Lower is better.", "\\bMAE\\b"],
+    ["regression", "Linear Regression", "Fitting the best straight line (or plane) through data points to predict continuous numbers.", "\\bLinear Regression\\b"],
+    ["slope", "Slope (m)", "How much price increases for each additional square foot of area.", "\\bslope\\b"],
+    ["dataframe", "DataFrame", "A pandas table with rows and named columns, like a programmable spreadsheet.", "\\bDataFrame\\b"],
+    ["streamlit", "Streamlit", "A free Python library that turns ML scripts into shareable web apps.", "\\bStreamlit\\b"],
+    ["deploy", "Deploy", "Publishing your app on the internet so anyone can test it via a URL.", "\\bdeploy(?:ing|ment)?\\b"]
+  ],
+  "completeTitle": "Project #1 Complete!",
+  "completeMsg": "You built, evaluated, and prepared your first deployable ML web app. Add it to GitHub and submit your score!"
+}

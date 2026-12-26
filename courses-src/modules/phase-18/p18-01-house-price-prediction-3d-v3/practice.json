@@ -1,0 +1,170 @@
+{
+  "core": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "pts": 10,
+      "label": "Target variable",
+      "concept": "features",
+      "heading": "Q1 · Target vs features",
+      "promptHtml": "<p>In the House Price Prediction dataset, which column is the <b>target variable (y)</b>?</p>",
+      "options": [
+        { "html": "Area (sq ft)" },
+        { "html": "Price (₹ Lakh)", "ok": true },
+        { "html": "Bedrooms" }
+      ],
+      "whyHtml": "Price is what we want to predict (<code>y</code>). Area, Bedrooms, Bathrooms, and Age are input features (<code>X</code>)."
+    },
+    {
+      "id": "q2",
+      "type": "fill",
+      "pts": 10,
+      "label": "Missing values",
+      "concept": "cleaning",
+      "heading": "Q2 · Count missing cells",
+      "promptHtml": "<p>Complete the pandas check to count missing values per column: <code>df.isnull().______()</code></p>",
+      "answers": ["sum"],
+      "placeholder": "method",
+      "whyHtml": "<code>df.isnull().sum()</code> tallies missing entries column by column."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "pts": 15,
+      "label": "Reading MAE",
+      "concept": "evaluation",
+      "heading": "Q3 · Interpreting MAE",
+      "promptHtml": "<p>Your test set has <b>MAE = 5.7 Lakh</b>. What does that mean in plain English?</p>",
+      "options": [
+        { "html": "On average, predicted prices are about ₹5.7 Lakh away from actual sale prices", "ok": true },
+        { "html": "The model is wrong exactly 5.7% of the time" },
+        { "html": "Every house costs ₹5.7 Lakh more than its area" }
+      ],
+      "whyHtml": "MAE uses the exact same unit as the target (₹ Lakh), making it super easy for stakeholders to understand."
+    },
+    {
+      "id": "q4",
+      "type": "fill",
+      "pts": 10,
+      "label": "Launch Streamlit",
+      "concept": "deploy",
+      "heading": "Q4 · Run Streamlit locally",
+      "promptHtml": "<p>Complete the terminal command to launch your app: <code>streamlit ______ app.py</code></p>",
+      "answers": ["run"],
+      "placeholder": "command",
+      "whyHtml": "<code>streamlit run app.py</code> starts the interactive web UI locally."
+    },
+    {
+      "id": "c1",
+      "type": "code",
+      "pts": 10,
+      "label": "Write predict()",
+      "concept": "line",
+      "heading": "Code Lab 1 · Predict price",
+      "promptHtml": "<p>Write <code>predict(area, m=0.049, c=-12.17)</code> returning <code>m * area + c</code>.</p>",
+      "starter": "def predict(area, m=0.049, c=-12.17):\n    pass\n",
+      "solution": "def predict(area, m=0.049, c=-12.17):\n    return m * area + c\n",
+      "hints": ["Multiply m by area and add c.", "Use return, not print."],
+      "tests": "def _check():\n    f = globals().get('predict')\n    if not callable(f):\n        return [['Could not find predict', False]]\n    return [\n        ['predict(1600) ≈ 66.23', abs(f(1600) - 66.23) < 0.05],\n        ['predict(1000, 0.05, 0) == 50', abs(f(1000, 0.05, 0) - 50) < 1e-6]\n    ]\n_check()"
+    },
+    {
+      "id": "c2",
+      "type": "code",
+      "pts": 15,
+      "label": "Write mae()",
+      "concept": "evaluation",
+      "heading": "Code Lab 2 · Mean Absolute Error",
+      "promptHtml": "<p>Write <code>mae(actual, predicted)</code> returning the average of <code>abs(a - p)</code>.</p>",
+      "starter": "def mae(actual, predicted):\n    pass\n",
+      "solution": "def mae(actual, predicted):\n    return sum(abs(a - p) for a, p in zip(actual, predicted)) / len(actual)\n",
+      "hints": ["Pair elements with zip(actual, predicted).", "Sum abs(a - p) and divide by len(actual)."],
+      "tests": "def _check():\n    f = globals().get('mae')\n    if not callable(f):\n        return [['Could not find mae', False]]\n    return [\n        ['mae([40,55,70], [44,50,72]) ≈ 3.67', abs(f([40,55,70],[44,50,72]) - 11/3) < 0.02],\n        ['Perfect guesses give 0', abs(f([10,20],[10,20])) < 1e-6]\n    ]\n_check()"
+    },
+    {
+      "id": "c3",
+      "type": "code",
+      "pts": 10,
+      "label": "Price three houses",
+      "concept": "line",
+      "heading": "Code Lab 3 · Batch predictions",
+      "promptHtml": "<p>Print the predicted price for each house in <code>[900, 1500, 2200]</code> using <code>m = 0.049</code> and <code>c = -12.17</code>, one value per line.</p>",
+      "starter": "m, c = 0.049, -12.17\nfor a in [900, 1500, 2200]:\n    pass\n",
+      "solution": "m, c = 0.049, -12.17\nfor a in [900, 1500, 2200]:\n    print(round(m * a + c, 2))\n",
+      "hints": ["Inside the loop, call print(m * a + c)."],
+      "tests": "import re\ndef _check():\n    nums = [float(x) for x in re.findall(r'-?\\d+\\.?\\d*', __out__)]\n    if len(nums) < 3:\n        return [[f'Expected 3 printed numbers, got {len(nums)}', False]]\n    want = [31.93, 61.33, 95.63]\n    return [[f'Line {i+1}: expected ≈ {w} (got {g})', abs(g-w)<0.2] for i,(g,w) in enumerate(zip(nums,want))]\n_check()"
+    },
+    {
+      "id": "m1",
+      "type": "url",
+      "pts": 10,
+      "label": "Deploy the app online",
+      "concept": "deploy",
+      "placeholder": "https://your-app.streamlit.app",
+      "promptHtml": "<p class=\"note\">Tick when deployed to Streamlit Community Cloud or Hugging Face Spaces and paste your live HTTPS link.</p>"
+    },
+    {
+      "id": "m2",
+      "type": "url",
+      "pts": 10,
+      "label": "Push to GitHub with README",
+      "concept": "deploy",
+      "placeholder": "https://github.com/username/house-price-app",
+      "promptHtml": "<p class=\"note\">Tick when your code, <code>requirements.txt</code>, and README are pushed to GitHub.</p>"
+    }
+  ],
+  "advanced": [
+    {
+      "id": "a1",
+      "type": "mcq",
+      "pts": 10,
+      "label": "Feature leakage trap",
+      "concept": "features",
+      "bonusLabel": "ADVANCED +10",
+      "heading": "Bonus · Spot the leaky feature",
+      "promptHtml": "<p>You add a column <code>Stamp_Duty_Paid_INR</code> (6% of final sale price) to your features. Test MAE drops to ₹0.1 Lakh! What happened?</p>",
+      "options": [
+        { "html": "Your model became superhuman" },
+        { "html": "Target leakage: Stamp Duty is only known AFTER the house sells, so it fails in production", "ok": true },
+        { "html": "Streamlit rounded the error down" }
+      ],
+      "whyHtml": "Never include post-outcome columns in your training features — that's classic target leakage."
+    }
+  ],
+  "expert": [
+    {
+      "id": "x1",
+      "type": "code",
+      "pts": 15,
+      "label": "Write rmse()",
+      "concept": "evaluation",
+      "bonusLabel": "EXPERT +15",
+      "heading": "Expert Lab · Root Mean Squared Error",
+      "promptHtml": "<p>Write <code>rmse(actual, predicted)</code> = square root of average squared errors.</p>",
+      "starter": "def rmse(actual, predicted):\n    pass\n",
+      "solution": "def rmse(actual, predicted):\n    return (sum((a - p) ** 2 for a, p in zip(actual, predicted)) / len(actual)) ** 0.5\n",
+      "hints": ["First compute MSE: sum((a-p)**2) / len(actual).", "Raise MSE to ** 0.5 for the square root."],
+      "tests": "def _check():\n    f = globals().get('rmse')\n    if not callable(f):\n        return [['Could not find rmse', False]]\n    return [\n        ['rmse([40,55,70],[44,50,72]) ≈ 3.873', abs(f([40,55,70],[44,50,72]) - 3.87298) < 0.02],\n        ['rmse([10],[10]) == 0', abs(f([10],[10])) < 1e-6]\n    ]\n_check()"
+    },
+    {
+      "id": "x2",
+      "type": "mcq",
+      "pts": 10,
+      "label": "RMSE vs MAE",
+      "concept": "evaluation",
+      "bonusLabel": "EXPERT +10",
+      "heading": "Expert Question · Outlier penalty",
+      "promptHtml": "<p>Model A misses by 4 Lakh on every house. Model B nails 4 houses but misses the 5th by 20 Lakh. Both have MAE = 4 Lakh. Which has larger <b>RMSE</b>?</p>",
+      "options": [
+        { "html": "Model A" },
+        { "html": "Model B (one big miss)", "ok": true },
+        { "html": "They are equal" }
+      ],
+      "whyHtml": "Model B's RMSE is ~8.94 vs Model A's 4.0 — squaring amplifies rare catastrophic errors!"
+    }
+  ],
+  "recallBank": [
+    { "c": "features", "q": "In spam detection, which is the target?", "o": ["Email words", "Spam vs Not Spam label", "Sender IP"], "a": 1, "w": "The target is the outcome you want to predict." },
+    { "c": "evaluation", "q": "Model A has MAE 3L, Model B has MAE 6L. Which is better?", "o": ["Model A", "Model B", "Equal"], "a": 0, "w": "Lower error means closer predictions." },
+    { "c": "deploy", "q": "Which file lists Python packages for cloud deployment?", "o": ["README.md", "requirements.txt", "house_data.csv"], "a": 1, "w": "requirements.txt tells the host what to pip-install." }
+  ]
+}

@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="en" data-own-gate="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Project #1: House Price Prediction App (3D v3) | Margdarshak</title>
+<style>
+:root{--navy:#0b2a5b;--navy2:#143a7a;--saffron:#ff9933;--cyan:#0284c7;--violet:#7c3aed;--emerald:#059669;--rose:#e11d48;--bg:#eef4fc;--card:rgba(255,255,255,.94);--ink:#0f1b33;--muted:#4b5d7a;--line:rgba(20,48,96,.15);--link:#0b57d0;--ok:#127a43;--okbg:#e6f6ec;--bad:#b3261e;--badbg:#fdecea;--warnbg:#fff5e2;--warn:#8a5a00;--codebg:#0c162b;--codefg:#e8eefc;--chip:#e5eefc;--glow:rgba(14,165,233,.12)}
+html[data-theme=dark],html:not([data-theme=light]){--cyan:#67e8f9;--violet:#a78bfa;--emerald:#34d399;--rose:#fb7185;--bg:#050914;--card:rgba(12,21,42,.90);--ink:#edf3ff;--muted:#b0c1df;--line:rgba(114,152,214,.24);--link:#8ce5ff;--ok:#6fdc9b;--okbg:#123222;--bad:#ff9a92;--badbg:#3a1714;--warnbg:rgba(255,153,51,.12);--warn:#ffcf7a;--chip:rgba(24,42,78,.80);--codebg:#060d1c;--glow:rgba(103,232,249,.16)}
+@media(prefers-color-scheme:light){html:not([data-theme=dark]){--cyan:#0284c7;--violet:#7c3aed;--emerald:#059669;--rose:#e11d48;--bg:#eef4fc;--card:rgba(255,255,255,.94);--ink:#0f1b33;--muted:#4b5d7a;--line:rgba(20,48,96,.15);--link:#0b57d0;--ok:#127a43;--okbg:#e6f6ec;--bad:#b3261e;--badbg:#fdecea;--warnbg:#fff5e2;--warn:#8a5a00;--codebg:#0c162b;--chip:#e5eefc;--glow:rgba(14,165,233,.12)}}
+@property --border-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes border-run{to{--border-angle:360deg}}
+@keyframes lit{0%,18%{border-color:var(--saffron);background:var(--warnbg)}20%,100%{border-color:var(--line);background:var(--bg)}}
+@keyframes float-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 12% 0%,rgba(124,58,237,.14),transparent 42%),radial-gradient(circle at 92% 10%,var(--glow),transparent 38%),var(--bg);color:var(--ink);font:16px/1.65 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Space Grotesk","Manrope",system-ui,sans-serif;line-height:1.22;margin:0 0 .5em;letter-spacing:-.015em}
+code,pre,.mono{font-family:"DM Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 88px}
+a{color:var(--link);font-weight:700;text-decoration:underline}
+p{margin:0 0 .85em}
+code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.89em;border:1px solid var(--line)}
+pre.code{position:relative;background:var(--codebg);color:var(--codefg);border-radius:14px;padding:15px 14px;overflow-x:auto;font:13.2px/1.55 "DM Mono",ui-monospace,monospace;margin:12px 0;border:1px solid rgba(114,152,214,.22)}
+pre.code code{background:none;padding:0;border:0;color:inherit;font-size:inherit}
+.copy{position:absolute;top:8px;right:8px;min-height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(140,180,240,.4);background:rgba(20,38,76,.92);color:#e8eefc;font:700 12px/1 "Manrope",sans-serif;cursor:pointer}
+.copy:hover{background:#244482}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#fff;font:800 14.5px/1 "Manrope",sans-serif;cursor:pointer;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.32)}
+.btn.light{background:var(--chip);color:var(--link);border:1px solid var(--line)}
+.btn.saf{background:linear-gradient(135deg,#ff9933,#f97316);color:#1a0f00}
+.btn.saf:hover:not(:disabled){box-shadow:0 8px 20px rgba(249,115,22,.32)}
+.btn.em{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn.small{min-height:38px;padding:0 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--saffron),var(--cyan),var(--violet));width:0;z-index:60}
+.pts{position:fixed;right:12px;bottom:12px;background:rgba(11,22,48,.94);color:#fff;border:1px solid rgba(255,153,51,.6);border-radius:999px;padding:8px 14px;font:800 13.5px/1 "DM Mono",monospace;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+/* Floating Top Nav */
+.v3-nav{position:sticky;top:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin:0 -14px;background:rgba(5,9,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(114,152,214,.2)}
+html[data-theme=light] .v3-nav{background:rgba(255,255,255,.88);border-bottom-color:rgba(20,48,96,.12)}
+.v3-nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:72%}
+.v3-nav-links::-webkit-scrollbar{display:none}
+.v3-nav-links a{white-space:nowrap;text-decoration:none;font-size:12px;font-weight:700;color:var(--muted);padding:6px 10px;border-radius:999px;border:1px solid transparent}
+.v3-nav-links a.on,.v3-nav-links a:hover{color:var(--ink);background:var(--chip);border-color:var(--line)}
+.v3-nav-tools{display:flex;align-items:center;gap:6px;shrink:0}
+.icon-btn{min-height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:700 12px/1 "Manrope",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#07142e,#0f2d68 55%,#2b1d5e);color:#fff;border-radius:26px;padding:24px 20px 26px;margin:14px 0 18px;border:1px solid rgba(103,232,249,.28);box-shadow:0 18px 46px rgba(4,10,28,.45)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .95fr;gap:18px;align-items:center}
+@media(max-width:740px){.hero-grid{grid-template-columns:1fr}}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.brand{font:800 13.5px/1 "Space Grotesk",sans-serif;letter-spacing:.04em;text-transform:uppercase}.brand b{color:var(--saffron)}
+.hero .tag{display:inline-block;background:var(--saffron);color:#1b1200;font:800 11.5px/1 "DM Mono",monospace;border-radius:999px;padding:5px 11px;letter-spacing:.03em;text-transform:uppercase}
+.hero h1{font-size:clamp(1.65rem,3.6vw,2.4rem);margin:10px 0 8px;color:#fff}
+.hero p{color:#dbe6fb;margin:0 0 12px;font-size:.98rem}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:700;margin:3px 4px 3px 0}
+.hero .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.lang{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}
+.lang button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 11px;font:700 12px/1 "Manrope",sans-serif;cursor:pointer;min-height:32px}
+.lang button.on{background:#fff;color:#0b2a5b}
+/* Sections & Cards */
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin:18px 0;box-shadow:0 10px 30px rgba(4,12,32,.14);backdrop-filter:blur(10px)}
+.v3-reveal section{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.v3-reveal section.is-in{opacity:1;transform:none}
+h2{font-size:1.42rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--saffron),#f97316);color:#1b1200;font:800 .95rem/1 "DM Mono",monospace;flex:none}
+.callout{border-left:4px solid var(--saffron);background:var(--warnbg);color:var(--ink);border-radius:0 14px 14px 0;padding:11px 14px;margin:12px 0;font-size:.94rem}
+.why{border-left:4px solid var(--cyan);background:var(--chip);border-radius:0 14px 14px 0;padding:11px 14px;margin:12px 0;font-size:.94rem}
+.hook{background:linear-gradient(135deg,rgba(14,165,233,.1),rgba(124,58,237,.1));border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:12px 0;font-size:.94rem}
+.kl{display:none;background:var(--chip);border-left:4px solid var(--saffron);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:.92rem}
+html[data-lang=hi] .kl[lang=hi],html[data-lang=mr] .kl[lang=mr]{display:block}
+html[data-lang=ur] .kl[lang=ur]{display:block;direction:rtl;text-align:right;border-left:0;border-right:4px solid var(--saffron);line-height:1.8}
+.kl b{display:block;font-size:.76rem;color:var(--muted);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+.warm{border:2px dashed rgba(255,153,51,.65);background:linear-gradient(135deg,var(--warnbg),var(--card))}
+.prog{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--cyan));transition:width .4s ease}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.toc a{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:7px 11px;text-decoration:none;font-size:.84rem;min-height:36px;display:inline-flex;align-items:center}
+.toc a.seen::before{content:"✓ ";color:var(--emerald);font-weight:900}
+/* Flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.stn{flex:1 1 120px;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:9px 11px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;animation:lit 12s infinite}
+.stn b{display:block;font-size:.9rem}.stn span{font-size:.78rem;color:var(--muted)}
+.stn:nth-child(3){animation-delay:2.4s}.stn:nth-child(5){animation-delay:4.8s}.stn:nth-child(7){animation-delay:7.2s}.stn:nth-child(9){animation-delay:9.6s}
+.stn.on{border-color:var(--saffron);background:var(--warnbg);animation:none}
+.arr{color:var(--saffron);font-weight:900;font-size:1.2rem}
+/* 3D Canvas Stage */
+.viz3d-panel{position:relative;border-radius:18px;border:1px solid rgba(103,232,249,.28);background:radial-gradient(circle at 50% 35%,rgba(14,165,233,.14),rgba(5,9,20,.96) 72%);overflow:hidden;margin:14px 0;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+.viz3d-panel.hero-viz{margin:0;border-color:rgba(103,232,249,.35)}
+.viz3d-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(114,152,214,.2);flex-wrap:wrap}
+.viz3d-modes{display:flex;gap:5px;flex-wrap:wrap}
+.mode-btn{background:rgba(255,255,255,.08);color:#dbe6fb;border:1px solid rgba(114,152,214,.3);border-radius:999px;padding:5px 11px;font:700 11.5px/1 "Manrope",sans-serif;cursor:pointer;min-height:30px}
+.mode-btn.on{background:var(--saffron);color:#1b1200;border-color:var(--saffron)}
+.viz3d-stage{position:relative;width:100%;height:300px;touch-action:none;cursor:grab}
+.viz3d-stage:active{cursor:grabbing}
+.viz3d-stage.tall{height:330px}
+.viz3d-stage canvas{display:block;width:100%;height:100%}
+.hud-row{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid rgba(114,152,214,.18);background:rgba(4,9,22,.65);align-items:center;justify-content:space-between}
+.hud-pill{font:600 11.5px/1.2 "DM Mono",monospace;color:#dbe6fb;background:rgba(255,255,255,.08);border:1px solid rgba(114,152,214,.28);border-radius:999px;padding:4px 10px}
+.hud-pill.saf{color:#ffcf7a;border-color:rgba(255,153,51,.5);background:rgba(255,153,51,.12)}
+.hud-chip-overlay{position:absolute;top:10px;left:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.c3d-hud-chip{background:rgba(5,12,28,.8);border:1px solid rgba(103,232,249,.32);border-radius:10px;padding:4px 9px;font:500 10.5px/1.25 "DM Mono",monospace;color:#b0c1df;backdrop-filter:blur(6px)}
+.c3d-hud-chip b{display:block;font-size:12.5px;color:#fff}
+.c3d-hud-chip.price b{color:#ffbe55}
+/* Interactive Controls & Lab Cards */
+.lab-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--bg)}
+.sliders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 16px;margin:10px 0}
+.slider{display:flex;flex-direction:column;gap:2px}
+.slider label{display:flex;justify-content:space-between;font-size:.86rem}
+.slider input[type=range]{width:100%;height:34px;accent-color:var(--saffron)}
+.read{font:800 1.04rem/1.4 "Space Grotesk",sans-serif;margin:6px 0}
+.note{font-size:.84rem;color:var(--muted)}
+.gd-btn{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:0;border-radius:10px;padding:8px 13px;font:700 12.5px/1 "Manrope",sans-serif;cursor:pointer;min-height:36px}
+.gd-btn.on,.outlier-btn.on{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}
+.outlier-btn{background:rgba(255,255,255,.1);color:#dbe6fb;border:1px solid rgba(251,113,133,.5);border-radius:10px;padding:8px 13px;font:700 12.5px/1 "Manrope",sans-serif;cursor:pointer;min-height:36px}
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.89rem}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:var(--chip);font-weight:800}
+/* Split/Game Pills */
+.split-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;margin:10px 0}
+.split-pill{padding:7px 8px;border-radius:10px;font:600 11px/1.3 "DM Mono",monospace;border:1px solid var(--line);text-align:center}
+.split-pill span{display:block;font-size:9.5px;margin-top:2px;font-weight:800}
+.split-pill.tr{background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.4);color:var(--ink)}
+.split-pill.te{background:rgba(255,153,51,.18);border-color:rgba(255,153,51,.6);color:var(--ink)}
+.split-stats{display:flex;flex-wrap:wrap;gap:10px 18px;font:600 12.5px/1.4 "DM Mono",monospace;margin-top:8px}
+.guess3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.guess3-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.86rem}
+.guess3-item input[type=range]{width:100%;accent-color:var(--saffron)}
+.guess3-item .g-res{font:600 11.5px/1.35 "DM Mono",monospace;color:var(--cyan);margin-top:4px;min-height:1.4em}
+/* Code Editors */
+textarea.editor{width:100%;min-height:190px;background:var(--codebg);color:var(--codefg);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:13.2px/1.5 "DM Mono",monospace;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+textarea.editor.sm{min-height:135px}
+.out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:12px;padding:10px 12px;font:12.8px/1.5 "DM Mono",monospace;white-space:pre-wrap;min-height:46px;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.sec-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+/* Practice Zone */
+.ex,.todo{border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0;background:var(--bg)}
+.ex h4,.todo h4{margin-bottom:.35em;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ctag{display:inline-block;font:800 10.5px/1 "DM Mono",monospace;border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--link);border:1px solid var(--line)}
+.bonus-tag{font:800 10.5px/1 "DM Mono",monospace;background:var(--saffron);color:#1b1200;border-radius:999px;padding:3px 9px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{min-height:46px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 14.5px/1.35 "Manrope",sans-serif;padding:9px 13px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--cyan)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;opacity:1}
+input.blank,.todo input[type=url],.todo input[type=text]{min-height:42px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:var(--card);color:var(--ink);max-width:100%}
+input.blank{width:13ch;text-align:center}
+.msg{font-size:.9rem;margin-top:6px;min-height:1.2em;font-weight:700}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.hint{background:var(--warnbg);border-left:3px solid var(--saffron);border-radius:8px;padding:8px 11px;margin:6px 0;font-size:.89rem;white-space:pre-wrap}
+.tip{background:var(--warnbg);border-left:4px solid var(--saffron);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+.tr{list-style:none;padding:0;margin:8px 0}.tr li{padding:3px 0;font-size:.88rem}.tr .p{color:var(--ok)}.tr .f{color:var(--bad)}
+.todo .ans{margin:8px 0 0 28px}.todo .ans input{width:100%}
+.todo label.t{display:flex;gap:10px;align-items:flex-start;font-weight:800;min-height:42px;cursor:pointer}
+.todo label.t input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--saffron)}
+/* Tiers / Invite / Scoreboard / Mastery */
+.tier{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--card)}
+.tier h4{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.tier .lock{font-size:.79rem;font-weight:700;color:var(--muted)}
+.invite{border:2px dashed rgba(255,153,51,.55);border-radius:16px;padding:13px;margin:12px 0;background:var(--warnbg)}
+.mast{display:grid;gap:10px;margin:12px 0}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.mrow .nm{font-weight:800}.mrow .bd{font-weight:800;font-size:.83rem}
+.mrow .tk{grid-column:1/-1;height:8px;border-radius:6px;background:var(--line);overflow:hidden}.mrow .tk i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--cyan));width:0;transition:width .35s}
+.mrow a{grid-column:1/-1;font-size:.83rem}
+.sb td:nth-child(3),.sb th:nth-child(3){text-align:right}
+.tot{font:900 1.18rem/1 "DM Mono",monospace}
+.badge{text-align:center;border:3px solid var(--saffron);border-radius:18px;padding:20px;margin:14px 0;background:var(--warnbg)}
+.badge .em{font-size:2.8rem}
+.bdg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bdg span{border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:.82rem;background:var(--chip);font-weight:700}.bdg span.off{opacity:.42;filter:grayscale(1)}
+.next{background:var(--warnbg);border:2px solid var(--saffron);border-radius:14px;padding:11px 14px;margin:12px 0;font-size:.94rem}
+.recall{border:3px solid var(--saffron);background:var(--warnbg)}
+/* Glossary / Toast / Sign-in Dialog / Help */
+dfn.gl{font-style:normal;border-bottom:2px dotted var(--saffron);cursor:help;font-weight:600}
+.gls{position:fixed;left:0;right:0;bottom:0;background:var(--card);color:var(--ink);border-top:3px solid var(--saffron);padding:14px 16px 18px;z-index:90;box-shadow:0 -8px 28px rgba(0,0,0,.35);backdrop-filter:blur(12px)}.gls[hidden]{display:none}.gls h4{margin:0 0 4px}
+.toast{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);background:#0b2a5b;color:#fff;border:1px solid rgba(255,153,51,.6);border-radius:999px;padding:9px 16px;z-index:95;box-shadow:0 8px 24px rgba(0,0,0,.4);font-weight:700;font-size:.88rem;max-width:92vw}.toast[hidden]{display:none}
+.dlg{position:fixed;inset:0;background:rgba(4,10,24,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;backdrop-filter:blur(4px)}.dlg[hidden]{display:none}.dlgbox{background:var(--card);color:var(--ink);border:2px solid var(--saffron);border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+details.help{border:1px dashed var(--line);border-radius:12px;padding:0 13px;margin:12px 0;background:var(--bg)}
+details.help summary{cursor:pointer;font-weight:800;min-height:42px;display:flex;align-items:center;font-size:.92rem}
+.feat label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-weight:700;font-size:.92rem}
+.tamper-banner{background:#7f1d1d;color:#fecaca;padding:12px 16px;font:700 13px/1.45 "Manrope",sans-serif;text-align:center;border-bottom:2px solid #ef4444}
+.tamper-banner a{color:#fff}
+.embed-only-i{display:none}.embed .embed-only-i{display:inline}.embed .stand-only-i{display:none}
+.svg-wrap svg{display:block;width:100%;height:auto}
+@media(max-width:540px){.wrap{padding:0 10px 84px}.v3-nav{margin:0 -10px}section{padding:16px 14px}.viz3d-stage{height:255px}}
+@media(prefers-reduced-motion:reduce){.stn{animation:none!important}html{scroll-behavior:auto}.v3-reveal section{opacity:1!important;transform:none!important}}
+body.motion-paused .stn{animation:none!important}
+
+</style>
+</head>
+<body data-course-id="course-ds-p18-01-house-price">
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="pts" id="ptsFloat" aria-live="polite">⭐ 0 pts</div>
+<div class="wrap">
+  <nav class="v3-nav" aria-label="Course sections">
+    <div class="v3-nav-links"><a href="#warm">Warm-up</a><a href="#s1">Data</a><a href="#s2">3D House</a><a href="#s3">Train</a><a href="#s4">Loss Bowl</a><a href="#s5">Deploy</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
+    <div class="v3-nav-tools">
+      <button type="button" class="icon-btn" id="v3MotionBtn" aria-label="Toggle 3D motion">⏯ <span id="v3MotionLbl">Pause</span></button>
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀️</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="top">
+          <span class="brand">SERVE · <b>Margdarshak</b></span>
+          <span class="chip" id="streakChip" hidden></span>
+        </div>
+        <span class="tag">PHASE 18 · CAPSTONE PROJECT #1</span>
+        <h1>House Price Prediction <span style="color:#ffbe55">3D Edition</span></h1>
+        <p>Build and deploy your first end-to-end Machine Learning web app. Explore a live 3D cutaway house, orbit the regression plane, watch gradient descent roll down the error bowl, run real Python, and ship with Streamlit.</p>
+        <div><span class="chip">Capstone #1</span><span class="chip">~55 mins</span><span class="chip">Python + Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Streamlit Deploy</span></div>
+        <div class="lang" role="group" aria-label="Key takeaway language">
+          <button type="button" data-l="en" class="on">English</button>
+          <button type="button" data-l="hi">हिन्दी</button>
+          <button type="button" data-l="mr">मराठी</button>
+          <button type="button" data-l="ur">اردو</button>
+        </div>
+      </div>
+      <div class="viz3d-panel hero-viz">
+        <div class="viz3d-stage" style="height:260px">
+          <canvas id="canvas-hero-ml" aria-label="Interactive 3D hero visual. Drag to rotate."></canvas>
+          <div class="hud-chip-overlay">
+            <div class="c3d-hud-chip">INTERACTIVE 3D<b>Drag to orbit</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="recallHost"></div>
+
+  <section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Guess a Price</h2>
+  <p>A <b>1,500 sq ft</b> home in this sample dataset sells near <b>₹61 Lakh</b>. Pick any size below to see what a straight-line model predicts:</p>
+  <div id="wm" class="row">
+    <button type="button" class="opt" data-a="900" data-reply="A 900 sq ft home → about ₹32 Lakh. Notice how each extra sq ft adds a steady ₹0.049 Lakh!">900 sq ft</button>
+    <button type="button" class="opt" data-a="1500" data-reply="A 1,500 sq ft home → about ₹61 Lakh. That's a model at work — turning past rows into a rule!">1,500 sq ft</button>
+    <button type="button" class="opt" data-a="2200" data-reply="A 2,200 sq ft home → about ₹96 Lakh. Next, let's inspect the 12 houses behind that rule!">2,200 sq ft</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Contents</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc">
+    <a href="#goal">The Goal</a>
+    <a href="#s1">1. Data</a>
+    <a href="#s2">2. 3D House &amp; Plane</a>
+    <a href="#s3">3. Train (Python)</a>
+    <a href="#s4">4. Evaluate &amp; Loss Bowl</a>
+    <a href="#s5">5. Streamlit App</a>
+    <a href="#extras">Feature Importance</a>
+    <a href="#practice">Practice (100 pts)</a>
+    <a href="#score">Scoreboard</a>
+  </div>
+  <details class="help" id="glossary"><summary>📖 Glossary: words used in this project</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>The Goal</h2>
+  <p>We are building an end-to-end <b>House Price Prediction App</b>: feed a machine a table of past sales, train a Linear Regression model, evaluate its prediction error honestly on unseen houses, and publish a live web app anyone can try.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>मशीन पिछले मकानों की तालिका (डेटा) से सीधी रेखा <code>price = m × area + c</code> सीखती है। फिर हम अनदेखे मकानों पर औसत त्रुटि (MAE/RMSE) जाँचते हैं और Streamlit से लाइव वेब ऐप बनाते हैं।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>मशीन जुन्या घरांच्या डेटावरून <code>price = m × area + c</code> ही सर्वोत्तम रेषा शिकते. न पाहिलेल्या घरांवर MAE/RMSE त्रुटी मोजून Streamlit द्वारे लाइव्ह वेब अ‍ॅप बनवले जाते.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>مشین پرانے گھروں کے ڈیٹا سے سیدھی لکیر <code>price = m × area + c</code> سیکھتی ہے۔ پھر ان دیکھے گھروں پر اوسط غلطی (MAE/RMSE) چیک کر کے Streamlit ویب ایپ بنایا جاتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above to jump through the ML pipeline.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>The Data</h2>
+  <p>Our clean learning dataset has <b>12 Indian residential sales</b> (made up for learning, prices in ₹ Lakh). <code>Area</code>, <code>Bedrooms</code>, <code>Bathrooms</code>, and <code>Age</code> are our <b>features</b>; <code>Price</code> is the <b>target</b>.</p>
+  <div class="tw"><table id="dataTable"><thead><tr><th>Area (sq ft)</th><th>Bedrooms</th><th>Bathrooms</th><th>Age (yrs)</th><th>Price (₹ Lakh)</th></tr></thead><tbody></tbody></table></div>
+  <div class="sec-tools">
+    <button type="button" class="btn light small" id="dlCsv">⬇ Download house_data.csv</button>
+    <button type="button" class="btn light small" id="cpCsv">Copy CSV text</button>
+  </div>
+  <div class="why"><b>Data hygiene tip:</b> Before training in pandas, always inspect gaps with <code>df.isnull().sum()</code> and remove duplicate listings with <code>df.drop_duplicates()</code>.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Redesign a House, See Its Price (3D)</h2>
+  <p>Drag the sliders below — and switch between the <b>3D House Cutaway</b>, the <b>3D Area × Bedrooms → Price Plane</b>, and live <b>Error Bars</b>. Notice that our first single-feature model uses <code>price = <span id="mV">0.049</span> × area + (<span id="cV">-12.17</span>)</code>.</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-h3mode="house" aria-pressed="true">3D House</button>
+        <button type="button" class="mode-btn" data-h3mode="plane" aria-pressed="false">3D Price Plane</button>
+        <button type="button" class="mode-btn" data-h3mode="errors" aria-pressed="false">Error Bars</button>
+      </div>
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn" data-preset="pune">Pune 2BHK</button>
+        <button type="button" class="mode-btn" data-preset="mumbai">Mumbai Studio</button>
+        <button type="button" class="mode-btn" data-preset="tier2">Tier-2 4BHK</button>
+      </div>
+    </div>
+    <div class="viz3d-stage tall">
+      <canvas id="canvas-house3d" aria-label="Interactive 3D house cutaway model, Area-Bedrooms-Price plane, and residual bars. Drag to rotate."></canvas>
+      <div class="hud-chip-overlay">
+        <div class="c3d-hud-chip">Area<b id="h3StatArea">1500 sq ft</b></div>
+        <div class="c3d-hud-chip">Config<b id="h3StatRooms">3 Bed · 2 Bath · 8 yr</b></div>
+        <div class="c3d-hud-chip price">Predicted Price<b id="h3StatPrice">₹61.3 Lakh</b></div>
+      </div>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="h3Status">3D House · Drag to orbit · Sliders resize live</span>
+    </div>
+  </div>
+  <div class="sliders-grid">
+    <div class="slider"><label for="areaS"><b>Area</b><span class="mono"><span id="areaV">1500</span> sq ft</span></label><input id="areaS" type="range" min="500" max="2600" step="50" value="1500"></div>
+    <div class="slider"><label for="bedS"><b>Bedrooms</b><span class="mono" id="bedV">3</span></label><input id="bedS" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="slider"><label for="bathS"><b>Bathrooms</b><span class="mono" id="bathV">2</span></label><input id="bathS" type="range" min="1" max="4" step="1" value="2"></div>
+    <div class="slider"><label for="ageS"><b>Age (years)</b><span class="mono" id="ageV">8</span></label><input id="ageS" type="range" min="0" max="30" step="1" value="8"></div>
+  </div>
+  <p class="note" id="presetNote" aria-live="polite"></p>
+  <p class="read" id="priceRead" aria-live="polite"></p>
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Fit Lab: Underfitting vs Good Fit vs Overfitting</b>
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn" data-fit="under" aria-pressed="false">Underfit</button>
+        <button type="button" class="mode-btn on" data-fit="good" aria-pressed="true">Good Fit</button>
+        <button type="button" class="mode-btn" data-fit="over" aria-pressed="false">Overfit</button>
+      </div>
+    </div>
+    <div class="svg-wrap"><svg id="fitSvg" viewBox="0 0 420 185" role="img" aria-label="Underfitting vs good fit vs overfitting chart" style="background:rgba(5,12,28,.8);border-radius:12px"></svg></div>
+    <div class="split-stats" id="fitReadout"></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Train the Model: Live Python Playground</h2>
+  <p>Run Ordinary Least Squares directly inside your browser using Pyodide. Try changing <code>new_area</code> to <code>2100</code> or adding your own house row!</p>
+  <textarea class="editor" id="pgCode" spellcheck="false" aria-label="Python playground code"></textarea>
+  <div class="row">
+    <button type="button" class="btn" id="pgRun">▶ Run Python</button>
+    <button type="button" class="btn light" id="pgReset">Reset code</button>
+    <span class="note" id="pgState"></span>
+  </div>
+  <div class="out" id="pgOut" aria-live="polite">Output appears here…</div>
+  <details class="help"><summary>Full Scikit-learn training code (for Colab / local VS Code)</summary>
+<pre class="code"><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("house_data.csv").drop_duplicates()
+X = df[["Area", "Bedrooms", "Bathrooms", "Age"]]
+y = df["Price"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+model = LinearRegression().fit(X_train, y_train)
+preds = model.predict(X_test)
+print("MAE:", round(mean_absolute_error(y_test, preds), 2), "Lakh")</code></pre>
+  </details>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Evaluate: 3D Loss Bowl &amp; Train/Test Split</h2>
+  <p>How does AI find the best slope <code>m</code>? It rolls downhill on the <b>3D Error Bowl</b>! Toggle <b>MAE ↔ MSE</b> and drop a <b>₹140 L Outlier Whale</b> to see squared error explode.</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-loss="mae" aria-pressed="true">MAE Bowl</button>
+        <button type="button" class="mode-btn" data-loss="mse" aria-pressed="false">MSE Bowl</button>
+      </div>
+      <button type="button" class="outlier-btn" id="outlierBtn" aria-pressed="false">🐳 Add Outlier (₹140 L)</button>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-loss3d" aria-label="Interactive 3D MAE/MSE error bowl with gradient descent ball. Drag to orbit."></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="gdReadout">m = 0.030 · Error = --</span>
+      <button type="button" class="gd-btn" id="gdRunBtn">▶ Watch AI Find Best Slope</button>
+    </div>
+  </div>
+  <div class="slider">
+    <label for="mS"><b>Slope m:</b> <span class="mono" id="mSv">0.030</span></label>
+    <input id="mS" type="range" min="0.020" max="0.080" step="0.001" value="0.030">
+  </div>
+  <p class="read" id="maeRead" aria-live="polite"></p>
+  <p class="note">Reference output from Scikit-learn: <b>MAE ≈ 5.7 Lakh</b> on a 3-row test split (always collect larger datasets in production!).</p>
+
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Train / Test Split Shuffler (9 Train / 3 Unseen Test)</b>
+      <button type="button" class="gd-btn" id="shuffleSplitBtn">🔀 Shuffle Split</button>
+    </div>
+    <div class="split-grid" id="splitGrid"></div>
+    <div class="split-stats" id="splitStats"></div>
+  </div>
+
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Beat the Model Challenge</b>
+      <button type="button" class="gd-btn" id="beatRevealBtn">Reveal &amp; Score</button>
+    </div>
+    <div class="guess3-grid" id="beatGrid"></div>
+    <div class="split-stats" id="beatScore"></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Build &amp; Deploy the Streamlit App</h2>
+  <p>Save these two files in a GitHub repository, then deploy for free on <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" target="_blank" rel="noopener">Streamlit Community Cloud</a> or <a href="https://huggingface.co/spaces" target="_blank" rel="noopener">Hugging Face Spaces</a>.</p>
+<pre class="code"><code># app.py
+import streamlit as st
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+st.title("🏠 House Price Predictor (₹ Lakh)")
+df = pd.read_csv("house_data.csv")
+model = LinearRegression().fit(df[["Area", "Bedrooms", "Bathrooms", "Age"]], df["Price"])
+
+area = st.slider("Area (sq ft)", 500, 3000, 1500, step=50)
+bed  = st.slider("Bedrooms", 1, 5, 3)
+bath = st.slider("Bathrooms", 1, 4, 2)
+age  = st.slider("Building Age (years)", 0, 30, 8)
+
+pred = model.predict([[area, bed, bath, age]])[0]
+st.metric("Estimated Price", f"₹{pred:.1f} Lakh")</code></pre>
+<pre class="code"><code># requirements.txt
+streamlit
+pandas
+scikit-learn</code></pre>
+  <p class="note">Run locally with: <code>streamlit run app.py</code></p>
+</section>
+
+<section id="extras">
+  <h2><span class="n">+</span>Feature Importance &amp; Your Resume Bullet</h2>
+  <p>Removing one feature at a time shows which clue drives accuracy most:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage" style="height:245px">
+      <canvas id="canvas-feat3d" aria-label="Animated 3D feature importance bar chart"></canvas>
+    </div>
+    <div class="hud-row"><span class="hud-pill saf">3D Feature Ablation Impact · Drag to orbit</span></div>
+  </div>
+  <div class="callout"><b>Resume bullet template:</b> <em>"Built and deployed an end-to-end House Price Prediction web app using Python, Pandas, Scikit-learn, and Streamlit with train/test validation (MAE evaluation), reducing price estimation error across multi-feature housing data."</em></div>
+</section>
+
+
+  <section id="practice">
+    <h2><span class="n">★</span>Practice Zone <span class="ctag">100 Core Pts</span></h2>
+    <p class="note">Guests get <b>1 free graded check</b> — sign in to Margdarshak to complete all exercises, save your score, and unlock the next module.</p>
+    <div class="ex" data-id="q1" data-type="mcq" data-pts="10" data-label="Target variable" data-concept="features"><h4>Q1 · Target vs features <span class="ctag">+10 pts</span></h4><p>In the House Price Prediction dataset, which column is the <b>target variable (y)</b>?</p><div class="opts"><button type="button" class="opt">Area (sq ft)</button><button type="button" class="opt" data-ok="1">Price (₹ Lakh)</button><button type="button" class="opt">Bedrooms</button></div><div class="why" hidden>Price is what we want to predict (<code>y</code>). Area, Bedrooms, Bathrooms, and Age are input features (<code>X</code>).</div></div>
+<div class="ex" data-id="q2" data-type="fill" data-answers="sum" data-pts="10" data-label="Missing values" data-concept="cleaning"><h4>Q2 · Count missing cells <span class="ctag">+10 pts</span></h4><p>Complete the pandas check to count missing values per column: <code>df.isnull().______()</code></p><div class="row"><input type="text" class="blank" aria-label="Missing values" placeholder="method"><button type="button" class="btn small chk">Check</button></div><div class="msg" aria-live="polite"></div><div class="why" hidden><code>df.isnull().sum()</code> tallies missing entries column by column.</div></div>
+<div class="ex" data-id="q3" data-type="mcq" data-pts="15" data-label="Reading MAE" data-concept="evaluation"><h4>Q3 · Interpreting MAE <span class="ctag">+15 pts</span></h4><p>Your test set has <b>MAE = 5.7 Lakh</b>. What does that mean in plain English?</p><div class="opts"><button type="button" class="opt" data-ok="1">On average, predicted prices are about ₹5.7 Lakh away from actual sale prices</button><button type="button" class="opt">The model is wrong exactly 5.7% of the time</button><button type="button" class="opt">Every house costs ₹5.7 Lakh more than its area</button></div><div class="why" hidden>MAE uses the exact same unit as the target (₹ Lakh), making it super easy for stakeholders to understand.</div></div>
+<div class="ex" data-id="q4" data-type="fill" data-answers="run" data-pts="10" data-label="Launch Streamlit" data-concept="deploy"><h4>Q4 · Run Streamlit locally <span class="ctag">+10 pts</span></h4><p>Complete the terminal command to launch your app: <code>streamlit ______ app.py</code></p><div class="row"><input type="text" class="blank" aria-label="Launch Streamlit" placeholder="command"><button type="button" class="btn small chk">Check</button></div><div class="msg" aria-live="polite"></div><div class="why" hidden><code>streamlit run app.py</code> starts the interactive web UI locally.</div></div>
+<div class="ex code" data-id="c1" data-type="code" data-pts="10" data-label="Write predict()" data-concept="line" data-packages="" data-prelude=""><h4>Code Lab 1 · Predict price <span class="ctag">+10 pts</span></h4><p>Write <code>predict(area, m=0.049, c=-12.17)</code> returning <code>m * area + c</code>.</p><textarea class="editor sm" spellcheck="false" aria-label="Write predict()">def predict(area, m=0.049, c=-12.17):
+    pass
+</textarea><div class="row"><button type="button" class="btn small run">▶ Check my code</button><button type="button" class="btn light small reset">Reset</button><button type="button" class="btn light small hb" data-n="1">Hint 1</button><button type="button" class="btn light small hb" data-n="2" disabled>Hint 2</button></div><div class="hints"></div><div class="hdata" hidden><div data-n="1">Multiply m by area and add c.</div><div data-n="2">Use return, not print.</div></div><div class="res" aria-live="polite"></div><script type="text/plain" class="tests">def _check():
+    f = globals().get('predict')
+    if not callable(f):
+        return [['Could not find predict', False]]
+    return [
+        ['predict(1600) ≈ 66.23', abs(f(1600) - 66.23) < 0.05],
+        ['predict(1000, 0.05, 0) == 50', abs(f(1000, 0.05, 0) - 50) < 1e-6]
+    ]
+_check()</script></div>
+<div class="ex code" data-id="c2" data-type="code" data-pts="15" data-label="Write mae()" data-concept="evaluation" data-packages="" data-prelude=""><h4>Code Lab 2 · Mean Absolute Error <span class="ctag">+15 pts</span></h4><p>Write <code>mae(actual, predicted)</code> returning the average of <code>abs(a - p)</code>.</p><textarea class="editor sm" spellcheck="false" aria-label="Write mae()">def mae(actual, predicted):
+    pass
+</textarea><div class="row"><button type="button" class="btn small run">▶ Check my code</button><button type="button" class="btn light small reset">Reset</button><button type="button" class="btn light small hb" data-n="1">Hint 1</button><button type="button" class="btn light small hb" data-n="2" disabled>Hint 2</button></div><div class="hints"></div><div class="hdata" hidden><div data-n="1">Pair elements with zip(actual, predicted).</div><div data-n="2">Sum abs(a - p) and divide by len(actual).</div></div><div class="res" aria-live="polite"></div><script type="text/plain" class="tests">def _check():
+    f = globals().get('mae')
+    if not callable(f):
+        return [['Could not find mae', False]]
+    return [
+        ['mae([40,55,70], [44,50,72]) ≈ 3.67', abs(f([40,55,70],[44,50,72]) - 11/3) < 0.02],
+        ['Perfect guesses give 0', abs(f([10,20],[10,20])) < 1e-6]
+    ]
+_check()</script></div>
+<div class="ex code" data-id="c3" data-type="code" data-pts="10" data-label="Price three houses" data-concept="line" data-packages="" data-prelude=""><h4>Code Lab 3 · Batch predictions <span class="ctag">+10 pts</span></h4><p>Print the predicted price for each house in <code>[900, 1500, 2200]</code> using <code>m = 0.049</code> and <code>c = -12.17</code>, one value per line.</p><textarea class="editor sm" spellcheck="false" aria-label="Price three houses">m, c = 0.049, -12.17
+for a in [900, 1500, 2200]:
+    pass
+</textarea><div class="row"><button type="button" class="btn small run">▶ Check my code</button><button type="button" class="btn light small reset">Reset</button><button type="button" class="btn light small hb" data-n="1">Hint 1</button></div><div class="hints"></div><div class="hdata" hidden><div data-n="1">Inside the loop, call print(m * a + c).</div></div><div class="res" aria-live="polite"></div><script type="text/plain" class="tests">import re
+def _check():
+    nums = [float(x) for x in re.findall(r'-?\d+\.?\d*', __out__)]
+    if len(nums) < 3:
+        return [[f'Expected 3 printed numbers, got {len(nums)}', False]]
+    want = [31.93, 61.33, 95.63]
+    return [[f'Line {i+1}: expected ≈ {w} (got {g})', abs(g-w)<0.2] for i,(g,w) in enumerate(zip(nums,want))]
+_check()</script></div>
+<div class="todo" data-id="m1" data-type="url" data-pts="10" data-label="Deploy the app online" data-concept="deploy"><label class="t"><input type="checkbox"> <span>Deploy the app online <span class="ctag">+10 pts</span></span></label><p class="note">Tick when deployed to Streamlit Community Cloud or Hugging Face Spaces and paste your live HTTPS link.</p><div class="ans" hidden><input type="url" placeholder="https://your-app.streamlit.app"></div><div class="msg" aria-live="polite"></div></div>
+<div class="todo" data-id="m2" data-type="url" data-pts="10" data-label="Push to GitHub with README" data-concept="deploy"><label class="t"><input type="checkbox"> <span>Push to GitHub with README <span class="ctag">+10 pts</span></span></label><p class="note">Tick when your code, <code>requirements.txt</code>, and README are pushed to GitHub.</p><div class="ans" hidden><input type="url" placeholder="https://github.com/username/house-price-app"></div><div class="msg" aria-live="polite"></div></div>
+
+    <div id="tiers" style="margin-top:20px">
+      <h3>Level Up: Advanced &amp; Expert <span class="note">(bonus points, beyond 100)</span></h3>
+      <div class="invite">
+        <div class="prog" aria-hidden="true"><i id="invBar"></i></div>
+        <p class="note" id="invTxt" aria-live="polite">Sign in to get your invite link.</p>
+        <div class="sec-tools">
+          <button type="button" class="btn saf small" id="invGet">Get my invite link</button>
+          <button type="button" class="btn em small" id="invShare" hidden>Share on WhatsApp</button>
+          <button type="button" class="btn light small" id="invCopy" hidden>Copy link</button>
+        </div>
+      </div>
+      <div class="tier" id="tAdv">
+        <h4>🚀 Advanced <span class="lock" id="lkAdv">🔒 Complete your profile to unlock</span></h4>
+        <div class="tbody" id="bAdv" hidden><div class="ex" data-id="a1" data-type="mcq" data-bonus="1" data-pts="10" data-label="Feature leakage trap" data-concept="features"><h4>Bonus · Spot the leaky feature <span class="bonus-tag">ADVANCED +10</span></h4><p>You add a column <code>Stamp_Duty_Paid_INR</code> (6% of final sale price) to your features. Test MAE drops to ₹0.1 Lakh! What happened?</p><div class="opts"><button type="button" class="opt">Your model became superhuman</button><button type="button" class="opt" data-ok="1">Target leakage: Stamp Duty is only known AFTER the house sells, so it fails in production</button><button type="button" class="opt">Streamlit rounded the error down</button></div><div class="why" hidden>Never include post-outcome columns in your training features — that's classic target leakage.</div></div></div>
+      </div>
+      <div class="tier" id="tExp">
+        <h4>🏆 Expert <span class="lock" id="lkExp">🔒 Invite <span id="needExp">2</span> friends to unlock</span></h4>
+        <div class="tbody" id="bExp" hidden><div class="ex code" data-id="x1" data-type="code" data-bonus="1" data-pts="15" data-label="Write rmse()" data-concept="evaluation" data-packages="" data-prelude=""><h4>Expert Lab · Root Mean Squared Error <span class="bonus-tag">EXPERT +15</span></h4><p>Write <code>rmse(actual, predicted)</code> = square root of average squared errors.</p><textarea class="editor sm" spellcheck="false" aria-label="Write rmse()">def rmse(actual, predicted):
+    pass
+</textarea><div class="row"><button type="button" class="btn small run">▶ Check my code</button><button type="button" class="btn light small reset">Reset</button><button type="button" class="btn light small hb" data-n="1">Hint 1</button><button type="button" class="btn light small hb" data-n="2" disabled>Hint 2</button></div><div class="hints"></div><div class="hdata" hidden><div data-n="1">First compute MSE: sum((a-p)**2) / len(actual).</div><div data-n="2">Raise MSE to ** 0.5 for the square root.</div></div><div class="res" aria-live="polite"></div><script type="text/plain" class="tests">def _check():
+    f = globals().get('rmse')
+    if not callable(f):
+        return [['Could not find rmse', False]]
+    return [
+        ['rmse([40,55,70],[44,50,72]) ≈ 3.873', abs(f([40,55,70],[44,50,72]) - 3.87298) < 0.02],
+        ['rmse([10],[10]) == 0', abs(f([10],[10])) < 1e-6]
+    ]
+_check()</script></div>
+<div class="ex" data-id="x2" data-type="mcq" data-bonus="1" data-pts="10" data-label="RMSE vs MAE" data-concept="evaluation"><h4>Expert Question · Outlier penalty <span class="bonus-tag">EXPERT +10</span></h4><p>Model A misses by 4 Lakh on every house. Model B nails 4 houses but misses the 5th by 20 Lakh. Both have MAE = 4 Lakh. Which has larger <b>RMSE</b>?</p><div class="opts"><button type="button" class="opt">Model A</button><button type="button" class="opt" data-ok="1">Model B (one big miss)</button><button type="button" class="opt">They are equal</button></div><div class="why" hidden>Model B's RMSE is ~8.94 vs Model A's 4.0 — squaring amplifies rare catastrophic errors!</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="score">
+    <h2><span class="n">✓</span>Scoreboard &amp; Submit</h2>
+    <p class="note" id="meta">Attempt #1 · not started</p>
+    <div class="tw"><table class="sb"><thead><tr><th>Exercise</th><th>Result</th><th>Points</th></tr></thead><tbody id="sbBody"></tbody><tfoot><tr><td colspan="2"><b>Total</b></td><td class="tot" id="sbTot">0 / 100 (0%)</td></tr></tfoot></table></div>
+    <div class="next" id="nextStep" aria-live="polite"></div>
+    <h3>Your badges</h3>
+    <div class="bdg" id="badges"></div>
+    <h3>Mastery by idea</h3>
+    <div class="mast" id="mast"></div>
+    <div class="sec-tools"><button type="button" class="btn saf small" id="second">🔁 Second look at my weak spots</button></div>
+    <div id="secondHost"></div>
+    <div id="submitBox" style="margin-top:14px">
+      <div class="callout"><span class="embed-only-i">Press <b>Submit score</b> to sync your verified score to your Margdarshak profile and unlock the next module (≥ 50% required).</span><span class="stand-only-i">Open this module inside <a href="https://margdarshak.web.app/learn" target="_blank" rel="noopener">margdarshak.web.app</a> to save your progress and earn certificates.</span></div>
+      <button type="button" class="btn saf" id="submitApp">Submit score</button>
+      <div class="msg" id="appMsg" aria-live="polite"></div>
+    </div>
+    <div class="badge" id="badge" hidden>
+      <div class="em">🏅</div>
+      <h3>Project #1 Complete!</h3>
+      <p>You built, evaluated, and prepared your first deployable ML web app. Add it to GitHub and submit your score!</p>
+      <button type="button" class="btn saf" id="cert">Save certificate PNG</button>
+      <div class="msg" id="certMsg"></div>
+    </div>
+  </section>
+
+  <p class="note" style="text-align:center;margin-top:18px">Official interactive course hosted on <b>margdarshak.web.app</b> · SERVE Education &amp; Counselling</p>
+</div>
+
+<div class="gls" id="glSheet" hidden role="dialog" aria-labelledby="glT"><h4 id="glT"></h4><p id="glD"></p><button type="button" class="btn light small" id="glX">Got it</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="dlg" id="signinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="siT">
+  <div class="dlgbox">
+    <h3 id="siT">🔒 Sign in to keep practising</h3>
+    <p>Your first practice check is free. Sign in to Margdarshak to unlock the full Practice Zone, save your score, and unlock the next phase.</p>
+    <div class="sec-tools">
+      <button type="button" class="btn saf" id="siGo">Sign in</button>
+      <button type="button" class="btn light" id="siNo">Not now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.SERVE_CFG = {"id": "course-ds-p18-01-house-price", "title": "Project #1: House Price Prediction App (3D v3)", "concepts": {"features": {"name": "Target vs Features", "step": "#s1", "label": "Step 1"}, "cleaning": {"name": "Cleaning Data", "step": "#s1", "label": "Step 1"}, "line": {"name": "The Straight Line", "step": "#s2", "label": "Step 2"}, "evaluation": {"name": "Measuring Error (MAE/RMSE)", "step": "#s4", "label": "Step 4"}, "deploy": {"name": "Building & Deploying the App", "step": "#s5", "label": "Step 5"}}, "glossary": [["target", "Target Variable", "The value we want to predict — here, the house price in ₹ Lakh.", "\\btargets?\\b"], ["features", "Feature", "An input clue the model uses to predict, such as area, bedrooms, bathrooms, or age.", "\\bfeatures?\\b"], ["model", "Model", "A mathematical recipe learned from examples: pass in features, receive a prediction.", "\\bmodels?\\b"], ["training", "Training", "Letting the algorithm adjust settings (like m and c) to fit past examples.", "\\btrain(?:ing|ed)?\\b"], ["dataset", "Dataset", "A structured table of examples — one row per house.", "\\bdataset\\b"], ["mae", "MAE (Mean Absolute Error)", "Average absolute gap between real and guessed prices in ₹ Lakh. Lower is better.", "\\bMAE\\b"], ["regression", "Linear Regression", "Fitting the best straight line (or plane) through data points to predict continuous numbers.", "\\bLinear Regression\\b"], ["slope", "Slope (m)", "How much price increases for each additional square foot of area.", "\\bslope\\b"], ["dataframe", "DataFrame", "A pandas table with rows and named columns, like a programmable spreadsheet.", "\\bDataFrame\\b"], ["streamlit", "Streamlit", "A free Python library that turns ML scripts into shareable web apps.", "\\bStreamlit\\b"], ["deploy", "Deploy", "Publishing your app on the internet so anyone can test it via a URL.", "\\bdeploy(?:ing|ment)?\\b"]], "recallBank": [{"c": "features", "q": "In spam detection, which is the target?", "o": ["Email words", "Spam vs Not Spam label", "Sender IP"], "a": 1, "w": "The target is the outcome you want to predict."}, {"c": "evaluation", "q": "Model A has MAE 3L, Model B has MAE 6L. Which is better?", "o": ["Model A", "Model B", "Equal"], "a": 0, "w": "Lower error means closer predictions."}, {"c": "deploy", "q": "Which file lists Python packages for cloud deployment?", "o": ["README.md", "requirements.txt", "house_data.csv"], "a": 1, "w": "requirements.txt tells the host what to pip-install."}], "flow": [["Data", "Rows of houses", "Collect examples with known sale prices.", "#s1"], ["Clean", "Fix gaps", "Find missing or invalid entries first.", "#s1"], ["Train", "Learn the line", "Find the best slope m and intercept c.", "#s3"], ["Evaluate", "Measure error", "Check MAE/RMSE on unseen test houses.", "#s4"], ["Deploy", "Share it live", "Wrap in Streamlit and publish to the web.", "#s5"]], "sections": ["goal", "s1", "s2", "s3", "s4", "s5", "extras", "practice", "score"], "inviteNeed": {"exp": 2}};
+window.SERVE_PRELUDES = {};
+</script>
+<script>
+/* Security guard against scraped/rehosted copies + Margdarshak postMessage bridge */
+(function(){
+  'use strict';
+  try {
+    var h = (window.location && window.location.hostname) || '';
+    var p = (window.location && window.location.protocol) || '';
+    var isTrusted =
+      p === 'about:' ||
+      p === 'blob:' ||
+      h === '' ||
+      h === 'localhost' ||
+      h === '127.0.0.1' ||
+      h === 'margdarshak.web.app' ||
+      h === 'margdarshak.firebaseapp.com' ||
+      /\.web\.app$/.test(h) && h.indexOf('margdarshak') !== -1 ||
+      /\.firebaseapp\.com$/.test(h) && h.indexOf('margdarshak') !== -1;
+    if(!isTrusted){
+      document.addEventListener('DOMContentLoaded', function(){
+        var b = document.createElement('div');
+        b.className = 'tamper-banner';
+        b.innerHTML = '⚠️ Unofficial copy detected (' + h.replace(/[<>&"]/g,'') + '). For authentic, virus-free interactive courses and verified certificates, open <a href="https://margdarshak.web.app/learn" target="_blank" rel="noopener">margdarshak.web.app</a>.';
+        document.body.insertBefore(b, document.body.firstChild);
+      });
+    }
+  } catch(e){}
+})();
+
+</script>
+<script>
+/* Shared zero-dependency 2D-canvas 3D projection engine for Margdarshak v3 labs */
+window.SERVE3D = (function(){
+  'use strict';
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userPaused = prefersReduced;
+  var ctrls = [];
+
+  function setPaused(p){
+    userPaused = !!p;
+    document.body.classList.toggle('motion-paused', userPaused);
+    ctrls.forEach(function(c){ c.setPaused(userPaused); });
+  }
+
+  function isPaused(){ return userPaused; }
+
+  function make3D(canvasId, opts){
+    var canvas = document.getElementById(canvasId);
+    if(!canvas) return null;
+    var ctx = canvas.getContext('2d');
+    var st = {
+      yaw: opts.yaw != null ? opts.yaw : 0.52,
+      pitch: opts.pitch != null ? opts.pitch : 0.34,
+      tyaw: opts.yaw != null ? opts.yaw : 0.52,
+      tpitch: opts.pitch != null ? opts.pitch : 0.34,
+      time: 0, drag: false, lx: 0, ly: 0,
+      w: 500, h: 280, dpr: 1, visible: true, raf: null, last: performance.now()
+    };
+    function resize(){
+      var parent = canvas.parentElement;
+      var w = parent ? parent.clientWidth : canvas.getBoundingClientRect().width;
+      var h = parent ? parent.clientHeight : canvas.getBoundingClientRect().height;
+      if(w < 10 || h < 10) return;
+      st.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      st.w = w; st.h = h;
+      canvas.width = Math.round(w * st.dpr);
+      canvas.height = Math.round(h * st.dpr);
+      draw(0);
+    }
+    if(window.ResizeObserver) new ResizeObserver(resize).observe(canvas.parentElement || canvas);
+    window.addEventListener('resize', resize);
+
+    canvas.addEventListener('pointerdown', function(e){
+      st.drag = true; st.lx = e.clientX; st.ly = e.clientY;
+      try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    canvas.addEventListener('pointermove', function(e){
+      if(!st.drag) return;
+      st.tyaw += (e.clientX - st.lx) * 0.009;
+      st.tpitch = Math.max(-1.08, Math.min(1.08, st.tpitch + (e.clientY - st.ly) * 0.007));
+      st.lx = e.clientX; st.ly = e.clientY;
+      if(userPaused){ st.yaw = st.tyaw; st.pitch = st.tpitch; draw(0); }
+    });
+    function end(){ st.drag = false; }
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+
+    function proj(x, y, z){
+      var cy=Math.cos(st.yaw), sy=Math.sin(st.yaw), cp=Math.cos(st.pitch), sp=Math.sin(st.pitch);
+      var x1=x*cy-z*sy, z1=x*sy+z*cy;
+      var y2=y*cp-z1*sp, z2=y*sp+z1*cp;
+      var fov = opts.fov || 560, denom = fov + z2 + 390;
+      var zoom = opts.zoom || 1;
+      var s = (denom > 40 ? fov / denom : 0.01) * zoom;
+      return { x: st.w*0.5 + x1*s, y: st.h*(opts.cy || 0.5) + y2*s, z: z2, s: s };
+    }
+    function draw(dt){
+      if(!userPaused){
+        st.time += dt;
+        if(!st.drag && opts.orbit) st.tyaw += opts.orbit * dt;
+      }
+      st.yaw += (st.tyaw - st.yaw) * (userPaused ? 1 : Math.min(1, dt * 8));
+      st.pitch += (st.tpitch - st.pitch) * (userPaused ? 1 : Math.min(1, dt * 8));
+      ctx.save(); ctx.scale(st.dpr, st.dpr);
+      ctx.clearRect(0, 0, st.w, st.h);
+      var u = Math.min(st.w, st.h) / 310;
+      opts.render(ctx, st, proj, u);
+      ctx.restore();
+    }
+    function tick(now){
+      st.raf = null;
+      if(!st.visible) return;
+      var dt = Math.min(0.05, (now - st.last) / 1000); st.last = now;
+      draw(dt);
+      if(!userPaused || st.drag) st.raf = requestAnimationFrame(tick);
+    }
+    function start(){ if(st.raf == null && st.visible){ st.last = performance.now(); st.raf = requestAnimationFrame(tick); } }
+    function stop(){ if(st.raf != null){ cancelAnimationFrame(st.raf); st.raf = null; } }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        st.visible = es.some(function(e){ return e.isIntersecting; });
+        if(st.visible){ resize(); if(!userPaused) start(); } else stop();
+      }, { rootMargin: '120px' }).observe(canvas);
+    }
+    resize(); draw(0); if(!userPaused) start();
+    var ctrl = {
+      redraw: function(){ draw(0); if(!userPaused) start(); },
+      setPaused: function(p){ if(p){ stop(); draw(0); } else start(); },
+      setAngle: function(y, p){ st.tyaw = y; st.tpitch = p; if(userPaused){ st.yaw = y; st.pitch = p; } draw(0); }
+    };
+    ctrls.push(ctrl);
+    return ctrl;
+  }
+
+  function line3(ctx, a, b, col, lw){
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle=col; ctx.lineWidth=lw||1; ctx.stroke();
+  }
+  function poly3(ctx, pts, fill, stroke, lw){
+    ctx.beginPath();
+    pts.forEach(function(p,k){ k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); });
+    ctx.closePath();
+    if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw||1; ctx.stroke(); }
+  }
+  function box3(ctx, proj, cx, cy, cz, sx, sy, sz, topC, sideC, frontC, stroke){
+    var hx=sx/2, hy=sy/2, hz=sz/2;
+    var v=[
+      proj(cx-hx,cy-hy,cz-hz), proj(cx+hx,cy-hy,cz-hz), proj(cx+hx,cy-hy,cz+hz), proj(cx-hx,cy-hy,cz+hz),
+      proj(cx-hx,cy+hy,cz-hz), proj(cx+hx,cy+hy,cz-hz), proj(cx+hx,cy+hy,cz+hz), proj(cx-hx,cy+hy,cz+hz)
+    ];
+    poly3(ctx,[v[4],v[5],v[6],v[7]],sideC,stroke,0.7);
+    poly3(ctx,[v[0],v[1],v[5],v[4]],sideC,stroke,0.8);
+    poly3(ctx,[v[1],v[2],v[6],v[5]],frontC,stroke,0.8);
+    poly3(ctx,[v[2],v[3],v[7],v[6]],sideC,stroke,0.8);
+    poly3(ctx,[v[3],v[0],v[4],v[7]],frontC,stroke,0.8);
+    poly3(ctx,[v[0],v[1],v[2],v[3]],topC,stroke,0.9);
+  }
+  function sphere3(ctx, p, r, col, glowCol){
+    if(glowCol){
+      ctx.beginPath(); ctx.arc(p.x,p.y,r*1.9,0,Math.PI*2); ctx.fillStyle=glowCol; ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fillStyle=col; ctx.fill();
+  }
+  function label3(ctx, text, x, y, col, size, align){
+    ctx.font = '700 ' + (size || 10.5) + 'px "DM Mono",monospace';
+    ctx.fillStyle = col || '#e2eeff';
+    ctx.textAlign = align || 'center';
+    ctx.fillText(text, x, y);
+    ctx.textAlign = 'left';
+  }
+
+  return {
+    make3D: make3D, line3: line3, poly3: poly3, box3: box3, sphere3: sphere3, label3: label3,
+    setPaused: setPaused, isPaused: isPaused, prefersReduced: prefersReduced
+  };
+})();
+
+</script>
+<script>
+/* Shared Pyodide v0.26.4 Web Worker runner (supports pure Python + optional numpy/pandas/sqlite3) */
+window.SERVE_PY = (function(){
+  'use strict';
+  var PYO_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  function workerMain(){
+    var py = null;
+    self.onmessage = function(e){
+      var d = e.data;
+      if(d.type === 'init'){
+        try { importScripts(d.url + 'pyodide.js'); } catch(err){
+          self.postMessage({ type: 'initerror', message: String(err) }); return;
+        }
+        loadPyodide({ indexURL: d.url }).then(function(p){
+          py = p; self.postMessage({ type: 'ready' });
+        }).catch(function(err){
+          self.postMessage({ type: 'initerror', message: String(err) });
+        });
+        return;
+      }
+      if(d.type === 'run'){
+        var out = [];
+        py.setStdout({ batched: function(s){ out.push(s); } });
+        py.setStderr({ batched: function(s){ out.push(s); } });
+        var res = { id: d.id, type: 'result', out: '', error: null, tests: null, testError: null };
+        var go = function(){
+          var ns = py.globals.get('dict')();
+          try {
+            if(d.prelude) py.runPython(d.prelude, { globals: ns });
+            py.runPython(d.code, { globals: ns });
+          } catch(err){
+            res.error = String(err.message || err);
+          }
+          res.out = out.join('\n');
+          if(!res.error && d.tests){
+            try {
+              ns.set('__out__', res.out);
+              var t = py.runPython(d.tests, { globals: ns });
+              res.tests = t && t.toJs ? t.toJs() : t;
+              if(t && t.destroy) t.destroy();
+            } catch(err){
+              res.testError = String(err.message || err);
+            }
+          }
+          try { ns.destroy(); } catch(e2){}
+          self.postMessage(res);
+        };
+        if(d.packages && d.packages.length){
+          py.loadPackage(d.packages).then(go).catch(function(err){
+            res.error = 'Package load error: ' + String(err.message || err);
+            self.postMessage(res);
+          });
+        } else {
+          go();
+        }
+      }
+    };
+  }
+  var PY = { worker: null, ready: null, id: 0 };
+  function ensureReady(){
+    if(PY.ready) return PY.ready;
+    PY.ready = new Promise(function(res, rej){
+      var to = setTimeout(function(){ rej(new Error('Loading took too long')); }, 60000);
+      try {
+        var blob = new Blob(['(' + workerMain.toString() + ')()'], { type: 'text/javascript' });
+        PY.worker = new Worker(URL.createObjectURL(blob));
+        PY.worker.onmessage = function(e){
+          if(e.data.type === 'ready'){ clearTimeout(to); res(); }
+          else if(e.data.type === 'initerror'){ clearTimeout(to); rej(new Error(e.data.message)); }
+        };
+        PY.worker.onerror = function(){ clearTimeout(to); rej(new Error('worker failed')); };
+        PY.worker.postMessage({ type: 'init', url: PYO_URL });
+      } catch(err){ clearTimeout(to); rej(err); }
+    });
+    PY.ready.catch(function(){
+      PY.ready = null;
+      if(PY.worker){ PY.worker.terminate(); PY.worker = null; }
+    });
+    return PY.ready;
+  }
+  function run(code, tests, opts){
+    opts = opts || {};
+    var timeoutMs = (opts.packages && opts.packages.length) ? 25000 : 8000;
+    return ensureReady().then(function(){
+      return new Promise(function(res){
+        var id = ++PY.id, done = false;
+        var t = setTimeout(function(){
+          if(done) return; done = true;
+          PY.worker.terminate(); PY.worker = null; PY.ready = null;
+          res({ timeout: true });
+        }, timeoutMs);
+        PY.worker.onmessage = function(e){
+          if(e.data.id !== id || done) return;
+          done = true; clearTimeout(t); res(e.data);
+        };
+        PY.worker.postMessage({
+          type: 'run', id: id, code: code, tests: tests || '',
+          prelude: opts.prelude || '', packages: opts.packages || []
+        });
+      });
+    });
+  }
+  function friendlyErr(msg){
+    var lines = String(msg).trim().split('\n');
+    var last = lines[lines.length - 1];
+    var m = String(msg).match(/File "<exec>", line (\d+)/g);
+    var ln = m ? m[m.length - 1].match(/line (\d+)/)[1] : null;
+    return last + (ln ? '  (near line ' + ln + ')' : '');
+  }
+  function tipForError(e){
+    var m = String(e), n;
+    if(/IndentationError: expected an indented block/.test(m)) return 'After a line ending with a colon (:), indent the next line by 4 spaces.';
+    if(/IndentationError/.test(m)) return 'Keep lines inside the same block aligned with 4 spaces per level.';
+    if(/SyntaxError/.test(m)) return 'Look near the line shown for a missing colon (:), unclosed bracket, or stray quote.';
+    if((n = m.match(/NameError: name '([^']+)' is not defined/))) return 'Python does not know "' + n[1] + '" yet. Check spelling, capitalization, and line order.';
+    if(/ZeroDivisionError/.test(m)) return 'Something divided by zero. Guard against empty lists or zero denominators.';
+    if(/TypeError/.test(m)) return 'Types did not match (e.g., text + number) or a function received the wrong number of arguments.';
+    if(/(IndexError|KeyError)/.test(m)) return 'You accessed a list index or dictionary key that does not exist.';
+    if(/OperationalError/.test(m)) return 'SQL syntax or column/table name error — check the schema table above.';
+    return 'Read the last line of the error message: it names the exact issue.';
+  }
+  function tipForTests(t){
+    var s = t.map(function(x){ return x[0]; }).join(' ');
+    if(/you got None/.test(s)) return 'Your function returned None. Make sure it uses return <value> instead of only print().';
+    if(/you printed 0/.test(s)) return 'Nothing was printed. Use print(...) so your answer appears in the output.';
+    return 'Compare your result with the expected value on each failed line, or unlock a hint above.';
+  }
+  return { run: run, friendlyErr: friendlyErr, tipForError: tipForError, tipForTests: tipForTests };
+})();
+
+</script>
+<script>
+/* Shared Margdarshak v3 Interactive Course Engine (namespaced by TUT_ID) */
+(function(){
+  'use strict';
+  var CFG = window.SERVE_CFG || {};
+  var TUT_ID = CFG.id || 'serve-course';
+  var TUT_TITLE = CFG.title || 'Margdarshak Interactive Lab';
+  var CONCEPTS = CFG.concepts || {};
+  var GLOS = CFG.glossary || [];
+  var BANK = CFG.recallBank || [];
+  var FLOW = CFG.flow || [];
+  var SECS = CFG.sections || ['goal','practice','score'];
+  var NEED = { exp: (CFG.inviteNeed && CFG.inviteNeed.exp) || 2 };
+
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function K(suffix){ return 'serve_' + TUT_ID + '_' + suffix; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(n,d){ return Number(n).toFixed(d); }
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function(){ return legacyCopy(t); });
+    return legacyCopy(t);
+  }
+  function legacyCopy(t){
+    return new Promise(function(res){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); res();
+    });
+  }
+  function toast(t){
+    var el=$('#toast'); if(!el) return;
+    el.textContent=t; el.hidden=false; clearTimeout(toast.t);
+    toast.t=setTimeout(function(){ el.hidden=true; }, 2800);
+  }
+  function tabKey(ta){
+    var escPressed=false;
+    ta.addEventListener('keydown', function(e){
+      if(e.key==='Escape'){ escPressed=true; return; }
+      if(e.key==='Tab' && !e.shiftKey && !escPressed){
+        e.preventDefault();
+        var s=ta.selectionStart, en=ta.selectionEnd;
+        ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(en);
+        ta.selectionStart=ta.selectionEnd=s+4;
+      }
+    });
+    ta.addEventListener('blur', function(){ escPressed=false; });
+  }
+
+  /* Theme & Motion */
+  var root = document.documentElement;
+  var savedTheme = lsGet('serve_theme');
+  root.setAttribute('data-theme', savedTheme || 'dark');
+  var thBtn = $('#theme');
+  if(thBtn){
+    thBtn.onclick = function(){
+      var cur = root.getAttribute('data-theme') || 'dark';
+      var nx = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', nx); lsSet('serve_theme', nx);
+      thBtn.textContent = nx === 'dark' ? '☀️' : '🌙';
+    };
+    thBtn.textContent = (savedTheme || 'dark') === 'dark' ? '☀️' : '🌙';
+  }
+  var mBtn = $('#v3MotionBtn'), mLbl = $('#v3MotionLbl');
+  function syncMotionLbl(){ if(mLbl && window.SERVE3D) mLbl.textContent = window.SERVE3D.isPaused() ? 'Play' : 'Pause'; }
+  if(mBtn && window.SERVE3D){
+    mBtn.onclick = function(){ window.SERVE3D.setPaused(!window.SERVE3D.isPaused()); syncMotionLbl(); };
+    syncMotionLbl();
+  }
+
+  /* Scroll progress, section reveal, nav spy */
+  addEventListener('scroll', function(){
+    var h = document.documentElement, bar = $('#bar');
+    if(bar) bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+  if(window.SERVE3D && !window.SERVE3D.prefersReduced && 'IntersectionObserver' in window){
+    document.body.classList.add('v3-reveal');
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); secObs.unobserve(en.target); } });
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+    $$('section').forEach(function(s){ secObs.observe(s); });
+  }
+  var navAs = $$('.v3-nav-links a');
+  if('IntersectionObserver' in window && navAs.length){
+    var nObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = '#' + en.target.id;
+          navAs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === id); });
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+    $$('section[id]').forEach(function(s){ nObs.observe(s); });
+  }
+
+  /* Copy buttons on pre.code */
+  $$('pre.code').forEach(function(pre){
+    var b = document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='Copy';
+    b.setAttribute('aria-label','Copy code');
+    b.onclick = function(){
+      var txt = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText.replace(/^Copy\n?/,'');
+      copyText(txt).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy'; }, 1500); });
+    };
+    pre.appendChild(b);
+  });
+
+  /* Language switcher (en, hi, mr, ur RTL) */
+  function setLang(l, save){
+    if(!/^(en|hi|mr|ur)$/.test(l)) l = 'en';
+    root.setAttribute('data-lang', l);
+    $$('.lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === l); });
+    if(save) lsSet('serve_lang', l);
+  }
+  $$('.lang button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l, true); }; });
+  setLang(lsGet('serve_lang') || 'en', false);
+
+  /* Flow diagram */
+  var fl = $('#flow');
+  if(fl && FLOW.length){
+    FLOW.forEach(function(f, k){
+      if(k) fl.insertAdjacentHTML('beforeend', '<span class="arr" aria-hidden="true">→</span>');
+      var b = document.createElement('button'); b.type='button'; b.className='stn';
+      b.innerHTML = '<b>' + (k+1) + '. ' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span>';
+      b.onclick = function(){
+        $$('.stn').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+        var fn = $('#flowNote');
+        if(fn) fn.innerHTML = '<b>' + esc(f[0]) + ':</b> ' + esc(f[2]) + (f[3] ? ' <a href="' + esc(f[3]) + '">Jump there →</a>' : '');
+      };
+      fl.appendChild(b);
+    });
+  }
+
+  /* Badges & Streak */
+  var BADGES = [
+    ['spark','⚡','First spark','Tried the warm-up'],
+    ['first','🎯','First try','Completed a practice item'],
+    ['clean','✨','Clean run','Passed a code lab first try, no hints'],
+    ['fixer','🔧','Bug fixer','Debugged a failing lab and passed'],
+    ['explorer','🧪','Explorer','Experimented with a 3D lab or simulator'],
+    ['master','🧠','Idea master','Scored 90%+ on a concept'],
+    ['streak2','🔥','2-day streak','Returned on a second day'],
+    ['finisher','🏁','Finisher','Finished every core item'],
+    ['connector','🤝','Connector','A friend joined via your link']
+  ];
+  var badgeSet = {}; try { badgeSet = JSON.parse(lsGet(K('badges')) || '{}') || {}; } catch(e){}
+  function renderBadges(){
+    var el = $('#badges'); if(!el) return;
+    el.innerHTML = BADGES.map(function(b){
+      var on = badgeSet[b[0]];
+      return '<span class="' + (on ? '' : 'off') + '" title="' + esc(b[3]) + '">' + b[1] + ' ' + esc(b[2]) + (on ? '' : ' 🔒') + '</span>';
+    }).join('');
+  }
+  function award(id){
+    if(badgeSet[id]) return;
+    badgeSet[id] = 1; lsSet(K('badges'), JSON.stringify(badgeSet));
+    var b = BADGES.filter(function(x){ return x[0] === id; })[0];
+    if(b) toast(b[1] + ' Badge earned: ' + b[2]);
+    renderBadges();
+  }
+  function dayKey(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+  (function(){
+    var st = { last:'', n:0 };
+    try { st = JSON.parse(lsGet(K('streak')) || 'null') || st; } catch(e){}
+    var now = new Date(), t = dayKey(now), y = dayKey(new Date(now.getTime() - 864e5));
+    if(st.last !== t){ st.n = (st.last === y ? (st.n || 0) + 1 : 1); st.last = t; lsSet(K('streak'), JSON.stringify(st)); }
+    var c = $('#streakChip');
+    if(c){ c.textContent = '🔥 ' + st.n + '-day streak'; c.hidden = false; }
+    if(st.n >= 2) setTimeout(function(){ award('streak2'); }, 0);
+  })();
+
+  /* Exercises state */
+  var EX = [], byId = {}, startedAt = null, attempt = 0, lastAt = null, doneBadge = false;
+  function touch(){
+    if(startedAt) return;
+    startedAt = Date.now();
+    attempt = (parseInt(lsGet(K('attempts')) || '0', 10) || 0) + 1;
+    lsSet(K('attempts'), String(attempt)); renderMeta();
+  }
+  function dur(s){ var m = Math.floor(s/60); return m + 'm ' + ('0'+(s%60)).slice(-2) + 's'; }
+  function renderMeta(){
+    var el = $('#meta'); if(!el) return;
+    var a = attempt || ((parseInt(lsGet(K('attempts')) || '0', 10) || 0) + 1);
+    var t = startedAt ? 'started ' + new Date(startedAt).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }) + (lastAt ? ' · time taken ' + dur(Math.round((lastAt - startedAt)/1000)) : '') : 'not started';
+    el.textContent = 'Attempt #' + a + ' · ' + t;
+  }
+  $$('.ex,.todo').forEach(function(el){
+    if(!el.dataset.id) return;
+    var o = {
+      id: el.dataset.id, el: el, bonus: !!el.dataset.bonus, label: el.dataset.label || el.dataset.id,
+      max: +el.dataset.pts || 0, concept: el.dataset.concept || '', type: el.dataset.type || 'mcq',
+      status: 'new', got: 0, detail: '', hints: 0, checks: 0
+    };
+    EX.push(o); byId[o.id] = o; el.id = 'ex-' + o.id;
+  });
+  function setRes(id, got, status, detail){
+    var o = byId[id]; if(!o) return;
+    o.got = Math.round(got * 10) / 10; o.status = status; o.detail = detail || '';
+    touch(); lastAt = Date.now(); refresh();
+  }
+
+  /* Warm-up */
+  $$('#wm .opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#wm .opt').forEach(function(x){ x.classList.remove('ok'); });
+      b.classList.add('ok');
+      var out = $('#wmOut');
+      if(out && b.dataset.reply) out.textContent = b.dataset.reply;
+      award('spark');
+    });
+  });
+
+  /* MCQ, Fill, Todo, Code Tasks */
+  $$('.ex[data-type=mcq]').forEach(function(el){
+    var o = byId[el.dataset.id]; if(!o) return;
+    $$('.opt', el).forEach(function(b){
+      b.onclick = function(){
+        if(o.status !== 'new') return;
+        var ok = !!b.dataset.ok;
+        $$('.opt', el).forEach(function(x){ x.disabled = true; if(x.dataset.ok) x.classList.add('ok'); });
+        if(!ok) b.classList.add('bad');
+        var why = $('.why', el); if(why) why.hidden = false;
+        setRes(o.id, ok ? o.max : 0, ok ? 'right' : 'wrong', b.textContent);
+      };
+    });
+  });
+  $$('.ex[data-type=fill]').forEach(function(el){
+    var o = byId[el.dataset.id], inp = $('.blank', el), msg = $('.msg', el), btn = $('.chk', el);
+    if(!o || !inp || !btn) return;
+    btn.onclick = function(){
+      if(o.status !== 'new') return;
+      var v = inp.value.trim().toLowerCase().replace(/\(\)$/, '');
+      if(!v){ msg.className='msg bad'; msg.textContent='Type your answer first.'; return; }
+      var answers = (el.dataset.answers || '').split('|').map(function(a){ return a.trim().toLowerCase(); });
+      var ok = answers.indexOf(v) > -1;
+      inp.disabled = true; btn.disabled = true;
+      msg.className = 'msg ' + (ok ? 'ok' : 'bad');
+      msg.textContent = ok ? 'Correct! +' + o.max + ' pts' : 'Not quite — expected "' + el.dataset.answers.split('|')[0] + '".';
+      var why = $('.why', el); if(why) why.hidden = false;
+      setRes(o.id, ok ? o.max : 0, ok ? 'right' : 'wrong', inp.value.trim());
+    };
+  });
+  $$('.todo').forEach(function(el){
+    var o = byId[el.dataset.id], cb = $('input[type=checkbox]', el), ans = $('.ans', el), inp = $('.ans input', el), msg = $('.msg', el);
+    if(!o || !cb || !inp) return;
+    function upd(){
+      if(ans) ans.hidden = !cb.checked;
+      var v = inp.value.trim(), okU = /^https:\/\/\S+\.\S+/i.test(v);
+      if(!cb.checked){ if(o.status !== 'new'){ o.got=0; o.status='new'; o.detail=''; refresh(); } msg.textContent=''; return; }
+      if(!v){ msg.className='msg'; msg.textContent='Paste your https:// link to complete this.'; if(o.status!=='new'){ o.got=0; o.status='new'; refresh(); } return; }
+      if(!okU){ msg.className='msg bad'; msg.textContent='Link must start with https://'; if(o.status!=='new'){ o.got=0; o.status='new'; refresh(); } return; }
+      msg.className='msg ok'; msg.textContent='Saved for portfolio review.';
+      setRes(o.id, o.max, 'done', v.slice(0,300));
+    }
+    cb.addEventListener('change', upd); inp.addEventListener('input', upd);
+  });
+  $$('.ex.code').forEach(function(el){
+    var o = byId[el.dataset.id], ta = $('textarea', el), res = $('.res', el), hints = $('.hints', el), testsEl = $('.tests', el), btn = $('.run', el);
+    if(!o || !ta || !btn) return;
+    var start = ta.value, tests = testsEl ? testsEl.textContent : '';
+    var pkgs = el.dataset.packages ? el.dataset.packages.split(',').filter(Boolean) : [];
+    var prelude = el.dataset.prelude && window.SERVE_PRELUDES ? (window.SERVE_PRELUDES[el.dataset.prelude] || '') : '';
+    tabKey(ta);
+    var rst = $('.reset', el); if(rst) rst.onclick = function(){ ta.value = start; res.innerHTML = ''; };
+    $$('.hb', el).forEach(function(h){
+      h.onclick = function(){
+        var k = +h.dataset.n, src = $('.hdata div[data-n="'+k+'"]', el);
+        if(src && hints) hints.insertAdjacentHTML('beforeend', '<div class="hint"><b>Hint ' + k + ':</b> ' + esc(src.textContent) + '</div>');
+        h.disabled = true; var nx = $('.hb[data-n="'+(k+1)+'"]', el); if(nx) nx.disabled = false;
+        o.hints = Math.max(o.hints, k); touch();
+      };
+    });
+    btn.onclick = function(){
+      btn.disabled = true;
+      res.innerHTML = '<p class="note">Checking… (first Python run downloads the ~10 MB Pyodide engine)</p>';
+      window.SERVE_PY.run(ta.value, tests, { packages: pkgs, prelude: prelude }).then(function(r){
+        o.checks++;
+        if(r.timeout){ res.innerHTML='<p class="msg bad">Code timed out. Check for an infinite loop.</p>'; finishCode(o,0,'timed out'); return; }
+        if(r.error){
+          res.innerHTML = '<p class="msg bad">⚠ ' + esc(window.SERVE_PY.friendlyErr(r.error)) + '</p><div class="tip">💡 <b>Tip:</b> ' + esc(window.SERVE_PY.tipForError(r.error)) + '</div>';
+          finishCode(o,0,'error: '+window.SERVE_PY.friendlyErr(r.error)); return;
+        }
+        if(r.testError || !r.tests){ res.innerHTML = '<p class="msg bad">Could not run checks: ' + esc(r.testError||'unknown') + '</p>'; return; }
+        var pass = 0, html = '<ul class="tr">';
+        r.tests.forEach(function(t){ var ok = !!t[1]; if(ok) pass++; html += '<li class="' + (ok?'p':'f') + '">' + (ok?'✅ ':'❌ ') + esc(t[0]) + '</li>'; });
+        html += '</ul>';
+        var got = o.max * pass / r.tests.length;
+        html += '<p class="' + (pass===r.tests.length?'msg ok':'msg') + '">' + (pass===r.tests.length ? '🎉 All ' + pass + ' checks passed!' : pass + ' of ' + r.tests.length + ' checks passed — tweak and check again.') + '</p>';
+        if(pass < r.tests.length) html += '<div class="tip">💡 <b>Tip:</b> ' + esc(window.SERVE_PY.tipForTests(r.tests)) + '</div>';
+        res.innerHTML = html;
+        finishCode(o, got, pass + '/' + r.tests.length + ' checks passed');
+      }).catch(function(){
+        res.innerHTML = '<p class="msg bad">Needs internet to run Python. Reconnect or mark self-checked (half points).</p><button class="btn light small selfchk" type="button">I checked it myself (50%)</button>';
+        var sb = $('.selfchk', res);
+        if(sb) sb.onclick = function(){ o.checks++; res.innerHTML='<p class="msg">Marked self-checked (unverified).</p>'; finishCode(o, o.max/2, 'self-checked offline'); };
+      }).then(function(){ btn.disabled = false; });
+    };
+  });
+  function finishCode(o, got, txt){
+    if(got >= o.max){ if(o.checks === 1 && !o.hints) award('clean'); else if(o.failedBefore) award('fixer'); }
+    else o.failedBefore = true;
+    var best = Math.max(o.got, got);
+    if(got >= o.got || !o.bestTxt) o.bestTxt = txt;
+    setRes(o.id, best, best >= o.max ? 'right' : (best > 0 ? 'part' : 'wrong'), o.bestTxt + '; checks: ' + o.checks + '; hints: ' + o.hints);
+  }
+
+  /* Glossary auto-link */
+  var glList = $('#glList');
+  if(glList && GLOS.length){
+    glList.innerHTML = '<dl>' + GLOS.map(function(g){ return '<dt><b>' + esc(g[1]) + '</b></dt><dd>' + esc(g[2]) + '</dd>'; }).join('') + '</dl>';
+    var used = {}, q = [];
+    $$('section p, section li').forEach(function(el){
+      if(el.closest('.kl,.hook,.help,.why,.callout,.read,.note,.opts,pre,#practice,#score,#warm,#contents')) return;
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd;
+      while((nd = tw.nextNode())){
+        if(!nd.parentElement.closest('code,pre,a,button,dfn,summary,label,h2,h3,h4')) q.push(nd);
+      }
+    });
+    while(q.length){
+      var node = q.shift();
+      for(var i=0;i<GLOS.length;i++){
+        var g = GLOS[i]; if(used[g[0]]) continue;
+        var re = new RegExp(g[3], g[4] || 'i');
+        var m = re.exec(node.nodeValue); if(!m) continue;
+        used[g[0]] = 1;
+        var r = node.splitText(m.index), after = r.splitText(m[0].length);
+        var d = document.createElement('dfn'); d.className='gl'; d.tabIndex=0; d.setAttribute('role','button'); d.dataset.g=g[0]; d.textContent=m[0];
+        r.parentNode.replaceChild(d, r); q.unshift(after); break;
+      }
+    }
+  }
+  function openGl(k){
+    var g = GLOS.filter(function(x){ return x[0]===k; })[0]; if(!g) return;
+    $('#glT').textContent = g[1]; $('#glD').textContent = g[2]; $('#glSheet').hidden = false;
+  }
+  document.addEventListener('click', function(e){ var d = e.target.closest && e.target.closest('dfn.gl'); if(d) openGl(d.dataset.g); });
+  var glX = $('#glX'); if(glX) glX.onclick = function(){ $('#glSheet').hidden = true; };
+
+  /* Progress tracking */
+  var readSet = {}, seenAt = {}; try { readSet = JSON.parse(lsGet(K('read')) || '{}') || {}; } catch(e){}
+  function renderProg(){
+    var rd = SECS.filter(function(id){ return readSet[id]; }).length;
+    var core = EX.filter(function(o){ return !o.bonus; });
+    var fin = core.filter(function(o){ return o.status !== 'new'; }).length;
+    var pc = Math.round((SECS.length ? rd/SECS.length*50 : 0) + (core.length ? fin/core.length*50 : 0));
+    var pb = $('#progBar'), pt = $('#progTxt');
+    if(pb) pb.style.width = pc + '%';
+    if(pt) pt.textContent = 'Course progress: ' + pc + '% · read ' + rd + '/' + SECS.length + ' sections · practised ' + fin + '/' + core.length + ' items';
+    $$('.toc a').forEach(function(a){ a.classList.toggle('seen', !!readSet[a.getAttribute('href').slice(1)]); });
+  }
+  function checkRead(){
+    var ch = false, H = innerHeight, now = Date.now();
+    SECS.forEach(function(id){
+      if(readSet[id]) return;
+      var el = document.getElementById(id); if(!el) return;
+      var r = el.getBoundingClientRect();
+      if(r.top < H && !seenAt[id]) seenAt[id] = now;
+      if(seenAt[id] && now - seenAt[id] >= 2500 && r.bottom < H * 1.15){ readSet[id] = 1; ch = true; }
+    });
+    if(ch){ lsSet(K('read'), JSON.stringify(readSet)); renderProg(); }
+  }
+  addEventListener('scroll', checkRead, { passive: true }); setInterval(checkRead, 1800);
+
+  /* Auth, guest 1-free-item gate, invites & bonus tier locks */
+  var learnerName = '', signedIn = false, profileOk = false, invJoined = 0, invLink = '', lastFocus = null;
+  function isGuest(){ return !signedIn; }
+  function openSignin(){
+    var d = $('#signinDlg'); if(!d || d.hidden === false) return;
+    lastFocus = document.activeElement; d.hidden = false; var go = $('#siGo'); if(go) go.focus();
+  }
+  function closeSignin(){ var d = $('#signinDlg'); if(d) d.hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  var siGo = $('#siGo'); if(siGo) siGo.onclick = function(){
+    try { parent.postMessage({ type: 'serve-tutorial-signin' }, '*'); } catch(e){}
+    if(parent === window) window.open('https://margdarshak.web.app/learn', '_blank', 'noopener');
+    closeSignin();
+  };
+  var siNo = $('#siNo'); if(siNo) siNo.onclick = closeSignin;
+  var siDlg = $('#signinDlg'); if(siDlg) siDlg.addEventListener('click', function(e){ if(e.target === siDlg) closeSignin(); });
+  addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(siDlg && !siDlg.hidden) closeSignin();
+      var gl = $('#glSheet'); if(gl && !gl.hidden) gl.hidden = true;
+    }
+  });
+  document.addEventListener('click', function(e){
+    if(!isGuest()) return;
+    var t = e.target.closest && e.target.closest('.opt,.chk,.run,.todo input[type=checkbox]'); if(!t) return;
+    var box = t.closest('.ex[data-id],.todo[data-id]'); if(!box || !byId[box.dataset.id]) return;
+    var fin = EX.filter(function(o){ return o.status !== 'new'; }).length;
+    if(fin >= 1 && byId[box.dataset.id].status === 'new'){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); openSignin();
+    }
+  }, true);
+
+  function corePct(){ var g=0, m=0; EX.forEach(function(o){ if(!o.bonus){ g+=o.got; m+=o.max; } }); return m ? g/m*100 : 0; }
+  function unlockState(){
+    var si = signedIn, full = corePct() >= 99.99, adv = si && profileOk, exp = adv && full && invJoined >= NEED.exp, am='', em='';
+    if(!si){ am = em = 'Sign in to unlock'; }
+    else if(!profileOk){ am = em = 'Complete your profile to unlock'; }
+    else if(!full){ em = 'Score 100% on core items to unlock'; }
+    else if(invJoined < NEED.exp){ em = 'Invite ' + NEED.exp + ' friends (' + invJoined + '/' + NEED.exp + ')'; }
+    return { adv: adv, exp: exp, am: am, em: em };
+  }
+  function updateLocks(){
+    var u = unlockState();
+    var bA=$('#bAdv'), bE=$('#bExp'), lA=$('#lkAdv'), lE=$('#lkExp');
+    if(bA) bA.hidden = !u.adv; if(bE) bE.hidden = !u.exp;
+    if(lA) lA.textContent = u.adv ? '🔓 unlocked' : '🔒 ' + u.am;
+    if(lE) lE.textContent = u.exp ? '🔓 unlocked' : '🔒 ' + u.em;
+  }
+  function renderInvite(){
+    var ne = $('#needExp'); if(ne) ne.textContent = NEED.exp;
+    updateLocks();
+    var ib=$('#invBar'), it=$('#invTxt');
+    if(ib) ib.style.width = Math.min(100, invJoined/NEED.exp*100) + '%';
+    if(it) it.textContent = invLink ? invJoined + ' friend' + (invJoined===1?'':'s') + ' joined through your link. Expert needs ' + NEED.exp + '.' : 'Sign in to get your invite link.';
+    var iS=$('#invShare'), iC=$('#invCopy'), iG=$('#invGet');
+    if(iS) iS.hidden = !invLink; if(iC) iC.hidden = !invLink; if(iG) iG.hidden = !!invLink;
+    if(invJoined >= 1) award('connector');
+    renderNext();
+  }
+  var invGet = $('#invGet'); if(invGet) invGet.onclick = function(){
+    if(isGuest()){ openSignin(); return; }
+    if(parent === window){ $('#invTxt').textContent='Open inside Margdarshak to get your invite link.'; return; }
+    $('#invTxt').textContent = 'Getting your link…';
+    try { parent.postMessage({ type: 'serve-tutorial-invite-request' }, '*'); } catch(e){}
+  };
+  var invShare = $('#invShare'); if(invShare) invShare.onclick = function(){
+    window.open('https://wa.me/?text=' + encodeURIComponent('Join me on Margdarshak for the free interactive Data Science Roadmap: ' + invLink), '_blank', 'noopener');
+  };
+  var invCopy = $('#invCopy'); if(invCopy) invCopy.onclick = function(){
+    var b = this; copyText(invLink).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy link'; }, 1500); });
+  };
+
+  /* Host message listener */
+  addEventListener('message', function(e){
+    if(e.source !== parent || parent === window || !e.data) return;
+    var d = e.data;
+    if(d.type === 'serve-learner'){
+      learnerName = String(d.name || '').trim();
+      signedIn = d.authenticated !== undefined ? !!d.authenticated : !!learnerName;
+      profileOk = signedIn && !!d.profileComplete;
+      if(!lsGet('serve_lang') && /^(en|hi|mr|ur)$/.test(d.language || '')) setLang(d.language, false);
+      updateLocks(); root.classList.add('embed');
+      if(signedIn){ closeSignin(); try { parent.postMessage({ type: 'serve-tutorial-invite-request' }, '*'); } catch(err){} }
+    } else if(d.type === 'serve-invite-status'){
+      invJoined = Math.max(0, +d.joined || 0); invLink = String(d.link || '');
+      if(d.need && +d.need.exp) NEED.exp = +d.need.exp;
+      renderInvite();
+    } else if(d.type === 'serve-tutorial-saved'){
+      $('#appMsg').className='msg ok';
+      $('#appMsg').textContent='Saved to your Margdarshak profile! Attempt #' + (d.attempt || 1) + '.';
+      $('#submitApp').disabled = true;
+    } else if(d.type === 'serve-tutorial-error'){
+      $('#appMsg').className='msg bad';
+      $('#appMsg').textContent=String(d.message || 'Could not save. Please try again.');
+      $('#submitApp').disabled = false;
+    }
+  });
+
+  /* Next step, Scoreboard & Mastery */
+  function bandOf(p){ return p>=90?['🟦','Mastered']:p>=70?['🟩','Good']:p>=40?['🟨','Fair']:['🟥','Weak']; }
+  function renderNext(){
+    updateLocks();
+    var el = $('#nextStep'); if(!el) return;
+    var core = EX.filter(function(o){ return !o.bonus; }), fin = core.filter(function(o){ return o.status !== 'new'; }), h = '';
+    if(!fin.length) h = '👉 <b>Your next step:</b> start with the <a href="#practice">Practice Zone</a>.';
+    else {
+      var weak=null, wp=101;
+      Object.keys(CONCEPTS).forEach(function(k){
+        var it=EX.filter(function(o){ return o.concept===k && o.status!=='new'; }); if(!it.length) return;
+        var g=0, m=0; it.forEach(function(o){ g+=o.got; m+=o.max; }); var p=m?g/m*100:0;
+        if(p<70 && p<wp){ wp=p; weak=k; }
+      });
+      var left = core.filter(function(o){ return o.status==='new'; });
+      if(weak){ var c=CONCEPTS[weak]; h='👉 <b>Next step:</b> '+esc(c.name)+' ('+Math.round(wp)+'%). <a href="'+c.step+'">Revisit '+esc(c.label)+'</a>, then try Second Look below.'; }
+      else if(left.length) h='👉 <b>Next step:</b> <a href="#ex-'+left[0].id+'">'+esc(left[0].label)+'</a> ('+left.length+' left).';
+      else h='🏁 <b>Core complete!</b> Press <b>Submit score</b> below to save progress and unlock the next module.';
+    }
+    el.innerHTML = h;
+  }
+  function checkBadges(){
+    var core = EX.filter(function(o){ return !o.bonus; });
+    if(EX.some(function(o){ return o.status!=='new'; })) award('first');
+    if(core.length && core.every(function(o){ return o.status!=='new'; })) award('finisher');
+    Object.keys(CONCEPTS).forEach(function(k){
+      var all=EX.filter(function(o){ return o.concept===k; }), it=all.filter(function(o){ return o.status!=='new'; });
+      if(!it.length || it.length<all.length) return;
+      var g=0, m=0; it.forEach(function(o){ g+=o.got; m+=o.max; }); if(m && g/m>=0.9) award('master');
+    });
+  }
+  function refresh(){
+    var tot=0, max=0, fin=0, bt=0, core=EX.filter(function(o){ return !o.bonus; });
+    core.forEach(function(o){ max+=o.max; tot+=o.got; if(o.status!=='new') fin++; });
+    EX.forEach(function(o){ if(o.bonus) bt+=o.got; });
+    var sb = $('#sbBody');
+    if(sb) sb.innerHTML = EX.map(function(o){
+      var r = o.status==='new'?'—':(o.status==='right'||o.status==='done'?'✅ '+(o.status==='done'?'Submitted':'Correct'):o.status==='part'?'🟡 Partly':'❌ Wrong');
+      return '<tr><td>'+esc(o.label)+(o.bonus?' (bonus)':'')+'</td><td>'+r+'</td><td>'+fmt(o.got,o.got%1?1:0)+' / '+o.max+'</td></tr>';
+    }).join('');
+    var pc = max ? Math.round(tot/max*100) : 0;
+    var st = $('#sbTot'); if(st) st.textContent = fmt(tot,tot%1?1:0)+' / '+max+' ('+pc+'%)'+(bt?' + '+fmt(bt,bt%1?1:0)+' bonus':'');
+    var pf = $('#ptsFloat'); if(pf) pf.textContent = '⭐ '+fmt(tot+bt,(tot+bt)%1?1:0)+' pts';
+    var mh = '';
+    Object.keys(CONCEPTS).forEach(function(k){
+      var items=EX.filter(function(o){ return o.concept===k; }), m=0, g=0, meas=0;
+      items.forEach(function(o){ m+=o.max; g+=o.got; if(o.status!=='new') meas+=o.max; });
+      var c=CONCEPTS[k];
+      if(!meas){ mh+='<div class="mrow"><span class="nm">'+esc(c.name)+'</span><span class="bd">⬜ Not checked yet</span><span class="tk"><i></i></span></div>'; return; }
+      var p=Math.round(g/meas*100), b=bandOf(p);
+      mh+='<div class="mrow"><span class="nm">'+esc(c.name)+'</span><span class="bd">'+b[0]+' '+b[1]+' · '+p+'%</span><span class="tk"><i style="width:'+p+'%"></i></span>'+(p<90?'<a href="'+c.step+'">Revisit '+esc(c.label)+'</a>':'')+'</div>';
+    });
+    var mast = $('#mast'); if(mast) mast.innerHTML = mh;
+    renderMeta();
+    var allDone = core.length > 0 && fin === core.length;
+    var badge = $('#badge'); if(badge) badge.hidden = !allDone;
+    if(allDone && !doneBadge){ doneBadge = true; lsSet(K('done'), String(Date.now())); }
+    renderBadges(); checkBadges(); renderNext(); renderProg();
+  }
+
+  /* Second Look & Recall Bank */
+  function qCard(q, idx, total, onDone){
+    var d = document.createElement('div'); d.className='ex';
+    var cName = CONCEPTS[q.c] ? CONCEPTS[q.c].name : 'Review';
+    d.innerHTML = '<p class="note">Question '+(idx+1)+' of '+total+' · '+esc(cName)+'</p><p><b>'+esc(q.q)+'</b></p><div class="opts">'+q.o.map(function(t,k){ return '<button class="opt" type="button" data-k="'+k+'">'+esc(t)+'</button>'; }).join('')+'</div><div class="why" hidden>'+esc(q.w)+'</div>';
+    $$('.opt', d).forEach(function(b){
+      b.onclick = function(){
+        var ok = +b.dataset.k === q.a;
+        $$('.opt', d).forEach(function(x){ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('ok'); });
+        if(!ok) b.classList.add('bad');
+        $('.why', d).hidden = false;
+        var nb = document.createElement('button'); nb.className='btn small'; nb.type='button'; nb.textContent = idx+1<total?'Next question':'Done';
+        nb.onclick = function(){ onDone(ok); }; d.appendChild(nb);
+      };
+    });
+    return d;
+  }
+  function runQuiz(host, list, title, finish){
+    host.innerHTML=''; var wrap=document.createElement('div'); wrap.className='ex'; wrap.innerHTML='<h4>'+esc(title)+'</h4>'; host.appendChild(wrap);
+    var right=0, k=0;
+    function step(){
+      var slot=wrap.querySelector('.qslot'); if(slot) slot.remove();
+      if(k>=list.length){ wrap.insertAdjacentHTML('beforeend','<p class="msg ok qslot">'+esc(finish(right,list.length))+'</p>'); return; }
+      var holder=document.createElement('div'); holder.className='qslot';
+      holder.appendChild(qCard(list[k], k, list.length, function(ok){ if(ok) right++; k++; step(); }));
+      wrap.appendChild(holder);
+    }
+    step();
+  }
+  var secondBtn = $('#second');
+  if(secondBtn) secondBtn.onclick = function(){
+    var weak = Object.keys(CONCEPTS).filter(function(k){
+      var items=EX.filter(function(o){ return o.concept===k && o.status!=='new'; }); if(!items.length) return false;
+      var g=0, m=0; items.forEach(function(o){ g+=o.got; m+=o.max; }); return m && g/m < 0.9;
+    });
+    var host=$('#secondHost');
+    if(!weak.length){ host.innerHTML='<p class="msg ok">No weak spots found yet — complete some exercises or keep crushing it! 🎉</p>'; return; }
+    var picks = BANK.filter(function(q){ return weak.indexOf(q.c) > -1; });
+    if(!picks.length) picks = BANK.slice(0,3);
+    runQuiz(host, picks, 'Second look: fresh questions on weak spots (unscored)', function(r,t){ return 'You scored '+r+' of '+t+'. Revisit any linked section above to lock it in.'; });
+  };
+  (function(){
+    var host=$('#recallHost'); if(!host || !BANK.length) return;
+    var done=parseInt(lsGet(K('done'))||'0',10), rec=parseInt(lsGet(K('recall'))||'0',10);
+    if(!(done && Date.now()-done > 18*3600*1000 && rec < done)) return;
+    var list=BANK.slice().sort(function(){ return Math.random()-.5; }).slice(0,3);
+    var sec=document.createElement('section'); sec.className='recall';
+    sec.innerHTML='<h2>👋 Welcome back! 3-question recall</h2><p>Quick spaced-recall check (unscored) to make ideas stick.</p><div id="rq"></div>';
+    host.innerHTML=''; host.appendChild(sec);
+    runQuiz($('#rq',sec), list, 'Recall', function(r,t){ lsSet(K('recall'), String(Date.now())); return 'You remembered '+r+' of '+t+'. Nice consistency!'; });
+  })();
+
+  /* Submit to Margdarshak */
+  var subBtn = $('#submitApp');
+  if(subBtn) subBtn.onclick = function(){
+    if(isGuest()){ openSignin(); return; }
+    var tot=0, max=0, fin=0, coreN=0;
+    EX.forEach(function(o){ if(o.bonus) return; coreN++; tot+=o.got; max+=o.max; if(o.status!=='new') fin++; });
+    var payload = {
+      tutorialId: TUT_ID, tutorialTitle: TUT_TITLE,
+      score: Math.round(tot*10)/10, max: max, finished: fin, total: coreN,
+      startedAt: startedAt || Date.now(), timeTakenSec: Math.round(((lastAt||Date.now())-(startedAt||Date.now()))/1000),
+      items: EX.map(function(o){ return { label:o.label, status:o.status==='new'?'not done':o.status, pts:o.got, max:o.max, detail:String(o.detail||'').slice(0,1500) }; })
+    };
+    $('#appMsg').className='msg'; $('#appMsg').textContent='Saving to your Margdarshak profile…'; subBtn.disabled=true;
+    try { parent.postMessage({ type:'serve-tutorial-result', payload: payload }, '*'); }
+    catch(err){ $('#appMsg').className='msg bad'; $('#appMsg').textContent='Could not reach Margdarshak.'; subBtn.disabled=false; }
+  };
+
+  /* Participation Certificate PNG (only when signed in — no HTML download!) */
+  var certBtn = $('#cert');
+  if(certBtn) certBtn.onclick = function(){
+    if(!learnerName){ $('#certMsg').className='msg bad'; $('#certMsg').textContent='Sign in to Margdarshak to generate your certificate with your name.'; return; }
+    var tot=0, max=0; EX.forEach(function(o){ if(o.bonus) return; tot+=o.got; max+=o.max; });
+    var c=document.createElement('canvas'); c.width=1200; c.height=850; var x=c.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,1200,850); x.strokeStyle='#0b2a5b'; x.lineWidth=14; x.strokeRect(25,25,1150,800);
+    x.strokeStyle='#ff9933'; x.lineWidth=5; x.strokeRect(48,48,1104,754);
+    x.textAlign='center'; x.fillStyle='#0b2a5b'; x.font='bold 34px Arial'; x.fillText('SERVE Education & Counselling · Margdarshak',600,130);
+    x.fillStyle='#ff9933'; x.fillRect(430,150,340,5);
+    x.fillStyle='#14213d'; x.font='bold 52px Georgia'; x.fillText('Certificate of Completion',600,250);
+    x.font='25px Arial'; x.fillText('Presented to',600,330);
+    x.fillStyle='#0b2a5b'; x.font='bold 58px Georgia'; x.fillText(learnerName.slice(0,40),600,420);
+    x.fillStyle='#14213d'; x.font='25px Arial'; x.fillText('for completing the interactive module',600,490);
+    x.font='bold 34px Arial'; x.fillText(TUT_TITLE.slice(0,55),600,550);
+    x.font='27px Arial'; x.fillText('Score: '+fmt(tot,tot%1?1:0)+' / '+max+' ('+(max?Math.round(tot/max*100):0)+'%) · Attempt #'+(attempt||1),600,625);
+    x.fillText(new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}),600,675);
+    x.fillStyle='#5b6b86'; x.font='italic 19px Arial'; x.fillText('Official Margdarshak record synced from margdarshak.web.app.',600,770);
+    c.toBlob(function(b){
+      var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Margdarshak-'+TUT_ID+'-certificate.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      $('#certMsg').className='msg ok'; $('#certMsg').textContent='Certificate image saved.';
+    });
+  };
+
+  /* Auto-resize iframe */
+  function sendResize(){
+    if(parent && parent !== window){
+      try { parent.postMessage({ type:'serve-course-resize', height: Math.ceil(document.documentElement.scrollHeight) }, '*'); } catch(e){}
+    }
+  }
+  if(window.ResizeObserver) new ResizeObserver(sendResize).observe(document.body);
+  addEventListener('load', sendResize);
+  setTimeout(sendResize, 300); setTimeout(sendResize, 1200);
+
+  refresh(); renderInvite(); renderMeta(); updateLocks();
+  if(parent !== window){ try { parent.postMessage({ type:'serve-tutorial-ready' }, '*'); } catch(e){} }
+
+  window.SERVE_CORE = { award: award, toast: toast, esc: esc, fmt: fmt, copyText: copyText, tabKey: tabKey, setRes: setRes, lsGet: lsGet, lsSet: lsSet, K: K };
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var E3 = window.SERVE3D, C = window.SERVE_CORE;
+  if(!E3 || !C) return;
+
+  var D = {
+    area:[650,800,950,1100,1200,1350,1500,1650,1800,2000,2250,2500],
+    bed:[1,2,2,2,2,3,3,3,3,3,4,4],
+    bath:[1,1,2,2,2,2,2,3,3,3,3,4],
+    age:[12,15,10,8,10,6,9,5,5,4,3,2],
+    price:[24,29,36,41,45,52,58,66,75,82,95,120]
+  };
+  var N = D.area.length, mx=0, my=0, sxy=0, sxx=0, i;
+  for(i=0;i<N;i++){ mx+=D.area[i]; my+=D.price[i]; } mx/=N; my/=N;
+  for(i=0;i<N;i++){ sxy+=(D.area[i]-mx)*(D.price[i]-my); sxx+=Math.pow(D.area[i]-mx,2); }
+  var M_BEST = sxy/sxx, C_BEST = my - M_BEST*mx;
+  function pred(a){ return M_BEST*a + C_BEST; }
+  document.getElementById('mV').textContent = M_BEST.toFixed(3);
+  document.getElementById('cV').textContent = C_BEST.toFixed(2);
+
+  /* Data table + CSV */
+  var CSV = 'Area,Bedrooms,Bathrooms,Age,Price\n' + D.area.map(function(a,k){ return [a,D.bed[k],D.bath[k],D.age[k],D.price[k]].join(','); }).join('\n') + '\n';
+  document.querySelector('#dataTable tbody').innerHTML = D.area.map(function(a,k){
+    return '<tr><td>'+a+'</td><td>'+D.bed[k]+'</td><td>'+D.bath[k]+'</td><td>'+D.age[k]+'</td><td>'+D.price[k]+'</td></tr>';
+  }).join('');
+  document.getElementById('dlCsv').onclick = function(){
+    var b = new Blob([CSV], { type:'text/csv' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'house_data.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  };
+  document.getElementById('cpCsv').onclick = function(){
+    var btn = this; C.copyText(CSV).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){ btn.textContent='Copy CSV text'; }, 1500); });
+  };
+
+  /* 1. Hero 3D Wireframe House + Orbiting Feature Nodes */
+  E3.make3D('canvas-hero-ml', {
+    yaw: 0.58, pitch: 0.28, orbit: 0.24, cy: 0.56,
+    render: function(ctx, st, proj, u){
+      var base=52*u, w=68*u, d=52*u, h=48*u;
+      ctx.beginPath();
+      for(var k=0;k<=48;k++){
+        var a=k/48*Math.PI*2, p=proj(Math.cos(a)*114*u, base, Math.sin(a)*114*u);
+        k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);
+      }
+      ctx.strokeStyle='rgba(103,232,249,0.28)'; ctx.lineWidth=1.5; ctx.stroke();
+      E3.box3(ctx, proj, 0, base-h/2, 0, w, h, d, 'rgba(103,232,249,0.16)', 'rgba(15,40,86,0.48)', 'rgba(26,56,110,0.45)', '#67e8f9');
+      var rApexF=proj(0,base-h-32*u,d/2), rApexB=proj(0,base-h-32*u,-d/2);
+      var c0=proj(-w/2-6*u,base-h,d/2+5*u), c1=proj(w/2+6*u,base-h,d/2+5*u), c2=proj(w/2+6*u,base-h,-d/2-5*u), c3=proj(-w/2-6*u,base-h,-d/2-5*u);
+      E3.poly3(ctx,[c0,rApexF,rApexB,c3],'rgba(255,153,51,0.28)','#ffbe55',1.3);
+      E3.poly3(ctx,[c1,rApexF,rApexB,c2],'rgba(255,153,51,0.18)','#ffbe55',1.3);
+      var core = proj(0, base-h*0.5, 0);
+      [{lbl:'AREA',col:'#67e8f9',off:0},{lbl:'BEDS',col:'#a78bfa',off:1.57},{lbl:'BATHS',col:'#34d399',off:3.14},{lbl:'AGE',col:'#ff9933',off:4.71}].forEach(function(tk){
+        var ang = st.time*0.75 + tk.off;
+        var p = proj(Math.cos(ang)*114*u, Math.sin(st.time*1.6+tk.off)*16*u+4*u, Math.sin(ang)*114*u);
+        E3.line3(ctx, p, core, tk.col+'55', 1.2);
+        E3.sphere3(ctx, p, 4.8*u, tk.col, tk.col+'30');
+        E3.label3(ctx, tk.lbl, p.x+8*u, p.y+3*u, '#fff', Math.max(9.5,Math.round(10*u)), 'left');
+      });
+    }
+  });
+
+  /* 2. Step 2: 3D House Cutaway & 3D Regression Plane */
+  var h3Mode = 'house';
+  function getSliders(){
+    return { area:+document.getElementById('areaS').value, bed:+document.getElementById('bedS').value, bath:+document.getElementById('bathS').value, age:+document.getElementById('ageS').value };
+  }
+  function updH3(){
+    var s=getSliders(), p=pred(s.area);
+    document.getElementById('areaV').textContent=s.area; document.getElementById('bedV').textContent=s.bed;
+    document.getElementById('bathV').textContent=s.bath; document.getElementById('ageV').textContent=s.age;
+    document.getElementById('h3StatArea').textContent=s.area+' sq ft';
+    document.getElementById('h3StatRooms').textContent=s.bed+' Bed · '+s.bath+' Bath · '+s.age+' yr';
+    document.getElementById('h3StatPrice').textContent='₹'+p.toFixed(1)+' Lakh';
+    document.getElementById('priceRead').textContent='Area '+s.area+' sq ft → predicted price ₹'+p.toFixed(1)+' Lakh';
+  }
+  var cH3 = E3.make3D('canvas-house3d', {
+    yaw: 0.62, pitch: 0.42, orbit: 0.11, zoom: 1.5, cy: 0.56,
+    render: function(ctx, st, proj, u){
+      var s=getSliders(), base=24*u;
+      if(h3Mode === 'house'){
+        var scaleA = 0.72 + (s.area-500)/2100*0.5, W=140*scaleA*u, Dp=100*scaleA*u, tAge=s.age/30;
+        E3.box3(ctx,proj,0,base+4*u,0,W+28*u,8*u,Dp+28*u,'rgba(30,52,92,0.88)','rgba(12,24,48,0.92)','rgba(16,32,62,0.92)','rgba(103,232,249,0.34)');
+        var wallT=tAge>0.5?'rgba(182,138,94,0.88)':'rgba(202,224,255,0.9)', wallS=tAge>0.5?'rgba(130,94,62,0.84)':'rgba(116,152,208,0.75)', wallF=tAge>0.5?'rgba(154,112,72,0.82)':'rgba(142,175,226,0.78)';
+        E3.box3(ctx,proj,-W*0.24,base-17*u,0,W*0.46,34*u,Dp*0.86,wallT,wallS,wallF,'#ffffff66');
+        var total=s.bed+s.bath, cols=total>6?3:2, rows=Math.ceil(total/cols), rw=(W*0.48)/cols, rd=(Dp*0.86)/rows;
+        for(var k=0;k<total;k++){
+          var c=k%cols, r=Math.floor(k/cols), isBed=k<s.bed, bh=(isBed?32:22)*u;
+          E3.box3(ctx,proj,W*0.02+c*rw+rw*0.5,base-bh/2,-Dp*0.43+r*rd+rd*0.5,rw*0.88,bh,rd*0.86,
+            isBed?'rgba(96,165,250,0.92)':'rgba(52,211,153,0.92)',
+            isBed?'rgba(37,99,235,0.72)':'rgba(5,150,105,0.72)',
+            isBed?'rgba(59,130,246,0.8)':'rgba(16,185,129,0.8)','#ffffff77');
+        }
+        var pt = proj(0, base-56*u+Math.sin(st.time*2.2)*3*u, 0);
+        E3.label3(ctx, '₹'+pred(s.area).toFixed(1)+' L', pt.x, pt.y, '#ffbe55', Math.max(12,Math.round(13*u)));
+      } else {
+        var gx=112*u, gz=74*u, gy=54*u;
+        function px(a){ return -gx+(a-500)/2100*2*gx; }
+        function pz(b){ return -gz+(b-1)/3*2*gz; }
+        function py(pr){ return gy-(pr/125)*2*gy; }
+        E3.poly3(ctx,[proj(-gx,gy,-gz),proj(gx,gy,-gz),proj(gx,gy,gz),proj(-gx,gy,gz)],'rgba(18,32,62,0.62)','rgba(103,232,249,0.4)',1.2);
+        E3.poly3(ctx,[proj(px(500),py(pred(500)),pz(1)),proj(px(2600),py(pred(2600)),pz(1)),proj(px(2600),py(pred(2600)+3),pz(4)),proj(px(500),py(pred(500)+3),pz(4))],'rgba(255,153,51,0.24)','#ffbe55',1.5);
+        var showErr = h3Mode === 'errors';
+        for(var j=0;j<N;j++){
+          var prHat=pred(D.area[j]), err=Math.abs(D.price[j]-prHat);
+          var dp=proj(px(D.area[j]),py(D.price[j]),pz(D.bed[j])), fp=proj(px(D.area[j]),py(prHat),pz(D.bed[j]));
+          if(showErr){
+            var big=err>5; E3.line3(ctx,dp,fp,big?'#fb7185':'#34d399',big?3:2.2);
+            E3.sphere3(ctx,dp,4.6*u,big?'#fda4af':'#6ee7b7');
+          } else {
+            E3.line3(ctx,dp,fp,'rgba(103,232,249,0.55)',1.1);
+            E3.sphere3(ctx,dp,4.2*u,'#67e8f9');
+          }
+        }
+        var up=proj(px(s.area),py(pred(s.area)),pz(Math.min(4,s.bed)));
+        E3.sphere3(ctx,up,7*u,'#ff9933','rgba(255,153,51,0.28)');
+      }
+    }
+  });
+  ['areaS','bedS','bathS','ageS'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ updH3(); if(cH3) cH3.redraw(); });
+  });
+  updH3();
+  Array.prototype.slice.call(document.querySelectorAll('[data-h3mode]')).forEach(function(btn){
+    btn.onclick = function(){
+      h3Mode = btn.dataset.h3mode;
+      Array.prototype.slice.call(document.querySelectorAll('[data-h3mode]')).forEach(function(b){ b.classList.toggle('on', b===btn); b.setAttribute('aria-pressed', b===btn); });
+      document.getElementById('h3Status').textContent = h3Mode==='house' ? '3D House · Drag to orbit · Sliders resize live' : (h3Mode==='errors' ? 'Error Bars · Red = >5L gap · Green = close fit' : '3D Price Plane · Area × Bedrooms → Price');
+      if(cH3) cH3.redraw();
+    };
+  });
+  var PRESETS = {
+    pune:{area:1100,bed:2,bath:2,age:6,note:'Pune 2BHK: reasonable baseline — yet micro-locations like Kothrud vs Hinjewadi still diverge!'},
+    mumbai:{area:600,bed:1,bath:1,age:14,note:'Mumbai Studio: area alone dramatically underestimates coastal city premiums.'},
+    tier2:{area:2300,bed:4,bath:3,age:4,note:'Tier-2 4BHK: proves why a production model must include City/Locality!'}
+  };
+  Array.prototype.slice.call(document.querySelectorAll('[data-preset]')).forEach(function(btn){
+    btn.onclick = function(){
+      var p=PRESETS[btn.dataset.preset]; if(!p) return;
+      document.getElementById('areaS').value=p.area; document.getElementById('bedS').value=p.bed;
+      document.getElementById('bathS').value=p.bath; document.getElementById('ageS').value=p.age;
+      document.getElementById('presetNote').textContent=p.note;
+      updH3(); if(cH3) cH3.redraw(); C.award('explorer');
+    };
+  });
+
+  /* Fit Lab SVG */
+  function renderFit(mode){
+    var svg=document.getElementById('fitSvg'), W=420,H=185,L=38,R=14,T=14,B=26,x0=500,x1=2600,y0=0,y1=135;
+    function X(v){ return L+(v-x0)/(x1-x0)*(W-L-R); } function Y(v){ return H-B-(v-y0)/(y1-y0)*(H-T-B); }
+    var meanP=D.price.reduce(function(a,b){return a+b;},0)/N;
+    var pts=D.area.map(function(a,k){return {a:a,p:D.price[k]};}), path='', tr=0, te='', lbl='', col='#ff9933';
+    if(mode==='under'){ path='M'+X(x0)+','+Y(meanP)+' L'+X(x1)+','+Y(meanP); tr=D.price.reduce(function(a,p){return a+Math.abs(p-meanP);},0)/N; te='~26.4 L'; lbl='Underfit (Too Simple)'; col='#a78bfa'; }
+    else if(mode==='over'){ path=pts.map(function(pt,k){return (k?'L':'M')+X(pt.a).toFixed(1)+','+Y(pt.p).toFixed(1);}).join(' '); tr=0; te='~14.2 L (memorized noise!)'; lbl='Overfit (Too Wiggly)'; col='#fb7185'; }
+    else { path='M'+X(x0)+','+Y(pred(x0))+' L'+X(x1)+','+Y(pred(x1)); tr=D.price.reduce(function(a,p,k){return a+Math.abs(pred(D.area[k])-p);},0)/N; te='~5.7 L (balanced!)'; lbl='Good Fit (Linear)'; }
+    var s=''; [0,40,80,120].forEach(function(v){ s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="rgba(125,170,235,0.16)"/><text x="'+(L-6)+'" y="'+(Y(v)+3)+'" text-anchor="end" fill="#9fb6dc" font-size="9" font-family="DM Mono,monospace">'+v+'</text>'; });
+    s+='<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"/>';
+    pts.forEach(function(pt){ s+='<circle cx="'+X(pt.a)+'" cy="'+Y(pt.p)+'" r="4" fill="#67e8f9" stroke="#061224" stroke-width="1"/>'; });
+    s+='<text x="'+((L+W-R)/2)+'" y="'+(H-5)+'" text-anchor="middle" fill="#9fb6dc" font-size="9.5" font-family="DM Mono,monospace">'+lbl+'</text>';
+    svg.innerHTML=s;
+    document.getElementById('fitReadout').innerHTML='<span style="color:#67e8f9">Train MAE: <b>'+tr.toFixed(1)+' L</b></span><span style="color:'+col+'">Unseen Test MAE: <b>'+te+'</b></span>';
+  }
+  renderFit('good');
+  Array.prototype.slice.call(document.querySelectorAll('[data-fit]')).forEach(function(b){
+    b.onclick = function(){ Array.prototype.slice.call(document.querySelectorAll('[data-fit]')).forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); }); renderFit(b.dataset.fit); };
+  });
+
+  /* Step 3: Pyodide Playground */
+  var PG_DEF = "# Sample Indian housing data (Area in sq ft, Price in Lakh)\narea  = [650, 800, 950, 1100, 1200, 1350, 1500, 1650, 1800, 2000, 2250, 2500]\nprice = [24, 29, 36, 41, 45, 52, 58, 66, 75, 82, 95, 120]\n\nn = len(area)\nmx, my = sum(area) / n, sum(price) / n\nm = sum((x - mx) * (y - my) for x, y in zip(area, price)) / sum((x - mx) ** 2 for x in area)\nc = my - m * mx\n\nnew_area = 1600\nprint('slope m =', round(m, 4))\nprint('intercept c =', round(c, 2))\nprint('Predicted price for', new_area, 'sq ft =', round(m * new_area + c, 1), 'Lakh')\n";
+  var PG_FB = "slope m = 0.049\nintercept c = -12.17\nPredicted price for 1600 sq ft = 66.2 Lakh";
+  var pg=document.getElementById('pgCode'); pg.value=PG_DEF; C.tabKey(pg);
+  document.getElementById('pgReset').onclick = function(){ pg.value=PG_DEF; document.getElementById('pgOut').textContent='Output appears here…'; };
+  document.getElementById('pgRun').onclick = function(){
+    var b=this, out=document.getElementById('pgOut'), st=document.getElementById('pgState');
+    b.disabled=true; st.textContent='Starting Python…'; out.textContent='…';
+    window.SERVE_PY.run(pg.value, '').then(function(r){
+      out.textContent = r.timeout ? 'Timed out.' : (r.error ? '⚠ '+window.SERVE_PY.friendlyErr(r.error) : (r.out||'(no output)'));
+    }).catch(function(){ out.textContent = pg.value===PG_DEF ? PG_FB+'\n\n(Offline fallback output)' : 'Needs internet to run edited Python.'; })
+      .then(function(){ b.disabled=false; st.textContent=''; });
+  };
+
+  /* Step 4: 3D Loss Bowl + Gradient Descent + Outlier Whale */
+  var lossMetric='mae', hasOutlier=false, gdTimer=null, mSlider=document.getElementById('mS');
+  function maeForO(m){ var s=0, cnt=N; for(var k=0;k<N;k++) s+=Math.abs(m*D.area[k]+C_BEST-D.price[k]); if(hasOutlier){s+=Math.abs(m*1600+C_BEST-140); cnt++;} return s/cnt; }
+  function mseForO(m){ var s=0, cnt=N; for(var k=0;k<N;k++){var e=m*D.area[k]+C_BEST-D.price[k]; s+=e*e;} if(hasOutlier){var eo=m*1600+C_BEST-140; s+=eo*eo; cnt++;} return s/cnt; }
+  var BEST_MAE=maeForO(M_BEST);
+  function updLoss(){
+    var m=+mSlider.value, e=lossMetric==='mae'?maeForO(m):mseForO(m);
+    document.getElementById('mSv').textContent=m.toFixed(3);
+    document.getElementById('gdReadout').textContent='m = '+m.toFixed(3)+' · '+(lossMetric==='mae'?'MAE = '+e.toFixed(1)+' L':'MSE = '+e.toFixed(0))+(hasOutlier?' (with whale)':'');
+    document.getElementById('maeRead').textContent='MAE = '+maeForO(m).toFixed(1)+' Lakh'+(maeForO(m)<=BEST_MAE+1.5?' 🎯 Sweet spot!':' — slide toward m ≈ 0.049.');
+  }
+  var cLoss = E3.make3D('canvas-loss3d', {
+    yaw:0.42, pitch:0.38, orbit:0.08,
+    render: function(ctx, st, proj, u){
+      var isMae=lossMetric==='mae', mMin=0.02, mMax=0.08, maxE=isMae?(hasOutlier?58:48):(hasOutlier?4200:2900);
+      var xSpan=144*u, zSpan=60*u, yBase=66*u, yH=126*u;
+      function mx2(m){ return -xSpan+(m-mMin)/(mMax-mMin)*2*xSpan; }
+      function ey(e){ return yBase-Math.min(1,e/maxE)*yH; }
+      for(var zi=-2;zi<=2;zi++){
+        var z=zi/2*zSpan; ctx.beginPath();
+        for(var k=0;k<=22;k++){ var mv=mMin+k/22*(mMax-mMin), ev=(isMae?maeForO(mv):mseForO(mv))+Math.abs(zi)*(isMae?2.6:150), p=proj(mx2(mv),ey(ev),z); k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); }
+        ctx.strokeStyle=zi===0?'rgba(103,232,249,0.92)':'rgba(167,139,250,0.34)'; ctx.lineWidth=zi===0?2.5:1.2; ctx.stroke();
+      }
+      var bp=proj(mx2(M_BEST),ey(isMae?maeForO(M_BEST):mseForO(M_BEST)),0);
+      E3.sphere3(ctx,bp,6.2*u,'#34d399'); E3.label3(ctx,'MIN m='+M_BEST.toFixed(3),bp.x,bp.y+17*u,'#6ee7b7',Math.max(9,Math.round(9.5*u)));
+      var curM=+mSlider.value, cp=proj(mx2(curM),ey(isMae?maeForO(curM):mseForO(curM)),0);
+      E3.line3(ctx,cp,proj(mx2(curM),yBase,0),'rgba(255,153,51,0.45)',1.4);
+      E3.sphere3(ctx,cp,7*u,'#ff9933','rgba(255,153,51,0.28)'); E3.label3(ctx,'YOU',cp.x,cp.y-13*u,'#fff',Math.max(9,Math.round(9.5*u)));
+    }
+  });
+  mSlider.addEventListener('input', function(){ updLoss(); if(cLoss) cLoss.redraw(); });
+  updLoss();
+  Array.prototype.slice.call(document.querySelectorAll('[data-loss]')).forEach(function(b){
+    b.onclick = function(){ lossMetric=b.dataset.loss; Array.prototype.slice.call(document.querySelectorAll('[data-loss]')).forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); }); updLoss(); if(cLoss) cLoss.redraw(); };
+  });
+  document.getElementById('outlierBtn').onclick = function(){
+    hasOutlier=!hasOutlier; this.classList.toggle('on',hasOutlier); this.setAttribute('aria-pressed',hasOutlier);
+    this.textContent=hasOutlier?'🐳 Remove Outlier (₹140 L)':'🐳 Add Outlier (₹140 L)';
+    updLoss(); if(cLoss) cLoss.redraw(); C.award('explorer');
+  };
+  document.getElementById('gdRunBtn').onclick = function(){
+    var btn=this; if(gdTimer) clearInterval(gdTimer); btn.disabled=true;
+    var m=+mSlider.value; if(Math.abs(m-M_BEST)<0.004) m=0.022; var step=0;
+    gdTimer=setInterval(function(){
+      step++; m-=(m-M_BEST)*0.24; mSlider.value=Math.max(0.02,Math.min(0.08,m)).toFixed(3);
+      updLoss(); if(cLoss) cLoss.redraw();
+      if(Math.abs(m-M_BEST)<0.0008||step>40){ clearInterval(gdTimer); gdTimer=null; btn.disabled=false; C.award('explorer'); }
+    }, 45);
+  };
+
+  /* Train/Test Split Shuffler & Beat the Model */
+  function fitLine(idxs){
+    var mx2=0, my2=0, num=0, den=0; idxs.forEach(function(k){ mx2+=D.area[k]; my2+=D.price[k]; }); mx2/=idxs.length; my2/=idxs.length;
+    idxs.forEach(function(k){ num+=(D.area[k]-mx2)*(D.price[k]-my2); den+=(D.area[k]-mx2)*(D.area[k]-mx2); });
+    var m=den?num/den:M_BEST; return {m:m,c:my2-m*mx2};
+  }
+  function renderSplit(){
+    var order=[]; for(var k=0;k<N;k++) order.push(k);
+    for(var j=N-1;j>0;j--){ var r=Math.floor(Math.random()*(j+1)), t=order[j]; order[j]=order[r]; order[r]=t; }
+    var testSet={}; order.slice(0,3).forEach(function(k){ testSet[k]=true; });
+    var tr=[], te=[]; for(var h=0;h<N;h++) (testSet[h]?te:tr).push(h);
+    var md=fitLine(tr);
+    var trM=tr.reduce(function(a,k){return a+Math.abs(md.m*D.area[k]+md.c-D.price[k]);},0)/tr.length;
+    var teM=te.reduce(function(a,k){return a+Math.abs(md.m*D.area[k]+md.c-D.price[k]);},0)/te.length;
+    document.getElementById('splitGrid').innerHTML=D.area.map(function(a,k){
+      return '<div class="split-pill '+(testSet[k]?'te':'tr')+'">'+a+' sf · ₹'+D.price[k]+'L<span>'+(testSet[k]?'TEST':'TRAIN')+'</span></div>';
+    }).join('');
+    document.getElementById('splitStats').innerHTML='<span style="color:#67e8f9">Train MAE: <b>'+trM.toFixed(1)+' L</b></span><span style="color:#ffbe55">Test MAE: <b>'+teM.toFixed(1)+' L</b></span>';
+  }
+  renderSplit(); document.getElementById('shuffleSplitBtn').onclick = renderSplit;
+
+  var MYSTERY=[{area:950,bed:2,actual:38},{area:1750,bed:3,actual:79},{area:2450,bed:4,actual:112}];
+  document.getElementById('beatGrid').innerHTML=MYSTERY.map(function(m,idx){
+    return '<div class="guess3-item"><b>House #'+(idx+1)+'</b><div class="note">'+m.area+' sq ft · '+m.bed+' Bed</div><input type="range" min="15" max="140" step="1" value="60" id="bg'+idx+'"><div>Guess: <strong id="bgv'+idx+'" style="color:#ffbe55">₹60 L</strong></div><div class="g-res" id="bgr'+idx+'"></div></div>';
+  }).join('');
+  MYSTERY.forEach(function(m,idx){ document.getElementById('bg'+idx).addEventListener('input',function(){ document.getElementById('bgv'+idx).textContent='₹'+this.value+' L'; }); });
+  document.getElementById('beatRevealBtn').onclick=function(){
+    var uS=0,mS=0;
+    MYSTERY.forEach(function(m,idx){ var g=+document.getElementById('bg'+idx).value, mp=pred(m.area); uS+=Math.abs(g-m.actual); mS+=Math.abs(mp-m.actual); document.getElementById('bgr'+idx).textContent='Real ₹'+m.actual+'L · Model ₹'+mp.toFixed(1)+'L'; });
+    var uM=uS/3, mM=mS/3;
+    document.getElementById('beatScore').innerHTML='<span style="color:#ffbe55">Your MAE: <b>'+uM.toFixed(1)+' L</b></span><span style="color:#67e8f9">Model MAE: <b>'+mM.toFixed(1)+' L</b></span><span style="color:#6ee7b7">'+(uM<=mM?'🏆 You beat the AI!':'🤖 Linear Regression wins!')+'</span>';
+  };
+
+  /* 3D Feature Importance Bars */
+  var featBars=[{lbl:'AREA',val:94,col:'#67e8f9'},{lbl:'BEDS',val:46,col:'#a78bfa'},{lbl:'BATHS',val:38,col:'#34d399'},{lbl:'AGE',val:24,col:'#ff9933'}];
+  E3.make3D('canvas-feat3d', {
+    yaw:-0.44, pitch:0.36, orbit:0.07,
+    render: function(ctx, st, proj, u){
+      var baseY=70*u;
+      E3.poly3(ctx,[proj(-140*u,baseY,-50*u),proj(140*u,baseY,-50*u),proj(140*u,baseY,50*u),proj(-140*u,baseY,50*u)],'rgba(14,28,56,0.82)','rgba(103,232,249,0.34)',1.2);
+      featBars.forEach(function(b,idx){
+        var h=b.val*1.32*u, cx=(-96+idx*64)*u;
+        E3.box3(ctx,proj,cx,baseY-h/2,0,32*u,h,32*u,b.col+'ee',b.col+'66',b.col+'48','#ffffff88');
+        var tp=proj(cx,baseY-h-12*u,0), bp=proj(cx,baseY+17*u,16*u);
+        E3.label3(ctx,String(b.val),tp.x,tp.y,'#fff',Math.max(10,Math.round(11*u)));
+        E3.label3(ctx,b.lbl,bp.x,bp.y,b.col,Math.max(9.5,Math.round(10*u)));
+      });
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

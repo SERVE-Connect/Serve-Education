@@ -1,0 +1,209 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Guess a Price</h2>
+  <p>A <b>1,500 sq ft</b> home in this sample dataset sells near <b>₹61 Lakh</b>. Pick any size below to see what a straight-line model predicts:</p>
+  <div id="wm" class="row">
+    <button type="button" class="opt" data-a="900" data-reply="A 900 sq ft home → about ₹32 Lakh. Notice how each extra sq ft adds a steady ₹0.049 Lakh!">900 sq ft</button>
+    <button type="button" class="opt" data-a="1500" data-reply="A 1,500 sq ft home → about ₹61 Lakh. That's a model at work — turning past rows into a rule!">1,500 sq ft</button>
+    <button type="button" class="opt" data-a="2200" data-reply="A 2,200 sq ft home → about ₹96 Lakh. Next, let's inspect the 12 houses behind that rule!">2,200 sq ft</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Contents</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc">
+    <a href="#goal">The Goal</a>
+    <a href="#s1">1. Data</a>
+    <a href="#s2">2. 3D House &amp; Plane</a>
+    <a href="#s3">3. Train (Python)</a>
+    <a href="#s4">4. Evaluate &amp; Loss Bowl</a>
+    <a href="#s5">5. Streamlit App</a>
+    <a href="#extras">Feature Importance</a>
+    <a href="#practice">Practice (100 pts)</a>
+    <a href="#score">Scoreboard</a>
+  </div>
+  <details class="help" id="glossary"><summary>📖 Glossary: words used in this project</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>The Goal</h2>
+  <p>We are building an end-to-end <b>House Price Prediction App</b>: feed a machine a table of past sales, train a Linear Regression model, evaluate its prediction error honestly on unseen houses, and publish a live web app anyone can try.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>मशीन पिछले मकानों की तालिका (डेटा) से सीधी रेखा <code>price = m × area + c</code> सीखती है। फिर हम अनदेखे मकानों पर औसत त्रुटि (MAE/RMSE) जाँचते हैं और Streamlit से लाइव वेब ऐप बनाते हैं।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>मशीन जुन्या घरांच्या डेटावरून <code>price = m × area + c</code> ही सर्वोत्तम रेषा शिकते. न पाहिलेल्या घरांवर MAE/RMSE त्रुटी मोजून Streamlit द्वारे लाइव्ह वेब अ‍ॅप बनवले जाते.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>مشین پرانے گھروں کے ڈیٹا سے سیدھی لکیر <code>price = m × area + c</code> سیکھتی ہے۔ پھر ان دیکھے گھروں پر اوسط غلطی (MAE/RMSE) چیک کر کے Streamlit ویب ایپ بنایا جاتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above to jump through the ML pipeline.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>The Data</h2>
+  <p>Our clean learning dataset has <b>12 Indian residential sales</b> (made up for learning, prices in ₹ Lakh). <code>Area</code>, <code>Bedrooms</code>, <code>Bathrooms</code>, and <code>Age</code> are our <b>features</b>; <code>Price</code> is the <b>target</b>.</p>
+  <div class="tw"><table id="dataTable"><thead><tr><th>Area (sq ft)</th><th>Bedrooms</th><th>Bathrooms</th><th>Age (yrs)</th><th>Price (₹ Lakh)</th></tr></thead><tbody></tbody></table></div>
+  <div class="sec-tools">
+    <button type="button" class="btn light small" id="dlCsv">⬇ Download house_data.csv</button>
+    <button type="button" class="btn light small" id="cpCsv">Copy CSV text</button>
+  </div>
+  <div class="why"><b>Data hygiene tip:</b> Before training in pandas, always inspect gaps with <code>df.isnull().sum()</code> and remove duplicate listings with <code>df.drop_duplicates()</code>.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Redesign a House, See Its Price (3D)</h2>
+  <p>Drag the sliders below — and switch between the <b>3D House Cutaway</b>, the <b>3D Area × Bedrooms → Price Plane</b>, and live <b>Error Bars</b>. Notice that our first single-feature model uses <code>price = <span id="mV">0.049</span> × area + (<span id="cV">-12.17</span>)</code>.</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-h3mode="house" aria-pressed="true">3D House</button>
+        <button type="button" class="mode-btn" data-h3mode="plane" aria-pressed="false">3D Price Plane</button>
+        <button type="button" class="mode-btn" data-h3mode="errors" aria-pressed="false">Error Bars</button>
+      </div>
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn" data-preset="pune">Pune 2BHK</button>
+        <button type="button" class="mode-btn" data-preset="mumbai">Mumbai Studio</button>
+        <button type="button" class="mode-btn" data-preset="tier2">Tier-2 4BHK</button>
+      </div>
+    </div>
+    <div class="viz3d-stage tall">
+      <canvas id="canvas-house3d" aria-label="Interactive 3D house cutaway model, Area-Bedrooms-Price plane, and residual bars. Drag to rotate."></canvas>
+      <div class="hud-chip-overlay">
+        <div class="c3d-hud-chip">Area<b id="h3StatArea">1500 sq ft</b></div>
+        <div class="c3d-hud-chip">Config<b id="h3StatRooms">3 Bed · 2 Bath · 8 yr</b></div>
+        <div class="c3d-hud-chip price">Predicted Price<b id="h3StatPrice">₹61.3 Lakh</b></div>
+      </div>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="h3Status">3D House · Drag to orbit · Sliders resize live</span>
+    </div>
+  </div>
+  <div class="sliders-grid">
+    <div class="slider"><label for="areaS"><b>Area</b><span class="mono"><span id="areaV">1500</span> sq ft</span></label><input id="areaS" type="range" min="500" max="2600" step="50" value="1500"></div>
+    <div class="slider"><label for="bedS"><b>Bedrooms</b><span class="mono" id="bedV">3</span></label><input id="bedS" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="slider"><label for="bathS"><b>Bathrooms</b><span class="mono" id="bathV">2</span></label><input id="bathS" type="range" min="1" max="4" step="1" value="2"></div>
+    <div class="slider"><label for="ageS"><b>Age (years)</b><span class="mono" id="ageV">8</span></label><input id="ageS" type="range" min="0" max="30" step="1" value="8"></div>
+  </div>
+  <p class="note" id="presetNote" aria-live="polite"></p>
+  <p class="read" id="priceRead" aria-live="polite"></p>
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Fit Lab: Underfitting vs Good Fit vs Overfitting</b>
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn" data-fit="under" aria-pressed="false">Underfit</button>
+        <button type="button" class="mode-btn on" data-fit="good" aria-pressed="true">Good Fit</button>
+        <button type="button" class="mode-btn" data-fit="over" aria-pressed="false">Overfit</button>
+      </div>
+    </div>
+    <div class="svg-wrap"><svg id="fitSvg" viewBox="0 0 420 185" role="img" aria-label="Underfitting vs good fit vs overfitting chart" style="background:rgba(5,12,28,.8);border-radius:12px"></svg></div>
+    <div class="split-stats" id="fitReadout"></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Train the Model: Live Python Playground</h2>
+  <p>Run Ordinary Least Squares directly inside your browser using Pyodide. Try changing <code>new_area</code> to <code>2100</code> or adding your own house row!</p>
+  <textarea class="editor" id="pgCode" spellcheck="false" aria-label="Python playground code"></textarea>
+  <div class="row">
+    <button type="button" class="btn" id="pgRun">▶ Run Python</button>
+    <button type="button" class="btn light" id="pgReset">Reset code</button>
+    <span class="note" id="pgState"></span>
+  </div>
+  <div class="out" id="pgOut" aria-live="polite">Output appears here…</div>
+  <details class="help"><summary>Full Scikit-learn training code (for Colab / local VS Code)</summary>
+<pre class="code"><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("house_data.csv").drop_duplicates()
+X = df[["Area", "Bedrooms", "Bathrooms", "Age"]]
+y = df["Price"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+model = LinearRegression().fit(X_train, y_train)
+preds = model.predict(X_test)
+print("MAE:", round(mean_absolute_error(y_test, preds), 2), "Lakh")</code></pre>
+  </details>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Evaluate: 3D Loss Bowl &amp; Train/Test Split</h2>
+  <p>How does AI find the best slope <code>m</code>? It rolls downhill on the <b>3D Error Bowl</b>! Toggle <b>MAE ↔ MSE</b> and drop a <b>₹140 L Outlier Whale</b> to see squared error explode.</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-loss="mae" aria-pressed="true">MAE Bowl</button>
+        <button type="button" class="mode-btn" data-loss="mse" aria-pressed="false">MSE Bowl</button>
+      </div>
+      <button type="button" class="outlier-btn" id="outlierBtn" aria-pressed="false">🐳 Add Outlier (₹140 L)</button>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-loss3d" aria-label="Interactive 3D MAE/MSE error bowl with gradient descent ball. Drag to orbit."></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="gdReadout">m = 0.030 · Error = --</span>
+      <button type="button" class="gd-btn" id="gdRunBtn">▶ Watch AI Find Best Slope</button>
+    </div>
+  </div>
+  <div class="slider">
+    <label for="mS"><b>Slope m:</b> <span class="mono" id="mSv">0.030</span></label>
+    <input id="mS" type="range" min="0.020" max="0.080" step="0.001" value="0.030">
+  </div>
+  <p class="read" id="maeRead" aria-live="polite"></p>
+  <p class="note">Reference output from Scikit-learn: <b>MAE ≈ 5.7 Lakh</b> on a 3-row test split (always collect larger datasets in production!).</p>
+
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Train / Test Split Shuffler (9 Train / 3 Unseen Test)</b>
+      <button type="button" class="gd-btn" id="shuffleSplitBtn">🔀 Shuffle Split</button>
+    </div>
+    <div class="split-grid" id="splitGrid"></div>
+    <div class="split-stats" id="splitStats"></div>
+  </div>
+
+  <div class="lab-card">
+    <div class="row" style="justify-content:space-between">
+      <b>Beat the Model Challenge</b>
+      <button type="button" class="gd-btn" id="beatRevealBtn">Reveal &amp; Score</button>
+    </div>
+    <div class="guess3-grid" id="beatGrid"></div>
+    <div class="split-stats" id="beatScore"></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Build &amp; Deploy the Streamlit App</h2>
+  <p>Save these two files in a GitHub repository, then deploy for free on <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" target="_blank" rel="noopener">Streamlit Community Cloud</a> or <a href="https://huggingface.co/spaces" target="_blank" rel="noopener">Hugging Face Spaces</a>.</p>
+<pre class="code"><code># app.py
+import streamlit as st
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+st.title("🏠 House Price Predictor (₹ Lakh)")
+df = pd.read_csv("house_data.csv")
+model = LinearRegression().fit(df[["Area", "Bedrooms", "Bathrooms", "Age"]], df["Price"])
+
+area = st.slider("Area (sq ft)", 500, 3000, 1500, step=50)
+bed  = st.slider("Bedrooms", 1, 5, 3)
+bath = st.slider("Bathrooms", 1, 4, 2)
+age  = st.slider("Building Age (years)", 0, 30, 8)
+
+pred = model.predict([[area, bed, bath, age]])[0]
+st.metric("Estimated Price", f"₹{pred:.1f} Lakh")</code></pre>
+<pre class="code"><code># requirements.txt
+streamlit
+pandas
+scikit-learn</code></pre>
+  <p class="note">Run locally with: <code>streamlit run app.py</code></p>
+</section>
+
+<section id="extras">
+  <h2><span class="n">+</span>Feature Importance &amp; Your Resume Bullet</h2>
+  <p>Removing one feature at a time shows which clue drives accuracy most:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage" style="height:245px">
+      <canvas id="canvas-feat3d" aria-label="Animated 3D feature importance bar chart"></canvas>
+    </div>
+    <div class="hud-row"><span class="hud-pill saf">3D Feature Ablation Impact · Drag to orbit</span></div>
+  </div>
+  <div class="callout"><b>Resume bullet template:</b> <em>"Built and deployed an end-to-end House Price Prediction web app using Python, Pandas, Scikit-learn, and Streamlit with train/test validation (MAE evaluation), reducing price estimation error across multi-feature housing data."</em></div>
+</section>
