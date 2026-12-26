@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p20-3",
+  "fileName": "p20-3-mock-interviews-graduation.html",
+  "title": "Interview Prep 3: Full Mock Interview & Roadmap Graduation",
+  "phaseBadge": "PART 57/57 · GRAND FINALE & GRADUATION",
+  "heroTitle": "Complete Roadmap <span style=\"color:#facc15\">Grand Finale</span>! 🎓",
+  "heroSubtitle": "You conquered ALL 20 Phases &amp; 57 interactive modules! Orbit your 3D 20-Phase Mastery Constellation, complete a realistic 4-Round Mock Interview (Coding, SQL/Stats, System Case, Behavioral STAR), and graduate!",
+  "heroCanvasId": "canvas-p203-hero",
+  "chips": ["PART 57/57", "20-Phase Finale", "4-Round Mock", "STAR Behavioral", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D 20-Phase Galaxy"],["#s2","4-Round Mock Grader"],["#s3","Interview Day Checklist"],["#practice","Final Exam"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["R1 · CODE","Python & SQL screen","Clean edge cases, O(n) logic & dry-run aloud!","#s2"],
+    ["R2 · STATS","A/B, Bayes & drift","Defend metrics, p-values & experiment validity.","#s2"],
+    ["R3 · CASE","End-to-end ML design","Clarify → Metric → Baseline → Risks → Rollout!","#s2"],
+    ["R4 · STAR","Behavioral impact","Situation · Task · Action · Result (quantified!).","#s3"],
+    ["GRADUATE","Ship & keep learning","Apply with confidence — all 10 capstones ready!","#s1"]
+  ],
+  "concepts": {
+    "star": {"name":"STAR Behavioral Storytelling","step":"#s3","label":"Step 3"},
+    "mock": {"name":"Full 4-Round Mock Interview Readiness","step":"#s2","label":"Step 2"},
+    "mastery": {"name":"20-Phase End-to-End DS Mastery","step":"#s1","label":"Step 1"}
+  },
+  "glossary": [
+    ["star","STAR Method","Behavioral story structure: Situation → Task → Action (YOUR specific steps!) → Result (quantified business outcome).","\\bSTAR\\b"],
+    ["rubberduck","Think Aloud","Explaining trade-offs & assumptions clearly during coding/cases — lets interviewers partner with you and award partial credit!","\\bthink aloud\\b"],
+    ["capstone","End-to-End Ownership","Taking a real problem from messy SQL data → validated model → Docker/FastAPI → monitoring → business ROI.","\\bownership\\b"]
+  ],
+  "completeTitle": "🎓 Congratulations — Complete Data Science Roadmap (2026) Graduate!",
+  "completeMsg": "You completed ALL 20 Phases & 57 interactive 3D modules! Submit your final score to claim completion of the entire series on Margdarshak!"
+}

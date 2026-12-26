@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-07-sentiment",
+  "fileName": "p18-07-sentiment-analysis.html",
+  "title": "Project #7: Product Review Sentiment Analysis",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #7 (PART 50/57)",
+  "heroTitle": "Project #7: <span style=\"color:#ec4899\">Sentiment Analysis</span> (NLP App)",
+  "heroSubtitle": "Decode thousands of Indian e-commerce &amp; Hinglish reviews instantly! Orbit a 3D Polarity &amp; Word-Weight Space, test live negation handling (\"not good\" ≠ positive!), and track Macro-F1 across Pos/Neu/Neg!",
+  "heroCanvasId": "canvas-p187-hero",
+  "chips": ["Capstone #7", "3D Polarity Space", "Negation Handling", "Macro-F1", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Sentiment Space"],["#s2","Live Review Scorer"],["#s3","TF-IDF + LogReg Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CLEAN","Keep 'not', drop noise","NEVER strip negation words during stopword removal!","#s2"],
+    ["NGRAM","Unigrams + bigrams","TF-IDF ngram_range=(1,2) catches 'not good'!","#s3"],
+    ["BASELINE","LogReg / LinearSVC","Fast, explainable & shockingly strong on reviews!","#s3"],
+    ["EVAL","Macro-F1 (3 classes)","Catches weak neutral-class recall hiding behind accuracy.","#s3"],
+    ["UPGRADE","Multilingual BERT","Step up for sarcasm & Hinglish code-mixing!","#s1"]
+  ],
+  "concepts": {
+    "negation": {"name":"Negation Handling & Bigrams","step":"#s2","label":"Step 2"},
+    "polarity": {"name":"Polarity Space & Token Weights","step":"#s1","label":"Step 1"},
+    "eval": {"name":"3-Class Macro-F1 & Linear Baselines","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["bigram","Bigram (2-gram)","Adjacent word pairs like 'not good' or 'fast delivery' that preserve negation and nuance.","\\bbigrams?\\b"],
+    ["macrof1","Macro-F1","Unweighted average of F1 across Positive, Neutral & Negative classes — gives equal voice to rare Neutral reviews.","\\bMacro-F1\\b"],
+    ["hinglish","Code-Mixed (Hinglish)","Reviews blending Hindi & English in Latin script (e.g. 'battery mast hai, camera bekaar').","\\bHinglish\\b"]
+  ],
+  "completeTitle": "Project #7 Complete!",
+  "completeMsg": "You built a negation-aware Sentiment Analysis app ready for real reviews! Submit to unlock Project #8: Employee Attrition Prediction (Part 51/57)."
+}

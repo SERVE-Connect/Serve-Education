@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-08-attrition",
+  "fileName": "p18-08-employee-attrition-prediction.html",
+  "title": "Project #8: Employee Attrition Prediction",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #8 (PART 51/57)",
+  "heroTitle": "Project #8: <span style=\"color:#f59e0b\">Employee Attrition</span> (HR AI)",
+  "heroSubtitle": "Replacing a skilled engineer costs 6–12 months of salary! Orbit a 3D Attrition Risk Cube (Overtime × Satisfaction × Tenure), model retention savings live, and build privacy-first HR analytics.",
+  "heroCanvasId": "canvas-p188-hero",
+  "chips": ["Capstone #8", "3D Risk Cube", "Privacy Ethics", "Retention Budget", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Attrition Cube"],["#s2","Cost-Savings Planner"],["#s3","Ethical HR Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["ETHICS","Team-level insight","Support employees — NEVER auto-penalize individuals!","#s3"],
+    ["SIGNALS","Overtime & growth","Overtime, years since promo, commute & pay gap.","#s1"],
+    ["MODEL","Calibrated trees","RandomForest / LightGBM + SHAP drivers.","#s3"],
+    ["COST","Replacement ROI","Saving 5 engineers beats hiring 5 replacements!","#s2"],
+    ["ACTION","Manager playbooks","Trigger 1:1 check-ins, raises & workload rebalancing.","#s2"]
+  ],
+  "concepts": {
+    "drivers": {"name":"Attrition Drivers (Overtime & Growth)","step":"#s1","label":"Step 1"},
+    "savings": {"name":"Replacement Cost & Retention ROI","step":"#s2","label":"Step 2"},
+    "ethics": {"name":"Privacy-First Ethical People Analytics","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["attrition","Attrition Rate","Share of employees leaving voluntarily or involuntarily during a year (e.g. departures ÷ avg headcount).","\\battrition\\b"],
+    ["ethics","Punitive Prediction Risk","Using attrition probabilities to deny promotions or bonuses — strictly unethical and self-fulfilling!","\\bpunitive\\b"],
+    ["compa","Compa-Ratio","Employee salary divided by market/band midpoint (e.g. 0.85 signals underpaid relative to peers).","\\bcompa-ratio\\b"]
+  ],
+  "completeTitle": "Project #8 Complete!",
+  "completeMsg": "You built ethical, high-ROI HR attrition analytics! Submit to unlock Project #9: Image Classification with CNNs (Part 52/57)."
+}

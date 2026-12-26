@@ -1,0 +1,66 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The 99.8% Accuracy Illusion!</h2>
+  <p>Only <b>2 in 1,000</b> UPI/card transactions are fraud. A teammate celebrates hitting <b>99.8% accuracy</b> with zero fraud alerts ever fired. Which metric instantly exposes the bug?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Boom! Recall = 0.0 and PR-AUC ≈ 0.002 instantly unmask a model that catches zero fraudsters!">Recall = 0% &amp; PR-AUC</button>
+    <button type="button" class="opt" data-reply="No! Accuracy rewards ignoring rare fraud cases.">Checking accuracy to 5 decimal places</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Project Blueprint</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Fraud Cost Cube</a><a href="#s2">2. ₹ Loss Minimizer</a><a href="#s3">3. Velocity &amp; XGBoost Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>Every Error Has a Very Different Price Tag</h2>
+  <p>Missing one real ₹15,000 fraud (<b>False Negative</b>) hurts 300× more than sending one extra OTP challenge (<b>False Positive</b>, ₹50 friction). Smart fraud stacks use <b>3 risk tiers</b>: <code>Approve</code> · <code>Step-up OTP</code> · <code>Hard Block</code>!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>0.2% fraud में <b>accuracy झूठ बोलती है</b> — <b>PR-AUC</b> और <b>Recall</b> देखें! <b>SMOTE</b> सिर्फ़ train fold में लगाएँ, और ₹ नुकसान (FN बनाम FP) घटाने वाला threshold चुनें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>0.2% fraud मध्ये <b>accuracy फसवी असते</b> — <b>PR-AUC</b> आणि <b>Recall</b> पहा! <b>SMOTE</b> फक्त train fold मध्ये वापरा आणि ₹ नुकसान कमी करणारा threshold निवडा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>0.2% فراڈ میں <b>accuracy دھوکہ دیتی ہے</b> — <b>PR-AUC</b> اور <b>Recall</b> دیکھیں! <b>SMOTE</b> صرف train fold میں لگائیں اور ₹ نقصان کم کرنے والا threshold چنیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D Imbalanced Threshold &amp; Cost Cube</h2>
+  <p>Drag to orbit! Compare three operating thresholds to watch <b>Missed Fraud (FN, red)</b> trade off against <b>Extra OTP Checks (FP, amber)</b>:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-frm="bal">Balanced (t = 0.20)</button>
+        <button type="button" class="mode-btn" data-frm="strict">Strict Block (t = 0.05)</button>
+        <button type="button" class="mode-btn" data-frm="loose">Loose (t = 0.70)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-fraud-3d" aria-label="Interactive 3D fraud detection cost cube"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="frPill">t = 0.20 · Catches 91% Fraud · Low OTP friction · Total Loss ₹1.9L/day</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Interactive Total Rupee Loss Calculator</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider"><label for="frFn"><span>Missed Fraud (FN)</span><b id="frFnV">12</b></label><input type="range" id="frFn" min="0" max="60" value="12"></div>
+      <div class="slider"><label for="frFp"><span>False OTP Alerts (FP)</span><b id="frFpV">380</b></label><input type="range" id="frFp" min="0" max="2000" step="20" value="380"></div>
+      <div class="slider"><label for="frAmt"><span>Avg Fraud Amount (₹)</span><b id="frAmtV">12000</b></label><input type="range" id="frAmt" min="2000" max="40000" step="1000" value="12000"></div>
+    </div>
+    <pre class="out" id="frLossOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Leak-Free Imbalanced XGBoost + 3-Tier Policy</h2>
+<pre class="code"><code>from xgboost import XGBClassifier
+from sklearn.metrics import average_precision_score
+
+# Ratio = count(legit) / count(fraud) — e.g. 998 / 2 = 499
+xgb = XGBClassifier(max_depth=5, scale_pos_weight=499, eval_metric="aucpr")
+xgb.fit(X_train, y_train)
+pr_auc = average_precision_score(y_val, xgb.predict_proba(X_val)[:, 1])
+
+def route_txn(p):
+    if p &gt;= 0.75: return "BLOCK"
+    if p &gt;= 0.20: return "STEP_UP_OTP"
+    return "APPROVE"</code></pre>
+</section>

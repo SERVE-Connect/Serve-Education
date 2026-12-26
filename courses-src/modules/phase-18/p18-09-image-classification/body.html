@@ -1,0 +1,63 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Only 800 Leaf Photos!</h2>
+  <p>You want to classify 4 Indian tomato-leaf diseases with only <b>800 labeled photos</b>. What works WAY better than initializing random CNN weights from scratch?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! Transfer learning reuses rich edge/texture/shape features learned on millions of images and avoids overfitting small datasets!">Transfer Learning (pretrained backbone + augmentation + fine-tune head!)</button>
+    <button type="button" class="opt" data-reply="A deep random CNN memorizes 800 photos instantly and collapses on new farms!">Random 150-layer CNN trained from scratch</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Project Blueprint</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D CNN Layer Stack</a><a href="#s2">2. Softmax Temperature Lab</a><a href="#s3">3. PyTorch Transfer Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>Pixels → Edges → Textures → Decisions</h2>
+  <p>CNNs shrink spatial size (<code>224×224 → 56×56 → 7×7</code>) while growing semantic depth (<code>3 → 64 → 512</code> channels)! Pair <b>Transfer Learning</b> with <b>train-only augmentation</b> and inspect <b>Grad-CAM</b> heatmaps to prove your model looks at the object, not a watermark.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>कम फ़ोटो हों तो हमेशा <b>Transfer Learning</b> (pretrained backbone) और <b>Data Augmentation</b> चुनें! <b>Softmax</b> logits को संभावनाओं में बदलता है — हमेशा जाँचें कि <b>Grad-CAM</b> सही जगह देख रहा है!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>कमी फोटो असतील तर नेहमी <b>Transfer Learning</b> आणि <b>Data Augmentation</b> वापरा! <b>Softmax</b> logits ला संभाव्यतेत रूपांतरित करते आणि <b>Grad-CAM</b> योग्य भाग तपासतो!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>کم تصاویر ہوں تو ہمیشہ <b>Transfer Learning</b> اور <b>Data Augmentation</b> چنیں! <b>Softmax</b> logits کو امکانات میں بدلتا ہے اور <b>Grad-CAM</b> درست جگہ چیک کرتا ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D CNN Spatial → Semantic Feature-Map Stack</h2>
+  <p>Drag to orbit! Watch height/width compress while channel depth expands from raw RGB into high-level class logits:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-cnm="rgb">Input RGB (224×224×3)</button>
+        <button type="button" class="mode-btn" data-cnm="edge">Edges (56×56×64)</button>
+        <button type="button" class="mode-btn" data-cnm="tex">Parts (14×14×256)</button>
+        <button type="button" class="mode-btn" data-cnm="out">Logits (1×1×4)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-cnn-3d" aria-label="Interactive 3D CNN feature-map stack"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="cnPill">Input RGB · High spatial detail (224×224), shallow 3 color channels</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Live Softmax Temperature Simulator</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider"><label for="cnTemp"><span>Temperature T (0.5 sharp → 3.0 soft)</span><b id="cnTempV">1.0</b></label><input type="range" id="cnTemp" min="0.5" max="3.0" step="0.1" value="1.0"></div>
+    </div>
+    <pre class="out" id="cnOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready PyTorch Transfer Learning (4 Classes)</h2>
+<pre class="code"><code>import torch.nn as nn
+from torchvision import models, transforms
+
+# Apply random flip/rotation ONLY to train_tfms — NEVER to val/test!
+train_tfms = transforms.Compose([
+    transforms.RandomResizedCrop(224), transforms.RandomHorizontalFlip(), transforms.ToTensor(),
+])
+model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+for p in model.parameters(): p.requires_grad = False  # Freeze backbone first
+model.fc = nn.Linear(model.fc.in_features, 4)         # Replace final classification head!</code></pre>
+</section>

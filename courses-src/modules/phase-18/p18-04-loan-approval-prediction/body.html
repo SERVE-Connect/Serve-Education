@@ -1,0 +1,60 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Fairness &amp; Proxy Columns!</h2>
+  <p>You deleted the <code>gender</code> column from your loan dataset, assuming your model is now 100% fair — yet approval rates still diverge sharply across groups. Why?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exactly! Removing sensitive columns doesn't stop correlated proxies (PIN code, college tier, career gap) — you must AUDIT output approval parity directly!">Correlated proxy features still encode group signals — always audit outcome parity!</button>
+    <button type="button" class="opt" data-reply="No! Deleting the column makes auditing harder without fixing proxy bias.">Dropping a column mathematically guarantees fairness</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Project Blueprint</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Factor Waterfall</a><a href="#s2">2. Underwriting Simulator</a><a href="#s3">3. Fairness Audit Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>Responsible AI Meets High-Stakes Finance</h2>
+  <p>Credit underwriting models impact real families' homes and businesses. A production loan classifier pairs <b>calibrated probability</b> with <b>SHAP adverse-action reason codes</b> and an automated <b>Disparate Impact fairness audit (≥ 0.80)</b>!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>लोन मॉडल को सिर्फ़ हाँ/ना नहीं, <b>कारण (SHAP reason codes)</b> भी बताने होते हैं! <b>DTI</b> (EMI ÷ आय) और <b>CIBIL</b> मुख्य सिग्नल हैं, और <b>Disparate Impact Ratio ≥ 0.80</b> से निष्पक्षता जाँचें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>कर्ज मॉडेलला फक्त होय/नाही नाही तर <b>कारण (SHAP reason codes)</b> ही सांगावे लागतात! <b>DTI</b> आणि <b>CIBIL</b> महत्त्वाचे असून <b>Disparate Impact Ratio ≥ 0.80</b> तपासा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>قرض ماڈل کو صرف ہاں/نہیں نہیں بلکہ <b>وجوہات (SHAP reason codes)</b> بھی بتانی ہوتی ہیں! <b>DTI</b> اور <b>CIBIL</b> اہم اشارے ہیں اور <b>Disparate Impact Ratio ≥ 0.80</b> سے انصاف جانچیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D Approval Factor Waterfall (SHAP Contributions)</h2>
+  <p>Drag to orbit! Inspect how each feature pushes an applicant's approval score up (green) or down (coral) from the base approval score (<code>50</code>):</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-lnm="good">Applicant A: Approved (81)</button>
+        <button type="button" class="mode-btn" data-lnm="bad">Applicant B: Declined (34)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-loan-3d" aria-label="Interactive 3D loan approval SHAP waterfall"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="lnPill">Applicant A · Base 50 + CIBIL(+18) + Low DTI(+12) + Stable Job(+8) − Small History(-7) = 81 APPROVED</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Interactive CIBIL &amp; DTI Underwriting Simulator</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider"><label for="lnCibil"><span>CIBIL Score</span><b id="lnCibilV">760</b></label><input type="range" id="lnCibil" min="550" max="880" step="10" value="760"></div>
+      <div class="slider"><label for="lnInc"><span>Monthly Income (₹)</span><b id="lnIncV">90000</b></label><input type="range" id="lnInc" min="25000" max="250000" step="5000" value="90000"></div>
+      <div class="slider"><label for="lnEmi"><span>Total EMIs (₹)</span><b id="lnEmiV">27000</b></label><input type="range" id="lnEmi" min="0" max="120000" step="3000" value="27000"></div>
+    </div>
+    <pre class="out" id="lnOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Fairness Audit + Reason Code Extraction</h2>
+<pre class="code"><code># Four-fifths (80%) disparate impact check
+def disparate_impact_ratio(rate_group_a, rate_group_b):
+    return round(min(rate_group_a, rate_group_b) / max(rate_group_a, rate_group_b), 3)
+
+# Extract top-2 adverse-action reasons from SHAP values for declined applicant
+top_neg = sorted(zip(feature_names, shap_row), key=lambda kv: kv[1])[:2]
+reasons = [f"{name} ({val:+.2f})" for name, val in top_neg]</code></pre>
+</section>

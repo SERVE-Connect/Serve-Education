@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-06-movie-rec",
+  "fileName": "p18-06-movie-recommendation-system.html",
+  "title": "Project #6: Movie Recommendation System",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #6 (PART 49/57)",
+  "heroTitle": "Project #6: <span style=\"color:#c084fc\">Movie Recommender</span> in 3D",
+  "heroSubtitle": "Power Netflix- &amp; Hotstar-style discovery! Orbit a 3D Movie Embedding Space (Bollywood, Sci-Fi, Crime Thrillers), pick any seed movie to light up its Top-3 cosine neighbors, and solve the cold-start problem!",
+  "heroCanvasId": "canvas-p186-hero",
+  "chips": ["Capstone #6", "3D Embedding Space", "Hybrid RecSys", "Cold-Start Fix", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Movie Space"],["#s2","Live Top-3 Matcher"],["#s3","Hybrid RecSys Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CONTENT","Genre/plot vectors","Works instantly for brand-new movies (no ratings needed!).","#s1"],
+    ["COLLAB","User-item ratings","Learns hidden taste patterns from similar viewers.","#s2"],
+    ["HYBRID","Blend both signals","Best accuracy + solves cold-start problem!","#s3"],
+    ["DIVERSITY","MMR re-ranking","Avoid 10 identical sequels — keep feeds fresh!","#s3"],
+    ["EVAL","NDCG@k / HitRate","Measure ranking position quality, not just RMSE!","#s3"]
+  ],
+  "concepts": {
+    "content": {"name":"Content-Based Cosine Recommendations","step":"#s1","label":"Step 1"},
+    "collab": {"name":"Collaborative Filtering & Cold-Start","step":"#s2","label":"Step 2"},
+    "ranking": {"name":"Hybrid Ranking, Diversity & Hit@k","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["coldstart","Cold-Start Problem","New user or brand-new movie has zero interaction history, so pure collaborative filtering cannot recommend it yet!","\\bcold-start\\b"],
+    ["hybrid","Hybrid Recommender","Combines content metadata/embeddings with collaborative user-behavior patterns.","\\bhybrid\\b"],
+    ["cosine","Cosine Similarity","Measures angle closeness between two vectors (1.0 = identical direction, 0 = orthogonal).","\\bcosine\\b"]
+  ],
+  "completeTitle": "Project #6 Complete!",
+  "completeMsg": "You built a hybrid Movie Recommender with cold-start protection! Submit to unlock Project #7: Sentiment Analysis (Part 50/57)."
+}
