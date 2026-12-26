@@ -1,0 +1,71 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Which Algorithm Spots Noise Automatically?</h2>
+  <p>You cluster city GPS pickup pings containing <b>3 curvy highway corridors plus 50 random GPS glitch points</b>. K-Means forces every glitch into a cluster. Which algorithm finds curved shapes AND flags glitches as <code>-1</code>?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope — K-Means assumes round blobs and assigns every outlier to the nearest centroid.">K-Means with k = 3</button>
+    <button type="button" class="opt" data-reply="Yes! DBSCAN links dense neighborhoods regardless of shape and marks isolated noise points as label -1!">DBSCAN (Density-Based Clustering)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D K-Means &amp; DBSCAN</a><a href="#s2">2. Hierarchical &amp; PCA</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Finding Structure Without Labels</h2>
+  <p>In <b>unsupervised learning</b>, there is no <code>y</code> target column! Retailers segment shoppers, fraud teams isolate unusual transactions, and ML engineers compress 500 noisy columns down to 20 sharp <b>PCA</b> components before training.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>K-Means</b> गोल समूह बनाता है (<code>Elbow</code>/<code>Silhouette</code> से k चुनें)। <b>DBSCAN</b> किसी भी आकार के घने समूह ढूँढता है और outliers को <code>-1</code> कहता है। <b>PCA</b> सबसे ज़्यादा variance वाली दिशाओं (eigenvectors) पर डेटा को छोटा करता है!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>K-Means</b> गोलाकार गट बनवतो (<code>Elbow</code>/<code>Silhouette</code> ने k निवडा). <b>DBSCAN</b> कोणत्याही आकाराचे दाट गट शोधतो आणि outliers ला <code>-1</code> लेबल देतो. <b>PCA</b> सर्वाधिक variance राखून आयाम कमी करतो!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>K-Means</b> گول گروپس بناتا ہے۔ <b>DBSCAN</b> کسی بھی شکل کے گھنے گروپس ڈھونڈتا ہے اور outliers کو <code>-1</code> کہتا ہے۔ <b>PCA</b> زیادہ سے زیادہ variance برقرار رکھتے ہوئے ڈیٹا کو مختصر کرتا ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D K-Means Centroid Stepper &amp; DBSCAN Noise View</h2>
+  <p>Click through K-Means iterations to watch the glowing gold centroids march toward the true cluster hearts — or switch to <b>DBSCAN</b> to see isolated outliers tagged grey (<code>-1</code> noise)!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-cl="km0">K-Means Iter 0 (Random)</button>
+        <button type="button" class="mode-btn" data-cl="km1">Iter 1 (Assign &amp; Shift)</button>
+        <button type="button" class="mode-btn" data-cl="km2">Iter 2 (Converged!)</button>
+        <button type="button" class="mode-btn" data-cl="db">DBSCAN (Outliers = -1)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-clus-3d" aria-label="Interactive 3D K-Means and DBSCAN clustering visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="clPill">Iter 0: 3 random centroids dropped — points await assignment!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Hierarchical Dendrograms &amp; PCA Explained Variance</h2>
+  <div class="sim-grid">
+    <div class="card"><b>Hierarchical (Agglomerative)</b><p class="note">No need to pick <code>k</code> up front! Merge closest pairs step-by-step, plot a <b>dendrogram</b>, and slice horizontally wherever gap height jumps.</p></div>
+    <div class="card"><b>PCA (Variance Compression)</b><p class="note"><b>Always StandardScale first!</b> Keep enough Principal Components (PC1, PC2…) to explain <b>90–95% cumulative variance</b>.</p></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Scikit-learn Clustering &amp; PCA</h2>
+<pre class="code"><code>from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering
+from sklearn.decomposition import PCA
+
+Xs = StandardScaler().fit_transform(X)
+km_labels = KMeans(n_clusters=3, n_init="auto", random_state=42).fit_predict(Xs)
+db_labels = DBSCAN(eps=0.5, min_samples=5).fit_predict(Xs)   # -1 = noise!
+hc_labels = AgglomerativeClustering(n_clusters=3).fit_predict(Xs)
+
+pca = PCA(n_components=0.95).fit(Xs)  # keep 95% variance automatically!
+print("Components kept:", pca.n_components_, "Ratio:", pca.explained_variance_ratio_)</code></pre>
+</section>

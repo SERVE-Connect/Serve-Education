@@ -1,0 +1,77 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Grid Search vs Random Search!</h2>
+  <p>You have a budget of <b>9 model fits</b>. Parameter A matters hugely; Parameter B barely matters. Why does <b>Random Search</b> usually beat a <code>3 × 3</code> Grid Search?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! A 3×3 grid only tests 3 distinct values of important Param A — Random Search tests 9 distinct values of Param A!">Random Search tests 9 distinct values of A vs only 3 in a grid!</button>
+    <button type="button" class="opt" data-reply="Nope — both use the exact same 9 fits! Random Search wins because it doesn't waste duplicate tries on unimportant dimensions.">Random Search uses 10× more compute</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Search Race</a><a href="#s2">2. K-Fold Rotator</a><a href="#s3">3. Tuning Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Trustworthy Scores Beat Lucky Random Seeds</h2>
+  <p>Changing <code>random_state=42</code> to <code>random_state=7</code> can swing accuracy by ±5% on small datasets! <b>Cross-Validation</b> averages across multiple folds so you trust your score — and <b>Random/Bayesian Search</b> tunes hyperparameters smartly.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>एक lucky split पर भरोसा न करें — <b>Stratified 5-Fold CV</b> चलाएँ ताकि हर वर्ग बराबर बंटे। <b>Grid Search</b> के बजाय <b>Random Search</b> एक ही समय में महत्वपूर्ण parameters की ज़्यादा values जाँचता है!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>एकाच split वर अवलंबून राहू नका — <b>Stratified 5-Fold CV</b> वापरा. <b>Random Search</b> सारख्याच वेळेत महत्त्वाच्या parameters च्या अधिक किंमती तपासतो!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ایک خوش قسمت split پر بھروسہ نہ کریں — <b>Stratified 5-Fold CV</b> استعمال کریں۔ <b>Random Search</b> اتنے ہی بجٹ میں اہم parameters کی زیادہ قدریں آزماتا ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Hyperparameter Loss Surface: Grid vs Random Race</h2>
+  <p>Toggle between <b>Grid (3×3)</b> and <b>Random (9 samples)</b> — see how Random Search probes far closer to the narrow green optimum valley (minimum loss!) using the exact same 9 trials!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-srch="grid">Grid Search (3×3 = 9 fits)</button>
+        <button type="button" class="mode-btn" data-srch="rand">Random Search (9 fits)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-cv-3d" aria-label="Interactive 3D hyperparameter search surface"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="srchPill">Grid Search: Best Val Loss = 0.42 (missed narrow valley!)</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive 5-Fold CV Rotator</h2>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-fold="0">Fold 1 Val</button>
+    <button type="button" class="mode-btn" data-fold="1">Fold 2 Val</button>
+    <button type="button" class="mode-btn" data-fold="2">Fold 3 Val</button>
+    <button type="button" class="mode-btn" data-fold="3">Fold 4 Val</button>
+    <button type="button" class="mode-btn" data-fold="4">Fold 5 Val</button>
+  </div>
+  <div id="foldBar" style="display:flex;gap:8px;margin-top:8px"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Stratified CV + RandomizedSearchCV Pipeline</h2>
+<pre class="code"><code>from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
+from scipy.stats import randint
+
+pipe = Pipeline([("sc", StandardScaler()), ("rf", RandomForestClassifier(random_state=42))])
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+search = RandomizedSearchCV(
+    pipe,
+    param_distributions={"rf__max_depth": randint(3, 18), "rf__n_estimators": randint(50, 300)},
+    n_iter=20, cv=cv, scoring="f1", n_jobs=-1, random_state=42
+).fit(X_train, y_train)
+print("Best CV F1:", search.best_score_, "Params:", search.best_params_)</code></pre>
+</section>

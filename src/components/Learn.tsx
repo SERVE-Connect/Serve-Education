@@ -295,7 +295,7 @@ export function Learn({
       notify(`🔒 Part ${course.partNumber} is locked! Complete and submit Part ${(course.partNumber || 2) - 1} first.`);
       return;
     }
-    if ((course.partNumber || 1) >= 2 && pwa.shouldSoftPromptOnMobile) {
+    if (!isAdmin && (course.partNumber || 1) >= 2 && pwa.shouldSoftPromptOnMobile) {
       setPwaModalState({ isOpen: true, pendingCourse: course });
       return;
     }
@@ -388,14 +388,16 @@ export function Learn({
   const sendLearnerHandshake = (overrideUser?: User | null) => {
     try {
       const targetUser = overrideUser !== undefined ? overrideUser : user;
+      const targetAdmin = Boolean(targetUser && targetUser.email && isUserAdmin(targetUser));
       const targetName = targetUser ? (userProfileName || targetUser.displayName || 'Learner') : '';
       courseIframeRef.current?.contentWindow?.postMessage({
         type: 'serve-learner',
         authenticated: Boolean(targetUser),
+        isAdmin: targetAdmin,
         name: targetName,
         email: targetUser?.email || '',
         language,
-        profileComplete: Boolean(targetUser) && profileComplete
+        profileComplete: targetAdmin || (Boolean(targetUser) && profileComplete)
       }, '*');
     } catch (err) {
       console.warn("Handshake message error:", err);
@@ -408,7 +410,7 @@ export function Learn({
       const timer = setTimeout(() => sendLearnerHandshake(user), 350);
       return () => clearTimeout(timer);
     }
-  }, [activeCourse, user, studentDisplayName, language, profileComplete]);
+  }, [activeCourse, user, isAdmin, studentDisplayName, language, profileComplete]);
 
   // Load folders & courses
   useEffect(() => {

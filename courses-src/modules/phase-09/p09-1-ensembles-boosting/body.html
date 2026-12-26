@@ -1,0 +1,73 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Parallel vs Sequential!</h2>
+  <p>Random Forest trains 200 deep trees <b>independently in parallel</b>. Gradient Boosting trains 200 shallow trees <b>one after another</b>, each chasing the previous mistakes. Which cuts <b>Bias</b> vs <b>Variance</b>?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! Bagging averages independent deep trees to reduce Variance; Boosting sequentially corrects residual errors to slash Bias!">Bagging cuts Variance; Boosting cuts Bias!</button>
+    <button type="button" class="opt" data-reply="Swapped! Remember: Bagging averages high-variance deep trees; Boosting turns weak high-bias stumps into a sharp team.">Boosting cuts only Variance; Bagging cuts Bias</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Residual Shrink</a><a href="#s2">2. XGB vs LGBM vs CatBoost</a><a href="#s3">3. Colab/Local Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Why Tabular ML Still Runs on Gradient Boosting</h2>
+  <p>Even in 2026, <b>XGBoost, LightGBM &amp; CatBoost</b> dominate tabular benchmarks (banking, telecom churn, fraud, retail demand) — faster, cheaper, and sharper than massive LLMs on structured spreadsheets!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>Boosting</b> में हर नया पेड़ पिछले पेड़ों की बची हुई गलती (<b>residual = y − ŷ</b>) को सीखता है। <code>learning_rate</code> छोटा रखें और <b>Early Stopping</b> लगाएँ ताकि model overfit न करे!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>Boosting</b> मध्ये प्रत्येक नवीन झाड आधीच्या झाडांच्या उरलेल्या चुका (<b>residual = y − ŷ</b>) सुधारते. <code>learning_rate</code> कमी ठेवा व <b>Early Stopping</b> वापरा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Boosting</b> میں ہر نیا درخت پچھلے درختوں کی بچی ہوئی غلطی (<b>residual = y − ŷ</b>) درست کرتا ہے۔ <code>learning_rate</code> کم رکھیں اور <b>Early Stopping</b> لگائیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Stage-by-Stage Residual Shrinkage Visualizer</h2>
+  <p>Slide through boosting stages (<code>M = 0 → 5</code>) to watch the <b>rose error towers (residuals)</b> collapse toward zero as each new weak tree adds a small scaled step <code>η · tree(x)</code>!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage">
+      <canvas id="canvas-boost-3d" aria-label="Interactive 3D gradient boosting residual shrinkage"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="bstM">Boosting Stage <code>M</code>: <b id="bstMLbl">Stage 2 (learning_rate η = 0.4)</b></label>
+      <input type="range" id="bstM" min="0" max="5" value="2" step="1">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="bstPill">RMSE shrunk sharply from 22.8 → 8.2!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Comparing the Boosting Champions</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Library</th><th>Tree Growth</th><th>Superpower</th></tr></thead>
+    <tbody>
+      <tr><td><b>AdaBoost</b></td><td>Sequential stumps</td><td>Reweights misclassified rows exponentially</td></tr>
+      <tr><td><b>XGBoost</b></td><td>Depth-wise + L1/L2</td><td>Rock-solid regularization &amp; native missing values</td></tr>
+      <tr><td><b>LightGBM</b></td><td>Leaf-wise + Histogram</td><td>Blazing fast on millions of rows (watch overfitting on tiny data!)</td></tr>
+      <tr><td><b>CatBoost</b></td><td>Symmetric (oblivious)</td><td>Effortless raw categorical columns + low tuning needed</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready XGBoost / LightGBM / CatBoost Recipes</h2>
+<pre class="code"><code># Run in Google Colab or local venv: pip install xgboost lightgbm catboost
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+from catboost import CatBoostClassifier
+
+xgb = XGBClassifier(n_estimators=500, learning_rate=0.05, max_depth=4,
+                    early_stopping_rounds=30, eval_metric="logloss")
+xgb.fit(X_tr, y_tr, eval_set=[(X_va, y_va)], verbose=False)
+
+lgbm = LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=31)
+cat  = CatBoostClassifier(iterations=500, learning_rate=0.05,
+                          cat_features=["city", "cat"], verbose=0)</code></pre>
+</section>

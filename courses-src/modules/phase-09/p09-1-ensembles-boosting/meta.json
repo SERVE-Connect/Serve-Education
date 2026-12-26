@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p09-1",
+  "fileName": "p09-1-ensembles-boosting.html",
+  "title": "Ensembles & Boosting: AdaBoost, GBDT, XGB, LGBM & CatBoost",
+  "phaseBadge": "PHASE 9 · MODULE 1 OF 2 (PART 25/56)",
+  "heroTitle": "Boosting Royalty: <span style=\"color:#34d399\">XGBoost, LightGBM</span> &amp; CatBoost",
+  "heroSubtitle": "Watch weak trees team up stage-by-stage in 3D to crush residual errors! Compare Bagging vs Boosting, AdaBoost, GBDT, XGBoost, LightGBM &amp; CatBoost with copy-ready Colab recipes.",
+  "heroCanvasId": "canvas-p091-hero",
+  "chips": ["Week 14", "3D Residual Shrink", "XGB / LGBM / CatBoost", "Learning Rate", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Residual Boosting"],["#s2","The Big 3 Comparison"],["#s3","XGB/LGBM/Cat Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["BAGGING","Parallel trees","Independent trees cut Variance (Random Forest).","#s2"],
+    ["BOOSTING","Sequential team","Each new tree fixes previous errors (cuts Bias!).","#s1"],
+    ["ADABOOST","Upweight misses","Boosts sample weights of misclassified rows.","#s2"],
+    ["GRADIENT BOOST","Fit residuals","Follow negative gradient of ANY loss function!","#s1"],
+    ["BIG THREE","XGB · LGBM · Cat","Regularized, leaf-wise &amp; native categorical speed.","#s2"]
+  ],
+  "concepts": {
+    "bagboost": {"name":"Bagging vs Boosting","step":"#s2","label":"Step 2"},
+    "gbdt": {"name":"Gradient Boosting & Residuals","step":"#s1","label":"Step 1"},
+    "big3": {"name":"XGBoost, LightGBM & CatBoost","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["boosting","Boosting","Training shallow trees SEQUENTIALLY so each new tree focuses on correcting the errors made so far.","\\bboosting\\b"],
+    ["residual","Residual (y − ŷ)","The leftover prediction error that Gradient Boosting's next tree tries to predict.","\\bresiduals?\\b"],
+    ["lr","Learning Rate (η)","Shrinks each boosting tree's contribution (e.g. 0.05) — smaller steps generalize better with more trees.","\\blearning rate\\b"],
+    ["catboost","CatBoost","Gradient boosting with native ordered target handling for categorical text columns &amp; symmetric trees.","\\bCatBoost\\b"]
+  ],
+  "completeTitle": "Phase 9 · Module 1 Complete!",
+  "completeMsg": "You know how the Kaggle-winning boosting trio really works! Submit to unlock Feature Importance, SHAP & LIME."
+}

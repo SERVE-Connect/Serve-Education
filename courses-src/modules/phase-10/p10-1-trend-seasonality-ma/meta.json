@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p10-1",
+  "fileName": "p10-1-trend-seasonality-ma.html",
+  "title": "Time Series: Trend, Seasonality & Moving Averages",
+  "phaseBadge": "PHASE 10 · MODULE 1 OF 2 (PART 27/56)",
+  "heroTitle": "Time Series: <span style=\"color:#60a5fa\">3D Decomposition</span> &amp; Smoothing",
+  "heroSubtitle": "Pull apart a noisy Indian e-commerce demand curve into 3D floating layers: Raw = Trend + Seasonality + Residual! Slide Moving Average windows &amp; master stationarity (ADF test &amp; differencing).",
+  "heroCanvasId": "canvas-p101-hero",
+  "chips": ["Week 16", "3D Layer Stack", "Trend & Seasonality", "Moving Average", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Layer Stack"],["#s2","Moving Averages"],["#s3","Python Decompose"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["TREND","Long-term slope","Steady multi-year upward or downward drift.","#s1"],
+    ["SEASONAL","Repeating cycle","Diwali/monsoon/weekend spikes at fixed period.","#s1"],
+    ["RESIDUAL","Unexplained noise","Goal: random white noise with zero pattern!","#s1"],
+    ["MA / EMA","Smooth noise","Simple vs Exponential Moving Average windows.","#s2"],
+    ["STATIONARY","Stable mean &amp; var","Differencing removes trend before ARIMA!","#s3"]
+  ],
+  "concepts": {
+    "decomp": {"name":"Trend, Seasonality & Residuals","step":"#s1","label":"Step 1"},
+    "ma": {"name":"Simple & Exponential Moving Averages","step":"#s2","label":"Step 2"},
+    "stationarity": {"name":"Stationarity & Differencing","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["decomposition","Seasonal Decomposition","Splits a time series into Trend + Seasonality + Residual (additive) or product (multiplicative).","\\bdecomposition\\b"],
+    ["stationarity","Stationarity","Constant mean, variance &amp; autocorrelation over time — checked with the ADF test (p &lt; 0.05 = stationary!).","\\bstationar"],
+    ["differencing","Differencing (d)","Subtracting the previous value y[t] − y[t−1] to eliminate trend and achieve stationarity.","\\bdifferencing\\b"]
+  ],
+  "completeTitle": "Phase 10 · Module 1 Complete!",
+  "completeMsg": "You can peel apart trends, seasonal cycles & noise! Submit to unlock ARIMA, SARIMA, Prophet & Forecast Evaluation."
+}

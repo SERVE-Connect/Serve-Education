@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p07-3",
+  "fileName": "p07-3-knn-svm-naive-bayes.html",
+  "title": "KNN, SVM (Kernel Trick) & Naive Bayes",
+  "phaseBadge": "PHASE 7 · MODULE 3 OF 4 (PART 21/56)",
+  "heroTitle": "KNN, <span style=\"color:#e879f9\">SVM Kernels</span> &amp; Naive Bayes",
+  "heroSubtitle": "Classify by neighborhood, widen the maximum margin street in 3D, and catch spam at lightning speed with Bayes' conditional probability!",
+  "heroCanvasId": "canvas-p073-hero",
+  "chips": ["Week 11", "3D SVM Margin", "KNN k-Tuner", "Naive Bayes", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D SVM Kernel"],["#s2","KNN & Scaling"],["#s3","Naive Bayes Spam"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["KNN","Ask k neighbors","Lazy learner — distance matters, MUST scale!","#s2"],
+    ["SVM","Widest street","Maximize margin between closest Support Vectors.","#s1"],
+    ["KERNEL","Lift into 3D","RBF kernel draws curves without computing coords!","#s1"],
+    ["NAIVE BAYES","Fast text baseline","Assumes features independent given class + Laplace.","#s3"]
+  ],
+  "concepts": {
+    "knn": {"name":"KNN Distance & Choosing k","step":"#s2","label":"Step 2"},
+    "svm": {"name":"SVM Margin & Kernel Trick","step":"#s1","label":"Step 1"},
+    "nb": {"name":"Naive Bayes & Laplace Smoothing","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["knn","K-Nearest Neighbors (KNN)","Predicts a point's label from the majority vote (or average) of its k closest scaled training points.","\\bKNN\\b"],
+    ["supportvector","Support Vectors","The closest boundary points that literally prop up the SVM's widest margin street.","\\bsupport vectors?\\b"],
+    ["kernel","Kernel Trick (RBF)","Computes inner products in a higher-dimensional space implicitly so SVM draws smooth curved boundaries.","\\bkernel\\b"],
+    ["laplace","Laplace Smoothing","Adds +1 to word counts in Naive Bayes so a single unseen word never multiplies the probability to zero!","\\bLaplace\\b"]
+  ],
+  "completeTitle": "Phase 7 · Module 3 Complete!",
+  "completeMsg": "You can wield KNN, wide-margin SVMs, and lightning-fast Naive Bayes! Submit to unlock Unsupervised Learning & PCA."
+}

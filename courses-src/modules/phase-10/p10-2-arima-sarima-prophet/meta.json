@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p10-2",
+  "fileName": "p10-2-arima-sarima-prophet.html",
+  "title": "ARIMA, SARIMA, Prophet & Forecast Evaluation",
+  "phaseBadge": "PHASE 10 · MODULE 2 OF 2 (PART 28/56)",
+  "heroTitle": "Forecasting: <span style=\"color:#818cf8\">ARIMA, SARIMA</span> &amp; Prophet",
+  "heroSubtitle": "Predict future demand with honest uncertainty cones! Decode (p,d,q) &amp; (P,D,Q,m), add Indian holidays in Prophet, validate with walk-forward CV, and compute MAPE/sMAPE/RMSE.",
+  "heroCanvasId": "canvas-p102-hero",
+  "chips": ["Week 16", "3D Forecast Cone", "ARIMA / SARIMA / Prophet", "MAPE & sMAPE", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Forecast Cone"],["#s2","ARIMA vs Prophet"],["#s3","Production Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["AR (p)","Past lags","Predicts today from last p values.","#s2"],
+    ["I (d)","Differencing","Number of differences to reach stationarity.","#s2"],
+    ["MA (q)","Past shocks","Learns from last q forecast error residuals!","#s2"],
+    ["SARIMA / PROPHET","Seasons + Holidays","Add period m=12 + Diwali/Eid holiday flags!","#s2"],
+    ["EVAL","MAPE / sMAPE","Walk-forward CV — NEVER shuffle future into past!","#s3"]
+  ],
+  "concepts": {
+    "arima": {"name":"ARIMA (p, d, q) & SARIMA","step":"#s2","label":"Step 2"},
+    "prophet": {"name":"Prophet & Holiday Effects","step":"#s2","label":"Step 2"},
+    "eval": {"name":"Forecast Cone & MAPE / sMAPE","step":"#s1","label":"Step 1"}
+  },
+  "glossary": [
+    ["arima","ARIMA (p, d, q)","AutoRegressive (p past vals) + Integrated (d diffs) + Moving Average (q past error shocks).","\\bARIMA\\b"],
+    ["sarima","SARIMA","Extends ARIMA with seasonal orders (P, D, Q, m) — e.g. m=12 monthly or m=7 daily weekly cycle.","\\bSARIMA\\b"],
+    ["prophet","Prophet","Additive forecasting model combining piecewise trend, Fourier seasonality &amp; custom holiday spikes (e.g. Diwali).","\\bProphet\\b"],
+    ["mape","MAPE vs sMAPE","MAPE divides by |y| (explodes when y≈0!); sMAPE uses (|y|+|ŷ|)/2 in the denominator to stay bounded!","\\bMAPE\\b"]
+  ],
+  "completeTitle": "Phase 10 Complete — Halfway Through the Roadmap!",
+  "completeMsg": "🎉 You've mastered 28 consecutive modules (Phases 1–10): Python, Math, SQL, Data Prep, ML, Boosting, XAI & Time Series! Next up in Wave 4: NLP, Deep Learning & Generative AI."
+}

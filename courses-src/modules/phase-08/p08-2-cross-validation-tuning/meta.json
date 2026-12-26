@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p08-2",
+  "fileName": "p08-2-cross-validation-tuning.html",
+  "title": "Cross-Validation & Hyperparameter Tuning",
+  "phaseBadge": "PHASE 8 · MODULE 2 OF 2 (PART 24/56)",
+  "heroTitle": "Cross-Validation &amp; <span style=\"color:#22d3ee\">Grid vs Random</span> Search",
+  "heroSubtitle": "Never trust one lucky train/test split! Step through Stratified K-Fold slices and race Grid Search vs Random Search across a 3D Hyperparameter Loss Surface.",
+  "heroCanvasId": "canvas-p082-hero",
+  "chips": ["Week 13", "3D Loss Surface", "Stratified K-Fold", "Grid vs Random", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Search Race"],["#s2","K-Fold Visual"],["#s3","Tuning Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["K-FOLD","k rotating splits","Every sample gets tested exactly once!","#s2"],
+    ["STRATIFY","Keep class ratio","Same % fraud/churn inside every single fold.","#s2"],
+    ["GRID","Check every combo","Exact but exponentially slow as params grow.","#s1"],
+    ["RANDOM","Sample budgets","Checks far more unique values of important params!","#s1"],
+    ["TEST SET","Final untouched holdout","Touch ONCE at the very end for honest accuracy.","#s3"]
+  ],
+  "concepts": {
+    "cv": {"name":"K-Fold & Stratified Cross-Validation","step":"#s2","label":"Step 2"},
+    "search": {"name":"Grid Search vs Random Search","step":"#s1","label":"Step 1"},
+    "leakage": {"name":"Pipelines & Nested Validation","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["kfold","K-Fold Cross-Validation","Splits training data into k equal folds; trains on k−1 and validates on 1, rotating k times.","\\bK-Fold\\b"],
+    ["stratified","Stratified K-Fold","Preserves exact target class percentages inside every fold — essential for imbalanced classification!","\\bStratified\\b"],
+    ["gridsearch","Grid Search","Exhaustively evaluates every Cartesian combination of listed hyperparameters.","\\bGrid Search\\b"],
+    ["randomsearch","Random Search","Samples random hyperparameter combos from distributions — usually beats Grid Search with the same compute budget!","\\bRandom Search\\b"]
+  ],
+  "completeTitle": "Phase 8 Complete — Rigorous ML Evaluation!",
+  "completeMsg": "You can evaluate & tune models honestly without getting fooled by lucky splits! Submit to unlock Phase 9: Boosting, XGBoost, LightGBM & CatBoost."
+}

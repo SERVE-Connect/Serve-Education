@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p08-1",
+  "fileName": "p08-1-metrics-confusion-roc.html",
+  "title": "Model Metrics: Confusion Matrix, F1, ROC-AUC & RMSE",
+  "phaseBadge": "PHASE 8 · MODULE 1 OF 2 (PART 23/56)",
+  "heroTitle": "Model Evaluation: <span style=\"color:#38bdf8\">Confusion Matrix</span>, F1 &amp; ROC",
+  "heroSubtitle": "Stop trusting accuracy on imbalanced fraud data! Drag a live decision threshold to reshape 3D Confusion Matrix blocks, watch Precision vs Recall tug-of-war, inspect ROC-AUC, and compare MAE/MSE/RMSE/R².",
+  "heroCanvasId": "canvas-p081-hero",
+  "chips": ["Week 13", "3D Confusion Matrix", "Precision / Recall / F1", "ROC-AUC & RMSE", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Threshold Lab"],["#s2","Regression Metrics"],["#s3","Scikit-Learn Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["MATRIX","TP, FP, FN, TN","Break predictions into right &amp; wrong types.","#s1"],
+    ["PRECISION","Of predicted +, % true?","Crucial when false alarms hurt (spam, loans).","#s1"],
+    ["RECALL","Of actual +, % caught?","Crucial when misses are deadly (cancer, fraud).","#s1"],
+    ["F1 / AUC","Balanced summaries","Harmonic mean F1 &amp; threshold-free ROC-AUC.","#s1"],
+    ["MAE / RMSE / R²","Regression errors","RMSE penalizes big outliers harder than MAE!","#s2"]
+  ],
+  "concepts": {
+    "cls": {"name":"Confusion Matrix, Precision, Recall & F1","step":"#s1","label":"Step 1"},
+    "auc": {"name":"ROC-AUC & Threshold Tuning","step":"#s1","label":"Step 1"},
+    "reg": {"name":"MAE, MSE, RMSE & R² Score","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["precision","Precision","TP / (TP + FP) — out of everything flagged positive, how many actually were?","\\bPrecision\\b"],
+    ["recall","Recall (Sensitivity)","TP / (TP + FN) — out of all real positives, how many did we catch?","\\bRecall\\b"],
+    ["f1","F1 Score","Harmonic mean of Precision &amp; Recall: 2·P·R / (P + R). Penalizes extreme imbalance!","\\bF1\\b"],
+    ["rocauc","ROC-AUC","Probability a randomly chosen positive ranks above a random negative (0.5 = coin flip, 1.0 = perfect).","\\bROC-AUC\\b"],
+    ["rmse","RMSE vs MAE","RMSE squares errors before averaging (punishes huge mistakes); MAE stays linear &amp; robust.","\\bRMSE\\b"]
+  ],
+  "completeTitle": "Phase 8 · Module 1 Complete!",
+  "completeMsg": "You can pick the exact right metric for every business problem! Submit to unlock Cross-Validation & Hyperparameter Tuning."
+}
