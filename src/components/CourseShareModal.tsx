@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, Copy, Check, Share2, Globe, Clock, 
   ExternalLink, Sparkles, MessageCircle, Send, 
-  Linkedin, Twitter, Facebook, Instagram, Download, FileCode
+  Linkedin, Twitter, Facebook, Instagram
 } from 'lucide-react';
 import { Course, CourseFolder } from '../types';
 import { coursePath, isNewsFolder } from '../services/courseService';
@@ -57,59 +57,6 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
       setTimeout(() => setCopiedCaption(false), 2500);
     } catch {
       onNotify?.('Caption copied!');
-    }
-  };
-
-  // Share or Download raw HTML course file for standalone circulation
-  const handleDownloadHtmlFile = async () => {
-    try {
-      let content = course.htmlContent;
-      if (!content && course.filePath) {
-        const fetchUrl = `${course.filePath}${course.filePath.includes('?') ? '&' : '?'}v=${Date.now()}`;
-        const res = await fetch(fetchUrl, { cache: 'no-store' });
-        content = await res.text();
-      }
-      if (!content) {
-        onNotify?.('Course file content is loading, please try again.');
-        return;
-      }
-
-      const fileName = course.fileName?.endsWith('.html') ? course.fileName : `${course.id || 'course'}.html`;
-      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
-
-      // If navigator supports file sharing (mobile devices, Android/iOS sharing to WhatsApp/Drive)
-      const file = new File([blob], fileName, { type: 'text/html' });
-      if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: course.title,
-            text: `Interactive Course: ${course.title}`,
-          });
-          onNotify?.('File shared successfully!');
-          return;
-        } catch (e: any) {
-          if (e.name !== 'AbortError') {
-            console.warn('File share failed, falling back to download:', e);
-          } else {
-            return;
-          }
-        }
-      }
-
-      // Browser download fallback
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      onNotify?.(`Downloaded ${fileName}! You can now share or open it in any browser.`);
-    } catch (err) {
-      console.error('Failed to download/share file:', err);
-      onNotify?.('Failed to prepare course file for download.');
     }
   };
 
@@ -248,31 +195,6 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
                 <span>{copied ? 'Copied!' : 'Copy Link'}</span>
               </button>
             </div>
-          </div>
-
-          {/* Share as Standalone File (.html) */}
-          <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <FileCode size={18} />
-              </div>
-              <div>
-                <h5 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <span>Share as Standalone File</span>
-                  <span className="text-[10px] bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 px-1.5 py-0.5 rounded-md font-semibold">.html</span>
-                </h5>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                  Circulate raw HTML file directly. Learners can open offline in browser and connect back to submit scores.
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={handleDownloadHtmlFile}
-              className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shrink-0 flex items-center justify-center gap-1.5 shadow-xs shadow-amber-600/20"
-            >
-              <Download size={14} />
-              <span>Share / Download File</span>
-            </button>
           </div>
 
           {/* One-Click Social Share Buttons */}

@@ -1,0 +1,113 @@
+{
+  "seriesId": "series-ds-roadmap-2026",
+  "seriesTitle": "Complete Data Science Roadmap (2026)",
+  "totalParts": 56,
+  "folders": [
+    {
+      "id": "ds-track-1",
+      "name": "DS Track 1: Foundations & Data",
+      "description": "Weeks 1–7: Python programming, Statistics, Probability, Linear Algebra, SQL & Data Analysis",
+      "icon": "Code2",
+      "parentId": null,
+      "order": 10
+    },
+    {
+      "id": "ds-track-2",
+      "name": "DS Track 2: Data Prep & Core ML",
+      "description": "Weeks 8–13: Preprocessing, Feature Engineering, Supervised/Unsupervised ML & Evaluation",
+      "icon": "Sliders",
+      "parentId": null,
+      "order": 20
+    },
+    {
+      "id": "ds-track-3",
+      "name": "DS Track 3: Advanced ML, DL & GenAI",
+      "description": "Weeks 14–20: Boosting, SHAP/LIME, Time Series, NLP, Deep Learning & Generative AI / LLMs",
+      "icon": "Sparkles",
+      "parentId": null,
+      "order": 30
+    },
+    {
+      "id": "ds-track-4",
+      "name": "DS Track 4: Engineering, MLOps & Cloud",
+      "description": "Weeks 21–24: Deployment APIs, Docker, MLflow, Drift Monitoring, Cloud ML & Git/GitHub",
+      "icon": "Server",
+      "parentId": null,
+      "order": 40
+    },
+    {
+      "id": "ds-track-5",
+      "name": "DS Track 5: Projects, Portfolio & Interviews",
+      "description": "Weeks 25–26+: 10 end-to-end capstone projects, portfolio building & interview mastery",
+      "icon": "Trophy",
+      "parentId": null,
+      "order": 50
+    },
+    { "id": "ds-phase-01", "name": "Phase 1: Programming Fundamentals", "description": "Week 1–2 · Python basics, data structures, control flow, files, OOP & 50+ coding drills", "icon": "Terminal", "parentId": "ds-track-1", "order": 1 },
+    { "id": "ds-phase-02", "name": "Phase 2: Mathematics for Data Science", "description": "Week 3–4 · Descriptive/inferential stats, A/B testing, probability, linear algebra & calculus", "icon": "Sigma", "parentId": "ds-track-1", "order": 2 },
+    { "id": "ds-phase-03", "name": "Phase 3: SQL for Data Science", "description": "Week 5 · Real in-browser SQLite: basics, joins, CTEs, window functions & 200+ interview drills", "icon": "Database", "parentId": "ds-track-1", "order": 3 },
+    { "id": "ds-phase-04", "name": "Phase 4: Data Analysis with Python", "description": "Week 6–7 · NumPy broadcasting, Pandas wrangling, visualization & Exploratory Data Analysis", "icon": "BarChart3", "parentId": "ds-track-1", "order": 4 },
+    { "id": "ds-phase-05", "name": "Phase 5: Data Preprocessing", "description": "Week 8 · Missing values, outliers, scaling, encoding, dates, text cleaning & validation", "icon": "Filter", "parentId": "ds-track-2", "order": 5 },
+    { "id": "ds-phase-06", "name": "Phase 6: Feature Engineering", "description": "Week 9 · Feature creation, interactions, polynomials, binning, lag/cyclical & text features", "icon": "Wrench", "parentId": "ds-track-2", "order": 6 },
+    { "id": "ds-phase-07", "name": "Phase 7: Machine Learning Fundamentals", "description": "Week 10–12 · Linear/Logistic Regression, Trees, Random Forest, KNN, SVM, Naive Bayes, Clustering & PCA", "icon": "Brain", "parentId": "ds-track-2", "order": 7 },
+    { "id": "ds-phase-08", "name": "Phase 8: Model Evaluation", "description": "Week 13 · Confusion matrix, Precision/Recall/F1, ROC-AUC, MAE/RMSE/R², CV & Tuning", "icon": "Target", "parentId": "ds-track-2", "order": 8 },
+    { "id": "ds-phase-09", "name": "Phase 9: Advanced Machine Learning", "description": "Week 14–15 · Bagging, Boosting, XGBoost, LightGBM, CatBoost, SHAP & LIME explainability", "icon": "Layers", "parentId": "ds-track-3", "order": 9 },
+    { "id": "ds-phase-10", "name": "Phase 10: Time Series Analysis", "description": "Week 16 · Trend, seasonality, moving averages, ARIMA, SARIMA, Prophet & forecast metrics", "icon": "TrendingUp", "parentId": "ds-track-3", "order": 10 },
+    { "id": "ds-phase-11", "name": "Phase 11: Natural Language Processing", "description": "Week 17 · Tokenization, stemming, lemmatization, BoW, TF-IDF, Word2Vec & sentiment", "icon": "MessageSquare", "parentId": "ds-track-3", "order": 11 },
+    { "id": "ds-phase-12", "name": "Phase 12: Deep Learning", "description": "Week 18–19 · Perceptrons, backprop, TensorFlow, Keras, PyTorch, CNN, RNN & LSTM basics", "icon": "Cpu", "parentId": "ds-track-3", "order": 12 },
+    { "id": "ds-phase-13", "name": "Phase 13: Generative AI & LLMs", "description": "Week 20 · Transformers, attention, LLMs, prompting, RAG, embeddings, agents, LangChain & LlamaIndex", "icon": "Sparkles", "parentId": "ds-track-3", "order": 13 },
+    { "id": "ds-phase-14", "name": "Phase 14: Model Deployment", "description": "Week 21 · Pickle/Joblib, REST APIs, Flask, FastAPI, Streamlit & Docker basics", "icon": "Rocket", "parentId": "ds-track-4", "order": 14 },
+    { "id": "ds-phase-15", "name": "Phase 15: MLOps", "description": "Week 22 · ML pipelines, versioning, MLflow tracking, CI/CD, data drift & retraining", "icon": "GitBranch", "parentId": "ds-track-4", "order": 15 },
+    { "id": "ds-phase-16", "name": "Phase 16: Cloud for Data Science", "description": "Week 23 · AWS S3 & SageMaker, Azure ML, Google Vertex AI & Databricks basics", "icon": "Cloud", "parentId": "ds-track-4", "order": 16 },
+    { "id": "ds-phase-17", "name": "Phase 17: Git & GitHub", "description": "Week 24 · Git basics, branching, merging, pull requests & building your GitHub portfolio", "icon": "GitPullRequest", "parentId": "ds-track-4", "order": 17 },
+    { "id": "ds-phase-18", "name": "Phase 18: Data Science Projects", "description": "Week 25–26 · 10 end-to-end real-world projects from House Prices to RAG Chatbot", "icon": "FolderKanban", "parentId": "ds-track-5", "order": 18 },
+    { "id": "ds-phase-19", "name": "Phase 19: Portfolio Building", "description": "GitHub profile, documentation, technical blogs, resume, LinkedIn & Kaggle portfolio", "icon": "Briefcase", "parentId": "ds-track-5", "order": 19 },
+    { "id": "ds-phase-20", "name": "Phase 20: Interview Preparation", "description": "Python, SQL, Stats, ML, case studies, coding rounds, business solving & mock interviews", "icon": "GraduationCap", "parentId": "ds-track-5", "order": 20 }
+  ],
+  "courses": [
+    {
+      "id": "course-ml-detective",
+      "folderId": "ds-phase-07",
+      "slug": "pune-realty-detective-ml-lab",
+      "title": "Pune Realty Detective: Interactive 3D ML Lab",
+      "fileName": "p07-pune-realty-detective.html",
+      "filePath": "/courses/data-science-2026/p07-pune-realty-detective.html",
+      "description": "Rebuilt from scratch on the v3 3D engine: investigate noisy Baner & Wakad property listings, swat bad data in the Data Clinic, play Tug-of-War on a 3D MSE bowl, tune your regression plane, and crack the buyer detective case with Python autograding.",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 50,
+      "tags": ["Data Science 2026", "Phase 7", "Gamified Lab", "Machine Learning", "Linear Regression", "Python"],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 18,
+      "totalParts": 56,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [245, 158, 11],
+      "ogCategory": "PHASE 7 · GAMIFIED ML LAB"
+    },
+    {
+      "id": "course-ds-p18-01-house-price",
+      "folderId": "ds-phase-18",
+      "slug": "project-1-house-price-prediction-3d-v3",
+      "title": "Project #1: House Price Prediction App (3D v3)",
+      "fileName": "p18-01-house-price-prediction-3d-v3.html",
+      "filePath": "/courses/data-science-2026/p18-01-house-price-prediction-3d-v3.html",
+      "description": "End-to-end capstone Project #1 built on the v3 3D template: interactive 3D house cutaway & regression plane, 3D MAE/MSE loss bowl with gradient descent & outlier whale toggle, overfitting lab, in-browser Pyodide coding labs, Streamlit deployment guide, and verified scoreboard.",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 55,
+      "tags": ["Data Science 2026", "Phase 18", "Project #1", "Machine Learning", "Python", "Pandas", "Scikit-learn", "Streamlit"],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 43,
+      "totalParts": 56,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [99, 102, 241],
+      "ogCategory": "PHASE 18 · CAPSTONE PROJECT #1"
+    }
+  ]
+}

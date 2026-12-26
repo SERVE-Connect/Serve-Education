@@ -6,7 +6,7 @@ import {
   ExternalLink, Trash2, ShieldCheck, Flame, RefreshCw, BarChart2, CheckSquare, 
   Download, Play, ArrowRight, Lightbulb, Target, Layers, Plus, X, Search, Lock,
   LogIn, UserCheck, GraduationCap, ShieldAlert, Settings, Archive, Share2,
-  Maximize2, Minimize2
+  Maximize2, Minimize2, Smartphone, FolderOpen
 } from 'lucide-react';
 import { Course, CourseFolder, UserLearningData, TestScore, Certificate, PrepItem } from '../types';
 import { 
@@ -17,6 +17,8 @@ import {
 import { User, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { CourseShareModal } from './CourseShareModal';
+import { InstallAppModal } from './InstallAppModal';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 import { useLanguage } from '../contexts/LanguageContext';
 import { inviteLink, getJoinedCount } from '../services/referralService';
 
@@ -87,13 +89,16 @@ export function Learn({
       }
 
       setLoadingCourseHtml(true);
-      const bustUrl = `${activeCourse.filePath}${activeCourse.filePath.includes('?') ? '&' : '?'}v=${Date.now()}`;
-      fetch(bustUrl, { cache: 'no-store' })
+      setCourseRawHtml('');
+      fetch(activeCourse.filePath, { cache: 'no-cache' })
         .then(res => {
           if (!res.ok) throw new Error(`HTTP error ${res.status}`);
           return res.text();
         })
         .then(html => {
+          if (html.includes('<div id="root"></div>') && !html.includes('data-course-id=')) {
+            throw new Error('Course file returned SPA fallback instead of course HTML');
+          }
           if (active) {
             courseHtmlCache[activeCourse.id] = html;
             setCourseRawHtml(html);
@@ -103,6 +108,7 @@ export function Learn({
         .catch(err => {
           console.error("Failed to load course HTML content:", err);
           if (active) {
+            setCourseRawHtml('');
             setLoadingCourseHtml(false);
           }
         });
@@ -199,6 +205,12 @@ export function Learn({
   const [showUploadCourseModal, setShowUploadCourseModal] = useState(false);
   const [newFolderName, setNewFolderName] = useState('');
   const [newFolderDesc, setNewFolderDesc] = useState('');
+  const [newFolderParentId, setNewFolderParentId] = useState<string>('');
+  const [expandedFolderIds, setExpandedFolderIds] = useState<Record<string, boolean>>({});
+
+  // PWA Install-to-Unlock soft prompt (mobile only for Part 2+, snoozed 7 days on Continue in browser)
+  const pwa = usePwaInstall();
+  const [pwaModalState, setPwaModalState] = useState<{ isOpen: boolean; pendingCourse?: Course }>({ isOpen: false });
   
   // Upload course form state
   const [uploadFolderId, setUploadFolderId] = useState('');
@@ -250,20 +262,43 @@ export function Learn({
     return !(prevScore && (prevScore.passed || prevScore.percentage >= 50));
   };
 
-  // Course selector: handles sequential prerequisite checks and scroll
-  const handleSelectCourse = (course: Course) => {
-    if (isCourseLocked(course)) {
-      notify(`🔒 Part ${course.partNumber} is locked! Complete and submit Part ${(course.partNumber || 2) - 1} first.`);
-      return;
+  // Expand a folder and all of its parent folders so deep-linked or selected courses stay visible
+  const expandFolderAncestors = (folderId: string, folderList: CourseFolder[] = folders) => {
+    const next: Record<string, boolean> = {};
+    let curId: string | null | undefined = folderId;
+    const seen = new Set<string>();
+    while (curId && !seen.has(curId)) {
+      seen.add(curId);
+      next[curId] = true;
+      const f = folderList.find(item => item.id === curId);
+      curId = f?.parentId || null;
     }
+    setExpandedFolderIds(prev => ({ ...prev, ...next }));
+  };
+
+  const openCourseNow = (course: Course) => {
     setActiveCourse(course);
     setSelectedFolderId(course.folderId);
+    expandFolderAncestors(course.folderId);
     const path = coursePath(course, folders);
     if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setTimeout(() => {
       scrollToPlayer();
       sendLearnerHandshake();
     }, 150);
+  };
+
+  // Course selector: handles sequential prerequisite checks, mobile PWA install nudge, and scroll
+  const handleSelectCourse = (course: Course) => {
+    if (isCourseLocked(course)) {
+      notify(`🔒 Part ${course.partNumber} is locked! Complete and submit Part ${(course.partNumber || 2) - 1} first.`);
+      return;
+    }
+    if ((course.partNumber || 1) >= 2 && pwa.shouldSoftPromptOnMobile) {
+      setPwaModalState({ isOpen: true, pendingCourse: course });
+      return;
+    }
+    openCourseNow(course);
   };
 
   const handleOpenCourseSettings = (course: Course, e?: React.MouseEvent) => {
@@ -412,12 +447,15 @@ export function Learn({
     setFolders(f);
     setCourses(c);
     if (f.length > 0 && !selectedFolderId) {
-      setSelectedFolderId(f[0].id);
+      const rootFirst = f.find(item => !item.parentId) || f[0];
+      setSelectedFolderId(rootFirst.id);
     }
     if (c.length > 0) {
       if (!activeCourse) {
         const found = initialCourseId ? findCourseByRef(initialCourseId, c, f) : null;
-        setActiveCourse(found || c[0]);
+        const target = found || c[0];
+        setActiveCourse(target);
+        expandFolderAncestors(target.folderId, f);
         if (found) {
           setSelectedFolderId(found.folderId);
           scrollOnLoadRef.current = true;
@@ -575,12 +613,17 @@ export function Learn({
               score: compositePct,
               certificateNumber: `MRG-AI-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${new Date().getFullYear()}`,
               seriesId: activeCourse.courseSeriesId,
-              partScores: seriesScores.map((s, idx) => ({
-                partNumber: idx + 1,
-                score: s.score,
-                maxScore: s.maxScore,
-                quizTitle: s.quizTitle
-              }))
+              partScores: seriesScores
+                .map((s, idx) => {
+                  const rel = courses.find(c => c.id === s.courseId);
+                  return {
+                    partNumber: rel?.partNumber ?? (idx + 1),
+                    score: s.score,
+                    maxScore: s.maxScore,
+                    quizTitle: s.quizTitle
+                  };
+                })
+                .sort((a, b) => a.partNumber - b.partNumber)
             };
             updatedCerts.push(newCert);
             notify(`🎓 Course Completed! Collated Verified SERVE Certificate earned (+${earnedXp + 100} XP)`);
@@ -799,8 +842,11 @@ export function Learn({
       </div>
     `;
 
-    // Only inject guestCardHtml if not already present in the HTML file
-    const hasExistingGate = processed.includes('id="practice-auth-gate"') || processed.includes("id='practice-auth-gate'");
+    // Only inject guestCardHtml if the course does not already manage its own guest gate
+    const hasExistingGate =
+      processed.includes('id="practice-auth-gate"') ||
+      processed.includes("id='practice-auth-gate'") ||
+      /data-own-gate=["']1["']/i.test(processed);
     const authGateBlock = !user ? (hasExistingGate ? '' : guestCardHtml) : verifiedStudentBar;
 
     // Injected CSS to hide legacy user details form
@@ -927,6 +973,7 @@ export function Learn({
       name: newFolderName.trim(),
       description: newFolderDesc.trim(),
       icon: 'Folder',
+      parentId: newFolderParentId || null,
       createdAt: Date.now(),
       createdBy: studentEmail
     };
@@ -934,8 +981,12 @@ export function Learn({
     await saveFolder(folder);
     setFolders(prev => [folder, ...prev]);
     setSelectedFolderId(folder.id);
+    if (folder.parentId) {
+      expandFolderAncestors(folder.id, [folder, ...folders]);
+    }
     setNewFolderName('');
     setNewFolderDesc('');
+    setNewFolderParentId('');
     setShowAddFolderModal(false);
     notify(`Folder "${folder.name}" created successfully!`);
   };
@@ -1052,6 +1103,262 @@ export function Learn({
   // Latest courses: 4 most recently added
   const latestCourses = [...listedCourses].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
 
+  // Nested folder tree helpers (supports folders inside folders: e.g. Track -> Phase -> Course)
+  const sortedFolders = [...folders].sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.createdAt - b.createdAt);
+  const folderIds = new Set(sortedFolders.map(f => f.id));
+  const getChildFolders = (parentId: string | null) =>
+    sortedFolders.filter(f => (parentId === null ? (!f.parentId || !folderIds.has(f.parentId)) : f.parentId === parentId));
+
+  const countDescendantCourses = (folderId: string): number => {
+    const direct = listedCourses.filter(c => c.folderId === folderId).length;
+    const childSum = getChildFolders(folderId).reduce((sum, ch) => sum + countDescendantCourses(ch.id), 0);
+    return direct + childSum;
+  };
+
+  const countDescendantCompleted = (folderId: string): number => {
+    const direct = listedCourses.filter(c => c.folderId === folderId && learningData?.courseProgress[c.id] === 100).length;
+    const childSum = getChildFolders(folderId).reduce((sum, ch) => sum + countDescendantCompleted(ch.id), 0);
+    return direct + childSum;
+  };
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const folderMatchesSearch = (folder: CourseFolder): boolean => {
+    if (!normalizedSearch) return true;
+    if (folder.name.toLowerCase().includes(normalizedSearch) || (folder.description || '').toLowerCase().includes(normalizedSearch)) return true;
+    if (listedCourses.some(c => c.folderId === folder.id && (
+      c.title.toLowerCase().includes(normalizedSearch) ||
+      c.fileName.toLowerCase().includes(normalizedSearch) ||
+      c.description.toLowerCase().includes(normalizedSearch) ||
+      c.tags?.some(t => t.toLowerCase().includes(normalizedSearch))
+    ))) return true;
+    return getChildFolders(folder.id).some(ch => folderMatchesSearch(ch));
+  };
+
+  const flattenedFolderOptions: { folder: CourseFolder; depth: number }[] = [];
+  const walkFolderOptions = (parentId: string | null, depth: number) => {
+    getChildFolders(parentId).forEach(f => {
+      flattenedFolderOptions.push({ folder: f, depth });
+      walkFolderOptions(f.id, depth + 1);
+    });
+  };
+  walkFolderOptions(null, 0);
+
+  const toggleFolder = (folderId: string) => {
+    setSelectedFolderId(folderId);
+    setExpandedFolderIds(prev => ({ ...prev, [folderId]: !prev[folderId] }));
+  };
+
+  const renderFolderNode = (folder: CourseFolder, depth = 0): React.ReactNode => {
+    if (!folderMatchesSearch(folder)) return null;
+    const childFolders = getChildFolders(folder.id);
+    const directCourses = listedCourses
+      .filter(c => c.folderId === folder.id && (!normalizedSearch || (
+        c.title.toLowerCase().includes(normalizedSearch) ||
+        c.fileName.toLowerCase().includes(normalizedSearch) ||
+        c.description.toLowerCase().includes(normalizedSearch) ||
+        c.tags?.some(t => t.toLowerCase().includes(normalizedSearch))
+      )))
+      .sort((a, b) => (a.order ?? a.partNumber ?? 9999) - (b.order ?? b.partNumber ?? 9999));
+    const isExpanded = Boolean(normalizedSearch || expandedFolderIds[folder.id]);
+    const isFolderSelected = selectedFolderId === folder.id;
+    const totalCount = countDescendantCourses(folder.id);
+    const doneCount = countDescendantCompleted(folder.id);
+    const isTrack = depth === 0 && childFolders.length > 0;
+
+    return (
+      <div
+        key={folder.id}
+        className={`${
+          depth === 0
+            ? 'border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden bg-slate-50/70 dark:bg-slate-900/70'
+            : 'border-l-2 border-indigo-200/70 dark:border-indigo-900/70 ml-2.5 pl-2 mt-1.5'
+        }`}
+      >
+        <div
+          className={`flex items-center transition-colors ${
+            isTrack
+              ? 'bg-gradient-to-r from-indigo-50/90 to-slate-50 dark:from-indigo-950/50 dark:to-slate-900 text-indigo-950 dark:text-indigo-100'
+              : isFolderSelected
+                ? 'bg-indigo-50/80 dark:bg-indigo-950/40 font-bold text-indigo-900 dark:text-indigo-200 rounded-xl'
+                : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => toggleFolder(folder.id)}
+            className="flex-1 min-w-0 text-left p-2.5 flex items-center justify-between gap-2"
+            aria-expanded={isExpanded}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              {isExpanded ? (
+                <ChevronDown size={14} className="shrink-0 text-slate-400" />
+              ) : (
+                <ChevronRight size={14} className="shrink-0 text-slate-400" />
+              )}
+              {isExpanded ? (
+                <FolderOpen size={15} className={`shrink-0 ${isTrack ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-500'}`} />
+              ) : (
+                <Folder size={15} className={`shrink-0 ${isTrack ? 'text-indigo-600 dark:text-indigo-400' : isFolderSelected ? 'text-indigo-600' : 'text-amber-500'}`} />
+              )}
+              <span className={`truncate ${isTrack ? 'text-xs font-black tracking-tight' : 'text-xs font-bold'}`}>
+                {folder.name}
+              </span>
+            </div>
+            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+              totalCount > 0 && doneCount === totalCount
+                ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+            }`}>
+              {user && doneCount > 0 ? `${doneCount}/${totalCount}` : totalCount}
+            </span>
+          </button>
+          {isAdmin && (
+            <div className="flex items-center gap-1 mr-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setNewFolderParentId(folder.id);
+                  setShowAddFolderModal(true);
+                }}
+                className="p-1 rounded-md text-slate-500 hover:bg-indigo-100 hover:text-indigo-700 dark:hover:bg-slate-700 transition-colors"
+                title={`Add sub-folder inside ${folder.name}`}
+              >
+                <FolderPlus size={13} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedFolderId(folder.id);
+                  setUploadFolderId(folder.id);
+                  setShowUploadCourseModal(true);
+                }}
+                className="p-1 rounded-md bg-indigo-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-slate-700 transition-colors"
+                title={`Add a file to ${folder.name}`}
+              >
+                <Plus size={13} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {isExpanded && (
+          <div className={`${depth === 0 ? 'p-2 border-t border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900' : 'pt-1'} space-y-1`}>
+            {childFolders.map(ch => renderFolderNode(ch, depth + 1))}
+
+            {directCourses.map(course => {
+              const isActive = activeCourse?.id === course.id;
+              const isCompleted = learningData?.courseProgress[course.id] === 100;
+              const isLocked = isCourseLocked(course);
+              return (
+                <div
+                  key={course.id}
+                  onClick={() => handleSelectCourse(course)}
+                  className={`p-2.5 rounded-xl cursor-pointer flex items-center justify-between text-xs transition-all ${
+                    isActive
+                      ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                      : isLocked
+                        ? 'bg-slate-50/60 dark:bg-slate-900/40 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-slate-200 dark:border-slate-800'
+                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 truncate pr-2">
+                    {isLocked ? (
+                      <Lock size={14} className={isActive ? 'text-white' : 'text-amber-500'} />
+                    ) : (
+                      <FileCode size={14} className={isActive ? 'text-white' : 'text-indigo-500'} />
+                    )}
+                    <div className="truncate">
+                      <div className="flex items-center gap-1.5 truncate">
+                        <span className="truncate">{course.title}</span>
+                        {course.partNumber && (
+                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
+                            isActive
+                              ? 'bg-indigo-700 text-white'
+                              : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                          }`}>
+                            P{course.partNumber}
+                          </span>
+                        )}
+                        {isCourseExpired(course) && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+                            Expired
+                          </span>
+                        )}
+                        {course.isConcludingPart && (
+                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
+                            isActive
+                              ? 'bg-amber-500 text-white'
+                              : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                          }`}>
+                            Graduation
+                          </span>
+                        )}
+                      </div>
+                      <div className={`text-[10px] font-mono truncate ${isActive ? 'text-indigo-100' : 'text-slate-400'}`}>
+                        {course.fileName}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {isCompleted ? (
+                      <CheckCircle size={14} className={isActive ? 'text-white' : 'text-emerald-500'} />
+                    ) : isLocked ? (
+                      <span className="text-[10px] text-amber-500 font-bold">Locked</span>
+                    ) : null}
+                    {isAdmin && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => handleOpenCourseSettings(course, e)}
+                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-indigo-400"
+                          title="Course Settings"
+                        >
+                          <Settings size={12} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteCourse(course.id, course.title);
+                          }}
+                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-rose-500"
+                          title="Delete file"
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+
+            {childFolders.length === 0 && directCourses.length === 0 && (
+              <div className="p-2.5 text-center text-[11px] text-slate-400">
+                Coming soon — no modules uploaded in this phase yet.
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUploadFolderId(folder.id);
+                      setShowUploadCourseModal(true);
+                    }}
+                    className="block mx-auto mt-1.5 text-indigo-600 text-[11px] font-bold hover:underline"
+                  >
+                    + Upload HTML File
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   // Overall stats
   const completedCount = learningData ? Object.values(learningData.courseProgress).filter(p => p === 100).length : 0;
   const avgScore = learningData && learningData.testScores.length > 0 
@@ -1152,7 +1459,7 @@ export function Learn({
                   <ShieldCheck size={13} /> Admin
                 </span>
                 <button
-                  onClick={() => setShowAddFolderModal(true)}
+                  onClick={() => { setNewFolderParentId(''); setShowAddFolderModal(true); }}
                   className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/10"
                   title="Create a new course directory folder"
                 >
@@ -1185,7 +1492,7 @@ export function Learn({
                 </div>
                 {isAdmin && (
                   <button
-                    onClick={() => setShowAddFolderModal(true)}
+                    onClick={() => { setNewFolderParentId(''); setShowAddFolderModal(true); }}
                     className="p-1.5 rounded-lg bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 transition-colors"
                     title="Add New Folder (Admin Only)"
                   >
@@ -1206,163 +1513,9 @@ export function Learn({
                 />
               </div>
 
-              {/* Folder list */}
+              {/* Folder list (recursive: supports Track -> Phase -> Course nesting) */}
               <div className="space-y-3">
-                {folders.map(folder => {
-                  const folderCourses = listedCourses.filter(c => c.folderId === folder.id);
-                  const isFolderSelected = selectedFolderId === folder.id;
-
-                  return (
-                    <div 
-                      key={folder.id}
-                      className="border border-slate-100 dark:border-slate-800 rounded-2xl overflow-hidden bg-slate-50/50 dark:bg-slate-900/60"
-                    >
-                      {/* Folder Header */}
-                      <div
-                        className={`flex items-center transition-colors ${
-                          isFolderSelected 
-                            ? 'bg-indigo-50/80 dark:bg-indigo-950/40 font-bold text-indigo-900 dark:text-indigo-200' 
-                            : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
-                        }`}
-                      >
-                        <button
-                          onClick={() => setSelectedFolderId(folder.id)}
-                          className="flex-1 min-w-0 text-left p-3 flex items-center justify-between"
-                        >
-                          <div className="flex items-center gap-2.5 truncate">
-                            <Folder size={17} className={isFolderSelected ? "text-indigo-600" : "text-amber-500"} />
-                            <span className="text-xs font-bold truncate">{folder.name}</span>
-                          </div>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                            {folderCourses.length}
-                          </span>
-                        </button>
-                        {isAdmin && (
-                          <button
-                            onClick={() => {
-                              setSelectedFolderId(folder.id);
-                              setUploadFolderId(folder.id);
-                              setShowUploadCourseModal(true);
-                            }}
-                            className="mr-2 p-1 rounded-md bg-indigo-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-slate-700 transition-colors"
-                            title={`Add a file to ${folder.name}`}
-                          >
-                            <Plus size={14} />
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Folder Courses List */}
-                      {isFolderSelected && (
-                        <div className="p-2 space-y-1 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
-                          {folderCourses.length === 0 ? (
-                            <div className="p-3 text-center text-xs text-slate-400">
-                              No course files yet.
-                              {isAdmin && (
-                                <button 
-                                  onClick={() => {
-                                    setUploadFolderId(folder.id);
-                                    setShowUploadCourseModal(true);
-                                  }}
-                                  className="block mx-auto mt-2 text-indigo-600 text-xs font-bold hover:underline"
-                                >
-                                  + Upload HTML File
-                                </button>
-                              )}
-                            </div>
-                          ) : (
-                            folderCourses.map(course => {
-                              const isActive = activeCourse?.id === course.id;
-                              const isCompleted = learningData?.courseProgress[course.id] === 100;
-                              const isLocked = isCourseLocked(course);
-                              return (
-                                <div
-                                  key={course.id}
-                                  onClick={() => handleSelectCourse(course)}
-                                  className={`p-2.5 rounded-xl cursor-pointer flex items-center justify-between text-xs transition-all ${
-                                    isActive
-                                      ? 'bg-indigo-600 text-white font-semibold shadow-xs' 
-                                      : isLocked
-                                        ? 'bg-slate-50/60 dark:bg-slate-900/40 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-dashed border-slate-200 dark:border-slate-800'
-                                        : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
-                                  }`}
-                                >
-                                  <div className="flex items-center gap-2 truncate pr-2">
-                                    {isLocked ? (
-                                      <Lock size={14} className={isActive ? "text-white" : "text-amber-500"} />
-                                    ) : (
-                                      <FileCode size={14} className={isActive ? "text-white" : "text-indigo-500"} />
-                                    )}
-                                    <div className="truncate">
-                                      <div className="flex items-center gap-1.5 truncate">
-                                        <span className="truncate">{course.title}</span>
-                                        {course.partNumber && (
-                                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
-                                            isActive 
-                                              ? 'bg-indigo-700 text-white' 
-                                              : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
-                                          }`}>
-                                            P{course.partNumber}
-                                          </span>
-                                        )}
-                                        {isCourseExpired(course) && (
-                                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
-                                            Expired
-                                          </span>
-                                        )}
-                                        {course.isConcludingPart && (
-                                          <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-md ${
-                                            isActive 
-                                              ? 'bg-amber-500 text-white' 
-                                              : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
-                                          }`}>
-                                            Graduation
-                                          </span>
-                                        )}
-                                      </div>
-                                      <div className={`text-[10px] font-mono truncate ${isActive ? 'text-indigo-100' : 'text-slate-400'}`}>
-                                        {course.fileName}
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-center gap-1.5 shrink-0">
-                                    {isCompleted ? (
-                                      <CheckCircle size={14} className={isActive ? "text-white" : "text-emerald-500"} />
-                                    ) : isLocked ? (
-                                      <span className="text-[10px] text-amber-500 font-bold">Locked</span>
-                                    ) : null}
-                                    {isAdmin && (
-                                      <>
-                                        <button 
-                                          onClick={(e) => handleOpenCourseSettings(course, e)}
-                                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-indigo-400"
-                                          title="Course Settings"
-                                        >
-                                          <Settings size={12} />
-                                        </button>
-                                        <button 
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleDeleteCourse(course.id, course.title);
-                                          }}
-                                          className="p-1 rounded-md opacity-70 hover:opacity-100 hover:text-rose-500"
-                                          title="Delete file"
-                                        >
-                                          <Trash2 size={12} />
-                                        </button>
-                                      </>
-                                    )}
-                                  </div>
-                                </div>
-                              );
-                            })
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                {getChildFolders(null).map(folder => renderFolderNode(folder, 0))}
               </div>
 
               {/* Student Sync Status */}
@@ -1413,13 +1566,24 @@ export function Learn({
                     const pct = Math.round((done / total) * 100);
                     return (
                       <div id="course-dashboard" className="px-5 md:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/40 dark:to-amber-950/20">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                           <span className="text-xs font-black uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                             Course progress · Part {activeCourse.partNumber} of {total}
                           </span>
-                          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                            {user ? `${done} of ${total} parts done · ${pct}% completed · ${100 - pct}% to go` : 'Sign in to track your progress'}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                              {user ? `${done} of ${total} parts done · ${pct}% completed · ${100 - pct}% to go` : 'Sign in to track your progress'}
+                            </span>
+                            {!pwa.isInstalled && (
+                              <button
+                                type="button"
+                                onClick={() => setPwaModalState({ isOpen: true, pendingCourse: undefined })}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition-colors"
+                              >
+                                <Smartphone size={12} /> Install App
+                              </button>
+                            )}
+                          </div>
                         </div>
                         <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
                           <div className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-amber-500 transition-all" style={{ width: `${user ? pct : 0}%` }} />
@@ -1475,7 +1639,7 @@ export function Learn({
                           setShowShareModal(true);
                         }}
                         className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
-                        title="Share Course Link or Standalone File"
+                        title="Share Course Link"
                       >
                         <Share2 size={14} className="text-indigo-600 dark:text-indigo-400" />
                         <span>Share</span>
@@ -2057,6 +2221,24 @@ export function Learn({
               <form onSubmit={handleCreateFolder} className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                    Parent Folder (Optional)
+                  </label>
+                  <select
+                    value={newFolderParentId}
+                    onChange={(e) => setNewFolderParentId(e.target.value)}
+                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                  >
+                    <option value="">Top level (no parent folder)</option>
+                    {flattenedFolderOptions.map(({ folder, depth }) => (
+                      <option key={folder.id} value={folder.id}>
+                        {'— '.repeat(depth)}{folder.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                     Directory Name *
                   </label>
                   <input
@@ -2134,8 +2316,8 @@ export function Learn({
                     onChange={(e) => setUploadFolderId(e.target.value)}
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
                   >
-                    {folders.map(f => (
-                      <option key={f.id} value={f.id}>{f.name}</option>
+                    {flattenedFolderOptions.map(({ folder: f, depth }) => (
+                      <option key={f.id} value={f.id}>{'— '.repeat(depth)}{f.name}</option>
                     ))}
                   </select>
                 </div>
@@ -2417,13 +2599,38 @@ export function Learn({
         )}
       </AnimatePresence>
 
-      {/* MODAL 4: SHARE INTERACTIVE COURSE & STANDALONE FILE */}
+      {/* MODAL 4: SHARE INTERACTIVE COURSE */}
       <CourseShareModal 
         course={sharingCourse}
         folders={folders}
         isOpen={showShareModal}
         onClose={() => setShowShareModal(false)}
         onNotify={notify}
+      />
+
+      {/* PWA INSTALL-TO-UNLOCK SOFT PROMPT (Mobile Part 2+ & dashboard button) */}
+      <InstallAppModal
+        isOpen={pwaModalState.isOpen}
+        canNativeInstall={pwa.canNativeInstall}
+        isIosSafari={pwa.isIosSafari}
+        isInAppBrowser={pwa.isInAppBrowser}
+        targetCourseTitle={pwaModalState.pendingCourse?.title}
+        onInstall={async () => {
+          const outcome = await pwa.promptInstall();
+          const pending = pwaModalState.pendingCourse;
+          setPwaModalState({ isOpen: false });
+          if (outcome === 'accepted') {
+            notify('Margdarshak app installed! Enjoy full-screen learning.');
+          }
+          if (pending) openCourseNow(pending);
+        }}
+        onContinueInBrowser={() => {
+          pwa.dismissFor7Days();
+          const pending = pwaModalState.pendingCourse;
+          setPwaModalState({ isOpen: false });
+          if (pending) openCourseNow(pending);
+        }}
+        onClose={() => setPwaModalState({ isOpen: false })}
       />
 
       {/* MODAL 5: INTERMEDIATE PART COMPLETION GOODIES MODAL */}

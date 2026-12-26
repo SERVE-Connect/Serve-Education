@@ -168,6 +168,18 @@
     "purpose": "UI Component"
   },
   {
+    "path": "src/components/InstallAppModal.tsx",
+    "exports": [
+      "InstallAppModal"
+    ],
+    "imports": [
+      "react",
+      "motion/react",
+      "lucide-react"
+    ],
+    "purpose": "UI Component"
+  },
+  {
     "path": "src/components/Learn.tsx",
     "exports": [
       "Learn"
@@ -179,6 +191,8 @@
       "firebase/auth",
       "../firebase",
       "./CourseShareModal",
+      "./InstallAppModal",
+      "../hooks/usePwaInstall",
       "../contexts/LanguageContext",
       "../services/referralService"
     ],
@@ -514,6 +528,17 @@
     "purpose": "General Logic"
   },
   {
+    "path": "src/hooks/usePwaInstall.ts",
+    "exports": [
+      "isPwaPromptSnoozed",
+      "usePwaInstall"
+    ],
+    "imports": [
+      "react"
+    ],
+    "purpose": "General Logic"
+  },
+  {
     "path": "src/lib/pdfExport.tsx",
     "exports": [],
     "imports": [
@@ -596,6 +621,8 @@
       "findCourseByRef",
       "DEFAULT_FOLDERS",
       "DEFAULT_COURSES",
+      "DATA_SCIENCE_FOLDERS",
+      "DATA_SCIENCE_COURSES",
       "INITIAL_PREPS",
       "INITIAL_COMPETITIONS"
     ],
@@ -603,7 +630,8 @@
       "firebase/firestore",
       "../firebase",
       "../types",
-      "../lib/utils"
+      "../lib/utils",
+      "../data/dataScienceCatalog.json"
     ],
     "purpose": "API/External Service Logic"
   },

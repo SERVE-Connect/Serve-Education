@@ -2,6 +2,7 @@ import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc } from '
 import { db } from '../firebase';
 import { Course, CourseFolder, UserLearningData, TestScore, Certificate } from '../types';
 import { slugify } from '../lib/utils';
+import dsCatalog from '../data/dataScienceCatalog.json';
 
 export const ADMIN_EMAIL = 'i.k.shaikh@gmail.com';
 export const ADMIN_EMAILS = [
@@ -483,6 +484,45 @@ export const DEFAULT_COURSES: Course[] = [
   }
 ];
 
+export const DATA_SCIENCE_FOLDERS: CourseFolder[] = dsCatalog.folders.map((f, idx) => ({
+  id: f.id,
+  name: f.name,
+  description: f.description,
+  icon: f.icon,
+  parentId: f.parentId,
+  order: f.order ?? idx,
+  createdAt: 1735100000000 + idx
+}));
+
+type DsCatalogCourse = (typeof dsCatalog.courses)[number];
+
+export const DATA_SCIENCE_COURSES: Course[] = dsCatalog.courses.map((c: DsCatalogCourse, idx: number) => ({
+  id: c.id,
+  folderId: c.folderId,
+  slug: c.slug,
+  title: c.title,
+  fileName: c.fileName,
+  filePath: c.filePath,
+  description: c.description,
+  difficulty: c.difficulty as Course['difficulty'],
+  estimatedMinutes: c.estimatedMinutes,
+  tags: c.tags,
+  createdAt: 1735200000000 + idx,
+  createdBy: 'SERVE Education & Counselling',
+  htmlContent: '',
+  isConcludingPart: c.isConcludingPart,
+  partNumber: c.partNumber,
+  totalParts: c.totalParts,
+  courseSeriesId: c.courseSeriesId,
+  isPremium: c.isPremium,
+  isArchived: c.isArchived,
+  order: c.order
+}));
+
+const OVERRIDE_METADATA_IDS = new Set(
+  dsCatalog.courses.filter(c => c.overrideMetadata).map(c => c.id)
+);
+
 export async function getFolders(): Promise<CourseFolder[]> {
   let loadedFolders: CourseFolder[] = [];
   try {
@@ -507,15 +547,19 @@ export async function getFolders(): Promise<CourseFolder[]> {
     }
   }
 
-  // Merge defaults if missing
+  // Merge defaults and Data Science track/phase folders if missing
   const merged = [...loadedFolders];
-  DEFAULT_FOLDERS.forEach(def => {
-    if (!merged.some(f => f.id === def.id)) {
+  [...DEFAULT_FOLDERS, ...DATA_SCIENCE_FOLDERS].forEach(def => {
+    const idx = merged.findIndex(f => f.id === def.id);
+    if (idx < 0) {
       merged.push(def);
+    } else if (def.parentId !== undefined && merged[idx].parentId === undefined) {
+      merged[idx] = { ...merged[idx], parentId: def.parentId, order: merged[idx].order ?? def.order };
     }
   });
 
-  return merged.length > 0 ? merged : DEFAULT_FOLDERS;
+  merged.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (b.createdAt - a.createdAt));
+  return merged.length > 0 ? merged : [...DEFAULT_FOLDERS, ...DATA_SCIENCE_FOLDERS];
 }
 
 export async function saveFolder(folder: CourseFolder): Promise<void> {
@@ -561,17 +605,23 @@ export async function getCourses(): Promise<Course[]> {
     }
   }
 
-  // Ensure default courses (including the newly added House Price Prediction tutorial) are always present
+  // Merge built-in defaults first, then Data Science Roadmap manifest entries
+  // (manifest entries marked overrideMetadata migrate legacy static paths/folders cleanly)
   const merged = [...loadedCourses];
-  DEFAULT_COURSES.forEach(def => {
+  [...DEFAULT_COURSES, ...DATA_SCIENCE_COURSES].forEach(def => {
     const existingIndex = merged.findIndex(c => c.id === def.id || c.fileName === def.fileName);
     if (existingIndex < 0) {
-      merged.unshift(def);
+      merged.push(def);
+    } else if (OVERRIDE_METADATA_IDS.has(def.id)) {
+      merged[existingIndex] = {
+        ...merged[existingIndex],
+        ...def
+      };
     } else {
       // update filePath / metadata if needed
-      merged[existingIndex] = { 
-        ...def, 
-        ...merged[existingIndex], 
+      merged[existingIndex] = {
+        ...def,
+        ...merged[existingIndex],
         filePath: def.filePath || merged[existingIndex].filePath,
         isConcludingPart: merged[existingIndex].isConcludingPart !== undefined ? merged[existingIndex].isConcludingPart : def.isConcludingPart,
         partNumber: merged[existingIndex].partNumber !== undefined ? merged[existingIndex].partNumber : def.partNumber,
@@ -581,7 +631,10 @@ export async function getCourses(): Promise<Course[]> {
     }
   });
 
-  return merged.length > 0 ? merged : DEFAULT_COURSES;
+  // Sort courses deterministically inside series/folders
+  merged.sort((a, b) => (a.order ?? a.partNumber ?? 9999) - (b.order ?? b.partNumber ?? 9999) || (b.createdAt - a.createdAt));
+
+  return merged.length > 0 ? merged : [...DEFAULT_COURSES, ...DATA_SCIENCE_COURSES];
 }
 
 export async function saveCourse(course: Course): Promise<void> {

@@ -1,0 +1,44 @@
+{
+  "id": "course-ml-detective",
+  "fileName": "p07-pune-realty-detective.html",
+  "title": "Pune Realty Detective: Interactive 3D ML Lab",
+  "phaseBadge": "PHASE 7 · GAMIFIED ML LAB",
+  "heroTitle": "Pune Realty <span style=\"color:#ffbe55\">Detective</span>",
+  "heroSubtitle": "A shady broker just quoted ₹1.25 Cr for a 1,100 sq ft flat in Baner. Swat bad data in the Data Clinic, play Tug-of-War on a 3D MSE bowl, and crack the buyer's case using real Machine Learning.",
+  "heroCanvasId": "canvas-detective-hero",
+  "chips": ["Beginner Friendly", "~50 mins", "4 Interactive Games", "Real Python Labs", "100 Pts"],
+  "nav": [
+    ["#warm", "Warm-up"],
+    ["#clinic", "Data Clinic"],
+    ["#wobbler", "3D Lab"],
+    ["#case", "Case File"],
+    ["#playground", "Python"],
+    ["#practice", "Practice"],
+    ["#score", "Scoreboard"]
+  ],
+  "sections": ["goal", "clinic", "wobbler", "case", "playground", "practice", "score"],
+  "flow": [
+    ["Inspect", "Spot fishy listings", "A model trained on dirty data learns garbage.", "#clinic"],
+    ["Fit", "Drag the best line", "Tune slope m and intercept c to shrink error.", "#wobbler"],
+    ["Measure", "MAE vs MSE bowl", "See how outliers yank squared error.", "#wobbler"],
+    ["Investigate", "Crack the quote", "Use residuals to spot overpriced deals.", "#case"],
+    ["Code", "Verify in Python", "Write functions tested live in Pyodide.", "#practice"]
+  ],
+  "concepts": {
+    "cleaning": { "name": "Data Clinic & Cleaning", "step": "#clinic", "label": "Data Clinic" },
+    "regression": { "name": "Linear Line & Residuals", "step": "#wobbler", "label": "3D Regression Lab" },
+    "loss": { "name": "MSE vs MAE & Outliers", "step": "#wobbler", "label": "3D Loss Bowl" },
+    "inference": { "name": "Fair-Value Detective Work", "step": "#case", "label": "Case File" }
+  },
+  "glossary": [
+    ["outlier", "Outlier", "An extreme or unusual data point far away from the main trend, such as a luxury penthouse or a typing mistake.", "\\boutliers?\\b"],
+    ["residual", "Residual (Error)", "The gap between reality and prediction: actual − predicted. Positive means under-priced by the model; negative means over-priced.", "\\bresiduals?\\b"],
+    ["mse", "MSE (Mean Squared Error)", "Average of squared residuals. Squaring punishes huge misses harshly, making MSE very sensitive to outliers.", "\\bMSE\\b"],
+    ["mae", "MAE (Mean Absolute Error)", "Average of absolute residuals |actual − predicted|. Easier to interpret in ₹ Lakh and calmer around outliers.", "\\bMAE\\b"],
+    ["ols", "OLS (Ordinary Least Squares)", "The exact mathematical formula that picks the slope m and intercept c minimizing MSE.", "\\bOLS\\b"],
+    ["duplicate", "Duplicate Row", "The exact same record appearing twice, which secretly double-weights that house during training.", "\\bduplicates?\\b"],
+    ["garbage", "Garbage In, Garbage Out", "Even the smartest ML algorithm cannot fix broken units, typos, or missing rows in its training table.", "Garbage In, Garbage Out"]
+  ],
+  "completeTitle": "Case Closed, Detective!",
+  "completeMsg": "You cleaned dirty data, tamed a 3D MSE bowl, and busted overpriced Pune listings. Submit your score to unlock the next module."
+}

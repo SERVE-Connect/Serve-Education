@@ -41,7 +41,23 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5000000,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['courses/**/*.html', 'assets/aistudio/**/*.html'],
+          navigateFallbackDenylist: [/^\/courses\//, /^\/og-cards\//],
           runtimeCaching: [
+            {
+              urlPattern: ({ url }) => url.pathname.startsWith('/courses/') && url.pathname.endsWith('.html'),
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'margdarshak-courses-cache',
+                expiration: {
+                  maxEntries: 60,
+                  maxAgeSeconds: 60 * 60 * 24 * 30 // 30 days
+                },
+                cacheableResponse: {
+                  statuses: [0, 200]
+                }
+              }
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
