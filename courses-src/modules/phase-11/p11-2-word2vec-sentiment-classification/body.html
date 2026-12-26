@@ -1,0 +1,68 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: One-Hot vs Word2Vec!</h2>
+  <p>Under One-Hot Encoding, what is the dot product (similarity) between <b><code>"mango"</code></b> and <b><code>"alphonso"</code></b>?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! Every One-Hot pair is orthogonal (dot product = 0) — it has zero clue that mango &amp; alphonso are fruits! Word2Vec fixes this completely.">0.0 — completely orthogonal (no meaning shared!)</button>
+    <button type="button" class="opt" data-reply="Wish it were! Sparse One-Hot vectors only have a single 1 at different positions, so their similarity is strictly 0.">0.95 — closely related</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Word2Vec Space</a><a href="#s2">2. CBOW vs Skip-Gram</a><a href="#s3">3. Live Sentiment Scorer</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Words Become Coordinates in a Meaning Map</h2>
+  <p>In <b>Word2Vec</b>, synonyms cluster together (<i>Mumbai, Pune, Delhi</i>), verbs align parallel to nouns, and arithmetic captures relationships — setting the stage directly for Transformer embeddings &amp; RAG in Phase 13!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>Word2Vec</b> हर शब्द को सैकड़ों छोटे numbers (dense vector) में बदलता है ताकि मिलते-जुलते शब्द पास रहें। <b>Cosine Similarity</b> दो vectors के बीच का कोण मापती है (1 = समान अर्थ, 0 = कोई संबंध नहीं)।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>Word2Vec</b> प्रत्येक शब्दाला दाट संख्यांच्या vector मध्ये रूपांतरित करतो ज्यामुळे समान अर्थाचे शब्द जवळ राहतात. <b>Cosine Similarity</b> दोन vectors मधील कोन मोजते!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Word2Vec</b> ہر لفظ کو ایک مختصر عددی vector میں بدلتا ہے تاکہ ہم معنی الفاظ ایک دوسرے کے قریب رہیں۔ <b>Cosine Similarity</b> دو vectors کے درمیان زاویہ ناپتی ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Word Vector Space &amp; Analogy Parallelogram</h2>
+  <p>Toggle the <b>Analogy Arrow</b> to watch the exact vector shift <code>(king − man)</code> applied to <code>woman</code> land straight onto <code>queen</code> — and see Indian cities cluster together in their own semantic corner!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-w2v="analogy">Analogy: king − man + woman ≈ queen</button>
+        <button type="button" class="mode-btn" data-w2v="cities">Clusters: Royalty · Cities · Fruits</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-w2v-3d" aria-label="Interactive 3D Word2Vec embedding vector space"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="w2vPill">Parallel arrow: vector(man→woman) ≈ vector(king→queen)!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>CBOW vs Skip-Gram &amp; Gensim Snippet</h2>
+  <div class="sim-grid">
+    <div class="card"><b>CBOW (Continuous Bag of Words)</b><p class="note">Predicts CENTER word from surrounding context words. Faster, shines on frequent words.</p></div>
+    <div class="card"><b>Skip-Gram</b><p class="note">Predicts SURROUNDING context words from one center word. Better on small corpora &amp; rare terms!</p></div>
+  </div>
+<pre class="code" style="margin-top:10px"><code># pip install gensim
+from gensim.models import Word2Vec
+sentences = [["mumbai", "is", "in", "maharashtra"], ["pune", "is", "near", "mumbai"]]
+w2v = Word2Vec(sentences, vector_size=100, window=5, min_count=1, sg=1)  # sg=1 -> Skip-Gram
+print(w2v.wv.most_similar("mumbai", topn=3))</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Live Sentiment &amp; Negation Scorer</h2>
+  <p>Test how a simple lexicon classifier handles negation (try typing <i>"not bad, actually awesome!"</i>):</p>
+  <input type="text" id="sentIn" class="blank" style="width:100%;max-width:600px" value="Chai was not cold, super fresh and delicious!" aria-label="Sample review text">
+  <div class="hud-row" style="margin-top:8px">
+    <span class="hud-pill em" id="sentScore">Sentiment: POSITIVE (+2.0)</span>
+  </div>
+</section>

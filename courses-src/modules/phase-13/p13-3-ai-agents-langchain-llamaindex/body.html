@@ -1,0 +1,72 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Preventing Runaway Agent Loops!</h2>
+  <p>An autonomous AI agent gets confused by a flaky API and calls the paid search tool <b>4,000 times in a row</b>! What is the #1 non-negotiable guardrail every production agent needs?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="100% right! Always enforce hard max_steps / max_cost caps, tool timeouts, allowlists &amp; human confirmation for irreversible writes!">Hard max_steps / budget cap + tool allowlist &amp; timeouts!</button>
+    <button type="button" class="opt" data-reply="Nope — polite wording doesn't stop an infinite loop or prompt injection! Enforce limits strictly in code.">Add 'please stop early' to the system prompt</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D ReAct Loop</a><a href="#s2">2. LangChain vs LlamaIndex</a><a href="#s3">3. Safety &amp; Tool Schema</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>LLMs That Think, Call Tools &amp; Verify!</h2>
+  <p>A plain chatbot can only talk. An <b>AI Agent</b> can query SQL, run Python calculators, search docs, check live prices, inspect tool errors, and synthesize a verified answer — orchestrated cleanly with <b>LangChain / LangGraph</b> or <b>LlamaIndex</b>!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>ReAct Agent</b> एक चक्र में काम करता है: <i>Thought → Action (Tool) → Observation → Final Answer</i>। हमेशा <b>max_steps</b> सीमा और <b>tool allowlist</b> Python कोड में लगाएँ!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>ReAct Agent</b> या चक्रात चालतो: <i>Thought → Action (Tool) → Observation → Final Answer</i>. नेहमी कोडमध्ये <b>max_steps</b> मर्यादा व <b>allowlist</b> ठेवा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>ReAct Agent</b> اس چکر میں کام کرتا ہے: <i>Thought → Action → Observation → Final Answer</i>۔ ہمیشہ کوڈ میں <b>max_steps</b> اور حفاظتی حدیں لاگو کریں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D ReAct Agent Trace Simulator</h2>
+  <p>Step through a real agent answering: <i>“What is Pune's average delivery time + 10% buffer?”</i></p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-ag="0">1. Thought</button>
+        <button type="button" class="mode-btn" data-ag="1">2. Action (SQL Tool)</button>
+        <button type="button" class="mode-btn" data-ag="2">3. Observation (JSON)</button>
+        <button type="button" class="mode-btn" data-ag="3">4. Final Verified Answer</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-agent-3d" aria-label="Interactive 3D ReAct AI Agent loop visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="agPill">Thought: "I shouldn't guess Pune's SLA — I'll query the SQLite tool first."</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>LangChain vs LlamaIndex (When to Pick Each)</h2>
+  <div class="sim-grid">
+    <div class="card"><b>LangChain / LangGraph</b><p class="note">Best for general <b>multi-step agent workflows</b>, branching graphs, tool loops, retries &amp; human-in-the-loop approvals.</p></div>
+    <div class="card"><b>LlamaIndex</b><p class="note">Purpose-built superpower for <b>document indexing &amp; complex RAG</b> (PDF parsers, hierarchical indices, citation engines).</p></div>
+    <div class="card"><b>Plain SDK (Zero Framework!)</b><p class="note">For simple 1-tool loops, calling the official Gemini / OpenAI tool-calling SDK directly is often cleaner &amp; easier to debug!</p></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Safe Typed Tool Allowlist Pattern (Copy-Ready)</h2>
+<pre class="code"><code>ALLOWED_TOOLS = {
+    "query_pune_sla": lambda city: {"city": city, "avg_mins": 12.8},
+    "add_buffer":     lambda mins, pct: round(mins * (1 + pct / 100), 1),
+}
+
+def run_tool_safely(name, kwargs, step, max_steps=5):
+    if step &gt;= max_steps:
+        raise RuntimeError("Agent budget exceeded — halting safely!")
+    if name not in ALLOWED_TOOLS:
+        raise ValueError(f"Blocked unauthorized tool: {name}")
+    return ALLOWED_TOOLS[name](**kwargs)</code></pre>
+</section>

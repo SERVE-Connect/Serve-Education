@@ -1,0 +1,30 @@
+{
+  "id": "course-ds-p12-3",
+  "fileName": "p12-3-cnn-rnn-lstm.html",
+  "title": "CNN, RNN & LSTM Basics (3D Filters & Gates)",
+  "phaseBadge": "PHASE 12 · MODULE 3 OF 3 (PART 33/56)",
+  "heroTitle": "Vision &amp; Sequences: <span style=\"color:#fb923c\">CNN Filters</span>, RNN &amp; LSTM",
+  "heroSubtitle": "Watch a 3D sliding convolution kernel sweep across pixels to spot edges, and open up an LSTM cell to toggle Forget, Input &amp; Output gates that preserve long-term memory!",
+  "heroCanvasId": "canvas-p123-hero",
+  "chips": ["Week 19", "3D Conv Kernel", "RNN vs LSTM Gates", "Stride & Pooling", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Sliding Conv Filter"],["#s2","RNN & LSTM Gates"],["#s3","PyTorch Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CONV2D","Sliding 3×3 filter","Detects edges, textures &amp; eyes everywhere!","#s1"],
+    ["POOLING","MaxPool 2×2","Shrinks H×W while keeping strongest features.","#s1"],
+    ["RNN","Hidden state hₜ","Loops step-by-step — forgets long sentences!","#s2"],
+    ["LSTM","3 smart gates","Forget / Input / Output protect cell highway cₜ!","#s2"]
+  ],
+  "concepts": {
+    "cnn": {"name":"CNN Convolution, Padding, Stride & Pooling","step":"#s1","label":"Step 1"},
+    "rnn": {"name":"RNN Sequence Memory Limits","step":"#s2","label":"Step 2"},
+    "lstm": {"name":"LSTM Forget, Input & Output Gates","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["conv","Convolution (Conv2D)","Slides a small learned filter matrix across an image, multiplying &amp; summing local patches into feature maps.","\\bconvolution\\b"],
+    ["pooling","Max Pooling","Downsamples a patch by taking its maximum value — adds translation invariance and cuts compute!","\\bMax Pooling\\b"],
+    ["lstm","LSTM (Long Short-Term Memory)","Gated sequence cell using a linear Cell State highway (cₜ) controlled by Forget, Input &amp; Output gates.","\\bLSTM\\b"]
+  ],
+  "completeTitle": "Phase 12 Complete — Deep Learning Unlocked!",
+  "completeMsg": "You've mastered MLPs, Backprop, PyTorch/Keras, CNNs, RNNs & LSTMs! Submit to unlock Phase 13: Generative AI, Transformers & LLMs."
+}

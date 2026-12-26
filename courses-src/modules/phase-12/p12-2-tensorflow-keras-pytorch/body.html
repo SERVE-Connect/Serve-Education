@@ -1,0 +1,88 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Classic PyTorch Bug!</h2>
+  <p>A beginner's PyTorch training loop mysteriously explodes after 3 epochs. They wrote <code>loss.backward()</code> and <code>optimizer.step()</code> — what crucial 1-line call did they forget?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Bullseye! PyTorch ACCUMULATES gradients by default across batches — forgetting optimizer.zero_grad() adds old + new gradients together!">optimizer.zero_grad()</button>
+    <button type="button" class="opt" data-reply="Nope — print() is optional. The classic bug is forgetting optimizer.zero_grad() so gradients pile up endlessly!">print(loss)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Tensor Shape Cube</a><a href="#s2">2. PyTorch ↔ Keras Side-by-Side</a><a href="#s3">3. Dropout &amp; BatchNorm</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Two Frameworks, One Exact Mental Model</h2>
+  <p>In 2026, <b>PyTorch</b> dominates research, LLMs &amp; custom training loops, while <b>TensorFlow/Keras</b> excels at rapid prototyping &amp; mobile/TFLite deployment. Learn both side-by-side in 5 minutes!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>PyTorch images का shape <code>(Batch, Channels, H, W)</code> रखता है जबकि Keras <code>(Batch, H, W, Channels)</code>। PyTorch loop के 3 सुनहरे स्टेप: <code>zero_grad() → backward() → step()</code>!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>PyTorch मध्ये image shape <code>(B, C, H, W)</code> आणि Keras मध्ये <code>(B, H, W, C)</code> असतो. PyTorch चे 3 महत्त्वाचे टप्पे: <code>zero_grad() → backward() → step()</code>!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>PyTorch تصویر کی شکل <code>(B, C, H, W)</code> اور Keras <code>(B, H, W, C)</code> رکھتا ہے۔ PyTorch کے 3 سنہری مراحل: <code>zero_grad() → backward() → step()</code>!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Tensor Rank &amp; Image Batch Visualizer</h2>
+  <p>Toggle tensor ranks from a 0D scalar all the way to a 4D mini-batch of RGB images — notice the famous PyTorch vs Keras channel-axis swap!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-trk="2d">2D Table (Batch, Features)</button>
+        <button type="button" class="mode-btn" data-trk="3d">3D Image (C, H, W)</button>
+        <button type="button" class="mode-btn" data-trk="4d">4D Batch (B × RGB Images)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-ten-3d" aria-label="Interactive 3D tensor shape visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="tenPill">Tabular 2D: (32, 10) → 32 samples × 10 engineered features</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>PyTorch ↔ TensorFlow/Keras Translator</h2>
+  <div class="sim-grid">
+    <div>
+      <h3 style="margin-top:0">PyTorch (Explicit &amp; Flexible)</h3>
+      <pre class="code"><code>import torch, torch.nn as nn
+model = nn.Sequential(nn.Linear(10, 32), nn.ReLU(), nn.Linear(32, 1))
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+loss_fn = nn.BCEWithLogitsLoss()
+
+for x, y in loader:
+    opt.zero_grad()          # 1. clear old grads
+    loss = loss_fn(model(x), y)
+    loss.backward()          # 2. autograd backprop
+    opt.step()               # 3. update weights!</code></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Keras / TensorFlow (Concise API)</h3>
+      <pre class="code"><code>from tensorflow import keras
+model = keras.Sequential([
+    keras.layers.Dense(32, activation="relu", input_shape=(10,)),
+    keras.layers.Dense(1, activation="sigmoid"),
+])
+model.compile(optimizer="adamw",
+              loss="binary_crossentropy",
+              metrics=["accuracy"])
+model.fit(X_tr, y_tr, batch_size=32, epochs=10,
+          validation_split=0.2)</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Modern Regularizers &amp; Speed Tricks</h2>
+  <div class="sim-grid">
+    <div class="card"><b>Dropout</b><p class="note">Randomly drops 20–50% of activations during training. Always call <code>model.eval()</code> in PyTorch before validating!</p></div>
+    <div class="card"><b>BatchNorm / LayerNorm</b><p class="note">Stabilizes internal activations so training converges way faster. CNNs love BatchNorm; Transformers love LayerNorm!</p></div>
+    <div class="card"><b>Dense Params Formula</b><p class="note"><code>(in_features × out_features) + out_features (biases)</code>. E.g. 10 → 32 = 352 trainable weights!</p></div>
+  </div>
+</section>
