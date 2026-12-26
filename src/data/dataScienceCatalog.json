@@ -1,7 +1,7 @@
 {
   "seriesId": "series-ds-roadmap-2026",
   "seriesTitle": "Complete Data Science Roadmap (2026)",
-  "totalParts": 56,
+  "totalParts": 57,
   "folders": [
     {
       "id": "ds-roadmap-2026",
@@ -11,31 +11,206 @@
       "parentId": null,
       "order": 1
     },
-    { "id": "ds-track-1", "name": "Track 1: Foundations & Data", "description": "Weeks 1–7: Python programming, Statistics, Probability, Linear Algebra, SQL & Data Analysis", "icon": "Code2", "parentId": "ds-roadmap-2026", "order": 10 },
-    { "id": "ds-track-2", "name": "Track 2: Data Prep & Core ML", "description": "Weeks 8–13: Preprocessing, Feature Engineering, Supervised/Unsupervised ML & Evaluation", "icon": "Sliders", "parentId": "ds-roadmap-2026", "order": 20 },
-    { "id": "ds-track-3", "name": "Track 3: Advanced ML, DL & GenAI", "description": "Weeks 14–20: Boosting, SHAP/LIME, Time Series, NLP, Deep Learning & Generative AI / LLMs", "icon": "Sparkles", "parentId": "ds-roadmap-2026", "order": 30 },
-    { "id": "ds-track-4", "name": "Track 4: Engineering, MLOps & Cloud", "description": "Weeks 21–24: Deployment APIs, Docker, MLflow, Drift Monitoring, Cloud ML & Git/GitHub", "icon": "Server", "parentId": "ds-roadmap-2026", "order": 40 },
-    { "id": "ds-track-5", "name": "Track 5: Projects, Portfolio & Interviews", "description": "Weeks 25–26+: 10 end-to-end capstone projects, portfolio building & interview mastery", "icon": "Trophy", "parentId": "ds-roadmap-2026", "order": 50 },
-    { "id": "ds-phase-01", "name": "Phase 1: Programming Fundamentals", "description": "Week 1–2 · Python basics, data structures, control flow, files, OOP & 55 coding drills", "icon": "Terminal", "parentId": "ds-track-1", "order": 1 },
-    { "id": "ds-phase-02", "name": "Phase 2: Mathematics for Data Science", "description": "Week 3–4 · Descriptive/inferential stats, A/B testing, probability, linear algebra & calculus", "icon": "Sigma", "parentId": "ds-track-1", "order": 2 },
-    { "id": "ds-phase-03", "name": "Phase 3: SQL for Data Science", "description": "Week 5 · Real in-browser SQLite: basics, joins, CTEs, window functions & 210 interview drills", "icon": "Database", "parentId": "ds-track-1", "order": 3 },
-    { "id": "ds-phase-04", "name": "Phase 4: Data Analysis with Python", "description": "Week 6–7 · NumPy broadcasting, Pandas wrangling, visualization & Exploratory Data Analysis", "icon": "BarChart3", "parentId": "ds-track-1", "order": 4 },
-    { "id": "ds-phase-05", "name": "Phase 5: Data Preprocessing", "description": "Week 8 · Missing values, outliers, scaling, encoding, dates, text cleaning & validation", "icon": "Filter", "parentId": "ds-track-2", "order": 5 },
-    { "id": "ds-phase-06", "name": "Phase 6: Feature Engineering", "description": "Week 9 · Feature creation, interactions, polynomials, binning, lag/cyclical & text features", "icon": "Wrench", "parentId": "ds-track-2", "order": 6 },
-    { "id": "ds-phase-07", "name": "Phase 7: Machine Learning Fundamentals", "description": "Week 10–12 · Linear/Logistic Regression, Trees, Random Forest, KNN, SVM, Naive Bayes, Clustering & PCA", "icon": "Brain", "parentId": "ds-track-2", "order": 7 },
-    { "id": "ds-phase-08", "name": "Phase 8: Model Evaluation", "description": "Week 13 · Confusion matrix, Precision/Recall/F1, ROC-AUC, MAE/RMSE/R², CV & Tuning", "icon": "Target", "parentId": "ds-track-2", "order": 8 },
-    { "id": "ds-phase-09", "name": "Phase 9: Advanced Machine Learning", "description": "Week 14–15 · Bagging, Boosting, XGBoost, LightGBM, CatBoost, SHAP & LIME explainability", "icon": "Layers", "parentId": "ds-track-3", "order": 9 },
-    { "id": "ds-phase-10", "name": "Phase 10: Time Series Analysis", "description": "Week 16 · Trend, seasonality, moving averages, ARIMA, SARIMA, Prophet & forecast metrics", "icon": "TrendingUp", "parentId": "ds-track-3", "order": 10 },
-    { "id": "ds-phase-11", "name": "Phase 11: Natural Language Processing", "description": "Week 17 · Tokenization, stemming, lemmatization, BoW, TF-IDF, Word2Vec & sentiment", "icon": "MessageSquare", "parentId": "ds-track-3", "order": 11 },
-    { "id": "ds-phase-12", "name": "Phase 12: Deep Learning", "description": "Week 18–19 · Perceptrons, backprop, TensorFlow, Keras, PyTorch, CNN, RNN & LSTM basics", "icon": "Cpu", "parentId": "ds-track-3", "order": 12 },
-    { "id": "ds-phase-13", "name": "Phase 13: Generative AI & LLMs", "description": "Week 20 · Transformers, attention, LLMs, prompting, RAG, embeddings, agents, LangChain & LlamaIndex", "icon": "Sparkles", "parentId": "ds-track-3", "order": 13 },
-    { "id": "ds-phase-14", "name": "Phase 14: Model Deployment", "description": "Week 21 · Pickle/Joblib, REST APIs, Flask, FastAPI, Streamlit & Docker basics", "icon": "Rocket", "parentId": "ds-track-4", "order": 14 },
-    { "id": "ds-phase-15", "name": "Phase 15: MLOps", "description": "Week 22 · ML pipelines, versioning, MLflow tracking, CI/CD, data drift & retraining", "icon": "GitBranch", "parentId": "ds-track-4", "order": 15 },
-    { "id": "ds-phase-16", "name": "Phase 16: Cloud for Data Science", "description": "Week 23 · AWS S3 & SageMaker, Azure ML, Google Vertex AI & Databricks basics", "icon": "Cloud", "parentId": "ds-track-4", "order": 16 },
-    { "id": "ds-phase-17", "name": "Phase 17: Git & GitHub", "description": "Week 24 · Git basics, branching, merging, pull requests & building your GitHub portfolio", "icon": "GitPullRequest", "parentId": "ds-track-4", "order": 17 },
-    { "id": "ds-phase-18", "name": "Phase 18: Data Science Projects", "description": "Week 25–26 · 10 end-to-end real-world projects from House Prices to RAG Chatbot", "icon": "FolderKanban", "parentId": "ds-track-5", "order": 18 },
-    { "id": "ds-phase-19", "name": "Phase 19: Portfolio Building", "description": "GitHub profile, documentation, technical blogs, resume, LinkedIn & Kaggle portfolio", "icon": "Briefcase", "parentId": "ds-track-5", "order": 19 },
-    { "id": "ds-phase-20", "name": "Phase 20: Interview Preparation", "description": "Python, SQL, Stats, ML, case studies, coding rounds, business solving & mock interviews", "icon": "GraduationCap", "parentId": "ds-track-5", "order": 20 }
+    {
+      "id": "ds-track-1",
+      "name": "Track 1: Foundations & Data",
+      "description": "Weeks 1–7: Python programming, Statistics, Probability, Linear Algebra, SQL & Data Analysis",
+      "icon": "Code2",
+      "parentId": "ds-roadmap-2026",
+      "order": 10
+    },
+    {
+      "id": "ds-track-2",
+      "name": "Track 2: Data Prep & Core ML",
+      "description": "Weeks 8–13: Preprocessing, Feature Engineering, Supervised/Unsupervised ML & Evaluation",
+      "icon": "Sliders",
+      "parentId": "ds-roadmap-2026",
+      "order": 20
+    },
+    {
+      "id": "ds-track-3",
+      "name": "Track 3: Advanced ML, DL & GenAI",
+      "description": "Weeks 14–20: Boosting, SHAP/LIME, Time Series, NLP, Deep Learning & Generative AI / LLMs",
+      "icon": "Sparkles",
+      "parentId": "ds-roadmap-2026",
+      "order": 30
+    },
+    {
+      "id": "ds-track-4",
+      "name": "Track 4: Engineering, MLOps & Cloud",
+      "description": "Weeks 21–24: Deployment APIs, Docker, MLflow, Drift Monitoring, Cloud ML & Git/GitHub",
+      "icon": "Server",
+      "parentId": "ds-roadmap-2026",
+      "order": 40
+    },
+    {
+      "id": "ds-track-5",
+      "name": "Track 5: Projects, Portfolio & Interviews",
+      "description": "Weeks 25–26+: 10 end-to-end capstone projects, portfolio building & interview mastery",
+      "icon": "Trophy",
+      "parentId": "ds-roadmap-2026",
+      "order": 50
+    },
+    {
+      "id": "ds-phase-01",
+      "name": "Phase 1: Programming Fundamentals",
+      "description": "Week 1–2 · Python basics, data structures, control flow, files, OOP & 55 coding drills",
+      "icon": "Terminal",
+      "parentId": "ds-track-1",
+      "order": 1
+    },
+    {
+      "id": "ds-phase-02",
+      "name": "Phase 2: Mathematics for Data Science",
+      "description": "Week 3–4 · Descriptive/inferential stats, A/B testing, probability, linear algebra & calculus",
+      "icon": "Sigma",
+      "parentId": "ds-track-1",
+      "order": 2
+    },
+    {
+      "id": "ds-phase-03",
+      "name": "Phase 3: SQL for Data Science",
+      "description": "Week 5 · Real in-browser SQLite: basics, joins, CTEs, window functions & 210 interview drills",
+      "icon": "Database",
+      "parentId": "ds-track-1",
+      "order": 3
+    },
+    {
+      "id": "ds-phase-04",
+      "name": "Phase 4: Data Analysis with Python",
+      "description": "Week 6–7 · NumPy broadcasting, Pandas wrangling, visualization & Exploratory Data Analysis",
+      "icon": "BarChart3",
+      "parentId": "ds-track-1",
+      "order": 4
+    },
+    {
+      "id": "ds-phase-05",
+      "name": "Phase 5: Data Preprocessing",
+      "description": "Week 8 · Missing values, outliers, scaling, encoding, dates, text cleaning & validation",
+      "icon": "Filter",
+      "parentId": "ds-track-2",
+      "order": 5
+    },
+    {
+      "id": "ds-phase-06",
+      "name": "Phase 6: Feature Engineering",
+      "description": "Week 9 · Feature creation, interactions, polynomials, binning, lag/cyclical & text features",
+      "icon": "Wrench",
+      "parentId": "ds-track-2",
+      "order": 6
+    },
+    {
+      "id": "ds-phase-07",
+      "name": "Phase 7: Machine Learning Fundamentals",
+      "description": "Week 10–12 · Linear/Logistic Regression, Trees, Random Forest, KNN, SVM, Naive Bayes, Clustering & PCA",
+      "icon": "Brain",
+      "parentId": "ds-track-2",
+      "order": 7
+    },
+    {
+      "id": "ds-phase-08",
+      "name": "Phase 8: Model Evaluation",
+      "description": "Week 13 · Confusion matrix, Precision/Recall/F1, ROC-AUC, MAE/RMSE/R², CV & Tuning",
+      "icon": "Target",
+      "parentId": "ds-track-2",
+      "order": 8
+    },
+    {
+      "id": "ds-phase-09",
+      "name": "Phase 9: Advanced Machine Learning",
+      "description": "Week 14–15 · Bagging, Boosting, XGBoost, LightGBM, CatBoost, SHAP & LIME explainability",
+      "icon": "Layers",
+      "parentId": "ds-track-3",
+      "order": 9
+    },
+    {
+      "id": "ds-phase-10",
+      "name": "Phase 10: Time Series Analysis",
+      "description": "Week 16 · Trend, seasonality, moving averages, ARIMA, SARIMA, Prophet & forecast metrics",
+      "icon": "TrendingUp",
+      "parentId": "ds-track-3",
+      "order": 10
+    },
+    {
+      "id": "ds-phase-11",
+      "name": "Phase 11: Natural Language Processing",
+      "description": "Week 17 · Tokenization, stemming, lemmatization, BoW, TF-IDF, Word2Vec & sentiment",
+      "icon": "MessageSquare",
+      "parentId": "ds-track-3",
+      "order": 11
+    },
+    {
+      "id": "ds-phase-12",
+      "name": "Phase 12: Deep Learning",
+      "description": "Week 18–19 · Perceptrons, backprop, TensorFlow, Keras, PyTorch, CNN, RNN & LSTM basics",
+      "icon": "Cpu",
+      "parentId": "ds-track-3",
+      "order": 12
+    },
+    {
+      "id": "ds-phase-13",
+      "name": "Phase 13: Generative AI & LLMs",
+      "description": "Week 20 · Transformers, attention, LLMs, prompting, RAG, embeddings, agents, LangChain & LlamaIndex",
+      "icon": "Sparkles",
+      "parentId": "ds-track-3",
+      "order": 13
+    },
+    {
+      "id": "ds-phase-14",
+      "name": "Phase 14: Model Deployment",
+      "description": "Week 21 · Pickle/Joblib, REST APIs, Flask, FastAPI, Streamlit & Docker basics",
+      "icon": "Rocket",
+      "parentId": "ds-track-4",
+      "order": 14
+    },
+    {
+      "id": "ds-phase-15",
+      "name": "Phase 15: MLOps",
+      "description": "Week 22 · ML pipelines, versioning, MLflow tracking, CI/CD, data drift & retraining",
+      "icon": "GitBranch",
+      "parentId": "ds-track-4",
+      "order": 15
+    },
+    {
+      "id": "ds-phase-16",
+      "name": "Phase 16: Cloud for Data Science",
+      "description": "Week 23 · AWS S3 & SageMaker, Azure ML, Google Vertex AI & Databricks basics",
+      "icon": "Cloud",
+      "parentId": "ds-track-4",
+      "order": 16
+    },
+    {
+      "id": "ds-phase-17",
+      "name": "Phase 17: Git & GitHub",
+      "description": "Week 24 · Git basics, branching, merging, pull requests & building your GitHub portfolio",
+      "icon": "GitPullRequest",
+      "parentId": "ds-track-4",
+      "order": 17
+    },
+    {
+      "id": "ds-phase-18",
+      "name": "Phase 18: Data Science Projects",
+      "description": "Week 25–26 · 10 end-to-end real-world projects from House Prices to RAG Chatbot",
+      "icon": "FolderKanban",
+      "parentId": "ds-track-5",
+      "order": 18
+    },
+    {
+      "id": "ds-phase-19",
+      "name": "Phase 19: Portfolio Building",
+      "description": "GitHub profile, documentation, technical blogs, resume, LinkedIn & Kaggle portfolio",
+      "icon": "Briefcase",
+      "parentId": "ds-track-5",
+      "order": 19
+    },
+    {
+      "id": "ds-phase-20",
+      "name": "Phase 20: Interview Preparation",
+      "description": "Python, SQL, Stats, ML, case studies, coding rounds, business solving & mock interviews",
+      "icon": "GraduationCap",
+      "parentId": "ds-track-5",
+      "order": 20
+    }
   ],
   "courses": [
     {
@@ -48,16 +223,25 @@
       "description": "Start from zero: variables, data types, operators, strings, lists, tuples, sets & dictionaries with an interactive 3D Memory & Container Cube and real in-browser Python labs.",
       "difficulty": "Beginner",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 1", "Python", "Data Structures"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 1",
+        "Python",
+        "Data Structures"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 1,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [56, 189, 248],
+      "ogAccent": [
+        56,
+        189,
+        248
+      ],
       "ogCategory": "PHASE 1 · MODULE 1 OF 3"
     },
     {
@@ -70,16 +254,26 @@
       "description": "Master conditionals, loops, reusable functions, try/except error handling & CSV/JSON file I/O with a live 3D Call-Stack & Exception Unwind visualizer and auto-graded Python labs.",
       "difficulty": "Beginner",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 1", "Python", "Functions", "Files"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 1",
+        "Python",
+        "Functions",
+        "Files"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 2,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [14, 165, 233],
+      "ogAccent": [
+        14,
+        165,
+        233
+      ],
       "ogCategory": "PHASE 1 · MODULE 2 OF 3"
     },
     {
@@ -92,16 +286,26 @@
       "description": "Packages, isolated virtual environments, OOP classes/inheritance, 2 mini projects, and a 55-question filterable auto-graded Python coding bank running right in your browser.",
       "difficulty": "Beginner",
       "estimatedMinutes": 60,
-      "tags": ["Data Science 2026", "Phase 1", "OOP", "Python Drills", "Projects"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 1",
+        "OOP",
+        "Python Drills",
+        "Projects"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 3,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [99, 102, 241],
+      "ogAccent": [
+        99,
+        102,
+        241
+      ],
       "ogCategory": "PHASE 1 · 55-QUESTION BANK"
     },
     {
@@ -114,16 +318,26 @@
       "description": "Mean, median, mode, variance, SD, percentiles, IQR, skewness, kurtosis, normal distribution & CLT — watch skewed Indian salary samples morph into a live 3D bell curve!",
       "difficulty": "Beginner",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 2", "Statistics", "CLT", "Math"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 2",
+        "Statistics",
+        "CLT",
+        "Math"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 4,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [168, 85, 247],
+      "ogAccent": [
+        168,
+        85,
+        247
+      ],
       "ogCategory": "PHASE 2 · STATISTICS"
     },
     {
@@ -136,16 +350,25 @@
       "description": "P-values without jargon, Type I/II errors, confidence intervals & a live UPI Checkout A/B Testing lab with a 3D rejection-region landscape.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 2", "A/B Testing", "Hypothesis Testing"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 2",
+        "A/B Testing",
+        "Hypothesis Testing"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 5,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [192, 132, 252],
+      "ogAccent": [
+        192,
+        132,
+        252
+      ],
       "ogCategory": "PHASE 2 · INFERENTIAL STATS"
     },
     {
@@ -158,16 +381,25 @@
       "description": "Conditional probability, Bayes' Theorem medical-test paradox in an interactive 3D Belief Cube, Binomial/Poisson/Normal distributions & expected value.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 2", "Probability", "Bayes"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 2",
+        "Probability",
+        "Bayes"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 6,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [236, 72, 153],
+      "ogAccent": [
+        236,
+        72,
+        153
+      ],
       "ogCategory": "PHASE 2 · PROBABILITY"
     },
     {
@@ -180,16 +412,25 @@
       "description": "Orbit a 3D Matrix Transform Grid with live eigenvectors, then roll downhill on a 3D gradient surface to truly feel partial derivatives and backpropagation.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 2", "Linear Algebra", "Calculus"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 2",
+        "Linear Algebra",
+        "Calculus"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 7,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 4,
       "overrideMetadata": true,
-      "ogAccent": [244, 63, 94],
+      "ogAccent": [
+        244,
+        63,
+        94
+      ],
       "ogCategory": "PHASE 2 · LINEAR ALGEBRA & CALC"
     },
     {
@@ -202,16 +443,25 @@
       "description": "Run REAL SQLite queries in your browser on an Indian Quick-Commerce database: SELECT, WHERE, ORDER BY, LIMIT & DISTINCT with a 3D Query Execution Pipeline.",
       "difficulty": "Beginner",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 3", "SQL", "SQLite"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 3",
+        "SQL",
+        "SQLite"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 8,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [16, 185, 129],
+      "ogAccent": [
+        16,
+        185,
+        129
+      ],
       "ogCategory": "PHASE 3 · REAL SQLITE"
     },
     {
@@ -224,16 +474,26 @@
       "description": "GROUP BY, HAVING, CASE WHEN, INNER/LEFT/SELF JOINs, UNION & Views — with a 3D Join Multiplier & Row-Match visualizer and live auto-graded SQLite labs.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 3", "SQL", "Joins", "Views"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 3",
+        "SQL",
+        "Joins",
+        "Views"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 9,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [5, 150, 105],
+      "ogAccent": [
+        5,
+        150,
+        105
+      ],
       "ogCategory": "PHASE 3 · JOINS & AGGREGATION"
     },
     {
@@ -246,16 +506,26 @@
       "description": "Subqueries, CTEs, Window & Ranking functions, Recursive CTEs, 3 business case studies & a 210-question filterable SQLite interview bank verified against real data.",
       "difficulty": "Advanced",
       "estimatedMinutes": 65,
-      "tags": ["Data Science 2026", "Phase 3", "Advanced SQL", "Window Functions", "210 Drills"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 3",
+        "Advanced SQL",
+        "Window Functions",
+        "210 Drills"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 10,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [20, 184, 166],
+      "ogAccent": [
+        20,
+        184,
+        166
+      ],
       "ogCategory": "PHASE 3 · 210-QUESTION SQL BANK"
     },
     {
@@ -268,16 +538,26 @@
       "description": "Master ndarrays, indexing, slicing, shape broadcasting & vectorization with an interactive 3D Tensor Broadcasting Cube and Python speed-race benchmark.",
       "difficulty": "Beginner",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 4", "NumPy", "Broadcasting", "Vectorization"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 4",
+        "NumPy",
+        "Broadcasting",
+        "Vectorization"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 11,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [59, 130, 246],
+      "ogAccent": [
+        59,
+        130,
+        246
+      ],
       "ogCategory": "PHASE 4 · NUMPY 3D LAB"
     },
     {
@@ -290,16 +570,26 @@
       "description": "Series, DataFrames, reading CSV/JSON, missing values, GroupBy, Merge & Pivot Tables — powered by a 3D Split-Apply-Combine DataFrame Block visualizer.",
       "difficulty": "Beginner",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 4", "Pandas", "GroupBy", "Pivot Tables"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 4",
+        "Pandas",
+        "GroupBy",
+        "Pivot Tables"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 12,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [99, 102, 241],
+      "ogAccent": [
+        99,
+        102,
+        241
+      ],
       "ogCategory": "PHASE 4 · PANDAS WRANGLING"
     },
     {
@@ -312,16 +602,27 @@
       "description": "Matplotlib, Seaborn & Plotly plus Univariate, Bivariate, Multivariate & Correlation EDA — featuring a 3D Correlation Surface and interactive Chart-Chooser guide.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 4", "EDA", "Matplotlib", "Seaborn", "Plotly"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 4",
+        "EDA",
+        "Matplotlib",
+        "Seaborn",
+        "Plotly"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 13,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [139, 92, 246],
+      "ogAccent": [
+        139,
+        92,
+        246
+      ],
       "ogCategory": "PHASE 4 · VISUALIZATION & EDA"
     },
     {
@@ -334,16 +635,26 @@
       "description": "Missing value imputation, duplicate removal, IQR/Z-score outlier detection & data validation contracts with a 3D Outlier Shift & Winsorization lab.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 5", "Data Cleaning", "Outliers", "Validation"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 5",
+        "Data Cleaning",
+        "Outliers",
+        "Validation"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 14,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [244, 63, 94],
+      "ogAccent": [
+        244,
+        63,
+        94
+      ],
       "ogCategory": "PHASE 5 · CLEANING & OUTLIERS"
     },
     {
@@ -356,16 +667,26 @@
       "description": "Standard/MinMax/Robust scaling, One-Hot/Ordinal/Target encoding, date extraction, text cleaning & Log/Box-Cox transforms with a 3D Feature-Space Rescaling Morph.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 5", "Scaling", "Encoding", "Leakage"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 5",
+        "Scaling",
+        "Encoding",
+        "Leakage"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 15,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [236, 72, 153],
+      "ogAccent": [
+        236,
+        72,
+        153
+      ],
       "ogCategory": "PHASE 5 · SCALING & ENCODING"
     },
     {
@@ -378,16 +699,26 @@
       "description": "Turn raw columns into predictive gold! Create ratios, interaction terms, polynomial features & bins — watch non-linear rings lift into a linearly separable 3D paraboloid!",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 6", "Feature Engineering", "Polynomials", "Binning"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 6",
+        "Feature Engineering",
+        "Polynomials",
+        "Binning"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 16,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [249, 115, 22],
+      "ogAccent": [
+        249,
+        115,
+        22
+      ],
       "ogCategory": "PHASE 6 · TABULAR FEATURES"
     },
     {
@@ -400,16 +731,26 @@
       "description": "Build lag & rolling-window features without target leakage, map months onto a 3D Sin/Cos Cyclical Helix, and engineer high-signal text n-grams & keyword flags.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 6", "Time Features", "Cyclical", "Text Features"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 6",
+        "Time Features",
+        "Cyclical",
+        "Text Features"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 17,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [234, 179, 8],
+      "ogAccent": [
+        234,
+        179,
+        8
+      ],
       "ogCategory": "PHASE 6 · TIME & TEXT FEATURES"
     },
     {
@@ -422,16 +763,27 @@
       "description": "Rebuilt from scratch on the v3 3D engine: investigate noisy Baner & Wakad property listings, swat bad data in the Data Clinic, play Tug-of-War on a 3D MSE bowl, tune your regression plane, and crack the buyer detective case with Python autograding.",
       "difficulty": "Beginner",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 7", "Gamified Lab", "Machine Learning", "Linear Regression", "Python"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 7",
+        "Gamified Lab",
+        "Machine Learning",
+        "Linear Regression",
+        "Python"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 18,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [245, 158, 11],
+      "ogAccent": [
+        245,
+        158,
+        11
+      ],
       "ogCategory": "PHASE 7 · GAMIFIED ML LAB"
     },
     {
@@ -444,16 +796,26 @@
       "description": "Fit lines, hyperplanes & probability curves! Explore a 3D Sigmoid surface, log-loss vs MSE, decision thresholds, and gradient descent from scratch.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 7", "Linear Regression", "Logistic Regression", "ML"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 7",
+        "Linear Regression",
+        "Logistic Regression",
+        "ML"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 19,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [245, 158, 11],
+      "ogAccent": [
+        245,
+        158,
+        11
+      ],
       "ogCategory": "PHASE 7 · REGRESSION & SIGMOID"
     },
     {
@@ -466,16 +828,26 @@
       "description": "Watch Gini impurity carve 3D partition blocks and see how averaging 100 diverse Random Forest trees tames overfitting variance!",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 7", "Decision Trees", "Random Forest", "Gini"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 7",
+        "Decision Trees",
+        "Random Forest",
+        "Gini"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 20,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [234, 88, 12],
+      "ogAccent": [
+        234,
+        88,
+        12
+      ],
       "ogCategory": "PHASE 7 · TREES & FOREST"
     },
     {
@@ -488,16 +860,26 @@
       "description": "Slice curved data with a 3D SVM RBF hyperplane, tune KNN k-boundaries live, and build a spam-catching Naive Bayes classifier in Python!",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 7", "KNN", "SVM", "Naive Bayes"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 7",
+        "KNN",
+        "SVM",
+        "Naive Bayes"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 21,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 4,
       "overrideMetadata": true,
-      "ogAccent": [217, 70, 239],
+      "ogAccent": [
+        217,
+        70,
+        239
+      ],
       "ogCategory": "PHASE 7 · KNN, SVM & NB"
     },
     {
@@ -510,16 +892,27 @@
       "description": "Discover hidden clusters with zero labels! Step through 3D K-Means centroids, DBSCAN density noise, Hierarchical dendrograms & 3D PCA projection.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 7", "K-Means", "DBSCAN", "PCA", "Clustering"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 7",
+        "K-Means",
+        "DBSCAN",
+        "PCA",
+        "Clustering"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 22,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 5,
       "overrideMetadata": true,
-      "ogAccent": [168, 85, 247],
+      "ogAccent": [
+        168,
+        85,
+        247
+      ],
       "ogCategory": "PHASE 7 · CLUSTERING & PCA"
     },
     {
@@ -532,16 +925,27 @@
       "description": "Accuracy lies on imbalanced data! Drag a live decision threshold slider to reshape 3D Confusion Matrix blocks, Precision/Recall/F1, ROC-AUC & MAE/MSE/RMSE/R².",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 8", "ROC-AUC", "F1 Score", "RMSE", "R2"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 8",
+        "ROC-AUC",
+        "F1 Score",
+        "RMSE",
+        "R2"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 23,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [14, 165, 233],
+      "ogAccent": [
+        14,
+        165,
+        233
+      ],
       "ogCategory": "PHASE 8 · EVALUATION METRICS"
     },
     {
@@ -554,16 +958,26 @@
       "description": "Stop lucky splits! Master K-Fold & Stratified CV plus a 3D Hyperparameter Loss Surface racing Grid Search vs Random Search to the global minimum.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 8", "Cross Validation", "Grid Search", "Random Search"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 8",
+        "Cross Validation",
+        "Grid Search",
+        "Random Search"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 24,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [6, 182, 212],
+      "ogAccent": [
+        6,
+        182,
+        212
+      ],
       "ogCategory": "PHASE 8 · CV & TUNING"
     },
     {
@@ -576,16 +990,27 @@
       "description": "Tabular ML royalty! Watch boosting shrink residuals stage-by-stage in 3D and compare Bagging, AdaBoost, GBDT, XGBoost, LightGBM & CatBoost.",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 9", "XGBoost", "LightGBM", "CatBoost", "Boosting"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 9",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "Boosting"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 25,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [16, 185, 129],
+      "ogAccent": [
+        16,
+        185,
+        129
+      ],
       "ogCategory": "PHASE 9 · BOOSTING ENSEMBLES"
     },
     {
@@ -598,16 +1023,26 @@
       "description": "Crack open black-box models! Explore an interactive 3D SHAP Contribution Waterfall & LIME local surrogate plane on an Indian loan-approval case.",
       "difficulty": "Advanced",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 9", "SHAP", "LIME", "Explainable AI"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 9",
+        "SHAP",
+        "LIME",
+        "Explainable AI"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 26,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [20, 184, 166],
+      "ogAccent": [
+        20,
+        184,
+        166
+      ],
       "ogCategory": "PHASE 9 · SHAP & LIME XAI"
     },
     {
@@ -620,16 +1055,26 @@
       "description": "Pull apart a noisy Indian e-commerce demand curve into 3D floating layers: Trend + Seasonality + Residual, plus interactive moving averages & stationarity!",
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 10", "Time Series", "Seasonality", "Moving Average"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 10",
+        "Time Series",
+        "Seasonality",
+        "Moving Average"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 27,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [59, 130, 246],
+      "ogAccent": [
+        59,
+        130,
+        246
+      ],
       "ogCategory": "PHASE 10 · DECOMPOSITION"
     },
     {
@@ -642,16 +1087,27 @@
       "description": "Forecast with confidence! Explore an interactive 3D (p,d,q) Forecast Horizon Cone, walk-forward CV, MAPE/sMAPE/RMSE & production Prophet/SARIMAX scripts.",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 10", "ARIMA", "SARIMA", "Prophet", "Forecasting"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 10",
+        "ARIMA",
+        "SARIMA",
+        "Prophet",
+        "Forecasting"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 28,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [99, 102, 241],
+      "ogAccent": [
+        99,
+        102,
+        241
+      ],
       "ogCategory": "PHASE 10 · ARIMA & PROPHET"
     },
     {
@@ -664,16 +1120,27 @@
       "description": "Clean raw text, tokenize, drop stopwords, stem vs lemmatize, and turn sentences into numbers! Explore a 3D TF-IDF Document-Term Matrix & live token pipeline.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 45,
-      "tags": ["Data Science 2026", "Phase 11", "NLP", "TF-IDF", "Tokenization", "BoW"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 11",
+        "NLP",
+        "TF-IDF",
+        "Tokenization",
+        "BoW"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 29,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [168, 85, 247],
+      "ogAccent": [
+        168,
+        85,
+        247
+      ],
       "ogCategory": "PHASE 11 · BOW & TF-IDF"
     },
     {
@@ -686,16 +1153,26 @@
       "description": "See meaning as geometry! Orbit a 3D Word2Vec vector space (king − man + woman ≈ queen), build a sentiment classifier & evaluate cosine similarity.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 11", "Word2Vec", "Sentiment Analysis", "NLP"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 11",
+        "Word2Vec",
+        "Sentiment Analysis",
+        "NLP"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 30,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [192, 132, 252],
+      "ogAccent": [
+        192,
+        132,
+        252
+      ],
       "ogCategory": "PHASE 11 · WORD2VEC & SENTIMENT"
     },
     {
@@ -708,16 +1185,26 @@
       "description": "Watch forward signals and backward gradients glow through a 3D MLP! Compare ReLU, Sigmoid, Tanh & GELU, fight vanishing gradients, and code backprop.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 12", "Deep Learning", "Backprop", "ReLU"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 12",
+        "Deep Learning",
+        "Backprop",
+        "ReLU"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 31,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [244, 63, 94],
+      "ogAccent": [
+        244,
+        63,
+        94
+      ],
       "ogCategory": "PHASE 12 · NEURAL NETS & BACKPROP"
     },
     {
@@ -730,16 +1217,26 @@
       "description": "Translate fluently between Keras & PyTorch! Inspect a 3D Tensor Shape & Batch cube, master training loops, AdamW, Dropout & BatchNorm.",
       "difficulty": "Intermediate",
       "estimatedMinutes": 50,
-      "tags": ["Data Science 2026", "Phase 12", "PyTorch", "TensorFlow", "Keras"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 12",
+        "PyTorch",
+        "TensorFlow",
+        "Keras"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 32,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [239, 68, 68],
+      "ogAccent": [
+        239,
+        68,
+        68
+      ],
       "ogCategory": "PHASE 12 · PYTORCH & KERAS"
     },
     {
@@ -752,16 +1249,27 @@
       "description": "Watch a 3D convolution filter slide across image channels and step through LSTM Forget/Input/Output gates to tame vanishing sequence memory!",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 12", "CNN", "RNN", "LSTM", "Deep Learning"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 12",
+        "CNN",
+        "RNN",
+        "LSTM",
+        "Deep Learning"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 33,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [249, 115, 22],
+      "ogAccent": [
+        249,
+        115,
+        22
+      ],
       "ogCategory": "PHASE 12 · CNN, RNN & LSTM"
     },
     {
@@ -774,16 +1282,27 @@
       "description": "Decode modern LLMs! Orbit a 3D Self-Attention Q×K Matrix Cube, tune Temperature/Top-p token sampling live & master structured Prompt Engineering.",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 13", "Transformers", "Attention", "LLMs", "Prompting"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 13",
+        "Transformers",
+        "Attention",
+        "LLMs",
+        "Prompting"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 34,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [234, 179, 8],
+      "ogAccent": [
+        234,
+        179,
+        8
+      ],
       "ogCategory": "PHASE 13 · TRANSFORMERS & LLMS"
     },
     {
@@ -796,16 +1315,26 @@
       "description": "Ground LLMs in your own docs! Explore a 3D Cosine-Similarity Vector DB search space, test Chunk Size & Overlap live, and evaluate Retrieval Recall@k.",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 13", "RAG", "Embeddings", "Vector DB"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 13",
+        "RAG",
+        "Embeddings",
+        "Vector DB"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 35,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 2,
       "overrideMetadata": true,
-      "ogAccent": [20, 184, 166],
+      "ogAccent": [
+        20,
+        184,
+        166
+      ],
       "ogCategory": "PHASE 13 · EMBEDDINGS & RAG"
     },
     {
@@ -818,17 +1347,254 @@
       "description": "Build autonomous, safe LLM workflows! Step through a 3D ReAct Thought→Action→Observation agent loop, compare LangChain vs LlamaIndex & add guardrails.",
       "difficulty": "Advanced",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 13", "AI Agents", "LangChain", "LlamaIndex"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 13",
+        "AI Agents",
+        "LangChain",
+        "LlamaIndex"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
       "partNumber": 36,
-      "totalParts": 56,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 3,
       "overrideMetadata": true,
-      "ogAccent": [16, 185, 129],
+      "ogAccent": [
+        16,
+        185,
+        129
+      ],
       "ogCategory": "PHASE 13 · AGENTS & FRAMEWORKS"
+    },
+    {
+      "id": "course-ds-p14-1",
+      "folderId": "ds-phase-14",
+      "slug": "model-serialization-rest-apis-flask-fastapi",
+      "title": "Model Serialization, REST APIs, Flask & FastAPI",
+      "fileName": "p14-1-serialization-rest-flask-fastapi.html",
+      "filePath": "/courses/data-science-2026/p14-1-serialization-rest-flask-fastapi.html",
+      "description": "Turn notebooks into live services! Master Pickle vs Joblib, HTTP status codes, Flask vs FastAPI with Pydantic validation, and orbit a 3D ML Request→Response pipeline.",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 14",
+        "FastAPI",
+        "Flask",
+        "REST API",
+        "Joblib"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 37,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [
+        14,
+        165,
+        233
+      ],
+      "ogCategory": "PHASE 14 · FASTAPI & FLASK"
+    },
+    {
+      "id": "course-ds-p14-2",
+      "folderId": "ds-phase-14",
+      "slug": "streamlit-apps-and-docker-basics",
+      "title": "Streamlit Dashboards & Docker Basics",
+      "fileName": "p14-2-streamlit-docker-basics.html",
+      "filePath": "/courses/data-science-2026/p14-2-streamlit-docker-basics.html",
+      "description": "Ship ML apps that run identically everywhere! Build Streamlit UIs, orbit a 3D Docker Image Layer Stack, optimize layer caching & lint Dockerfiles live.",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 14",
+        "Docker",
+        "Streamlit",
+        "Containers"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 38,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 2,
+      "overrideMetadata": true,
+      "ogAccent": [
+        56,
+        189,
+        248
+      ],
+      "ogCategory": "PHASE 14 · STREAMLIT & DOCKER"
+    },
+    {
+      "id": "course-ds-p15-1",
+      "folderId": "ds-phase-15",
+      "slug": "ml-pipelines-versioning-and-mlflow",
+      "title": "ML Pipelines, Model Versioning & MLflow Tracking",
+      "fileName": "p15-1-ml-pipelines-versioning-mlflow.html",
+      "filePath": "/courses/data-science-2026/p15-1-ml-pipelines-versioning-mlflow.html",
+      "description": "Stop losing track of winning experiments! Explore a 3D Reproducible ML Pipeline DAG, compare runs in an interactive MLflow registry & master SemVer versioning.",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 15",
+        "MLOps",
+        "MLflow",
+        "Pipelines"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 39,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [
+        16,
+        185,
+        129
+      ],
+      "ogCategory": "PHASE 15 · MLFLOW & PIPELINES"
+    },
+    {
+      "id": "course-ds-p15-2",
+      "folderId": "ds-phase-15",
+      "slug": "cicd-data-drift-monitoring-and-retraining",
+      "title": "CI/CD for ML, Data Drift, Monitoring & Retraining",
+      "fileName": "p15-2-cicd-drift-monitoring-retraining.html",
+      "filePath": "/courses/data-science-2026/p15-2-cicd-drift-monitoring-retraining.html",
+      "description": "Keep production models sharp after launch! Slide a live 3D Data-Drift distribution surface to watch PSI & KS fire retraining alerts, plus GitHub Actions CI/CD gates.",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 55,
+      "tags": [
+        "Data Science 2026",
+        "Phase 15",
+        "CI/CD",
+        "Data Drift",
+        "Monitoring",
+        "PSI"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 40,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 2,
+      "overrideMetadata": true,
+      "ogAccent": [
+        20,
+        184,
+        166
+      ],
+      "ogCategory": "PHASE 15 · CI/CD & DATA DRIFT"
+    },
+    {
+      "id": "course-ds-p16-1",
+      "folderId": "ds-phase-16",
+      "slug": "aws-basics-s3-and-sagemaker",
+      "title": "AWS Basics, Amazon S3 & Amazon SageMaker",
+      "fileName": "p16-1-aws-s3-sagemaker.html",
+      "filePath": "/courses/data-science-2026/p16-1-aws-s3-sagemaker.html",
+      "description": "Take ML to the cloud without blowing your budget! Orbit a 3D AWS S3 → SageMaker Training → Endpoint architecture, check IAM least privilege & estimate ₹ INR cloud costs.",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 16",
+        "AWS",
+        "S3",
+        "SageMaker",
+        "Cloud ML"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 41,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [
+        245,
+        158,
+        11
+      ],
+      "ogCategory": "PHASE 16 · AWS & SAGEMAKER"
+    },
+    {
+      "id": "course-ds-p16-2",
+      "folderId": "ds-phase-16",
+      "slug": "azure-ml-vertex-ai-and-databricks",
+      "title": "Azure ML, Google Vertex AI & Databricks Lakehouse",
+      "fileName": "p16-2-azure-vertex-databricks.html",
+      "filePath": "/courses/data-science-2026/p16-2-azure-vertex-databricks.html",
+      "description": "Think cloud-agnostically across top enterprise stacks! Explore a 3D Medallion Lakehouse (Bronze→Silver→Gold) & map AWS ↔ Azure ML ↔ Vertex AI ↔ Databricks services live.",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 16",
+        "Azure ML",
+        "Vertex AI",
+        "Databricks"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 42,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 2,
+      "overrideMetadata": true,
+      "ogAccent": [
+        99,
+        102,
+        241
+      ],
+      "ogCategory": "PHASE 16 · MULTI-CLOUD & LAKEHOUSE"
+    },
+    {
+      "id": "course-ds-p17-1",
+      "folderId": "ds-phase-17",
+      "slug": "git-github-branching-prs-and-portfolio",
+      "title": "Git & GitHub: Branching, Merging, PRs & Portfolio",
+      "fileName": "p17-1-git-github-workflows.html",
+      "filePath": "/courses/data-science-2026/p17-1-git-github-workflows.html",
+      "description": "Collaborate like a senior data engineer! Drive a live 3D Git Commit-Graph (branch, commit, merge), solve merge conflicts hands-on, nail PR reviews & polish your GitHub profile.",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 50,
+      "tags": [
+        "Data Science 2026",
+        "Phase 17",
+        "Git",
+        "GitHub",
+        "Pull Requests"
+      ],
+      "courseSeriesId": "series-ds-roadmap-2026",
+      "partNumber": 43,
+      "totalParts": 57,
+      "isConcludingPart": false,
+      "isPremium": false,
+      "isArchived": false,
+      "order": 1,
+      "overrideMetadata": true,
+      "ogAccent": [
+        236,
+        72,
+        153
+      ],
+      "ogCategory": "PHASE 17 · GIT & GITHUB"
     },
     {
       "id": "course-ds-p18-01-house-price",
@@ -840,16 +1606,29 @@
       "description": "End-to-end capstone Project #1 built on the v3 3D template: interactive 3D house cutaway & regression plane, 3D MAE/MSE loss bowl with gradient descent & outlier whale toggle, overfitting lab, in-browser Pyodide coding labs, Streamlit deployment guide, and verified scoreboard.",
       "difficulty": "Beginner",
       "estimatedMinutes": 55,
-      "tags": ["Data Science 2026", "Phase 18", "Project #1", "Machine Learning", "Python", "Pandas", "Scikit-learn", "Streamlit"],
+      "tags": [
+        "Data Science 2026",
+        "Phase 18",
+        "Project #1",
+        "Machine Learning",
+        "Python",
+        "Pandas",
+        "Scikit-learn",
+        "Streamlit"
+      ],
       "courseSeriesId": "series-ds-roadmap-2026",
-      "partNumber": 43,
-      "totalParts": 56,
+      "partNumber": 44,
+      "totalParts": 57,
       "isConcludingPart": false,
       "isPremium": false,
       "isArchived": false,
       "order": 1,
       "overrideMetadata": true,
-      "ogAccent": [99, 102, 241],
+      "ogAccent": [
+        99,
+        102,
+        241
+      ],
       "ogCategory": "PHASE 18 · CAPSTONE PROJECT #1"
     }
   ]

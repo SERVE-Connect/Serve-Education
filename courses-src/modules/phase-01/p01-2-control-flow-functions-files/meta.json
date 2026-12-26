@@ -2,7 +2,7 @@
   "id": "course-ds-p01-2",
   "fileName": "p01-2-control-flow-functions-files.html",
   "title": "Control Flow, Functions, Exceptions & Files",
-  "phaseBadge": "PHASE 1 · MODULE 2 OF 3 (PART 2/56)",
+  "phaseBadge": "PHASE 1 · MODULE 2 OF 3 (PART 2/57)",
   "heroTitle": "Control Flow, Functions &amp; <span style=\"color:#a78bfa\">Safe Files</span>",
   "heroSubtitle": "Write clean decisions, loops, reusable functions, rock-solid try/except error handling, and CSV/JSON file pipelines — with a live 3D Call-Stack & Exception Unwind visualizer.",
   "heroCanvasId": "canvas-p012-hero",

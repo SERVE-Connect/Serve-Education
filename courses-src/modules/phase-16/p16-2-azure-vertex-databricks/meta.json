@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p16-2",
+  "fileName": "p16-2-azure-vertex-databricks.html",
+  "title": "Azure ML, Google Vertex AI & Databricks Lakehouse",
+  "phaseBadge": "PHASE 16 · MODULE 2 OF 2 (PART 42/57)",
+  "heroTitle": "Multi-Cloud &amp; <span style=\"color:#818cf8\">Databricks Lakehouse</span>",
+  "heroSubtitle": "Learn concepts once, deploy on ANY enterprise cloud! Orbit a 3D Medallion Lakehouse stack (Bronze → Silver → Gold + Delta Time Travel) and map AWS ↔ Azure ML ↔ Google Vertex AI ↔ Databricks services side by side.",
+  "heroCanvasId": "canvas-p162-hero",
+  "chips": ["Week 23", "3D Lakehouse Stack", "Cloud Service Mapper", "Delta & Unity", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Medallion Lakehouse"],["#s2","Multi-Cloud Mapper"],["#s3","PySpark + Vertex + Azure"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["BRONZE","Raw append-only","Exact JSON/CSV landing zone — never overwrite!","#s1"],
+    ["SILVER","Clean & deduped","Validated schemas, types & joins via Delta ACID.","#s1"],
+    ["GOLD","BI & ML features","Curated aggregates & Feature Store tables.","#s1"],
+    ["GOVERN","Unity Catalog","Unified permissions, lineage & PII auditing.","#s3"],
+    ["DEPLOY","Vertex / Azure ML","Managed pipelines, registry & online endpoints.","#s2"]
+  ],
+  "concepts": {
+    "lakehouse": {"name":"Databricks Medallion Lakehouse & Delta","step":"#s1","label":"Step 1"},
+    "multicloud": {"name":"AWS vs Azure ML vs Google Vertex AI","step":"#s2","label":"Step 2"},
+    "governance": {"name":"Unity Catalog, Spark & Cloud Pipelines","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["lakehouse","Data Lakehouse","Combines cheap object-lake storage with data-warehouse ACID transactions, schemas & fast SQL performance.","\\blakehouse\\b"],
+    ["delta","Delta Lake (Time Travel)","Open Parquet-based storage layer adding transaction logs so you can rollback or query past snapshots (VERSION AS OF 3).","\\bDelta Lake\\b"],
+    ["medallion","Medallion Architecture","Three-layer data quality design: Bronze (raw), Silver (cleaned/conformed), Gold (business/ML-ready).","\\bMedallion\\b"],
+    ["vertex","Vertex AI / Azure ML","Managed end-to-end ML platforms on Google Cloud (Vertex AI) and Microsoft Azure (Azure ML), mirroring AWS SageMaker.","\\bVertex AI\\b"]
+  ],
+  "completeTitle": "Phase 16 Complete!",
+  "completeMsg": "You think cloud-agnostically across AWS, Azure, GCP & Databricks! Submit to unlock Phase 17: Git & GitHub Workflows (Part 43/57)."
+}

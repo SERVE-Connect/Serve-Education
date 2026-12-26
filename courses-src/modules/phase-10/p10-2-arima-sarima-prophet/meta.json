@@ -2,7 +2,7 @@
   "id": "course-ds-p10-2",
   "fileName": "p10-2-arima-sarima-prophet.html",
   "title": "ARIMA, SARIMA, Prophet & Forecast Evaluation",
-  "phaseBadge": "PHASE 10 · MODULE 2 OF 2 (PART 28/56)",
+  "phaseBadge": "PHASE 10 · MODULE 2 OF 2 (PART 28/57)",
   "heroTitle": "Forecasting: <span style=\"color:#818cf8\">ARIMA, SARIMA</span> &amp; Prophet",
   "heroSubtitle": "Predict future demand with honest uncertainty cones! Decode (p,d,q) &amp; (P,D,Q,m), add Indian holidays in Prophet, validate with walk-forward CV, and compute MAPE/sMAPE/RMSE.",
   "heroCanvasId": "canvas-p102-hero",

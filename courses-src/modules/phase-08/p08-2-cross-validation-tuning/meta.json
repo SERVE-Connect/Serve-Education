@@ -2,7 +2,7 @@
   "id": "course-ds-p08-2",
   "fileName": "p08-2-cross-validation-tuning.html",
   "title": "Cross-Validation & Hyperparameter Tuning",
-  "phaseBadge": "PHASE 8 · MODULE 2 OF 2 (PART 24/56)",
+  "phaseBadge": "PHASE 8 · MODULE 2 OF 2 (PART 24/57)",
   "heroTitle": "Cross-Validation &amp; <span style=\"color:#22d3ee\">Grid vs Random</span> Search",
   "heroSubtitle": "Never trust one lucky train/test split! Step through Stratified K-Fold slices and race Grid Search vs Random Search across a 3D Hyperparameter Loss Surface.",
   "heroCanvasId": "canvas-p082-hero",

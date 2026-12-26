@@ -2,7 +2,7 @@
   "id": "course-ds-p11-1",
   "fileName": "p11-1-text-bow-tfidf.html",
   "title": "Text Preprocessing, Bag of Words & TF-IDF",
-  "phaseBadge": "PHASE 11 · MODULE 1 OF 2 (PART 29/56)",
+  "phaseBadge": "PHASE 11 · MODULE 1 OF 2 (PART 29/57)",
   "heroTitle": "NLP Foundations: <span style=\"color:#c084fc\">Tokenization</span>, BoW &amp; TF-IDF",
   "heroSubtitle": "Turn raw Hindi/English reviews into clean numerical matrices! Watch a 3D Sparse Document-Term TF-IDF Heatmap light up and run a live Tokenizer → Stopword → Stemmer pipeline right in your browser.",
   "heroCanvasId": "canvas-p111-hero",

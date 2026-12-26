@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p14-2",
+  "fileName": "p14-2-streamlit-docker-basics.html",
+  "title": "Streamlit Dashboards & Docker Basics",
+  "phaseBadge": "PHASE 14 · MODULE 2 OF 2 (PART 38/57)",
+  "heroTitle": "Streamlit &amp; <span style=\"color:#38bdf8\">Docker Layers</span> in 3D",
+  "heroSubtitle": "Build crisp interactive ML dashboards in 30 lines of Streamlit, then freeze your exact Python environment inside a Docker container so \"works on my laptop\" becomes \"works everywhere!\"",
+  "heroCanvasId": "canvas-p142-hero",
+  "chips": ["Week 21", "3D Docker Stack", "Cache Optimizer", "Streamlit UI", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Docker Layers"],["#s2","Dockerfile Optimizer"],["#s3","Streamlit + Dockerfile"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["STREAMLIT","Interactive ML UI","Pure-Python sliders, charts & @st.cache_resource.","#s3"],
+    ["DOCKERFILE","Blueprint recipe","FROM → WORKDIR → COPY → RUN → CMD.","#s2"],
+    ["IMAGE","Read-only layers","Cached immutable snapshot built step-by-step.","#s1"],
+    ["CONTAINER","Live running app","Adds a thin writable layer on top of the image.","#s1"],
+    ["PORT MAP","-p 8501:8501","Exposes container port safely to your browser!","#s3"]
+  ],
+  "concepts": {
+    "streamlit": {"name":"Streamlit Apps & Caching","step":"#s3","label":"Step 3"},
+    "docker": {"name":"Docker Images, Containers & Ports","step":"#s1","label":"Step 1"},
+    "cache": {"name":"Dockerfile Layer Caching & Hygiene","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["image","Docker Image","Read-only stacked template containing OS libs, Python, packages, and your app code.","\\bimage\\b"],
+    ["container","Docker Container","Running isolated process created from an image, adding one thin read/write layer on top.","\\bcontainer\\b"],
+    ["cache","Layer Cache","Docker reuses unchanged instructions from bottom to top — the first changed layer invalidates everything above it!","\\blayer cach"],
+    ["streamlit","@st.cache_resource","Streamlit decorator that caches heavy objects like ML models across reruns and users.","@st\\.cache_resource"]
+  ],
+  "completeTitle": "Phase 14 Complete!",
+  "completeMsg": "You can build Streamlit demos AND ship reproducible Dockerized ML services! Submit to unlock Phase 15: MLOps & MLflow (Part 39/57)."
+}

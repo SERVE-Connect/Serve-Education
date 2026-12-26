@@ -2,7 +2,7 @@
   "id": "course-ds-p07-4",
   "fileName": "p07-4-unsupervised-clustering-pca.html",
   "title": "Unsupervised Learning: K-Means, Hierarchical, DBSCAN & PCA",
-  "phaseBadge": "PHASE 7 · MODULE 4 OF 4 (PART 22/56)",
+  "phaseBadge": "PHASE 7 · MODULE 4 OF 4 (PART 22/57)",
   "heroTitle": "Unsupervised ML: <span style=\"color:#c084fc\">K-Means, DBSCAN</span> &amp; PCA",
   "heroSubtitle": "No target column? No problem! Step through 3D K-Means centroid iterations, spot arbitrary density clusters &amp; noise with DBSCAN, read dendrograms, and compress dimensions with PCA.",
   "heroCanvasId": "canvas-p074-hero",

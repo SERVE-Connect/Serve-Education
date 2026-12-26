@@ -2,7 +2,7 @@
   "id": "course-ds-p13-1",
   "fileName": "p13-1-transformers-attention-prompting.html",
   "title": "Transformers, Attention, LLMs & Prompt Engineering",
-  "phaseBadge": "PHASE 13 · MODULE 1 OF 3 (PART 34/56)",
+  "phaseBadge": "PHASE 13 · MODULE 1 OF 3 (PART 34/57)",
   "heroTitle": "Transformers: <span style=\"color:#facc15\">3D Self-Attention</span> &amp; LLMs",
   "heroSubtitle": "Unlock how Gemini, GPT &amp; Claude really think! Orbit a 3D Self-Attention Q×K Matrix Cube, tune Temperature token sampling live, and master structured Prompt Engineering.",
   "heroCanvasId": "canvas-p131-hero",

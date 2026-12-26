@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p17-1",
+  "fileName": "p17-1-git-github-workflows.html",
+  "title": "Git & GitHub: Branching, Merging, PRs & Portfolio",
+  "phaseBadge": "PHASE 17 · MODULE 1 OF 1 (PART 43/57)",
+  "heroTitle": "Git &amp; <span style=\"color:#f472b6\">GitHub Workflows</span> in 3D",
+  "heroSubtitle": "Stop saving <code>project_v2_final_FINAL.zip</code>! Drive an interactive 3D Git Commit-Graph (branch, commit, switch, merge), resolve a real ML merge conflict hands-on, nail Pull Request reviews &amp; launch a stand-out GitHub portfolio!",
+  "heroCanvasId": "canvas-p171-hero",
+  "chips": ["Week 24", "3D Commit Graph", "Conflict Resolver", "PRs & Portfolio", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Commit Graph"],["#s2","Conflict Resolver"],["#s3","DS .gitignore & CLI"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["INIT","git init / clone","Start tracking every code change locally.","#s3"],
+    ["BRANCH","git switch -c feat","Isolate experiments safely off main!","#s1"],
+    ["COMMIT","git add & commit","Save atomic snapshot with clear message.","#s1"],
+    ["MERGE","Solve any conflict","Clean <<<<<<< markers & combine work!","#s2"],
+    ["PR","Pull Request review","Run CI checks, review diff & showcase repo.","#s3"]
+  ],
+  "concepts": {
+    "basics": {"name":"Git Basics, Staging & .gitignore","step":"#s3","label":"Step 3"},
+    "branching": {"name":"Branching, Merging & Conflicts","step":"#s1","label":"Step 1"},
+    "prs": {"name":"Pull Requests & GitHub Portfolio","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["commit","Commit","Immutable snapshot of your staged files with a unique SHA hash, author, timestamp, and message.","\\bcommit\\b"],
+    ["branch","Branch","Lightweight movable pointer to a commit — lets you test new ML features without breaking main!","\\bbranch\\b"],
+    ["pr","Pull Request (PR)","GitHub review workflow proposing to merge a feature branch into main after automated CI checks and peer review.","\\bPull Request\\b"],
+    ["gitignore",".gitignore","File telling Git which local files to NEVER track — secrets (.env), huge datasets (*.csv), models, and .venv!","\\.gitignore"]
+  ],
+  "completeTitle": "Phase 17 Complete — Track 4 Finished!",
+  "completeMsg": "You've mastered Deployment, MLOps, Cloud ML & Git/GitHub! Submit to unlock Track 5: 10 End-to-End Capstone Projects starting with House Price Prediction 3D v3 (Part 44/57)!"
+}

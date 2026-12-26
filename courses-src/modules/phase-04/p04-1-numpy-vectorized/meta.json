@@ -2,7 +2,7 @@
   "id": "course-ds-p04-1",
   "fileName": "p04-1-numpy-vectorized.html",
   "title": "NumPy Vectorized Computing & Broadcasting",
-  "phaseBadge": "PHASE 4 · MODULE 1 OF 3 (PART 11/56)",
+  "phaseBadge": "PHASE 4 · MODULE 1 OF 3 (PART 11/57)",
   "heroTitle": "NumPy: <span style=\"color:#60a5fa\">Vectorized Math</span> &amp; 3D Broadcasting",
   "heroSubtitle": "Replace slow Python loops with blazing-fast C-level array math! Explore 3D Tensor Broadcasting Cubes, boolean masking, slicing views, and stride geometry.",
   "heroCanvasId": "canvas-p041-hero",

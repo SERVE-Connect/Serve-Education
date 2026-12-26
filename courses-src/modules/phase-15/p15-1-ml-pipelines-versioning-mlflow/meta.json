@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p15-1",
+  "fileName": "p15-1-ml-pipelines-versioning-mlflow.html",
+  "title": "ML Pipelines, Model Versioning & MLflow Tracking",
+  "phaseBadge": "PHASE 15 · MODULE 1 OF 2 (PART 39/57)",
+  "heroTitle": "ML Pipelines &amp; <span style=\"color:#34d399\">MLflow Tracking</span> in 3D",
+  "heroSubtitle": "Never ask \"which notebook produced that 0.91 F1 model?\" again! Orbit a 3D Reproducible ML Pipeline DAG, compare experiments &amp; promote models inside an interactive MLflow Registry, and master SemVer model versioning.",
+  "heroCanvasId": "canvas-p151-hero",
+  "chips": ["Week 22", "3D Pipeline DAG", "MLflow Comparator", "Model Registry", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Pipeline DAG"],["#s2","MLflow Comparator"],["#s3","Pipeline + MLflow Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["DATA","Versioned snapshot","Hash/DVC tag exact training dataset version.","#s1"],
+    ["VALIDATE","Schema contract","Block nulls, wrong types & out-of-range rows early.","#s1"],
+    ["PIPELINE","Leak-free transforms","Fit scaler/encoder ONLY on train fold!","#s3"],
+    ["TRACK","MLflow Run log","Log params, metrics, git SHA & model artifact.","#s2"],
+    ["REGISTER","Staging → Prod","Promote winner after metric + latency gate!","#s2"]
+  ],
+  "concepts": {
+    "pipelines": {"name":"Reproducible ML Pipelines & DAGs","step":"#s1","label":"Step 1"},
+    "mlflow": {"name":"Experiment Tracking & MLflow","step":"#s2","label":"Step 2"},
+    "versioning": {"name":"Model Versioning & Registry Stages","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["dag","DAG (Directed Acyclic Graph)","Ordered workflow of steps (Ingest → Validate → Train → Eval) with zero loops, ensuring reproducible execution.","\\bDAG\\b"],
+    ["mlflow","MLflow","Open-source platform for tracking experiment params, metrics, artifacts, and promoting versioned models via a Registry.","\\bMLflow\\b"],
+    ["semver","Semantic Versioning (MAJOR.MINOR.PATCH)","Schema like v2.1.0: MAJOR breaks API/inputs, MINOR adds features/retrains, PATCH fixes minor bugs.","\\bSemVer\\b"],
+    ["registry","Model Registry","Central catalog tracking every model version's lifecycle stage (Staging, Production, Archived) and lineage.","\\bModel Registry\\b"]
+  ],
+  "completeTitle": "Phase 15 · Module 1 Complete!",
+  "completeMsg": "You can build leak-free DAG pipelines and govern models cleanly with MLflow! Submit to unlock CI/CD, Data Drift & Retraining (Part 40/57)."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p14-1",
+  "fileName": "p14-1-serialization-rest-flask-fastapi.html",
+  "title": "Model Serialization, REST APIs, Flask & FastAPI",
+  "phaseBadge": "PHASE 14 · MODULE 1 OF 2 (PART 37/57)",
+  "heroTitle": "Serve Models Live with <span style=\"color:#38bdf8\">REST &amp; FastAPI</span>",
+  "heroSubtitle": "A model trapped inside a Jupyter notebook helps nobody! Save models safely with Joblib, understand HTTP status codes &amp; JSON contracts, compare Flask vs FastAPI, and orbit a live 3D Request→Prediction→Response pipeline.",
+  "heroCanvasId": "canvas-p141-hero",
+  "chips": ["Week 21", "3D API Pipeline", "Pickle vs Joblib", "Flask & FastAPI", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D API Pipeline"],["#s2","Request Tester"],["#s3","Production Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["TRAIN","Save model bundle","Export weights + scaler + version via Joblib.","#s3"],
+    ["CLIENT","HTTP JSON request","Mobile/web sends POST /predict with features.","#s1"],
+    ["VALIDATE","Pydantic schema","Reject bad types or negatives with 422!","#s2"],
+    ["INFER","In-memory predict","Loaded once at startup — fast millisecond scoring.","#s1"],
+    ["RESPOND","JSON + 200 OK","Return prediction, probability & model version.","#s2"]
+  ],
+  "concepts": {
+    "serialize": {"name":"Model Serialization (Pickle vs Joblib)","step":"#s3","label":"Step 3"},
+    "rest": {"name":"REST APIs, JSON & HTTP Status Codes","step":"#s1","label":"Step 1"},
+    "fastapi": {"name":"Flask vs FastAPI & Pydantic Validation","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["pickle","Pickle / Joblib","Python serializers that save trained objects to disk. Joblib handles large NumPy arrays faster; NEVER load untrusted .pkl files!","\\b(pickle|joblib)\\b"],
+    ["rest","REST API","Contract letting web/mobile apps talk to your ML model over HTTP methods (GET, POST) using JSON payloads.","\\bREST API\\b"],
+    ["pydantic","Pydantic","Data-validation library built into FastAPI that auto-checks incoming JSON types and bounds, returning HTTP 422 on bad input.","\\bPydantic\\b"],
+    ["status","HTTP 422 vs 200","200 OK means prediction succeeded; 422 Unprocessable Entity means input JSON failed schema validation; 500 means server crash.","\\b422\\b"]
+  ],
+  "completeTitle": "Phase 14 · Module 1 Complete!",
+  "completeMsg": "You can serialize models safely and expose validated FastAPI/Flask endpoints! Submit to unlock Streamlit & Docker Basics (Part 38/57)."
+}

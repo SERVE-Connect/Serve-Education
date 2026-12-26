@@ -1,0 +1,154 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Don't Reload Per Request!</h2>
+  <p>Your Baner house-price model takes <b>2.4 seconds</b> to load from disk and <b>3 ms</b> to predict. A busy app gets 50 requests/second. Where should you load the model?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Spot on! Load the model ONCE into RAM when FastAPI starts (lifespan event) — every request scores in ~3 ms instead of 2,400 ms!">Once at server startup (inside FastAPI lifespan / global init)</button>
+    <button type="button" class="opt" data-reply="Ouch! Reloading 2.4 s inside /predict crushes CPU, explodes latency, and crashes under traffic!">Inside the /predict function on every HTTP request</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D API Pipeline</a><a href="#s2">2. REST &amp; Validation Tester</a><a href="#s3">3. Pickle, Joblib, Flask &amp; FastAPI</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>From Notebook to Production Service</h2>
+  <p>Saving a trained model with <b>Joblib</b> or <b>Pickle</b> lets another program load your weights without retraining. Wrapping it in a <b>REST API</b> (Flask or FastAPI) lets Android apps, React frontends, and bank servers send JSON features and receive live predictions with clear HTTP status codes!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>मॉडल को <b>Joblib/Pickle</b> से डिस्क पर सेव करें (हमेशा सिर्फ भरोसेमंद फ़ाइलें लोड करें!), फिर <b>FastAPI/Flask REST API</b> से HTTP JSON अनुरोध लेकर तेज़ भविष्यवाणी भेजें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>मॉडेल <b>Joblib/Pickle</b> ने सेव्ह करा (फक्त विश्वासार्ह फाइल्स लोड करा!), आणि <b>FastAPI/Flask REST API</b> द्वारे JSON विनंती घेऊन तत्काळ अंदाज परत पाठवा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ماڈل کو <b>Joblib/Pickle</b> سے محفوظ کریں (صرف قابلِ اعتماد فائلیں لوڈ کریں!) اور <b>FastAPI/Flask REST API</b> کے ذریعے JSON درخواست پر فوراً پیشگوئی واپس بھیجیں!</div>
+  <div class="callout"><b>Security Rule #1 — Pickle Executes Arbitrary Code!</b> Never call <code>pickle.load()</code> or <code>joblib.load()</code> on files downloaded from strangers. For cross-language or untrusted sharing, export to <b>ONNX</b> or <b>safetensors</b>. Always bundle <code>model + preprocessor + schema_version</code> together!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above to trace one prediction request.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D ML Request → Validation → Model → Response Pipeline</h2>
+  <p>Drag to orbit! Switch HTTP scenarios below to watch a live packet travel from the <b>Client App</b> through <b>API Gateway</b>, <b>Pydantic Validator</b>, and <b>In-Memory Joblib Model</b> — or bounce straight back with <b>HTTP 422</b> before touching your model!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-apim="ok">POST /predict (200 OK)</button>
+        <button type="button" class="mode-btn" data-apim="bad">POST /predict (422 Invalid!)</button>
+        <button type="button" class="mode-btn" data-apim="health">GET /health (200)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-api-3d" aria-label="Interactive 3D ML REST API pipeline"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="apiPill">200 OK · Client → Gateway → Pydantic ✓ → Joblib (3 ms) → {"price_lakh": 96.4}</span>
+    </div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>HTTP Code</th><th>Meaning</th><th>Typical ML API Trigger</th></tr></thead>
+      <tbody>
+        <tr><td><b>200 OK</b></td><td>Success</td><td><code>GET /health</code> or valid <code>POST /predict</code></td></tr>
+        <tr><td><b>400 Bad Request</b></td><td>Malformed syntax</td><td>Broken JSON string (missing closing brace)</td></tr>
+        <tr><td><b>401 / 403</b></td><td>Auth failure</td><td>Missing/invalid <code>X-API-Key</code> or Bearer token</td></tr>
+        <tr><td><b>404 Not Found</b></td><td>Wrong route</td><td>Calling <code>/predcit</code> typo instead of <code>/predict</code></td></tr>
+        <tr><td><b>422 Unprocessable</b></td><td>Schema error</td><td>FastAPI Pydantic catches <code>area_sqft: -500</code> or string</td></tr>
+        <tr><td><b>500 Server Error</b></td><td>Bug/crash</td><td>Model file missing or unhandled <code>NaN</code> crash</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive REST Request &amp; Pydantic Validator</h2>
+  <p>Edit the JSON fields of a Pune flat prediction request and fire a simulated call comparing <b>FastAPI</b> (strict Pydantic types + auto OpenAPI <code>/docs</code>) vs <b>Flask</b> (manual checks):</p>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider">
+        <label for="apiArea"><span>area_sqft</span><b id="apiAreaV">1200</b></label>
+        <input type="range" id="apiArea" min="-200" max="4000" step="100" value="1200">
+      </div>
+      <div class="slider">
+        <label for="apiBhk"><span>bedrooms (1–6)</span><b id="apiBhkV">2</b></label>
+        <input type="range" id="apiBhk" min="0" max="8" step="1" value="2">
+      </div>
+      <div class="slider">
+        <label for="apiCity"><span>city</span></label>
+        <select id="apiCity" style="min-height:36px;border-radius:8px;padding:4px 8px">
+          <option value="Pune">Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="">"" (empty — test error!)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn small" id="apiSendBtn">🚀 Send POST /predict</button>
+      <button type="button" class="btn light small" id="apiBadBtn">Inject Bad Payload</button>
+      <span class="note" id="apiStatusNote">Status: ready</span>
+    </div>
+    <pre class="out" id="apiOut" aria-live="polite"></pre>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Feature</th><th>Flask</th><th>FastAPI (2026 default for ML APIs)</th></tr></thead>
+      <tbody>
+        <tr><td>Validation</td><td>Manual <code>if/else</code> checks</td><td>Built-in <b>Pydantic v2</b> type &amp; range enforcement</td></tr>
+        <tr><td>Interactive Docs</td><td>Requires extra plugins</td><td>Auto Swagger UI at <code>/docs</code> &amp; ReDoc at <code>/redoc</code></td></tr>
+        <tr><td>Async / Concurrency</td><td>WSGI (sync by default)</td><td>ASGI (<code>async def</code> + Uvicorn, great for LLM calls)</td></tr>
+        <tr><td>Best Use</td><td>Tiny legacy tools / templates</td><td>Production ML, microservices &amp; GenAI backends</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Serialization, Flask &amp; FastAPI Snippets</h2>
+<pre class="code"><code># 1) Save model + metadata bundle with Joblib (faster than pickle for NumPy arrays!)
+import joblib
+bundle = {"model": pipe, "version": "1.2.0", "features": ["area_sqft", "bedrooms", "city"]}
+joblib.dump(bundle, "house_price_v1.joblib", compress=3)
+
+# 2) FastAPI + Pydantic v2 production service (run: uvicorn app:app --host 0.0.0.0 --port 8000)
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+state = {}
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    state["bundle"] = joblib.load("house_price_v1.joblib")  # Loaded ONCE at boot!
+    yield
+    state.clear()
+
+app = FastAPI(title="Pune House Price API", lifespan=lifespan)
+
+class FlatIn(BaseModel):
+    area_sqft: float = Field(gt=100, le=20000)
+    bedrooms: int = Field(ge=1, le=6)
+    city: str = Field(min_length=2)
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_version": state["bundle"]["version"]}
+
+@app.post("/predict")
+def predict(flat: FlatIn):
+    # Validate -> predict -> return typed JSON
+    b = state["bundle"]
+    pred = float(b["model"].predict([[flat.area_sqft, flat.bedrooms, flat.city]])[0])
+    return {"price_lakh": round(pred, 2), "model_version": b["version"]}</code></pre>
+<pre class="code"><code># Flask equivalent (minimal WSGI service)
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+bundle = joblib.load("house_price_v1.joblib")
+
+@app.post("/predict")
+def predict_flask():
+    data = request.get_json(silent=True) or {}
+    if data.get("area_sqft", 0) &lt;= 100:
+        return jsonify({"error": "area_sqft must be &gt; 100"}), 422
+    return jsonify({"price_lakh": 96.4, "model_version": bundle["version"]}), 200</code></pre>
+</section>
