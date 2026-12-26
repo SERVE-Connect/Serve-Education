@@ -2,7 +2,7 @@
   "id": "course-ds-p03-2",
   "fileName": "p03-2-sql-intermediate.html",
   "title": "Intermediate SQL: Joins, Aggregation, CASE & Views",
-  "phaseBadge": "PHASE 3 · MODULE 2 OF 3 (PART 9/56)",
+  "phaseBadge": "PHASE 3 · MODULE 2 OF 3 (PART 9/57)",
   "heroTitle": "Intermediate SQL: <span style=\"color:#34d399\">Joins, Grouping</span> &amp; Views",
   "heroSubtitle": "Stitch tables together like a real analytics engineer! Master GROUP BY, HAVING, CASE WHEN, INNER/LEFT/SELF JOINs, UNION vs UNION ALL, and Views with a 3D Join Row-Match Visualizer.",
   "heroCanvasId": "canvas-p032-hero",

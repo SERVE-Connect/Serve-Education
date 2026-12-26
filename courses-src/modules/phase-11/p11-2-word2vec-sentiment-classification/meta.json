@@ -2,7 +2,7 @@
   "id": "course-ds-p11-2",
   "fileName": "p11-2-word2vec-sentiment-classification.html",
   "title": "Word2Vec, Sentiment Analysis & Text Classification",
-  "phaseBadge": "PHASE 11 · MODULE 2 OF 2 (PART 30/56)",
+  "phaseBadge": "PHASE 11 · MODULE 2 OF 2 (PART 30/57)",
   "heroTitle": "Word2Vec: <span style=\"color:#d8b4fe\">Meaning as Geometry</span> &amp; Sentiment",
   "heroSubtitle": "Watch words float in 3D space where king − man + woman ≈ queen! Understand Skip-Gram vs CBOW, build a Sentiment Analyzer, and compute Cosine Similarity from scratch.",
   "heroCanvasId": "canvas-p112-hero",

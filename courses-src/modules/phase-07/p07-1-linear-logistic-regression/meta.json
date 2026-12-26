@@ -2,7 +2,7 @@
   "id": "course-ds-p07-1",
   "fileName": "p07-1-linear-logistic-regression.html",
   "title": "Linear & Logistic Regression (3D Planes & Sigmoid)",
-  "phaseBadge": "PHASE 7 · MODULE 1 OF 4 (PART 19/56)",
+  "phaseBadge": "PHASE 7 · MODULE 1 OF 4 (PART 19/57)",
   "heroTitle": "Linear &amp; <span style=\"color:#fbbf24\">Logistic Regression</span> in 3D",
   "heroSubtitle": "Predict prices with lines and probabilities with S-curves! Orbit a 3D Sigmoid Probability Surface, slide decision boundaries, compare MSE vs Log-Loss &amp; code sigmoid + gradient updates from scratch.",
   "heroCanvasId": "canvas-p071-hero",

@@ -2,7 +2,7 @@
   "id": "course-ds-p06-2",
   "fileName": "p06-2-time-text-features.html",
   "title": "Time-Based, Cyclical & Text Feature Engineering",
-  "phaseBadge": "PHASE 6 · MODULE 2 OF 2 (PART 17/56)",
+  "phaseBadge": "PHASE 6 · MODULE 2 OF 2 (PART 17/57)",
   "heroTitle": "Time &amp; Text Features: <span style=\"color:#facc15\">3D Cyclical Helix</span> &amp; N-Grams",
   "heroSubtitle": "Stop telling models that December (12) is far away from January (1)! Build leak-free lags, rolling windows, 3D Sin/Cos cyclical coordinates, and high-signal text n-gram &amp; keyword features.",
   "heroCanvasId": "canvas-p062-hero",
@@ -28,5 +28,5 @@
     ["ngram","N-Gram","Contiguous sequence of n words: unigrams ('fast'), bigrams ('super fast'), trigrams ('not very good').","\\bn-?grams?\\b"]
   ],
   "completeTitle": "Phase 6 Complete — Ready for Machine Learning!",
-  "completeMsg": "You've conquered NumPy, Pandas, EDA, Data Cleaning & Feature Engineering! Submit to unlock Phase 7: Pune Realty Detective ML Lab (Part 18/56)!"
+  "completeMsg": "You've conquered NumPy, Pandas, EDA, Data Cleaning & Feature Engineering! Submit to unlock Phase 7: Pune Realty Detective ML Lab (Part 18/57)!"
 }

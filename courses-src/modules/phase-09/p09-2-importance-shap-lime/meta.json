@@ -2,7 +2,7 @@
   "id": "course-ds-p09-2",
   "fileName": "p09-2-importance-shap-lime.html",
   "title": "Feature Importance & Model Explainability (SHAP & LIME)",
-  "phaseBadge": "PHASE 9 · MODULE 2 OF 2 (PART 26/56)",
+  "phaseBadge": "PHASE 9 · MODULE 2 OF 2 (PART 26/57)",
   "heroTitle": "Explainable AI: <span style=\"color:#2dd4bf\">SHAP Waterfalls</span> &amp; LIME",
   "heroSubtitle": "Banks &amp; hospitals reject black boxes! Crack open any tree or neural net using Permutation Importance, a 3D SHAP Contribution Waterfall &amp; LIME local surrogates on an Indian loan case.",
   "heroCanvasId": "canvas-p092-hero",

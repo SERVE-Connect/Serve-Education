@@ -2,7 +2,7 @@
   "id": "course-ds-p12-2",
   "fileName": "p12-2-tensorflow-keras-pytorch.html",
   "title": "TensorFlow, Keras & PyTorch Side-by-Side",
-  "phaseBadge": "PHASE 12 · MODULE 2 OF 3 (PART 32/56)",
+  "phaseBadge": "PHASE 12 · MODULE 2 OF 3 (PART 32/57)",
   "heroTitle": "TensorFlow, Keras &amp; <span style=\"color:#f87171\">PyTorch</span> Mastery",
   "heroSubtitle": "Stop memorizing two separate worlds! Inspect a 3D Tensor Batch Cube, translate fluently between Keras &amp; PyTorch training loops, and master AdamW, Dropout, BatchNorm &amp; Parameter Counting.",
   "heroCanvasId": "canvas-p122-hero",

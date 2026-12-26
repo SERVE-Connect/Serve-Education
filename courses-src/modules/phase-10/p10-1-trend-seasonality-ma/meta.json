@@ -2,7 +2,7 @@
   "id": "course-ds-p10-1",
   "fileName": "p10-1-trend-seasonality-ma.html",
   "title": "Time Series: Trend, Seasonality & Moving Averages",
-  "phaseBadge": "PHASE 10 · MODULE 1 OF 2 (PART 27/56)",
+  "phaseBadge": "PHASE 10 · MODULE 1 OF 2 (PART 27/57)",
   "heroTitle": "Time Series: <span style=\"color:#60a5fa\">3D Decomposition</span> &amp; Smoothing",
   "heroSubtitle": "Pull apart a noisy Indian e-commerce demand curve into 3D floating layers: Raw = Trend + Seasonality + Residual! Slide Moving Average windows &amp; master stationarity (ADF test &amp; differencing).",
   "heroCanvasId": "canvas-p101-hero",

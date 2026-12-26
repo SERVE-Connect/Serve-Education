@@ -2,7 +2,7 @@
   "id": "course-ds-p12-1",
   "fileName": "p12-1-neural-networks-backprop.html",
   "title": "Neural Networks, Activations & Backpropagation",
-  "phaseBadge": "PHASE 12 · MODULE 1 OF 3 (PART 31/56)",
+  "phaseBadge": "PHASE 12 · MODULE 1 OF 3 (PART 31/57)",
   "heroTitle": "Deep Learning: <span style=\"color:#fb7185\">Neural Nets</span> &amp; Backpropagation",
   "heroSubtitle": "Watch forward signals and backward error gradients pulse through a glowing 3D MLP! Compare ReLU, Sigmoid, Tanh &amp; GELU, diagnose vanishing gradients, and code backprop from scratch.",
   "heroCanvasId": "canvas-p121-hero",

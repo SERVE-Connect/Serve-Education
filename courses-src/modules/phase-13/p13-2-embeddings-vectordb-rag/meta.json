@@ -2,7 +2,7 @@
   "id": "course-ds-p13-2",
   "fileName": "p13-2-embeddings-vectordb-rag.html",
   "title": "Embeddings, Vector Databases & RAG Architecture",
-  "phaseBadge": "PHASE 13 · MODULE 2 OF 3 (PART 35/56)",
+  "phaseBadge": "PHASE 13 · MODULE 2 OF 3 (PART 35/57)",
   "heroTitle": "RAG &amp; <span style=\"color:#2dd4bf\">Vector Databases</span> in 3D",
   "heroSubtitle": "Stop LLM hallucinations by grounding answers in your own PDFs &amp; policies! Orbit a 3D Cosine-Similarity Vector DB search space, test Chunk Size &amp; Overlap live, and code Recall@k!",
   "heroCanvasId": "canvas-p132-hero",

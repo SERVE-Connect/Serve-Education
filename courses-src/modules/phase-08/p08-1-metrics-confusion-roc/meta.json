@@ -2,7 +2,7 @@
   "id": "course-ds-p08-1",
   "fileName": "p08-1-metrics-confusion-roc.html",
   "title": "Model Metrics: Confusion Matrix, F1, ROC-AUC & RMSE",
-  "phaseBadge": "PHASE 8 · MODULE 1 OF 2 (PART 23/56)",
+  "phaseBadge": "PHASE 8 · MODULE 1 OF 2 (PART 23/57)",
   "heroTitle": "Model Evaluation: <span style=\"color:#38bdf8\">Confusion Matrix</span>, F1 &amp; ROC",
   "heroSubtitle": "Stop trusting accuracy on imbalanced fraud data! Drag a live decision threshold to reshape 3D Confusion Matrix blocks, watch Precision vs Recall tug-of-war, inspect ROC-AUC, and compare MAE/MSE/RMSE/R².",
   "heroCanvasId": "canvas-p081-hero",

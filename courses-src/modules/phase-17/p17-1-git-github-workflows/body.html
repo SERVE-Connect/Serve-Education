@@ -1,0 +1,92 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Never Push Secrets!</h2>
+  <p>You accidentally ran <code>git add .</code> in a project folder containing <code>.env</code> (your OpenAI/AWS keys) and a <b>2.4 GB raw CSV</b>. What file prevents Git from tracking them?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="YES! Create .gitignore BEFORE your first commit — exclude .env, .venv/, __pycache__/, *.csv, and large model weights!"><code>.gitignore</code> (added before committing!)</button>
+    <button type="button" class="opt" data-reply="Deleting a secret in a later commit STILL leaves it forever in Git history — bots scrape public GitHub repos in seconds!">Just add a second commit deleting the line later</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Git Commit Graph</a><a href="#s2">2. Merge Conflict Trainer</a><a href="#s3">3. DS .gitignore &amp; PR Checklist</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Time Machine + Team Multiplayer + Living Resume</h2>
+  <p><b>Git</b> records every milestone of your project locally so you can rewind mistakes instantly. <b>GitHub</b> adds cloud collaboration — <b>feature branches</b>, automated CI checks, <b>Pull Requests (PRs)</b>, and a recruiter-ready portfolio showcasing clean code &amp; READMEs!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>कभी भी सीधे <code>main</code> पर अधूरा काम न करें — <b>feature branch</b> बनाएँ, छोटे साफ़ <b>commits</b> करें, <code>.gitignore</code> में secrets/बड़ा डेटा रखें, और <b>Pull Request (PR)</b> के ज़रिए समीक्षा करके merge करें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>थेट <code>main</code> वर अपूर्ण काम करू नका — <b>feature branch</b> तयार करा, छोटे स्वच्छ <b>commits</b> करा, <code>.gitignore</code> मध्ये secrets/मोठा डेटा ठेवा आणि <b>Pull Request (PR)</b> द्वारे merge करा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>کبھی بھی براہِ راست <code>main</code> پر ادھورا کام نہ کریں — <b>feature branch</b> بنائیں، چھوٹے صاف <b>commits</b> کریں، <code>.gitignore</code> میں secrets اور بڑا ڈیٹا رکھیں اور <b>Pull Request (PR)</b> کے ذریعے merge کریں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Interactive 3D Git Commit-Graph Simulator</h2>
+  <p>Drive Git live! Create a feature branch, add commits on <code>main</code> or <code>feat/xgb</code>, switch between them, and watch a <b>3D Merge Commit</b> stitch both rails back together:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" id="gitCommitBtn">+ Commit</button>
+        <button type="button" class="mode-btn" id="gitBranchBtn">⑂ Branch feat/xgb</button>
+        <button type="button" class="mode-btn" id="gitSwitchBtn">⇄ Switch HEAD</button>
+        <button type="button" class="mode-btn" id="gitMergeBtn">⤵ Merge → main</button>
+        <button type="button" class="mode-btn" id="gitResetBtn">↺ Reset</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-git-3d" aria-label="Interactive 3D Git commit graph simulator"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="gitPill">HEAD → main · 2 commits · Click "Branch feat/xgb" to isolate work!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Hands-On ML Merge Conflict Resolver</h2>
+  <p>Both you (<code>main</code>) and a teammate (<code>feat/recall-boost</code>) edited the fraud threshold line in <code>config.py</code>. Inspect Git's markers and choose the cleanest resolution:</p>
+  <div class="lab-card">
+    <pre class="out" id="cfBox">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (main)
+FRAUD_THRESHOLD = 0.50
+=======
+FRAUD_THRESHOLD = 0.35  # validated +9% recall on holdout
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/recall-boost</pre>
+    <div class="row">
+      <button type="button" class="btn small" data-cf="ours">Keep HEAD (0.50)</button>
+      <button type="button" class="btn small" data-cf="theirs">Keep feat (0.35 + comment)</button>
+      <button type="button" class="btn light small" data-cf="bad">Leave &lt;&lt;&lt;&lt;&lt;&lt;&lt; markers in file</button>
+    </div>
+    <p class="note" id="cfMsg" aria-live="polite">Pick a resolution above — then remember: <code>git add config.py &amp;&amp; git commit</code>!</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Data Science <code>.gitignore</code> &amp; PR Workflow</h2>
+<pre class="code"><code># .gitignore for Data Science / ML repos
+.env
+*.pem
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/raw/*.csv
+data/raw/*.parquet
+*.pkl
+*.joblib
+mlruns/</code></pre>
+<pre class="code"><code># Daily Branch -&gt; PR workflow (Conventional Commits!)
+git switch main &amp;&amp; git pull origin main
+git switch -c feat/add-shap-plot
+# ... edit code, run tests ...
+git status
+git add src/explain.py tests/test_explain.py
+git commit -m "feat: add SHAP waterfall chart for loan rejections"
+git push -u origin feat/add-shap-plot
+# Open Pull Request on GitHub -&gt; CI passes -&gt; Peer review -&gt; Squash &amp; Merge!</code></pre>
+<p class="note"><b>GitHub Portfolio Checklist:</b> Pin 4–6 end-to-end projects · Clear README with problem, metric table, architecture diagram &amp; screenshot · Reproducible <code>requirements.txt</code> · Zero leaked keys or giant notebooks!</p>
+</section>

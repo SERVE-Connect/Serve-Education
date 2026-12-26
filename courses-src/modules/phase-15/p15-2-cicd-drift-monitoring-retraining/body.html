@@ -1,0 +1,84 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Data Drift vs Concept Drift!</h2>
+  <p>Your credit-scoring model was trained before a sudden interest-rate spike. Applicants have the <b>same salaries and ages</b>, yet default rates double! What shifted?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Bullseye! The inputs X look similar, but the real-world mapping P(Y | X) changed — classic Concept Drift!">Concept Drift — P(Y | X) changed</button>
+    <button type="button" class="opt" data-reply="Data Drift means inputs P(X) shifted (e.g., younger users signing up). Here the relationship to defaults changed!">Pure Python syntax bug</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Data Drift Surface</a><a href="#s2">2. Retraining Policy Simulator</a><a href="#s3">3. CI/CD GitHub Actions YAML</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Day 2 Is Where Most ML Models Fail</h2>
+  <p>Shipping a model is only 20% of the job. Once live, software breaks (CI/CD fixes this) AND <b>data mutates</b> — festivals, inflation, new competitors, or broken mobile app updates quietly erode accuracy unless you monitor <b>Data Drift (PSI/KS)</b> and run automated retraining gates.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>CI/CD</b> हर बदलाव पर टेस्ट और गुणवत्ता जाँच स्वतः चलाता है। लाइव होने के बाद <b>PSI (Population Stability Index)</b> से <b>Data Drift</b> पकड़ें — <code>≥ 0.25</code> होते ही retraining अलर्ट बजे!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>CI/CD</b> प्रत्येक बदलावर चाचण्या आणि गुणवत्ता तपासणी आपोआप चालवते. मॉडेल लाइव्ह झाल्यावर <b>PSI</b> वापरून <b>Data Drift</b> ओळखा — <code>≥ 0.25</code> झाल्यास retraining अलर्ट मिळवा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>CI/CD</b> ہر تبدیلی پر خودکار ٹیسٹ اور معیار کی جانچ چلاتا ہے۔ لائیو ہونے کے بعد <b>PSI</b> سے <b>Data Drift</b> پکڑیں — <code>≥ 0.25</code> پر فوراً retraining الرٹ!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Live Data-Drift Distribution Surface (PSI Monitor)</h2>
+  <p>Drag the <b>Distribution Shift</b> slider to watch today's <b>Live Serving Traffic (coral)</b> pull away from the <b>Training Baseline (cyan)</b> in 3D space — and watch <b>PSI</b> flip the system status live!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="row" style="margin:0;width:100%">
+        <label class="note" for="drShift" style="color:#dbe6fb">Distribution Shift (σ): <b id="drShiftV">0.30</b></label>
+        <input type="range" id="drShift" min="0" max="2.4" step="0.1" value="0.3" style="flex:1;max-width:300px;accent-color:#fb7185">
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-drift-3d" aria-label="Interactive 3D data drift PSI distribution surface"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="drPill">PSI = 0.04 · HEALTHY (&lt; 0.10) — Keep Serving!</span>
+    </div>
+  </div>
+  <p class="note"><b>Rule of thumb for PSI:</b> <code>&lt; 0.10</code> Stable · <code>0.10 – 0.25</code> Slight/Moderate Shift (Monitor) · <code>≥ 0.25</code> Significant Drift (Alert &amp; Retrain check!).</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive Retraining Policy Simulator</h2>
+  <p>Choose a trigger strategy and inspect how it handles 4 live production incidents (broken ETL null spike, Diwali weekend shift, gradual inflation, false alarm):</p>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider">
+        <label for="retPsi"><span>PSI Alert Threshold</span><b id="retPsiV">0.25</b></label>
+        <input type="range" id="retPsi" min="0.10" max="0.40" step="0.05" value="0.25">
+      </div>
+      <div class="slider">
+        <label for="retCool"><span>Cooldown Days</span><b id="retCoolV">7</b></label>
+        <input type="range" id="retCool" min="0" max="14" step="1" value="7">
+      </div>
+    </div>
+    <div id="retOut" class="tw" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready GitHub Actions ML CI/CD Gate</h2>
+<pre class="code"><code># .github/workflows/ml-ci.yml
+name: ML CI/CD Gate
+on: [pull_request]
+jobs:
+  verify-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest tests/test_features.py tests/test_schema.py
+      - name: Quality Gate (F1 &gt;= 0.85, PSI &lt; 0.25)
+        run: python scripts/eval_gate.py --min-f1 0.85 --max-latency-ms 50</code></pre>
+<p class="note"><b>Pro tip:</b> Never auto-deploy a retrained model blindly! Pair <b>auto-retrain</b> with an automated <b>champion vs challenger eval gate</b> + <b>5% canary rollout</b> + instant rollback!</p>
+</section>

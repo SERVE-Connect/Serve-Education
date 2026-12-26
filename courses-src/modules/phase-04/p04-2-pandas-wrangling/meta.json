@@ -2,7 +2,7 @@
   "id": "course-ds-p04-2",
   "fileName": "p04-2-pandas-wrangling.html",
   "title": "Pandas Data Wrangling: GroupBy, Merge & Pivot",
-  "phaseBadge": "PHASE 4 · MODULE 2 OF 3 (PART 12/56)",
+  "phaseBadge": "PHASE 4 · MODULE 2 OF 3 (PART 12/57)",
   "heroTitle": "Pandas: <span style=\"color:#818cf8\">DataFrames</span>, GroupBy &amp; Pivot Tables",
   "heroSubtitle": "Tame messy real-world CSVs! Master Series, DataFrames, missing values, Split-Apply-Combine GroupBy, relational Merge, and Pivot Tables with a 3D Block Transformer.",
   "heroCanvasId": "canvas-p042-hero",

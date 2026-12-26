@@ -1,0 +1,81 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Accidental Bad Overwrite!</h2>
+  <p>A buggy nightly Spark job accidentally overwrote your <b>Silver</b> table with corrupted zeros. Why does <b>Delta Lake</b> save your weekend?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Lifesaver! Delta Lake keeps an immutable JSON transaction log so you can run RESTORE TABLE ... TO VERSION AS OF 12 in seconds!">Time Travel! Restore the exact clean version from the Delta transaction log</button>
+    <button type="button" class="opt" data-reply="Plain CSV/Parquet files have no ACID log — once overwritten, the old rows are gone unless separately backed up!">Hope someone emailed themselves a copy last month</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Medallion Lakehouse</a><a href="#s2">2. Multi-Cloud Mapper</a><a href="#s3">3. Databricks, Azure &amp; Vertex Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>One Mental Model — Every Enterprise Cloud</h2>
+  <p>Your first job might run <b>Azure ML</b>, your second <b>Google Vertex AI</b>, and your third <b>Databricks</b>! Good news: the core architecture is identical everywhere — object storage → Medallion cleaning (<b>Bronze → Silver → Gold</b>) → managed training → registry → monitored endpoint.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>चाहे <b>AWS</b>, <b>Azure ML</b>, <b>Google Vertex AI</b> हो या <b>Databricks</b> — पैटर्न वही है: <b>Bronze (कच्चा) → Silver (साफ़) → Gold (ML/BI के लिए तैयार)</b> + Delta Lake Time Travel!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>AWS</b>, <b>Azure ML</b>, <b>Google Vertex AI</b> किंवा <b>Databricks</b> — पद्धत एकच असते: <b>Bronze (कच्चा) → Silver (स्वच्छ) → Gold (ML/BI साठी तयार)</b> + Delta Lake Time Travel!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>چاہے <b>AWS</b>، <b>Azure ML</b>، <b>Google Vertex AI</b> ہو یا <b>Databricks</b> — بنیادی نقشہ ایک ہی ہے: <b>Bronze (خام) → Silver (صاف) → Gold (ML/BI کے لیے تیار)</b> اور Delta Lake Time Travel!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Medallion Lakehouse Stack (Bronze → Silver → Gold)</h2>
+  <p>Drag to orbit! Click any Lakehouse tier below to inspect data quality, schema rules, and Delta ACID protection:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-lkh="gold">Gold · ML &amp; BI Ready</button>
+        <button type="button" class="mode-btn" data-lkh="silver">Silver · Clean &amp; Joined</button>
+        <button type="button" class="mode-btn" data-lkh="bronze">Bronze · Raw Immutable</button>
+        <button type="button" class="mode-btn" data-lkh="unity">Unity Catalog / Governance</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-lakehouse-3d" aria-label="Interactive 3D Databricks Medallion Lakehouse stack"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="lkhPill">Gold Layer · Aggregated features, KPIs &amp; Feature Store tables feeding dashboards &amp; models</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive Multi-Cloud Service Mapper</h2>
+  <p>Filter by capability to translate effortlessly across <b>AWS</b>, <b>Azure</b>, <b>Google Cloud</b>, and <b>Databricks</b> in interviews:</p>
+  <div class="lab-card">
+    <div class="row" id="mcFilters">
+      <button type="button" class="btn small" data-mcf="all">All Capabilities</button>
+      <button type="button" class="btn light small" data-mcf="storage">Storage &amp; SQL</button>
+      <button type="button" class="btn light small" data-mcf="ml">ML &amp; Training</button>
+      <button type="button" class="btn light small" data-mcf="genai">GenAI &amp; Serving</button>
+    </div>
+    <div class="tw" id="mcTbl"></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Databricks Delta, Vertex AI &amp; Azure ML Snippets</h2>
+<pre class="code"><code># Databricks PySpark: Bronze -> Silver Delta table with schema hygiene &amp; Time Travel
+raw = spark.read.table("prod.bronze.upi_txns")
+silver = (raw.dropDuplicates(["txn_id"])
+             .filter("amount &gt; 0 AND status IS NOT NULL"))
+silver.write.format("delta").mode("overwrite").saveAsTable("prod.silver.upi_txns")
+# Roll back anytime: SELECT * FROM prod.silver.upi_txns VERSION AS OF 3;
+
+# Google Vertex AI: Initialize project &amp; launch managed job
+from google.cloud import aiplatform
+aiplatform.init(project="my-ds-prod", location="asia-south1")  # Mumbai!
+
+# Azure ML SDK v2: Connect to workspace
+from azure.ai.ml import MLClient
+from azure.identity import DefaultAzureCredential
+ml_client = MLClient(DefaultAzureCredential(), "sub-id", "rg-ml", "ws-mumbai")</code></pre>
+</section>

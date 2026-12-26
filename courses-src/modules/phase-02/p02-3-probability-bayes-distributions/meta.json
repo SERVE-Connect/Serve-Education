@@ -2,7 +2,7 @@
   "id": "course-ds-p02-3",
   "fileName": "p02-3-probability-bayes-distributions.html",
   "title": "Probability, Bayes' Theorem & Random Variables",
-  "phaseBadge": "PHASE 2 · MODULE 3 OF 4 (PART 6/56)",
+  "phaseBadge": "PHASE 2 · MODULE 3 OF 4 (PART 6/57)",
   "heroTitle": "Probability &amp; <span style=\"color:#f472b6\">Bayes in 3D</span>",
   "heroSubtitle": "See why a 99% accurate medical test can STILL be wrong 90% of the time! Slice our interactive 3D Bayes' Belief Cube, explore Binomial & Poisson distributions, and compute expected value in Python.",
   "heroCanvasId": "canvas-p023-hero",

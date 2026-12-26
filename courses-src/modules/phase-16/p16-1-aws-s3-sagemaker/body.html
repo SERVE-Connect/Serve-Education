@@ -1,0 +1,97 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Avoid the ₹80,000 Idle GPU Bill!</h2>
+  <p>You only generate churn predictions <b>once every night at 2 AM</b> for 10 minutes. Which SageMaker serving mode saves the most money?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Smart CFO move! Batch Transform spins up compute ONLY during the 10-minute job and shuts down to ₹0 afterward!">Batch Transform (spin up → score → auto-stop!)</button>
+    <button type="button" class="opt" data-reply="Ouch! A 24/7 GPU real-time endpoint bills all 1,430 idle minutes every single day!">24/7 always-on ml.g5.2xlarge Real-Time Endpoint</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D AWS ML Architecture</a><a href="#s2">2. S3 &amp; Spot Cost Estimator</a><a href="#s3">3. boto3 &amp; SageMaker Snippets</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Elastic Compute, Cheap Storage, Strict Budgets</h2>
+  <p>Cloud ML boils down to three habits: keep your data close to compute in the right region (e.g. <b><code>ap-south-1</code> Mumbai</b> for Indian users), store columnar <b>Parquet</b> files in <b>Amazon S3</b> with lifecycle rules, and lock every notebook/job behind <b>IAM least-privilege roles</b> + billing alerts!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>Amazon S3</b> में डेटा (Parquet) रखें, <b>IAM least privilege</b> से सुरक्षित पहुँच दें, और <b>SageMaker Managed Spot</b> से ~70% सस्ती GPU ट्रेनिंग चलाएँ — रात के काम के लिए <b>Batch Transform</b> चुनें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>Amazon S3</b> मध्ये डेटा (Parquet) ठेवा, <b>IAM least privilege</b> ने सुरक्षित ठेवा, आणि <b>SageMaker Managed Spot</b> वापरून ~70% कमी खर्चात ट्रेनिंग करा — बॅच कामासाठी <b>Batch Transform</b> निवडा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Amazon S3</b> میں ڈیٹا (Parquet) رکھیں، <b>IAM least privilege</b> سے محفوظ رسائی دیں، اور <b>SageMaker Managed Spot</b> سے ~70% سستی GPU ٹریننگ چلائیں — رات کے کام کے لیے <b>Batch Transform</b> چنیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D AWS S3 → SageMaker Training → Serving Architecture</h2>
+  <p>Drag to orbit! Switch deployment patterns below to compare <b>Real-Time Endpoint</b>, <b>Serverless Inference</b>, and <b>Batch Transform</b>:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-awsm="rt">Real-Time Endpoint</button>
+        <button type="button" class="mode-btn" data-awsm="srv">Serverless (Scale-to-0)</button>
+        <button type="button" class="mode-btn" data-awsm="batch">Batch Transform</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-aws-3d" aria-label="Interactive 3D AWS S3 and SageMaker architecture"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="awsPill">Real-Time · Always-on low latency (&lt;20 ms) · Best for UPI fraud &amp; live search</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive S3 &amp; Spot Training Cost Calculator (USD + ₹ INR)</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider">
+        <label for="awsGb"><span>S3 Data Size (GB)</span><b id="awsGbV">250</b></label>
+        <input type="range" id="awsGb" min="10" max="5000" step="10" value="250">
+      </div>
+      <div class="slider">
+        <label for="awsTier"><span>S3 Storage Class</span></label>
+        <select id="awsTier" style="min-height:36px;border-radius:8px;padding:4px 8px">
+          <option value="standard">Standard ($0.025/GB-mo)</option>
+          <option value="ia">Infrequent Access ($0.0138/GB-mo)</option>
+          <option value="glacier">Glacier Deep Archive ($0.002/GB-mo)</option>
+        </select>
+      </div>
+      <div class="slider">
+        <label for="awsHrs"><span>GPU Train Hours/mo</span><b id="awsHrsV">20</b></label>
+        <input type="range" id="awsHrs" min="1" max="200" step="1" value="20">
+      </div>
+    </div>
+    <div class="row">
+      <label class="chip" style="cursor:pointer"><input type="checkbox" id="awsSpot" checked> Enable Managed Spot Training (~70% discount!)</label>
+    </div>
+    <pre class="out" id="awsCostOut" aria-live="polite"></pre>
+  </div>
+  <p class="note">Rates are illustrative approximate <code>ap-south-1</code> training estimates (~₹84 / USD) for budgeting intuition.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready boto3 S3 &amp; SageMaker Spot Training</h2>
+<pre class="code"><code>import boto3, sagemaker
+from sagemaker.estimator import Estimator
+
+# 1) Upload versioned Parquet to S3 (never hardcode AWS keys — use IAM Roles!)
+s3 = boto3.client("s3", region_name="ap-south-1")
+s3.upload_file("train.parquet", "serve-ml-mumbai", "churn/v2/train.parquet")
+
+# 2) SageMaker Managed Spot Training (check-pointing protects progress!)
+est = Estimator(
+    image_uri=sagemaker.image_uris.retrieve("xgboost", "ap-south-1", "1.7-1"),
+    role=sagemaker.get_execution_role(),
+    instance_count=1, instance_type="ml.m5.xlarge",
+    use_spot_instances=True, max_run=3600, max_wait=7200,
+    output_path="s3://serve-ml-mumbai/churn/models/"
+)
+est.fit({"train": "s3://serve-ml-mumbai/churn/v2/train.parquet"})</code></pre>
+<div class="callout"><b>Golden Rule:</b> NEVER commit <code>AWS_ACCESS_KEY_ID</code> or <code>AWS_SECRET_ACCESS_KEY</code> to GitHub! Use IAM Roles, SSO, or short-lived session tokens — and set a ₹1,000 billing budget alert on day one.</div>
+</section>

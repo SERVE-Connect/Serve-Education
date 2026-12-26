@@ -2,7 +2,7 @@
   "id": "course-ds-p13-3",
   "fileName": "p13-3-ai-agents-langchain-llamaindex.html",
   "title": "AI Agents, LangChain & LlamaIndex",
-  "phaseBadge": "PHASE 13 · MODULE 3 OF 3 (PART 36/56)",
+  "phaseBadge": "PHASE 13 · MODULE 3 OF 3 (PART 36/57)",
   "heroTitle": "AI Agents: <span style=\"color:#34d399\">ReAct Loops</span>, LangChain &amp; LlamaIndex",
   "heroSubtitle": "Move from single prompts to safe, tool-using agents! Step through a 3D ReAct Thought→Action→Observation loop, compare LangChain vs LlamaIndex, and engineer strict guardrails &amp; step budgets.",
   "heroCanvasId": "canvas-p133-hero",

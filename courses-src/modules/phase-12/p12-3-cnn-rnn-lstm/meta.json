@@ -2,7 +2,7 @@
   "id": "course-ds-p12-3",
   "fileName": "p12-3-cnn-rnn-lstm.html",
   "title": "CNN, RNN & LSTM Basics (3D Filters & Gates)",
-  "phaseBadge": "PHASE 12 · MODULE 3 OF 3 (PART 33/56)",
+  "phaseBadge": "PHASE 12 · MODULE 3 OF 3 (PART 33/57)",
   "heroTitle": "Vision &amp; Sequences: <span style=\"color:#fb923c\">CNN Filters</span>, RNN &amp; LSTM",
   "heroSubtitle": "Watch a 3D sliding convolution kernel sweep across pixels to spot edges, and open up an LSTM cell to toggle Forget, Input &amp; Output gates that preserve long-term memory!",
   "heroCanvasId": "canvas-p123-hero",

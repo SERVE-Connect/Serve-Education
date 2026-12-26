@@ -2,7 +2,7 @@
   "id": "course-ds-p07-2",
   "fileName": "p07-2-decision-trees-random-forest.html",
   "title": "Decision Trees & Random Forest (Gini, Entropy & Bagging)",
-  "phaseBadge": "PHASE 7 · MODULE 2 OF 4 (PART 20/56)",
+  "phaseBadge": "PHASE 7 · MODULE 2 OF 4 (PART 20/57)",
   "heroTitle": "Decision Trees &amp; <span style=\"color:#fb923c\">Random Forest</span>",
   "heroSubtitle": "Watch Gini Impurity carve 3D feature space into crisp rectangular rooms — then see how 100 diverse bootstrapped trees vote together to smash overfitting variance!",
   "heroCanvasId": "canvas-p072-hero",
