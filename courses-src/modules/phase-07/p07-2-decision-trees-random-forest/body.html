@@ -1,0 +1,80 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Pure Node Impurity!</h2>
+  <p>After splitting loan applications on <code>credit_score &gt;= 750</code>, the leaf contains <b>20 Approved and 0 Rejected</b>. What is its Gini Impurity?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! 1 − (1² + 0²) = 0.0 — zero disorder, 100% pure leaf!">0.0 (Pure leaf!)</button>
+    <button type="button" class="opt" data-reply="0.5 is the MAXIMUM impurity (a 50/50 coin toss)! When everyone is the same class, impurity is 0.">0.5 (Maximum mix)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Tree Partition Blocks</a><a href="#s2">2. Gini vs Entropy</a><a href="#s3">3. Random Forest Vote</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Human-Readable Rules Meet Wisdom of the Crowd</h2>
+  <p>A <b>Decision Tree</b> asks a flowchart of yes/no questions — super easy to explain, no scaling needed! Its weakness? A deep tree memorizes noise. Solution: grow <b>100+ diverse trees</b> on random subsets (<b>Random Forest</b>) and let them vote!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>Decision Tree <b>Gini</b> या <b>Entropy</b> घटाकर डेटा को साफ हिस्सों में बाँटता है, लेकिन गहरा पेड़ overfitting करता है। <b>Random Forest</b> कई अलग पेड़ों (random rows + random features) के वोट मिलाकर गलती (variance) कम करता है!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>Decision Tree <b>Gini</b> किंवा <b>Entropy</b> कमी करून डेटाचे गट पाडतो, पण खोल झाड overfit होते. <b>Random Forest</b> अनेक विविध झाडांची मते एकत्र करून variance कमी करतो!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>Decision Tree <b>Gini</b> یا <b>Entropy</b> کم کر کے ڈیٹا کو تقسیم کرتا ہے، مگر گہرا درخت overfit ہوتا ہے۔ <b>Random Forest</b> کئی متنوع درختوں کے ووٹ ملا کر variance کم کرتا ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Tree-Split Partition Blocks</h2>
+  <p>Watch how increasing <code>max_depth</code> slices 3D space into finer rectangular boxes — Depth 1 underfits, Depth 2–3 captures clean structure, Depth 10 chases single noisy dots!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-tdepth="1">Depth 1 (Underfit: 2 blocks)</button>
+        <button type="button" class="mode-btn" data-tdepth="2">Depth 2 (Sweet Spot: 4 blocks)</button>
+        <button type="button" class="mode-btn" data-tdepth="3">Depth 3 (Detailed: 8 blocks)</button>
+        <button type="button" class="mode-btn" data-tdepth="4">Deep Tree (Overfit shards!)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-tree-3d" aria-label="Interactive 3D decision tree partition blocks"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="dtPill">Depth 1 → Train 71% · Val 70% (High Bias / Underfit)</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Gini Impurity vs Entropy (Copy-Ready)</h2>
+<pre class="code"><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+
+# Single pruned tree (interpretable flowchart)
+dt = DecisionTreeClassifier(criterion="gini", max_depth=4, min_samples_leaf=5)
+
+# Random Forest = Bagging + random feature subset per split!
+rf = RandomForestClassifier(
+    n_estimators=200,
+    max_features="sqrt",    # decorrelates trees!
+    oob_score=True,         # free out-of-bag validation!
+    random_state=42
+).fit(X_tr, y_tr)
+print("OOB Accuracy:", rf.oob_score_)</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Interactive Forest Voting Simulator</h2>
+  <p>Imagine each individual noisy tree is only <b>65% accurate</b> on its own. Slide the number of independent trees voting by majority rule:</p>
+  <div class="viz3d-panel">
+    <div class="ctrl-row">
+      <label class="note" for="rfN">Trees voting (<code>n_estimators</code>): <b id="rfNLbl">25 trees</b></label>
+      <input type="range" id="rfN" min="1" max="101" value="25" step="2">
+    </div>
+    <div class="hud-row" style="margin-top:8px">
+      <span class="hud-pill em" id="rfAcc">Majority-Vote Ensemble Accuracy: ~94.2% (vs 65% single tree!)</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p07-2",
+  "fileName": "p07-2-decision-trees-random-forest.html",
+  "title": "Decision Trees & Random Forest (Gini, Entropy & Bagging)",
+  "phaseBadge": "PHASE 7 · MODULE 2 OF 4 (PART 20/56)",
+  "heroTitle": "Decision Trees &amp; <span style=\"color:#fb923c\">Random Forest</span>",
+  "heroSubtitle": "Watch Gini Impurity carve 3D feature space into crisp rectangular rooms — then see how 100 diverse bootstrapped trees vote together to smash overfitting variance!",
+  "heroCanvasId": "canvas-p072-hero",
+  "chips": ["Week 11", "3D Tree Partitions", "Gini vs Entropy", "Forest Voting", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Tree Splits"],["#s2","Gini & Entropy"],["#s3","Forest Variance Lab"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["IMPURITY","Gini / Entropy","Measures how mixed a node's labels are (0 = pure!).","#s2"],
+    ["SPLIT","Axis-aligned cuts","Pick feature + threshold with max information gain.","#s1"],
+    ["OVERFIT","Deep single tree","Memorizes noise unless max_depth / min_samples set.","#s1"],
+    ["BOOTSTRAP","Bagging rows","Each tree sees a random sample with replacement.","#s3"],
+    ["VOTE","Random Forest","Average 100+ decorrelated trees → low variance!","#s3"]
+  ],
+  "concepts": {
+    "impurity": {"name":"Gini Impurity & Entropy","step":"#s2","label":"Step 2"},
+    "trees": {"name":"Decision Tree Splits & Overfitting","step":"#s1","label":"Step 1"},
+    "forest": {"name":"Random Forest & Bagging","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["gini","Gini Impurity","Probability of misclassifying a random sample: 1 − Σpᵢ². Equals 0 when pure, 0.5 for 50/50 binary split.","\\bGini\\b"],
+    ["entropy","Entropy","Information disorder: −Σ pᵢ log₂(pᵢ). Equals 0 when pure, 1.0 for 50/50 binary split.","\\bEntropy\\b"],
+    ["bagging","Bagging (Bootstrap Aggregating)","Training many trees on random row samples (with replacement) and averaging votes to cut variance.","\\bbagging\\b"],
+    ["maxfeatures","max_features","Random subset of columns checked at each split — makes Random Forest trees truly diverse!","\\bmax_features\\b"]
+  ],
+  "completeTitle": "Phase 7 · Module 2 Complete!",
+  "completeMsg": "You understand Gini, Entropy, tree overfitting & why Random Forests shine on tabular data! Submit to unlock KNN, SVM & Naive Bayes."
+}

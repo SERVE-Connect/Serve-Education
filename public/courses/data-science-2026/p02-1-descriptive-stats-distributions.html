@@ -1121,7 +1121,7 @@ window.SERVE_PY = (function(){
   addEventListener('scroll', checkRead, { passive: true }); setInterval(checkRead, 1800);
 
   /* Auth, guest 1-free-item gate, invites & bonus tier locks */
-  var learnerName = '', signedIn = false, profileOk = false, invJoined = 0, invLink = '', lastFocus = null;
+  var learnerName = '', signedIn = false, profileOk = false, adminMode = false, invJoined = 0, invLink = '', lastFocus = null;
   function isGuest(){ return !signedIn; }
   function openSignin(){
     var d = $('#signinDlg'); if(!d || d.hidden === false) return;
@@ -1142,7 +1142,7 @@ window.SERVE_PY = (function(){
     }
   });
   document.addEventListener('click', function(e){
-    if(!isGuest()) return;
+    if(!isGuest() || adminMode) return;
     var t = e.target.closest && e.target.closest('.opt,.chk,.run,.todo input[type=checkbox]'); if(!t) return;
     var box = t.closest('.ex[data-id],.todo[data-id]'); if(!box || !byId[box.dataset.id]) return;
     var fin = EX.filter(function(o){ return o.status !== 'new'; }).length;
@@ -1153,6 +1153,7 @@ window.SERVE_PY = (function(){
 
   function corePct(){ var g=0, m=0; EX.forEach(function(o){ if(!o.bonus){ g+=o.got; m+=o.max; } }); return m ? g/m*100 : 0; }
   function unlockState(){
+    if(adminMode) return { adv: true, exp: true, am: '', em: '' };
     var si = signedIn, full = corePct() >= 99.99, adv = si && profileOk, exp = adv && full && invJoined >= NEED.exp, am='', em='';
     if(!si){ am = em = 'Sign in to unlock'; }
     else if(!profileOk){ am = em = 'Complete your profile to unlock'; }
@@ -1164,8 +1165,8 @@ window.SERVE_PY = (function(){
     var u = unlockState();
     var bA=$('#bAdv'), bE=$('#bExp'), lA=$('#lkAdv'), lE=$('#lkExp');
     if(bA) bA.hidden = !u.adv; if(bE) bE.hidden = !u.exp;
-    if(lA) lA.textContent = u.adv ? '🔓 unlocked' : '🔒 ' + u.am;
-    if(lE) lE.textContent = u.exp ? '🔓 unlocked' : '🔒 ' + u.em;
+    if(lA) lA.textContent = u.adv ? (adminMode ? '🔓 Admin Access' : '🔓 unlocked') : '🔒 ' + u.am;
+    if(lE) lE.textContent = u.exp ? (adminMode ? '🔓 Admin Access' : '🔓 unlocked') : '🔒 ' + u.em;
   }
   function renderInvite(){
     var ne = $('#needExp'); if(ne) ne.textContent = NEED.exp;
@@ -1198,7 +1199,8 @@ window.SERVE_PY = (function(){
     if(d.type === 'serve-learner'){
       learnerName = String(d.name || '').trim();
       signedIn = d.authenticated !== undefined ? !!d.authenticated : !!learnerName;
-      profileOk = signedIn && !!d.profileComplete;
+      adminMode = signedIn && !!d.isAdmin;
+      profileOk = signedIn && (!!d.profileComplete || adminMode);
       if(!lsGet('serve_lang') && /^(en|hi|mr|ur)$/.test(d.language || '')) setLang(d.language, false);
       updateLocks(); root.classList.add('embed');
       if(signedIn){ closeSignin(); try { parent.postMessage({ type: 'serve-tutorial-invite-request' }, '*'); } catch(err){} }

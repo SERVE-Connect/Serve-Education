@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p07-4",
+  "fileName": "p07-4-unsupervised-clustering-pca.html",
+  "title": "Unsupervised Learning: K-Means, Hierarchical, DBSCAN & PCA",
+  "phaseBadge": "PHASE 7 · MODULE 4 OF 4 (PART 22/56)",
+  "heroTitle": "Unsupervised ML: <span style=\"color:#c084fc\">K-Means, DBSCAN</span> &amp; PCA",
+  "heroSubtitle": "No target column? No problem! Step through 3D K-Means centroid iterations, spot arbitrary density clusters &amp; noise with DBSCAN, read dendrograms, and compress dimensions with PCA.",
+  "heroCanvasId": "canvas-p074-hero",
+  "chips": ["Week 12", "3D K-Means Stepper", "DBSCAN Noise", "Hierarchical & PCA", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D K-Means / DBSCAN"],["#s2","PCA & Dendrograms"],["#s3","Scikit-Learn Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["K-MEANS","Centroid groups","Assign → Update mean → Repeat; pick k via Elbow!","#s1"],
+    ["HIERARCHICAL","Bottom-up tree","Merge closest clusters into a cuttable Dendrogram.","#s2"],
+    ["DBSCAN","Density islands","Finds odd shapes &amp; flags outliers as noise (-1)!","#s1"],
+    ["PCA","Compress axes","Project 100 features onto top PCs keeping max variance.","#s2"]
+  ],
+  "concepts": {
+    "kmeans": {"name":"K-Means & Elbow Method","step":"#s1","label":"Step 1"},
+    "density": {"name":"DBSCAN & Hierarchical Clustering","step":"#s1","label":"Step 1"},
+    "pca": {"name":"PCA Variance & Dimensionality","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["kmeans","K-Means","Partitions data into k spherical clusters by alternating point assignment and centroid mean updates.","\\bK-Means\\b"],
+    ["dbscan","DBSCAN","Density-based clustering using radius (eps) &amp; min_samples — discovers curved shapes and labels outliers as -1.","\\bDBSCAN\\b"],
+    ["dendrogram","Dendrogram","Tree diagram showing the exact order Hierarchical Clustering merges groups together.","\\bdendrogram\\b"],
+    ["pca","PCA (Principal Component Analysis)","Finds orthogonal directions (eigenvectors) capturing maximum variance to compress correlated features.","\\bPCA\\b"]
+  ],
+  "completeTitle": "Phase 7 Complete — Full ML Foundations Unlocked!",
+  "completeMsg": "You conquered Supervised AND Unsupervised ML! Submit to unlock Phase 8: Model Evaluation, ROC-AUC & Hyperparameter Tuning."
+}

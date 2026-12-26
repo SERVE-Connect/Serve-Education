@@ -1,0 +1,71 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: High-Cardinality Importance Trap!</h2>
+  <p>A Random Forest assigns huge default Gini importance (MDI) to a <b>random 10-digit Customer ID column</b>! Why — and which importance method catches this fake feature immediately?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! High-cardinality IDs split training rows endlessly; shuffling them on the VALIDATION set with Permutation Importance shows 0.0 drop (useless)!">MDI loves noisy high-cardinality cols — use Permutation Importance on val!</button>
+    <button type="button" class="opt" data-reply="Nope — Customer ID is pure noise and won't generalize to new applicants!">Because Customer ID literally predicts loan defaults</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D SHAP Waterfall</a><a href="#s2">2. SHAP vs LIME</a><a href="#s3">3. Copy-Ready XAI Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>If You Can't Explain It, Regulators Won't Let You Ship It</h2>
+  <p>In Indian banking, insurance, and healthcare, saying <i>“XGBoost said no”</i> isn't acceptable. <b>SHAP</b> and <b>LIME</b> translate complex predictions into crystal-clear human reasons — building trust AND catching hidden bias!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>SHAP</b> का नियम बहुत सुंदर है: <code>Base + Σ(SHAP values) = Final Prediction</code>! सकारात्मक मान (हरा) संभावना बढ़ाते हैं और नकारात्मक मान (लाल) घटाते हैं। <b>LIME</b> एक बिंदु के पास सरल linear मॉडल फिट करके कारण बताता है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>SHAP</b> चा सुवर्ण नियम: <code>Base + Σ(SHAP values) = Final Prediction</code>! हिरवे मूल्य शक्यता वाढवतात आणि लाल मूल्ये कमी करतात. <b>LIME</b> एकाच उदाहरणाभोवती साधे रेषीय मॉडेल वापरून स्पष्टीकरण देतो.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>SHAP</b> کا سنہری اصول: <code>Base + Σ(SHAP values) = Final Prediction</code>! سبز قدریں امکان بڑھاتی ہیں اور سرخ کم کرتی ہیں۔ <b>LIME</b> ایک مثال کے گرد سادہ ماڈل سے وضاحت پیش کرتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Interactive 3D SHAP Waterfall (Loan Approval Probability)</h2>
+  <p>Switch applicants below to watch each feature's <b>green (+ push)</b> or <b>rose (− pull)</b> bar step cleanly from the <b>50% base rate</b> up or down to the exact final prediction!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-app="ok">Applicant A: Priya (Approved 86%)</button>
+        <button type="button" class="mode-btn" data-app="rej">Applicant B: Vikram (Rejected 24%)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-shap-3d" aria-label="Interactive 3D SHAP additive waterfall chart"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="shapPill">50% Base + 24% CIBIL + 14% Income + 8% Tenure − 10% High EMI = 86%</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Global vs Local Explainability Comparison</h2>
+  <div class="sim-grid">
+    <div class="card"><b>Permutation Importance</b><p class="note">Global &amp; model-agnostic. Shuffle column on <b>val set</b> → bigger score drop = more important.</p></div>
+    <div class="card"><b>SHAP (TreeSHAP / Kernel)</b><p class="note">Both local AND global! Exact game-theoretic additivity — gold standard for XGB/LGBM/CatBoost.</p></div>
+    <div class="card"><b>LIME</b><p class="note">Local only. Fast proxy model near one row — great for text/image snippets too, though slightly noisy between runs.</p></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready SHAP &amp; Permutation Code</h2>
+<pre class="code"><code># pip install shap lime
+import shap
+from sklearn.inspection import permutation_importance
+
+# 1. Unbiased global importance on validation set
+perm = permutation_importance(model, X_val, y_val, n_repeats=10, random_state=42)
+
+# 2. Exact fast TreeSHAP for XGBoost / LightGBM / RandomForest
+explainer = shap.TreeExplainer(model)
+shap_vals = explainer(X_val)
+shap.plots.waterfall(shap_vals[0])  # explains Applicant #0!
+shap.plots.beeswarm(shap_vals)      # global summary!</code></pre>
+</section>

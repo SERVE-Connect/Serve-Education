@@ -1,0 +1,72 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The Zero-Sales MAPE Explosion!</h2>
+  <p>A store is closed on a holiday so actual sales <code>y = 0</code>, while your model predicted <code>ŷ = 5</code>. What happens to <b>MAPE</b> (<code>|y − ŷ| / |y|</code>)?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! Dividing by y = 0 gives infinity (∞)! Use sMAPE, WAPE (sum|err|/sum|y|), or MAE/RMSE whenever sales hit 0.">Division by zero (∞)! Use sMAPE or WAPE instead!</button>
+    <button type="button" class="opt" data-reply="Nope — denominator |y| is 0, crashing or inflating MAPE to infinity!">MAPE equals 5%</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Forecast Horizon Cone</a><a href="#s2">2. ARIMA / SARIMA / Prophet</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Forecasts Should Carry Uncertainty, Not Just One Number</h2>
+  <p>Saying <i>“Next quarter sales will be ₹42 L”</i> invites pain — real forecasts report a <b>prediction interval cone</b> (widening as horizon grows further into the future!) and validate using strict <b>walk-forward CV</b>.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>ARIMA(p,d,q)</b> में <code>p</code> पिछले मान, <code>d</code> differencing, और <code>q</code> पिछली गलतियाँ हैं। Seasonality के लिए <b>SARIMA</b> या त्योहारों (दिवाली/ईद) सहित <b>Prophet</b> चुनें। शून्य बिक्री में <b>MAPE</b> नहीं, <b>sMAPE / WAPE</b> देखें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>ARIMA(p,d,q)</b> मध्ये <code>p</code> मागील किंमती, <code>d</code> differencing आणि <code>q</code> मागील चुका असतात. सण-उत्सव व हंगामासाठी <b>SARIMA</b> किंवा <b>Prophet</b> निवडा. शून्य विक्रीसाठी <b>sMAPE</b> वापरा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>ARIMA(p,d,q)</b> میں <code>p</code> پچھلی قدریں، <code>d</code> differencing اور <code>q</code> پچھلی غلطیاں ہیں۔ موسم اور تہواروں کے لیے <b>SARIMA</b> یا <b>Prophet</b> چنیں۔ صفر فروخت پر <b>sMAPE</b> استعمال کریں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Interactive 3D Forecast Horizon &amp; Uncertainty Cone</h2>
+  <p>Slide the <b>Forecast Horizon <code>h</code></b> to see how the 95% confidence ribbon fans wider every step ahead — reminding stakeholders why month +1 is crisp while month +8 is wide!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage">
+      <canvas id="canvas-fc-3d" aria-label="Interactive 3D time series forecast horizon cone"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="fcH">Forecast Horizon <code>h</code>: <b id="fcHLbl">6 steps ahead</b></label>
+      <input type="range" id="fcH" min="1" max="8" value="6" step="1">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="fcPill">95% Band Width at step +6: ±29.4 units (uncertainty grows ~√h!)</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>ARIMA vs SARIMA vs Prophet</h2>
+  <div class="sim-grid">
+    <div class="card"><b>ARIMA(p, d, q)</b><p class="note">Best for short, clean, non-seasonal series. Read <b>PACF → p</b> and <b>ACF → q</b>.</p></div>
+    <div class="card"><b>SARIMA(p,d,q)(P,D,Q,m)</b><p class="note">Adds seasonal memory! Use <code>m=12</code> for monthly data or <code>m=7</code> for daily retail.</p></div>
+    <div class="card"><b>Prophet (Meta)</b><p class="note">Effortless missing dates, changepoints &amp; <b>India holiday calendar</b> (Diwali, Holi, Eid, Independence Day).</p></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready SARIMAX &amp; Prophet Recipes</h2>
+<pre class="code"><code># pip install statsmodels prophet
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+from prophet import Prophet
+
+# 1. SARIMA with monthly seasonality (m=12)
+model = SARIMAX(y_train, order=(1,1,1), seasonal_order=(1,1,0,12)).fit(disp=False)
+fc = model.get_forecast(steps=6)
+print(fc.predicted_mean, fc.conf_int())
+
+# 2. Prophet with Indian Holidays!
+m = Prophet(yearly_seasonality=True)
+m.add_country_holidays(country_name="IN")
+m.fit(df_ds_y)  # columns must be named 'ds' and 'y'!
+future = m.make_future_dataframe(periods=90)
+forecast = m.predict(future)</code></pre>
+</section>

@@ -1,0 +1,74 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The 99.9% Accuracy Scam!</h2>
+  <p>Only <b>1 in 1,000</b> UPI transactions is fraud. A lazy script ignores all data and <b>always predicts "Not Fraud"</b>. What is its Accuracy — and is it useful?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! 99.9% accuracy — and ZERO fraud caught (Recall = 0%)! Never trust accuracy on imbalanced classes; use Precision, Recall, F1 &amp; PR-AUC!">99.9% accuracy, but 0% Recall (completely useless!)</button>
+    <button type="button" class="opt" data-reply="Careful! High accuracy means nothing when 999 out of 1000 rows are legitimate. You caught zero criminals!">99.9% accuracy — ship it immediately!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Confusion Matrix Tuner</a><a href="#s2">2. MAE / MSE / RMSE / R²</a><a href="#s3">3. Scikit-Learn Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Measure What Actually Hurts the Business</h2>
+  <p>Missing a heart attack (<b>False Negative</b>) is far worse than an extra checkup (<b>False Positive</b>). Choosing the right evaluation metric turns a raw model score into real-world impact!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>Imbalanced डेटा में Accuracy झूठ बोलती है! <b>Precision</b> (false alarm घटाना), <b>Recall</b> (छूटने वाले मामले घटाना), <b>F1</b> (दोनों का संतुलन) और <b>ROC-AUC</b> देखें। Regression में <b>RMSE</b> बड़ी गलतियों को कड़ी सज़ा देता है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>Imbalanced डेटामध्ये Accuracy फसवी असते! <b>Precision</b>, <b>Recall</b>, <b>F1</b> आणि <b>ROC-AUC</b> वापरा. Regression मध्ये <b>RMSE</b> मोठ्या चुकांना अधिक दंड देतो, तर <b>MAE</b> सोपा व स्थिर असतो.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>غیر متوازن ڈیٹا میں Accuracy گمراہ کن ہوتی ہے! <b>Precision</b>، <b>Recall</b>، <b>F1</b> اور <b>ROC-AUC</b> دیکھیں۔ Regression میں <b>RMSE</b> بڑی غلطیوں پر سخت سزا دیتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Interactive Threshold → 3D Confusion Matrix Blocks</h2>
+  <p>Slide the <b>Decision Threshold <code>τ</code></b> across a real 20-case fraud probability list! Watch <b>TP / FP / FN / TN</b> towers resize live and observe the Precision vs Recall tradeoff:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage">
+      <canvas id="canvas-cm-3d" aria-label="Interactive 3D confusion matrix blocks"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="thSl">Threshold <code>τ</code>: <b id="thLbl">0.50</b></label>
+      <input type="range" id="thSl" min="0.1" max="0.9" value="0.5" step="0.05">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="cmCounts">TP=7 · FP=2 · FN=1 · TN=10</span>
+      <span class="hud-pill saf" id="cmMetrics">Precision=78% · Recall=88% · F1=0.82 · Acc=85%</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Regression Metrics Cheat-Sheet</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th>Formula Idea</th><th>When to Choose</th></tr></thead>
+    <tbody>
+      <tr><td><b>MAE</b></td><td>Mean of <code>|y − ŷ|</code></td><td>Interpretable in ₹ units; robust to outliers</td></tr>
+      <tr><td><b>MSE</b></td><td>Mean of <code>(y − ŷ)²</code></td><td>Smooth derivative for training models</td></tr>
+      <tr><td><b>RMSE</b></td><td><code>√MSE</code></td><td>Same units as target; punishes big misses heavily!</td></tr>
+      <tr><td><b>R²</b></td><td><code>1 − SSE/SST</code></td><td>Share of variance explained (1.0 = perfect, &lt;0 = worse than mean!)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Scikit-learn Evaluation Suite</h2>
+<pre class="code"><code>from sklearn.metrics import (classification_report, confusion_matrix,
+                             roc_auc_score, mean_absolute_error,
+                             root_mean_squared_error, r2_score)
+
+print(confusion_matrix(y_te, y_pred))
+print(classification_report(y_te, y_pred))
+print("ROC-AUC:", roc_auc_score(y_te, y_prob))
+
+# Regression
+print("MAE:", mean_absolute_error(y_true, y_hat))
+print("RMSE:", root_mean_squared_error(y_true, y_hat))
+print("R²:", r2_score(y_true, y_hat))</code></pre>
+</section>

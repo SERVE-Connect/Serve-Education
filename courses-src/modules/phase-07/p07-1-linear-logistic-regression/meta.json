@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p07-1",
+  "fileName": "p07-1-linear-logistic-regression.html",
+  "title": "Linear & Logistic Regression (3D Planes & Sigmoid)",
+  "phaseBadge": "PHASE 7 · MODULE 1 OF 4 (PART 19/56)",
+  "heroTitle": "Linear &amp; <span style=\"color:#fbbf24\">Logistic Regression</span> in 3D",
+  "heroSubtitle": "Predict prices with lines and probabilities with S-curves! Orbit a 3D Sigmoid Probability Surface, slide decision boundaries, compare MSE vs Log-Loss &amp; code sigmoid + gradient updates from scratch.",
+  "heroCanvasId": "canvas-p071-hero",
+  "chips": ["Week 10", "3D Sigmoid Surface", "Log-Loss vs MSE", "Decision Boundary", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Sigmoid Surface"],["#s2","Linear vs Logistic"],["#s3","Scikit-Learn Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["LINEAR","ŷ = w·x + b","Outputs unbounded continuous numbers (₹ price).","#s2"],
+    ["SIGMOID","σ(z) = 1/(1+e⁻ᶻ)","Squashes z into probability [0, 1]!","#s1"],
+    ["THRESHOLD","p >= τ → 1","Tune τ (0.5 default, lower for fraud/medical).","#s1"],
+    ["LOG-LOSS","Cross-entropy","Punishes confident wrong predictions severely!","#s2"],
+    ["FIT","Gradient descent","Update w, b downhill until loss flattens.","#s3"]
+  ],
+  "concepts": {
+    "linear": {"name":"Linear Regression & Regularization","step":"#s2","label":"Step 2"},
+    "sigmoid": {"name":"Sigmoid & Probability Output","step":"#s1","label":"Step 1"},
+    "logloss": {"name":"Log-Loss & Decision Thresholds","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["sigmoid","Sigmoid Function","Maps any real number z ∈ (−∞, +∞) smoothly into probability (0, 1): σ(z) = 1 / (1 + e⁻ᶻ).","\\bsigmoid\\b"],
+    ["logloss","Log-Loss (Binary Cross-Entropy)","Loss used for Logistic Regression: −[y·log(p) + (1−y)·log(1−p)]. Convex & sharply punishes confident mistakes!","\\blog-?loss\\b"],
+    ["odds","Log-Odds (Logit)","ln(p / (1−p)) = w·x + b — Logistic Regression is linear in log-odds!","\\blog-?odds\\b"],
+    ["regularization","L1 (Lasso) / L2 (Ridge)","Penalizes large weights w to prevent overfitting. Lasso shrinks irrelevant weights to exact 0!","\\bregularization\\b"]
+  ],
+  "completeTitle": "Phase 7 · Module 1 Complete!",
+  "completeMsg": "You've mastered Linear & Logistic Regression, Sigmoid probability surfaces & Log-Loss! Submit to unlock Decision Trees & Random Forest."
+}
