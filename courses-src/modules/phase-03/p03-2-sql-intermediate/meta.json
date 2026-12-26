@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p03-2",
+  "fileName": "p03-2-sql-intermediate.html",
+  "title": "Intermediate SQL: Joins, Aggregation, CASE & Views",
+  "phaseBadge": "PHASE 3 · MODULE 2 OF 3 (PART 9/56)",
+  "heroTitle": "Intermediate SQL: <span style=\"color:#34d399\">Joins, Grouping</span> &amp; Views",
+  "heroSubtitle": "Stitch tables together like a real analytics engineer! Master GROUP BY, HAVING, CASE WHEN, INNER/LEFT/SELF JOINs, UNION vs UNION ALL, and Views with a 3D Join Row-Match Visualizer.",
+  "heroCanvasId": "canvas-p032-hero",
+  "chips": ["Week 5", "Real SQLite3", "3D Join Engine", "Multi-Table DB", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Joins"],["#s2","GROUP BY & HAVING"],["#s3","CASE, UNION & Views"],["#s4","Live SQL Lab"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["JOIN","Connect tables","Match keys across customers, orders & products.","#s1"],
+    ["WHERE","Row filter","Drop raw rows before grouping (e.g. Cancelled).","#s2"],
+    ["GROUP BY","Aggregate buckets","Roll rows up by city, category or customer.","#s2"],
+    ["HAVING","Group filter","Keep only buckets meeting totals (SUM >= 4000).","#s2"],
+    ["CASE / VIEW","Business logic","Label VIP tiers & save reusable virtual tables.","#s3"]
+  ],
+  "concepts": {
+    "joins": {"name":"INNER, LEFT & SELF JOINs","step":"#s1","label":"Step 1"},
+    "group": {"name":"GROUP BY, HAVING vs WHERE","step":"#s2","label":"Step 2"},
+    "case_union": {"name":"CASE WHEN, UNION & Views","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["join","INNER vs LEFT JOIN","INNER returns matching pairs only; LEFT keeps every left-table row and pads unmatched right columns with NULL.","\\b(INNER|LEFT|SELF)\\s+JOIN\\b"],
+    ["having","HAVING","Filters aggregated GROUPS after GROUP BY (unlike WHERE, which filters individual rows before grouping).","\\bHAVING\\b"],
+    ["case","CASE WHEN","SQL's IF / ELIF / ELSE expression for bucketing numbers into readable business labels.","\\bCASE\\s+WHEN\\b"],
+    ["union","UNION vs UNION ALL","UNION stacks rows and deduplicates (slower); UNION ALL keeps every row including duplicates (faster).","\\bUNION(\\s+ALL)?\\b"],
+    ["view","VIEW","A saved SQL query that behaves like a virtual table without duplicating the underlying data.","\\bVIEW\\b"]
+  ],
+  "completeTitle": "Phase 3 · Module 2 Complete!",
+  "completeMsg": "You can join relational tables, aggregate revenue metrics, and save clean Views in SQLite. Submit to unlock Advanced SQL, Case Studies & the 210-Question Interview Bank!"
+}

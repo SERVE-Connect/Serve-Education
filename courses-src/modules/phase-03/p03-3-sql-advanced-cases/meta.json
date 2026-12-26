@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p03-3",
+  "fileName": "p03-3-sql-advanced-cases.html",
+  "title": "Advanced SQL, Business Cases & 210 Interview Drills",
+  "phaseBadge": "PHASE 3 · MODULE 3 OF 3 (PART 10/56)",
+  "heroTitle": "Advanced SQL: <span style=\"color:#2dd4bf\">Window Functions</span>, CTEs &amp; 210 Drills",
+  "heroSubtitle": "Think like a Staff Data Scientist! Master Subqueries, CTEs, ROW_NUMBER/RANK/DENSE_RANK, LAG/LEAD, Recursive CTEs, 3 Business Case Studies &amp; our verified 210-question SQLite interview drill bank.",
+  "heroCanvasId": "canvas-p033-hero",
+  "chips": ["Week 5", "Window Functions", "Recursive CTEs", "3 Case Studies", "210 SQL Drills"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Window Frame"],["#s2","CTEs & Recursion"],["#s3","3 Case Studies"],["#bank","210 SQL Drills"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","bank","practice","score"],
+  "flow": [
+    ["SUBQUERY","Nested queries","Scalar, IN, and EXISTS filters inside SQL.","#s2"],
+    ["CTE","Readable WITH blocks","Break gnarly queries into named steps.","#s2"],
+    ["WINDOW","OVER (PARTITION BY)","Compute ranks & running sums without collapsing rows!","#s1"],
+    ["RECURSIVE","Trees & graphs","Walk org charts & referral chains with UNION ALL.","#s2"],
+    ["210 DRILLS","Interview mastery","Solve Easy → Hard SQLite drills with instant grading.","#bank"]
+  ],
+  "concepts": {
+    "windows": {"name":"Window & Ranking Functions","step":"#s1","label":"Step 1"},
+    "ctes": {"name":"Subqueries, CTEs & Recursion","step":"#s2","label":"Step 2"},
+    "cases": {"name":"Business SQL Case Studies","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["window","Window Function","Computes aggregates/ranks across a related slice of rows WITHOUT collapsing the rows like GROUP BY does.","\\bOVER\\s*\\("],
+    ["rank","RANK vs DENSE_RANK","On ties (e.g. 3 tied at #4), RANK skips to 7 (4,4,4,7) while DENSE_RANK stays consecutive (4,4,4,5).","\\b(ROW_NUMBER|RANK|DENSE_RANK)\\b"],
+    ["cte","CTE (WITH clause)","A named temporary result set scoped to a single query — cleaner and reusable vs nested subqueries.","\\bWITH(\\s+RECURSIVE)?\\b"],
+    ["lag","LAG / LEAD","Peeks at the previous (LAG) or next (LEAD) row inside a window partition for growth/delta math.","\\b(LAG|LEAD)\\b"],
+    ["recursive","Recursive CTE","A WITH RECURSIVE query referencing itself to traverse hierarchies (org charts, referrals, dates).","\\bRECURSIVE\\b"]
+  ],
+  "completeTitle": "Phase 3 Complete — SQL Mastery Unlocked!",
+  "completeMsg": "You conquered real SQLite queries, Window Functions, Recursive CTEs, Business Case Studies & started the 210-question interview bank!"
+}

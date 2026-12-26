@@ -129,6 +129,63 @@ def run_python_check(module_id, ex, preludes):
         raise AssertionError(f"[{module_id}/{ex['id']}] Python solution check failed: {e}")
 
 
+def load_preludes(mod_path):
+    preludes_path = os.path.join(mod_path, "preludes.json")
+    if not os.path.exists(preludes_path):
+        return {}
+    raw = json.loads(read_text(preludes_path))
+    resolved = {}
+    for k, v in raw.items():
+        if isinstance(v, dict) and "__file__" in v:
+            resolved[k] = read_text(os.path.join(ROOT, "courses-src", v["__file__"]))
+        else:
+            resolved[k] = v
+    return resolved
+
+
+def run_bank_checks(module_id, banks, preludes):
+    import io, contextlib
+    for bank_id, cfg in banks.items():
+        mode = cfg.get("mode", "python")
+        pre = preludes.get(cfg.get("prelude", ""), "") if cfg.get("prelude") else ""
+        seen = set()
+        for it in cfg.get("items", []):
+            qid = it["id"]
+            if qid in seen:
+                raise AssertionError(f"[{module_id}/{bank_id}] Duplicate drill id: {qid}")
+            seen.add(qid)
+            if mode == "sql":
+                ns = {}
+                try:
+                    exec(compile(pre, f"<{module_id}:{bank_id}:prelude>", "exec"), ns)
+                    cur = ns["__con__"].execute(it["solution"])
+                    rows = cur.fetchall()
+                    if not isinstance(rows, list):
+                        raise AssertionError("Non-list result")
+                except Exception as e:
+                    raise AssertionError(f"[{module_id}/{bank_id}/{qid}] SQL check failed: {e}\nSQL: {it['solution']}")
+            else:
+                ns = {}
+                buf = io.StringIO()
+                try:
+                    with contextlib.redirect_stdout(buf):
+                        if pre:
+                            exec(compile(pre, f"<{module_id}:{bank_id}:prelude>", "exec"), ns)
+                        exec(compile(it["solution"], f"<{module_id}:{bank_id}:{qid}:sol>", "exec"), ns)
+                    ns["__out__"] = buf.getvalue()
+                    lines = it["tests"].strip().splitlines()
+                    last_expr = lines[-1]
+                    body = "\n".join(lines[:-1])
+                    if body:
+                        exec(compile(body, f"<{module_id}:{bank_id}:{qid}:tests>", "exec"), ns)
+                    res = eval(compile(last_expr, f"<{module_id}:{bank_id}:{qid}:eval>", "eval"), ns)
+                    failed = [x for x in res if not x[1]]
+                    if failed:
+                        raise AssertionError(f"Tests failed: {failed}")
+                except Exception as e:
+                    raise AssertionError(f"[{module_id}/{bank_id}/{qid}] Python drill check failed: {e}")
+
+
 def validate_js(module_id, js_code, label):
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
         tf.write(js_code)
@@ -146,8 +203,9 @@ def build_module(mod_path, tpl, shared):
     practice = json.loads(read_text(os.path.join(mod_path, "practice.json")))
     body_html = read_text(os.path.join(mod_path, "body.html"))
     scenes_js = read_text(os.path.join(mod_path, "scenes.js"))
-    preludes_path = os.path.join(mod_path, "preludes.json")
-    preludes = json.loads(read_text(preludes_path)) if os.path.exists(preludes_path) else {}
+    preludes = load_preludes(mod_path)
+    banks_path = os.path.join(mod_path, "banks.json")
+    banks = json.loads(read_text(banks_path)) if os.path.exists(banks_path) else {}
 
     mod_id = meta["id"]
     core_items = practice.get("core", [])
@@ -170,9 +228,11 @@ def build_module(mod_path, tpl, shared):
         if ex.get("concept") and ex["concept"] not in valid_concepts:
             raise AssertionError(f"[{mod_id}/{ex['id']}] Invalid concept '{ex['concept']}' not in {valid_concepts}")
 
-    # QA 3: Reference Python/SQLite checks
+    # QA 3: Reference Python/SQLite checks + Drill bank checks
     for ex in all_items:
         run_python_check(mod_id, ex, preludes)
+    if banks:
+        run_bank_checks(mod_id, banks, preludes)
 
     # Render exercises
     core_html = "\n".join(render_exercise(x) for x in core_items)
@@ -216,10 +276,12 @@ def build_module(mod_path, tpl, shared):
         "{{COMPLETE_MSG}}": html.escape(meta.get("completeMsg", "Submit your score to record progress and unlock the next module.")),
         "{{CONFIG_JSON}}": json.dumps(cfg, ensure_ascii=False),
         "{{PRELUDES_JSON}}": json.dumps(preludes, ensure_ascii=False),
+        "{{BANKS_JSON}}": json.dumps(banks, ensure_ascii=False),
         "{{HOST_BRIDGE_JS}}": shared["host_bridge"],
         "{{ENGINE_3D_JS}}": shared["engine_3d"],
         "{{ENGINE_PYODIDE_JS}}": shared["engine_pyodide"],
         "{{ENGINE_CORE_JS}}": shared["engine_core"],
+        "{{ENGINE_BANKS_JS}}": shared["engine_banks"],
         "{{SCENES_JS}}": scenes_js,
     }
     for k, v in replacements.items():
@@ -244,7 +306,9 @@ def build_module(mod_path, tpl, shared):
     out_file = os.path.join(OUT_DIR, meta["fileName"])
     with open(out_file, "w", encoding="utf-8") as f:
         f.write(compiled)
-    print(f"OK  {meta['fileName']} ({len(compiled.encode('utf-8'))/1024:.1f} KB, core={core_sum} pts, code_labs={sum(1 for x in all_items if x['type']=='code')})")
+    bank_n = sum(len(b.get("items", [])) for b in banks.values())
+    extra = f", bank={bank_n} drills" if bank_n else ""
+    print(f"OK  {meta['fileName']} ({len(compiled.encode('utf-8'))/1024:.1f} KB, core={core_sum} pts, code_labs={sum(1 for x in all_items if x['type']=='code')}{extra})")
     return out_file
 
 
@@ -259,11 +323,12 @@ def main():
         "engine_3d": read_text(os.path.join(TPL_DIR, "engine-3d.js")),
         "engine_pyodide": read_text(os.path.join(TPL_DIR, "engine-pyodide.js")),
         "engine_core": read_text(os.path.join(TPL_DIR, "engine-core.js")),
+        "engine_banks": read_text(os.path.join(TPL_DIR, "engine-banks.js")),
     }
     tpl = read_text(os.path.join(TPL_DIR, "shell.html"))
 
     # Validate shared engine JS first
-    for k in ("host_bridge", "engine_3d", "engine_pyodide", "engine_core"):
+    for k in ("host_bridge", "engine_3d", "engine_pyodide", "engine_core", "engine_banks"):
         validate_js("template", shared[k], f"{k}.js")
 
     built = 0

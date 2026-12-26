@@ -1,0 +1,34 @@
+{
+  "id": "course-ds-p02-3",
+  "fileName": "p02-3-probability-bayes-distributions.html",
+  "title": "Probability, Bayes' Theorem & Random Variables",
+  "phaseBadge": "PHASE 2 · MODULE 3 OF 4 (PART 6/56)",
+  "heroTitle": "Probability &amp; <span style=\"color:#f472b6\">Bayes in 3D</span>",
+  "heroSubtitle": "See why a 99% accurate medical test can STILL be wrong 90% of the time! Slice our interactive 3D Bayes' Belief Cube, explore Binomial & Poisson distributions, and compute expected value in Python.",
+  "heroCanvasId": "canvas-p023-hero",
+  "chips": ["Week 4", "3D Bayes Cube", "Random Variables", "Distributions", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","Basics & Conditional"],["#s2","3D Bayes Cube"],["#s3","Distributions & EV"],["#s4","Python"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Odds","Probability basics","0 (impossible) to 1 (certain).","#s1"],
+    ["Filter","Conditional P(A|B)","Shrink the universe to what happened.","#s1"],
+    ["Update","Bayes' Theorem","Prior + evidence → Posterior belief.","#s2"],
+    ["Model","Random Variables","Bernoulli, Binomial, Poisson, Normal.","#s3"],
+    ["Weigh","Expected Value","Long-run average payout per trial.","#s3"]
+  ],
+  "concepts": {
+    "basics": {"name":"Conditional Probability","step":"#s1","label":"Step 1"},
+    "bayes": {"name":"Bayes' Theorem","step":"#s2","label":"Step 2"},
+    "dist": {"name":"Distributions & Random Variables","step":"#s3","label":"Step 3"},
+    "ev": {"name":"Expected Value","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["prior","Prior Probability","Your initial belief P(A) before seeing any new evidence.","\\bprior\\b"],
+    ["posterior","Posterior Probability","Your updated belief P(A|B) after incorporating evidence via Bayes' Theorem.","\\bposterior\\b"],
+    ["bayes","Bayes' Theorem","P(A|B) = P(B|A) · P(A) / P(B) — the math of updating beliefs.","Bayes' Theorem"],
+    ["ev","Expected Value E[X]","Weighted average of all possible outcomes: Σ x · P(x).","expected value"],
+    ["poisson","Poisson Distribution","Models count of rare independent events per fixed time window (e.g. UPI failures/min).","Poisson"]
+  ],
+  "completeTitle": "Phase 2 · Module 3 Complete!",
+  "completeMsg": "You think in probabilities instead of false certainties. Submit to unlock Module 4: Linear Algebra & Calculus!"
+}

@@ -1,0 +1,93 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Catch the Silent Bug</h2>
+  <p>A student writes <code>def double(x): print(x * 2)</code> and then calls <code>total = double(5) + 10</code>. What happens?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope! print() only writes text to screen — the function silently returns None, so None + 10 crashes!">total becomes 20</button>
+    <button type="button" class="opt" data-reply="Nailed it! Without return, Python hands back None, causing TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'.">TypeError crash (None + 10)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. If &amp; Loops</a><a href="#s2">2. 3D Call Stack</a><a href="#s3">3. Try / Except</a><a href="#s4">4. CSV &amp; JSON Files</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>From Snippets to Real Pipelines</h2>
+  <p>Real data scripts never assume clean input. Here you'll combine branching, loops, functions, exception handling, and context-managed file I/O so your code handles messy CSVs gracefully.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>फ़ंक्शन में हमेशा मान वापस देने के लिए <code>return</code> लिखें। खराब डेटा पर क्रैश रोकने के लिए <code>try / except</code> और फ़ाइल अपने-आप बंद करने के लिए <code>with open(...)</code> का उपयोग करें।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>फंक्शनमधून किंमत परत देण्यासाठी <code>return</code> वापरा. चुकीच्या डेटावर क्रॅश टाळण्यासाठी <code>try / except</code> आणि फाईल आपोआप बंद करण्यासाठी <code>with open(...)</code> वापरा.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>فنکشن سے ویلیو واپس کرنے کے لیے <code>return</code> استعمال کریں۔ خراب ڈیٹا پر کریش سے بچنے کے لیے <code>try / except</code> اور فائل خودکار بند کرنے کے لیے <code>with open(...)</code> لکھیں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Conditionals, Loops &amp; Comprehensions</h2>
+  <p>Python uses <b>4-space indentation</b> (never braces) to mark code blocks. Use <code>for</code> to iterate over collections, <code>while</code> when waiting on a condition, and comprehensions for clean one-line transforms.</p>
+<pre class="code"><code>amounts = [120, 0, 850, 2400, -50, 600]
+valid = [a for a in amounts if a > 0]       # [120, 850, 2400, 600]
+
+for idx, amt in enumerate(valid, start=1):
+    tier = "High" if amt >= 1000 else "Standard"
+    if amt == 0:
+        continue
+    print(f"#{idx}: ₹{amt} ({tier})")</code></pre>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Functions &amp; 3D Call-Stack Visualizer</h2>
+  <p>Every time a function calls another function, Python pushes a fresh frame onto the <b>call stack</b>. Click the step buttons below to watch frames stack up — or watch an uncaught error unwind the stack!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-stk="0">1. main()</button>
+        <button type="button" class="mode-btn" data-stk="1">2. load_data()</button>
+        <button type="button" class="mode-btn" data-stk="2">3. parse_price()</button>
+        <button type="button" class="mode-btn" data-stk="3">4. Catch ValueError!</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-stack-3d" aria-label="Interactive 3D call stack and exception unwind visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="stkInfo">Frame 1: main() starts the pipeline</span>
+    </div>
+  </div>
+<pre class="code"><code>def discount_price(price, pct=10, *args, **kwargs):
+    """Reusable function with default parameter."""
+    return round(price * (1 - pct / 100), 2)
+
+print(discount_price(1000))        # 900.0
+print(discount_price(1000, pct=25))# 750.0</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Exception Handling: Fail Gracefully</h2>
+  <p>Bad CSV rows like <code>"N/A"</code> or <code>"0"</code> denominators happen every day. Wrap risky conversions in <b>specific</b> <code>try / except</code> blocks — never swallow errors silently with bare <code>except:</code>!</p>
+<pre class="code"><code>def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+    except TypeError:
+        return None
+    finally:
+        pass  # always runs (cleanup/logging)</code></pre>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>File Handling with <code>with open()</code>, CSV &amp; JSON</h2>
+  <p>Using <code>with open(...) as f:</code> uses a <b>context manager</b> so files close reliably even if parsing fails mid-line. Test CSV parsing in the live playground using <code>io.StringIO</code>:</p>
+  <textarea class="editor" id="pgP012" spellcheck="false" aria-label="Control flow and CSV playground"></textarea>
+  <div class="row">
+    <button type="button" class="btn" id="pgP012Run">▶ Run Python</button>
+    <button type="button" class="btn light" id="pgP012Reset">Reset</button>
+    <span class="note" id="pgP012State"></span>
+  </div>
+  <div class="out" id="pgP012Out" aria-live="polite">Click "Run Python" to parse CSV rows safely…</div>
+</section>

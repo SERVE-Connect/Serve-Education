@@ -1,0 +1,93 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Dependency Crash!</h2>
+  <p>Project A needs <code>pandas==1.5</code>. Project B needs <code>pandas==2.2</code>. If you install both globally on your laptop, what happens?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope! Python's global site-packages only keeps ONE version per package name — installing 2.2 overwrites 1.5 and breaks Project A.">Both projects run side-by-side happily</button>
+    <button type="button" class="opt" data-reply="Exactly right! That's why every Data Scientist creates an isolated virtual environment (python -m venv .venv) per project.">One overwrites the other — use a venv!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Modules &amp; venv</a><a href="#s2">2. 3D OOP Lab</a><a href="#s3">3. Mini Projects</a><a href="#drills">4. 55 Python Drills</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Write Maintainable Data Science Code</h2>
+  <p>Top ML engineers don't dump 1,000 lines into one notebook. They organize code into <b>modules</b>, isolate dependencies in <b>virtual environments</b>, model clean entities with <b>OOP</b> (just like Scikit-learn's <code>model.fit() / .predict()</code>!), and practice core problem-solving daily.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>हर प्रोजेक्ट के लिए अलग वर्चुअल एनवायरनमेंट (<code>venv</code>) बनाएँ ताकि लाइब्रेरी वर्ज़न आपस में न टकराएँ। OOP में <code>class</code> एक खाका (blueprint) है और ऑब्जेक्ट उसका वास्तविक उदाहरण है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>प्रत्येक प्रोजेक्टसाठी वेगळे <code>venv</code> बनवा जेणेकरून लायब्ररी व्हर्जनमध्ये संघर्ष होणार नाही. OOP मध्ये <code>class</code> म्हणजे आराखडा आणि ऑब्जेक्ट म्हणजे त्यापासून बनवलेले प्रत्यक्ष उदाहरण.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ہر پروجیکٹ کے لیے الگ ورچوئل ماحول (<code>venv</code>) بنائیں تاکہ لائبریری ورژن نہ ٹکرائیں۔ OOP میں <code>class</code> ایک نقشہ ہے اور آبجیکٹ اس کی عملی مثال۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Modules, Packages &amp; Virtual Environments</h2>
+  <p>A <b>module</b> is any <code>.py</code> file; a <b>package</b> is a folder of modules with <code>__init__.py</code>. Use <b>virtual environments</b> so every project stays reproducible on any machine:</p>
+<pre class="code"><code># Create &amp; activate an isolated environment (macOS / Linux)
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
+# Install &amp; freeze exact library versions
+pip install pandas scikit-learn
+pip freeze &gt; requirements.txt</code></pre>
+<pre class="code"><code># Importing cleanly inside Python
+import math
+from statistics import mean
+import numpy as np          # community alias convention</code></pre>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>OOP Basics &amp; 3D Class Blueprint Explorer</h2>
+  <p>Scikit-learn itself is pure OOP: <code>model = LinearRegression()</code> instantiates a class; <code>model.fit(X, y)</code> updates its internal state; <code>model.predict(X_new)</code> reuses it! Toggle instances below in 3D:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-oop="blueprint">Class Blueprint</button>
+        <button type="button" class="mode-btn" data-oop="instances">Spawn 3 Objects</button>
+        <button type="button" class="mode-btn" data-oop="inherit">Inheritance Tree</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-oop-3d" aria-label="Interactive 3D OOP class blueprint and object instance visualizer"></canvas>
+    </div>
+    <div class="hud-row"><span class="hud-pill saf" id="oopInfo">Class = Blueprint · Defines __init__ attributes &amp; methods</span></div>
+  </div>
+<pre class="code"><code>class Student:
+    def __init__(self, name, score):
+        self.name = name          # instance attribute
+        self.score = score
+
+    def passed(self):
+        return self.score >= 50
+
+class Scholar(Student):           # inheritance!
+    def badge(self):
+        return "Merit" if self.score >= 90 else "Pass"
+
+s1 = Scholar("Ananya", 94)
+print(s1.name, s1.passed(), s1.badge())  # Ananya True Merit</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Two Mini Python Projects (Build Locally or in Colab)</h2>
+  <div class="mini-proj">
+    <h4 style="margin-bottom:4px">Mini Project A · Personal UPI Expense Tracker</h4>
+    <p class="note">Create an <code>Expense</code> class (amount, category, date) and a <code>Ledger</code> class storing expenses, exporting to CSV, printing category totals, and raising <code>ValueError</code> on negative amounts.</p>
+  </div>
+  <div class="mini-proj" style="border-left-color:var(--emerald)">
+    <h4 style="margin-bottom:4px">Mini Project B · Student Marks &amp; Grade Analyzer</h4>
+    <p class="note">Read a CSV of student marks, compute mean/median/topper per subject with <code>statistics</code>, assign A/B/C grades, and output a clean JSON summary report.</p>
+  </div>
+</section>
+
+<section id="drills">
+  <h2><span class="n">4</span>55-Question Python Interview Drill Bank</h2>
+  <p>Practice real Python coding questions right inside your browser! Every single question below is <b>auto-graded by live unit tests</b> in Pyodide, filterable by level and topic, with progress saved automatically.</p>
+  <div id="bank-py55"></div>
+</section>

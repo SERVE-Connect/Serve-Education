@@ -1,0 +1,143 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Find Silent Customers!</h2>
+  <p>Two of our 15 Quick-Commerce customers (<code>Arjun Deshmukh</code> and <code>Ishaan Roy</code>) signed up but <b>never placed an order</b>. You want to find them for a ₹150 welcome coupon. Which join do you use?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Careful! INNER JOIN drops anyone with zero matching orders — so Arjun and Ishaan vanish completely!">INNER JOIN customers → orders</button>
+    <button type="button" class="opt" data-reply="Spot on! LEFT JOIN keeps every customer, sets o.order_id to NULL when they have no orders, and WHERE o.order_id IS NULL catches both silent users!">LEFT JOIN customers → orders WHERE o.order_id IS NULL</button>
+    <button type="button" class="opt" data-reply="Whoa! CROSS JOIN pairs all 15 customers with all 30 orders = 450 rows — total Cartesian explosion!">CROSS JOIN customers × orders</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Joins</a><a href="#s2">2. GROUP BY &amp; HAVING</a><a href="#s3">3. CASE, UNION &amp; Views</a><a href="#s4">4. Live SQL Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Why Data Lives in Separate Tables</h2>
+  <p>Real apps never store customer names, product prices, and payment timestamps inside one giant spreadsheet — that wastes space and causes update bugs. Instead, they split data into clean tables linked by IDs (<code>customer_id</code>, <code>product_id</code>, <code>order_id</code>, <code>manager_id</code>). <b>Intermediate SQL</b> is how you weave those tables back together to answer real business questions.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><code>INNER JOIN</code> केवल मेल खाने वाली पंक्तियाँ रखता है; <code>LEFT JOIN</code> बाईं तालिका की सभी पंक्तियाँ रखता है (अनमेल के लिए <code>NULL</code>)। <code>WHERE</code> समूह बनाने <em>से पहले</em> पंक्तियाँ छांटता है, जबकि <code>HAVING</code> <code>GROUP BY</code> के <em>बाद</em> समूहों को छांटता है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><code>INNER JOIN</code> फक्त जुळणाऱ्या ओळी ठेवतो; <code>LEFT JOIN</code> डाव्या टेबलमधील सर्व ओळी ठेवतो (न जुळलेल्यांसाठी <code>NULL</code>). <code>WHERE</code> गट करण्यापूर्वी ओळी गाळतो, तर <code>HAVING</code> <code>GROUP BY</code> नंतर गट गाळतो.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>INNER JOIN</code> صرف ملنے والی قطاریں رکھتا ہے؛ <code>LEFT JOIN</code> بائیں جدول کی تمام قطاریں رکھتا ہے (نہ ملنے پر <code>NULL</code>)۔ <code>WHERE</code> گروپ بندی سے <em>پہلے</em> قطاریں فلٹر کرتا ہے، جبکہ <code>HAVING</code> <code>GROUP BY</code> کے <em>بعد</em> گروپس کو فلٹر کرتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Join Multiplier &amp; Row-Match Visualizer</h2>
+  <p>Switch join modes below to watch how SQLite pairs rows from <code>customers</code> and <code>orders</code> (or <code>employees</code> with itself!) — and why forgetting an <code>ON</code> clause explodes your row count.</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-jmode="inner">INNER JOIN (30 rows)</button>
+        <button type="button" class="mode-btn" data-jmode="left">LEFT JOIN (32 rows)</button>
+        <button type="button" class="mode-btn" data-jmode="self">SELF JOIN: Emp → Mgr</button>
+        <button type="button" class="mode-btn" data-jmode="cross">CROSS JOIN Trap! (450)</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-join-3d" aria-label="Interactive 3D SQL join row-matching visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="jOutRows">Output: 30 matched order rows</span>
+      <span class="hud-pill saf" id="jInfo">INNER JOIN keeps only customers who actually placed orders (13 active buyers).</span>
+    </div>
+  </div>
+  <div class="sim-grid" style="margin-top:12px">
+    <div class="card">
+      <b>INNER JOIN</b>
+      <p class="note">Use when you only want complete matches, e.g. revenue from customers who ordered.</p>
+    </div>
+    <div class="card">
+      <b>LEFT JOIN (Anti-Join Trick)</b>
+      <p class="note">Add <code>WHERE o.order_id IS NULL</code> to spot churned users, unsold products, or failed payments.</p>
+    </div>
+    <div class="card">
+      <b>SELF JOIN</b>
+      <p class="note">Join <code>employees e JOIN employees m ON e.manager_id = m.emp_id</code> to map reporting chains!</p>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>GROUP BY &amp; HAVING vs WHERE</h2>
+  <p>A classic interview mistake is writing <code>WHERE SUM(qty) &gt;= 10</code> — SQL rejects that immediately! Why? Because <b>WHERE runs BEFORE grouping</b>, so row totals don't exist yet.</p>
+  <pre class="code"><code>-- Revenue by City (Delivered orders only, cities >= ₹4,000)
+SELECT c.city,
+       COUNT(o.order_id) AS orders_count,
+       ROUND(SUM(o.qty * p.price_inr), 2) AS gross_rev
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id
+INNER JOIN products p  ON o.product_id = p.product_id
+WHERE o.status = 'Delivered'     -- 1) filter INDIVIDUAL rows first
+GROUP BY c.city                  -- 2) collapse into city buckets
+HAVING gross_rev &gt;= 4000         -- 3) filter AGGREGATED buckets
+ORDER BY gross_rev DESC;</code></pre>
+  <div class="note"><b>SQLite bonus tip:</b> SQLite lets you reference the alias <code>gross_rev</code> in <code>HAVING</code>, whereas PostgreSQL &amp; strict SQL require repeating <code>HAVING SUM(o.qty * p.price_inr) &gt;= 4000</code>. Good habit: write the expression in interviews!</div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>CASE WHEN, UNION &amp; Reusable Views</h2>
+  <div class="sim-grid">
+    <div>
+      <h3 style="margin-top:0">Bucket metrics with CASE WHEN</h3>
+      <pre class="code"><code>SELECT order_id, delivery_mins,
+  CASE
+    WHEN delivery_mins IS NULL THEN 'Not Delivered'
+    WHEN delivery_mins &lt;= 13  THEN 'Superfast (&lt;=13m)'
+    WHEN delivery_mins &lt;= 18  THEN 'Standard (14-18m)'
+    ELSE 'Delayed (&gt;18m)'
+  END AS sla_bucket
+FROM orders;</code></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Stack rows with UNION &amp; Save Views</h3>
+      <pre class="code"><code>-- UNION deduplicates (9 unique cities)
+-- UNION ALL keeps all 25 rows (faster!)
+SELECT city FROM customers
+UNION
+SELECT city FROM employees;
+
+-- Save a reusable virtual table
+CREATE VIEW IF NOT EXISTS v_delivered_sales AS
+SELECT o.order_id, c.city, p.category,
+       o.qty * p.price_inr AS gross_inr
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p  ON o.product_id = p.product_id
+WHERE o.status = 'Delivered';</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Live Multi-Table SQLite Lab</h2>
+  <p>Click any preset or edit the SQL directly — runs real SQLite3 right in your browser!</p>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-sqlpre="rev">City Revenue (HAVING)</button>
+    <button type="button" class="mode-btn" data-sqlpre="silent">0-Order Users (LEFT JOIN)</button>
+    <button type="button" class="mode-btn" data-sqlpre="mgr">Emp → Manager (SELF JOIN)</button>
+    <button type="button" class="mode-btn" data-sqlpre="sla">Delivery SLA (CASE WHEN)</button>
+    <button type="button" class="mode-btn" data-sqlpre="union">UNION Cities</button>
+    <button type="button" class="mode-btn" data-sqlpre="pay">Unpaid / Refunded Orders</button>
+  </div>
+  <textarea class="editor sm" id="sqlEd1" spellcheck="false" aria-label="Intermediate SQLite editor">SELECT c.city,
+       COUNT(*) AS orders_cnt,
+       ROUND(SUM(o.qty * p.price_inr), 2) AS gross_rev
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products p  ON o.product_id = p.product_id
+WHERE o.status = 'Delivered'
+GROUP BY c.city
+HAVING SUM(o.qty * p.price_inr) &gt;= 4000
+ORDER BY gross_rev DESC;</textarea>
+  <div class="row">
+    <button type="button" class="btn em" id="sqlRun1">▶ Run SQL Query</button>
+    <span class="note" id="sqlState1"></span>
+  </div>
+  <div id="sqlOut1" aria-live="polite"><p class="note">Results render as a live table here…</p></div>
+</section>

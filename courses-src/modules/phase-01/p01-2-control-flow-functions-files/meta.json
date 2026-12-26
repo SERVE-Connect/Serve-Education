@@ -1,0 +1,34 @@
+{
+  "id": "course-ds-p01-2",
+  "fileName": "p01-2-control-flow-functions-files.html",
+  "title": "Control Flow, Functions, Exceptions & Files",
+  "phaseBadge": "PHASE 1 · MODULE 2 OF 3 (PART 2/56)",
+  "heroTitle": "Control Flow, Functions &amp; <span style=\"color:#a78bfa\">Safe Files</span>",
+  "heroSubtitle": "Write clean decisions, loops, reusable functions, rock-solid try/except error handling, and CSV/JSON file pipelines — with a live 3D Call-Stack & Exception Unwind visualizer.",
+  "heroCanvasId": "canvas-p012-hero",
+  "chips": ["Week 1–2", "3D Call Stack", "CSV & JSON", "Pyodide Live", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","Logic & Loops"],["#s2","Functions & 3D Stack"],["#s3","Exceptions"],["#s4","File I/O"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Branch","if / elif / else","Route logic by conditions.","#s1"],
+    ["Repeat","for & while","Process thousands of rows effortlessly.","#s1"],
+    ["Wrap","def functions","Reusable, testable building blocks.","#s2"],
+    ["Guard","try / except","Handle bad input without crashing.","#s3"],
+    ["Persist","with open()","Read/write CSV & JSON cleanly.","#s4"]
+  ],
+  "concepts": {
+    "flow": {"name":"Conditionals & Loops","step":"#s1","label":"Step 1"},
+    "functions": {"name":"Functions & Scope","step":"#s2","label":"Step 2"},
+    "exceptions": {"name":"Exception Handling","step":"#s3","label":"Step 3"},
+    "files": {"name":"File Handling (CSV/JSON)","step":"#s4","label":"Step 4"}
+  },
+  "glossary": [
+    ["comprehension","List Comprehension","Compact single-line loop to build a list, e.g. [x*2 for x in nums if x>0].","comprehensions?"],
+    ["stack","Call Stack","Last-in, first-out tower of active function frames in memory.","call stack"],
+    ["exception","Exception","A runtime error object (like ValueError or ZeroDivisionError) caught via try/except.","\\bexceptions?\\b"],
+    ["contextmgr","Context Manager (with)","Guarantees a file closes automatically even when an error happens inside the block.","context manager"],
+    ["return","return vs print","return hands a value back to the caller; print only displays text on screen.","\\breturn\\b"]
+  ],
+  "completeTitle": "Phase 1 · Module 2 Complete!",
+  "completeMsg": "You can write reusable, crash-proof Python functions and parse CSV/JSON safely. Submit your score (≥ 50%) to unlock Module 3!"
+}

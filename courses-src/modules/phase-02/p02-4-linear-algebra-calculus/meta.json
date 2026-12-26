@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p02-4",
+  "fileName": "p02-4-linear-algebra-calculus.html",
+  "title": "Linear Algebra & Basic Calculus for ML",
+  "phaseBadge": "PHASE 2 · MODULE 4 OF 4 (PART 7/56)",
+  "heroTitle": "Linear Algebra &amp; <span style=\"color:#fb7185\">Gradients in 3D</span>",
+  "heroSubtitle": "Don't memorize dry matrices! Watch vectors stretch and eigenvectors stay locked in our 3D Matrix Transform Grid, then walk downhill on a 3D loss surface powered by partial derivatives.",
+  "heroCanvasId": "canvas-p024-hero",
+  "chips": ["Week 4", "3D Matrix Grid", "Eigenvectors", "3D Gradient Walk", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","Vectors & Dot"],["#s2","3D Matrix & Eigen"],["#s3","3D Gradients"],["#s4","Python Lab"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Vectors","Arrows of features","A house row = [1500, 3, 2, 8].","#s1"],
+    ["Matrices","Linear transforms","Stretch, rotate & project datasets.","#s2"],
+    ["Eigen","Invariant axes","Directions that only scale — basis of PCA!","#s2"],
+    ["Derivatives","Local slope","How fast loss changes as weights wiggle.","#s3"],
+    ["Gradients","Step downhill","Point straight up — walk the opposite way!","#s3"]
+  ],
+  "concepts": {
+    "vectors": {"name":"Vectors & Dot Products","step":"#s1","label":"Step 1"},
+    "matrices": {"name":"Matrices & Eigenvalues","step":"#s2","label":"Step 2"},
+    "calculus": {"name":"Derivatives & Gradients","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["vector","Vector","Ordered list of numbers representing a data point or direction in space.","\\bvectors?\\b"],
+    ["dot","Dot Product","Sum of elementwise products measuring alignment between two vectors.","dot product"],
+    ["eigenvector","Eigenvector","A special non-zero vector whose direction does NOT rotate under a matrix — only scales by λ (eigenvalue).","eigenvectors?"],
+    ["gradient","Gradient (∇f)","Vector of all partial derivatives pointing in the direction of steepest ascent.","\\bgradients?\\b"],
+    ["partial","Partial Derivative (∂f/∂x)","Slope along ONE input axis while freezing every other variable.","partial derivatives?"]
+  ],
+  "completeTitle": "Phase 2 Complete — Math Unlocked!",
+  "completeMsg": "You now intuitively understand the stats, probability, matrices, and gradients behind modern AI. Submit to unlock Phase 3: Real SQLite!"
+}
