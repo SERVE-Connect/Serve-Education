@@ -1,0 +1,78 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Raw Area vs Domain Feature!</h2>
+  <p>A bank predicts loan defaults using <code>monthly_income</code> and <code>monthly_emi</code>. Which engineered feature usually beats both raw columns combined in a linear model?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Wait — adding income + EMI mixes ability to pay with debt burden! Think ratio.">income + emi</button>
+    <button type="button" class="opt" data-reply="Winner! EMI-to-Income ratio (DTI) directly measures financial stress — a single ratio unlocks massive predictive lift!">emi / income (Debt-to-Income Ratio)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Polynomial Lift</a><a href="#s2">2. Ratios, Interactions &amp; Bins</a><a href="#s3">3. Feature Ablation Check</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>“Coming Up With Features Is Difficult, Time-Consuming — and Most Important.”</h2>
+  <p>Andrew Ng's famous line sums up applied ML: better features beat fancier algorithms almost every time. In <b>Phase 6</b>, you'll learn how adding a single smart feature like <code>x² + y²</code> or <code>price_per_sqft</code> turns an impossible problem into an effortless win.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>कच्चे डेटा से <b>Ratios</b> (जैसे <code>emi/income</code>), <b>Interactions</b> (<code>a × b</code>), और <b>Polynomial</b> features (<code>x², y²</code>) बनाकर साधारण मॉडल को भी बहुत शक्तिशाली बनाया जा सकता है।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>कच्च्या डेटामधून <b>Ratios</b> (उदा. <code>emi/income</code>), <b>Interactions</b> (<code>a × b</code>) आणि <b>Polynomial</b> features (<code>x², y²</code>) तयार करून साधे मॉडेलही अत्यंत अचूक बनवता येते.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>خام ڈیٹا سے <b>Ratios</b> (جیسے <code>emi/income</code>)، <b>Interactions</b> (<code>a × b</code>) اور <b>Polynomial</b> فیچرز (<code>x², y²</code>) بنا کر ایک سادہ ماڈل کو بھی انتہائی طاقتور بنایا جا سکتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Polynomial Surface Lifting (Watch the Magic!)</h2>
+  <p>Imagine cyan “inside” dots surrounded by orange “outside” ring dots. In flat 2D, <b>no straight line can separate them!</b> Drag the <b>Lift Slider</b> (<code>z = x² + y²</code>) to lift points into 3D — suddenly a flat glass sheet slices them apart with <b>100% accuracy!</b></p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage">
+      <canvas id="canvas-poly-3d" aria-label="Interactive 3D polynomial feature lifting paraboloid"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="liftSl">Polynomial Lift <code>z = α·(x² + y²)</code>: <b id="liftLbl">100% (3D Separable!)</b></label>
+      <input type="range" id="liftSl" min="0" max="100" value="100" step="2" aria-label="Polynomial lift amount">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="polyAcc">Linear Plane Accuracy: 100% (Clean Slice!)</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Ratios, Interactions, Polynomials &amp; Binning (Copy-Ready)</h2>
+<pre class="code"><code>import pandas as pd
+from sklearn.preprocessing import PolynomialFeatures
+
+# 1. Domain ratios &amp; interactions
+df["price_per_sqft"] = df["price_lakh"] * 1e5 / df["area_sqft"]
+df["emi_to_income"]  = df["emi"] / (df["income"] + 1e-6)
+df["area_x_metro"]   = df["area_sqft"] * df["near_metro"]
+
+# 2. Polynomial expansion (degree=2 adds x1², x1·x2, x2²)
+poly = PolynomialFeatures(degree=2, include_bias=False)
+X_poly = poly.fit_transform(df[["x", "y"]])
+
+# 3. Binning: equal-width vs balanced quantile bins
+df["age_bin_width"] = pd.cut(df["age"], bins=[18, 30, 45, 65])
+df["income_decile"] = pd.qcut(df["income"], q=4, labels=["Q1","Q2","Q3","Q4"])</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Interactive Feature Ablation Lab (Simulated Housing CV R²)</h2>
+  <p>Toggle engineered feature groups on/off to see how real feature engineering boosts validation R² — and why bloated degree-5 polynomials eventually overfit!</p>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-fab="raw">Raw Features Only</button>
+    <button type="button" class="mode-btn" data-fab="ratio">+ Domain Ratios</button>
+    <button type="button" class="mode-btn" data-fab="inter">+ Interactions &amp; Bins</button>
+    <button type="button" class="mode-btn" data-fab="poly5">+ Degree-5 Poly (Overfit!)</button>
+  </div>
+  <div class="hud-row">
+    <span class="hud-pill em" id="fabScore">CV R² = 0.72 · Train R² = 0.74 (Baseline)</span>
+    <span class="hud-pill saf" id="fabNote">Always validate every new feature with CV — drop anything that hurts!</span>
+  </div>
+</section>

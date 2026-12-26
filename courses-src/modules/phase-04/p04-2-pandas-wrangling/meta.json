@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p04-2",
+  "fileName": "p04-2-pandas-wrangling.html",
+  "title": "Pandas Data Wrangling: GroupBy, Merge & Pivot",
+  "phaseBadge": "PHASE 4 · MODULE 2 OF 3 (PART 12/56)",
+  "heroTitle": "Pandas: <span style=\"color:#818cf8\">DataFrames</span>, GroupBy &amp; Pivot Tables",
+  "heroSubtitle": "Tame messy real-world CSVs! Master Series, DataFrames, missing values, Split-Apply-Combine GroupBy, relational Merge, and Pivot Tables with a 3D Block Transformer.",
+  "heroCanvasId": "canvas-p042-hero",
+  "chips": ["Week 6", "3D Split-Apply-Combine", "GroupBy & Merge", "Pivot Tables", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D GroupBy"],["#s2","Core Cheat-Sheet"],["#s3","Live Kirana Lab"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["READ","Load CSV / JSON","Inspect with .head(), .info(), .describe().","#s2"],
+    ["CLEAN","Fix messy columns","Strip whitespace, standardize case, dropna/fillna.","#s2"],
+    ["GROUPBY","Split-Apply-Combine","Group by city or category & aggregate revenue.","#s1"],
+    ["MERGE","Join DataFrames","Combine orders + products on key (like SQL JOIN).","#s2"],
+    ["PIVOT","Reshape 2D summary","Cross-tab city rows × category columns cleanly.","#s3"]
+  ],
+  "concepts": {
+    "df": {"name":"Series, DataFrames & Cleaning","step":"#s2","label":"Step 2"},
+    "groupby": {"name":"Split-Apply-Combine GroupBy","step":"#s1","label":"Step 1"},
+    "merge_pivot": {"name":"Merge & Pivot Tables","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["dataframe","DataFrame","A 2D labeled table of columns (Series) with an index — Excel on rocket fuel for Python.","\\bDataFrame\\b"],
+    ["series","Series","A single 1D labeled column extracted from a DataFrame, e.g. df['price'].","\\bSeries\\b"],
+    ["groupby","GroupBy","Splits rows into buckets by key, applies an aggregation (sum/mean/count), and combines the result.","\\bGroupBy\\b"],
+    ["merge","merge()","Combines two DataFrames side-by-side on matching keys (inner/left/outer), just like SQL JOIN.","\\bmerge\\(\\)\\b"],
+    ["pivot","pivot_table()","Reshapes long transactional data into a compact summary matrix of rows × columns.","\\bpivot_table\\b"]
+  ],
+  "completeTitle": "Phase 4 · Module 2 Complete!",
+  "completeMsg": "You can slice, clean, group, merge & pivot messy Indian retail datasets! Submit to unlock Data Visualization & EDA."
+}

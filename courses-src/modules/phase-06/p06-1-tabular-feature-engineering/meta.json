@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p06-1",
+  "fileName": "p06-1-tabular-feature-engineering.html",
+  "title": "Feature Creation, Polynomials, Interactions & Binning",
+  "phaseBadge": "PHASE 6 · MODULE 1 OF 2 (PART 16/56)",
+  "heroTitle": "Feature Engineering: <span style=\"color:#fb923c\">3D Lifting</span>, Ratios &amp; Bins",
+  "heroSubtitle": "The secret weapon of Kaggle Grandmasters! Craft domain ratios, interaction terms, polynomial lifts, and bins — watch an inseparable 2D ring split cleanly with a flat 3D hyperplane!",
+  "heroCanvasId": "canvas-p061-hero",
+  "chips": ["Week 9", "3D Polynomial Lift", "Interactions & Ratios", "Binning", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Polynomial Lift"],["#s2","Domain Ratios & Bins"],["#s3","Feature Ablation"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CREATE","Domain ratios","e.g. price_per_sqft, debt_to_income, orders_per_day.","#s2"],
+    ["INTERACT","Multiply pairs","Capture combined effects: sqft × metro_tier.","#s2"],
+    ["POLY","Curve lifting","Add x², y² so linear models fit smooth curves!","#s1"],
+    ["BIN","Discretize bands","Equal-width vs Quantile (qcut) for non-monotonic age.","#s2"],
+    ["ABLATE","Measure lift","Keep only features that improve CV score!","#s3"]
+  ],
+  "concepts": {
+    "create": {"name":"Feature Creation & Interaction Terms","step":"#s2","label":"Step 2"},
+    "poly": {"name":"Polynomial Lifting & Non-Linearity","step":"#s1","label":"Step 1"},
+    "bin": {"name":"Equal-Width vs Quantile Binning","step":"#s2","label":"Step 2"}
+  },
+  "glossary": [
+    ["interaction","Interaction Feature","Product/ratio of two columns (e.g. area × location_score) capturing synergy that additive models miss.","\\binteraction\\b"],
+    ["polynomial","Polynomial Features","Raising inputs to powers (x², x·y, y²) so a straight linear model can fit curves and rings.","\\bpolynomial\\b"],
+    ["binning","Binning (Discretization)","Grouping continuous numbers into buckets (e.g. young/mid/senior) using pd.cut or pd.qcut.","\\bbinning\\b"],
+    ["qcut","Quantile Binning (qcut)","Splits data so every bucket has roughly the SAME number of rows (balanced!).","\\bqcut\\b"],
+    ["ablation","Feature Ablation","Adding/removing one feature group at a time and checking Cross-Validation score to verify genuine gain.","\\bablation\\b"]
+  ],
+  "completeTitle": "Phase 6 · Module 1 Complete!",
+  "completeMsg": "You can turn plain raw columns into high-signal predictive features! Submit to unlock Time-Based, Cyclical & Text Feature Engineering."
+}

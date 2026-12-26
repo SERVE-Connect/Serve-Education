@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p05-2",
+  "fileName": "p05-2-scaling-encoding-dates-text.html",
+  "title": "Scaling, Encoding, Dates & Text Preprocessing",
+  "phaseBadge": "PHASE 5 · MODULE 2 OF 2 (PART 15/56)",
+  "heroTitle": "Scaling, Encoding &amp; <span style=\"color:#f472b6\">Leak-Free</span> Transforms",
+  "heroSubtitle": "Watch stretched ₹-vs-stars clouds morph into a balanced 3D unit sphere! Master Standard/MinMax/Robust scaling, One-Hot/Ordinal/Target encoding, Date extraction, Text cleaning &amp; Log/Box-Cox transforms.",
+  "heroCanvasId": "canvas-p052-hero",
+  "chips": ["Week 8", "3D Rescaling Morph", "One-Hot & Target", "Anti-Leakage Rule", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Rescaling Morph"],["#s2","Encoding & Transforms"],["#s3","Pipeline Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["SPLIT FIRST","Train vs Test","ALWAYS split BEFORE fitting scalers or encoders!","#s3"],
+    ["SCALE","Balance axes","Standard / MinMax / Robust for KNN, SVM & NN.","#s1"],
+    ["ENCODE","Text → Numbers","One-Hot, Ordinal or smoothed Target Encoding.","#s2"],
+    ["TRANSFORM","Tame skew","log1p / sqrt / Box-Cox pulls long tails symmetric.","#s2"],
+    ["DATES & TEXT","Rich signals","year/month/weekday/is_weekend + lower/strip/regex.","#s2"]
+  ],
+  "concepts": {
+    "scaling": {"name":"Standard, MinMax & Robust Scaling","step":"#s1","label":"Step 1"},
+    "encoding": {"name":"Categorical Encoding Strategies","step":"#s2","label":"Step 2"},
+    "leakage": {"name":"Date/Text Prep & Anti-Leakage","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["standard","StandardScaler","Centers mean to 0 and scales std dev to 1: (x − μ) / σ. Great for linear models, SVM, PCA & neural nets.","\\bStandardScaler\\b"],
+    ["robust","RobustScaler","Centers median to 0 and divides by IQR — immune to extreme outliers unlike MinMaxScaler!","\\bRobustScaler\\b"],
+    ["onehot","One-Hot Encoding","Creates a binary 0/1 column per category so nominal labels (Pune, Delhi) don't imply fake numeric order.","\\bOne-Hot\\b"],
+    ["leakage","Data Leakage","Fitting a scaler, imputer, or target encoder on the FULL dataset before splitting — secretly peeks at test data!","\\bdata leakage\\b"],
+    ["log1p","log1p Transform","Computes ln(1 + x) safely (handles 0!) to compress heavily right-skewed prices or incomes.","\\blog1p\\b"]
+  ],
+  "completeTitle": "Phase 5 Complete — Preprocessing Pro!",
+  "completeMsg": "You can scale, encode, transform & clean data without leaking a single test byte! Submit to unlock Phase 6: Feature Engineering."
+}

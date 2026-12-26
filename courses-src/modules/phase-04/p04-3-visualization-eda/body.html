@@ -1,0 +1,91 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Correlation Trap!</h2>
+  <p>Ice cream sales and drowning cases in Mumbai both rise sharply in May. Pearson <code>r = +0.89</code>! Should the city ban ice cream to stop drownings?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Whoa, don't ban kulfi! Both rise because of a lurking third variable — summer heat!">Yes — r = +0.89 proves ice cream causes drowning</button>
+    <button type="button" class="opt" data-reply="Exactly right! Correlation measures co-movement, NOT causation. Always hunt for confounders like summer temperature!">No — summer heat is a confounding variable!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Correlation Matrix</a><a href="#s2">2. Chart-Chooser Lab</a><a href="#s3">3. Matplotlib · Seaborn · Plotly</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Never Train a Model Blind!</h2>
+  <p>Two datasets can have the <b>exact same mean, variance, and correlation</b> (Anscombe's Quartet / Datasaurus Dozen!) yet look wildly different on a plot. <b>Exploratory Data Analysis (EDA)</b> turns raw columns into human intuition before you spend hours tuning models.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>मॉडल बनाने से पहले डेटा को देखें! <b>Univariate</b> = 1 कॉलम (Histogram/Boxplot), <b>Bivariate</b> = 2 कॉलम (Scatter/Bar), <b>Multivariate</b> = 3+ कॉलम (Heatmap/Pairplot)। और याद रखें: <i>Correlation ≠ Causation</i>!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>मॉडेल बनवण्याआधी डेटा नेहमी प्लॉट करून बघा! <b>Univariate</b> = 1 कॉलम, <b>Bivariate</b> = 2 कॉलम, <b>Multivariate</b> = 3+ कॉलम. आणि लक्षात ठेवा: <i>सहसंबंध (Correlation) म्हणजे कारण (Causation) नाही</i>!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ماڈل بنانے سے پہلے ڈیٹا کو ضرور دیکھیں! <b>Univariate</b> = 1 کالم، <b>Bivariate</b> = 2 کالم، <b>Multivariate</b> = 3+ کالم۔ اور یاد رکھیں: <i>باہمی تعلق (Correlation) ہمیشہ وجہ (Causation) نہیں ہوتا</i>!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Correlation Matrix Surface</h2>
+  <p>Every tower height equals the strength and sign of Pearson <code>r</code> across Kirana order features (<code>price</code>, <code>qty</code>, <code>mins</code>, <code>rating</code>). Toggle the <b>Extreme Outlier Glitch</b> (order #17: ₹99,999!) to watch how one bad row sabotages correlation!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-cmode="clean">Clean Data (True Signals)</button>
+        <button type="button" class="mode-btn" data-cmode="glitch">With ₹99,999 Typo Outlier!</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-corr-3d" aria-label="Interactive 3D correlation matrix bar surface"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="corrPill">mins ↔ rating: r = −0.84 (faster delivery → happier customer!)</span>
+      <span class="hud-pill saf" id="corrSub">Green/Cyan = positive r · Rose = negative r · Diagonal = +1.00</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Interactive Chart-Chooser Guide</h2>
+  <p>Pick what you're trying to explore and get the right plot, EDA level, and Seaborn/Plotly one-liner instantly:</p>
+  <div class="viz3d-modes" style="margin-bottom:10px">
+    <button type="button" class="mode-btn on" data-ch="uni_num">1 Numeric (Distribution)</button>
+    <button type="button" class="mode-btn" data-ch="uni_cat">1 Category (Counts)</button>
+    <button type="button" class="mode-btn" data-ch="bi_nn">2 Numerics (Relationship)</button>
+    <button type="button" class="mode-btn" data-ch="bi_cn">Category × Numeric</button>
+    <button type="button" class="mode-btn" data-ch="multi">3+ Variables (Multivariate)</button>
+  </div>
+  <div class="card" id="chartCard" aria-live="polite"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Matplotlib vs Seaborn vs Plotly (Copy-Ready Trio)</h2>
+  <div class="sim-grid">
+    <div>
+      <h3 style="margin-top:0">Matplotlib (Full Control)</h3>
+      <pre class="code"><code>import matplotlib.pyplot as plt
+plt.figure(figsize=(6, 4))
+plt.scatter(df["mins"], df["rating"], alpha=0.8)
+plt.title("Delivery Time vs Rating")
+plt.xlabel("Minutes"); plt.ylabel("Stars")
+plt.grid(True, alpha=0.3); plt.show()</code></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Seaborn (Statistical Beauty)</h3>
+      <pre class="code"><code>import seaborn as sns
+sns.boxplot(data=df, x="cat", y="mins")
+sns.heatmap(df.corr(numeric_only=True),
+            annot=True, cmap="coolwarm",
+            vmin=-1, vmax=1)</code></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Plotly (Interactive Web Hover)</h3>
+      <pre class="code"><code>import plotly.express as px
+fig = px.scatter(df, x="mins", y="rating",
+                 color="cat", size="price",
+                 hover_data=["city"])
+fig.show()</code></pre>
+    </div>
+  </div>
+</section>

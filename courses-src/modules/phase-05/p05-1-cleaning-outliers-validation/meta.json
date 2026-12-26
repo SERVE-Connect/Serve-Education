@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p05-1",
+  "fileName": "p05-1-cleaning-outliers-validation.html",
+  "title": "Data Cleaning, Outliers & Schema Validation",
+  "phaseBadge": "PHASE 5 · MODULE 1 OF 2 (PART 14/56)",
+  "heroTitle": "Data Cleaning: <span style=\"color:#fb7185\">Outliers</span>, Missingness &amp; Validation",
+  "heroSubtitle": "Garbage in = garbage out! Tame missing values (Mean/Median/Mode), catch exact &amp; fuzzy duplicates, clip extremes with IQR/Z-score, and write strict Data Validation contracts.",
+  "heroCanvasId": "canvas-p051-hero",
+  "chips": ["Week 8", "3D Outlier Lab", "Imputation", "Schema Validation", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Outlier Shift"],["#s2","Missingness & Dupes"],["#s3","Schema Validator"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["MISSING","Handle NaNs","Drop only if rare; impute Median when skewed.","#s2"],
+    ["DEDUP","Remove copies","Normalize case/spaces BEFORE deduplicating!","#s2"],
+    ["OUTLIERS","IQR & Z-score","Investigate typos vs genuine VIP whales before clipping.","#s1"],
+    ["VALIDATE","Schema contracts","Block negative prices, bad ratings & nulls in prod.","#s3"]
+  ],
+  "concepts": {
+    "missing": {"name":"Missing Values & Duplicates","step":"#s2","label":"Step 2"},
+    "outliers": {"name":"IQR, Z-Score & Winsorization","step":"#s1","label":"Step 1"},
+    "validate": {"name":"Data Validation Contracts","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["imputation","Imputation","Filling missing values (NaN) with statistical estimates like median, mean, mode, or KNN neighbors.","\\bimputation\\b"],
+    ["iqr","IQR Fence","Tukey's rule: points below Q1−1.5×IQR or above Q3+1.5×IQR are flagged as outliers (robust to skew!).","\\bIQR\\b"],
+    ["zscore","Z-Score","Measures how many standard deviations a value sits from the mean: |z| > 3 flags extreme values on Normal data.","\\bZ-score\\b"],
+    ["winsorize","Winsorization (Clipping)","Capping extreme outliers to the fence value instead of dropping rows, keeping dataset size intact.","\\bwinsoriz"],
+    ["validation","Schema Validation","Automated assertions (Pandera / Great Expectations) checking ranges, types & nullability before training.","\\bvalidation\\b"]
+  ],
+  "completeTitle": "Phase 5 · Module 1 Complete!",
+  "completeMsg": "Your datasets are clean, validated & outlier-safe! Submit to unlock Scaling, Encoding, Dates & Text Preprocessing."
+}

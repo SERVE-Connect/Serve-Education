@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p04-1",
+  "fileName": "p04-1-numpy-vectorized.html",
+  "title": "NumPy Vectorized Computing & Broadcasting",
+  "phaseBadge": "PHASE 4 · MODULE 1 OF 3 (PART 11/56)",
+  "heroTitle": "NumPy: <span style=\"color:#60a5fa\">Vectorized Math</span> &amp; 3D Broadcasting",
+  "heroSubtitle": "Replace slow Python loops with blazing-fast C-level array math! Explore 3D Tensor Broadcasting Cubes, boolean masking, slicing views, and stride geometry.",
+  "heroCanvasId": "canvas-p041-hero",
+  "chips": ["Week 6", "3D Tensor Broadcast", "Indexing & Masking", "Speed Race", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Broadcasting"],["#s2","Indexing & Vectorize"],["#s3","Speed Race"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["ndarray","Typed memory block","All elements share one dtype for 50x speed.","#s2"],
+    ["INDEX / SLICE","Zero-copy views","Grab rows, columns & boolean masks instantly.","#s2"],
+    ["BROADCAST","Shape alignment","Stretch size-1 axes without copying RAM!","#s1"],
+    ["VECTORIZE","No for-loops","Push math down to compiled C/SIMD instructions.","#s3"],
+    ["AXIS","Fold rows or cols","axis=0 collapses down rows; axis=1 across cols.","#s2"]
+  ],
+  "concepts": {
+    "arrays": {"name":"Arrays, Indexing & Boolean Masks","step":"#s2","label":"Step 2"},
+    "broadcast": {"name":"Broadcasting Rules & Shapes","step":"#s1","label":"Step 1"},
+    "vectorize": {"name":"Vectorization & Axis Aggregations","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["ndarray","ndarray","NumPy's N-dimensional homogeneous array stored in contiguous memory — orders of magnitude faster than Python lists.","\\bndarray\\b"],
+    ["broadcasting","Broadcasting","Automatic virtual stretching of size-1 or missing leading dimensions so differently shaped arrays can add/multiply.","\\bbroadcasting\\b"],
+    ["vectorization","Vectorization","Replacing explicit Python for-loops with single array operations executed in compiled C.","\\bvectorization\\b"],
+    ["mask","Boolean Mask","An array of True/False values used to filter elements in one shot: arr[arr > 500].","\\bboolean mask\\b"],
+    ["axis","axis=0 vs axis=1","axis=0 runs DOWN columns (1 value per column); axis=1 runs ACROSS rows (1 value per row).","\\baxis\\s*=\\s*[01]\\b"]
+  ],
+  "completeTitle": "Phase 4 · Module 1 Complete!",
+  "completeMsg": "You can think in arrays, shapes, axes & broadcasting! Submit to unlock Pandas Data Wrangling."
+}
