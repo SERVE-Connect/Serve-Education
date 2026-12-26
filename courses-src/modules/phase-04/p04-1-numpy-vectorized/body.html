@@ -1,0 +1,97 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Shape Compatibility!</h2>
+  <p>A kirana chain stores <b>4 cities × 3 products</b> prices as shape <code>(4, 3)</code>. You want to add a GST multiplier array of shape <code>(3,)</code> — one tax rate per product. What happens in NumPy?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope! NumPy aligns shapes from the RIGHT: (4, 3) vs (3,) → (1, 3) stretches vertically to (4, 3) automatically!">ValueError: shapes don't match</button>
+    <button type="button" class="opt" data-reply="Bullseye! Trailing dimensions match (3 == 3), so NumPy broadcasts (3,) across all 4 cities without copying a single byte of RAM!">It broadcasts cleanly to shape (4, 3)!</button>
+    <button type="button" class="opt" data-reply="Not quite — NumPy never trims rows; it stretches size-1 / missing leading dimensions to match the larger shape.">It drops 3 cities to get shape (1, 3)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Broadcasting</a><a href="#s2">2. Indexing &amp; Masks</a><a href="#s3">3. Vectorization Race</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Why Every ML Library Is Built on NumPy</h2>
+  <p>Python lists store scattered pointers to heavy Python objects. <b>NumPy</b> stores numbers tightly packed side-by-side in C memory as an <b>ndarray</b> — unlocking instant vectorization, matrix math, Pandas DataFrames, Scikit-learn, and PyTorch tensors!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>NumPy संख्याओं को एक सीधी कतार (contiguous memory) में रखता है। <b>Broadcasting</b> दाईं ओर से shapes मिलाता है: अगर दो dimensions बराबर हों या उनमें से एक <code>1</code> हो, तो वे बिना RAM कॉपी किए जुड़ सकते हैं।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>NumPy संख्या एका सलग मेमरी ब्लॉकमध्ये ठेवतो. <b>Broadcasting</b> उजवीकडून shapes जुळवतो: दोन dimensions समान असतील किंवा एक <code>1</code> असेल, तर कॉपी न करता गणना होते.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>NumPy اعداد کو ایک مسلسل میموری بلاک میں رکھتا ہے۔ <b>Broadcasting</b> دائیں جانب سے shapes ملاتا ہے: اگر دو ابعاد برابر ہوں یا ایک <code>1</code> ہو، تو کاپی کیے بغیر حساب ہو جاتا ہے۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Tensor Broadcasting Cubes</h2>
+  <p>Toggle between real broadcasting patterns to watch how NumPy virtually stretches size-1 axes along rows, columns, or depth — and spot the famous shape mismatch trap!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-bmode="row">(4,3) + (3,) Row Broadcast</button>
+        <button type="button" class="mode-btn" data-bmode="col">(4,3) + (4,1) Col Broadcast</button>
+        <button type="button" class="mode-btn" data-bmode="scalar">(4,3) × Scalar</button>
+        <button type="button" class="mode-btn" data-bmode="outer">(4,1) + (1,3) Outer Grid</button>
+        <button type="button" class="mode-btn" data-bmode="bad">(4,3) + (4,) Crash!</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-bcast-3d" aria-label="Interactive 3D NumPy tensor broadcasting visualizer"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="bcRes">Result Shape: (4, 3) · VALID</span>
+      <span class="hud-pill saf" id="bcMsg">Align from right: (4,3) &amp; (1,3) → stretch axis 0 from 1 to 4 (ghost cubes).</span>
+    </div>
+  </div>
+  <div class="note" style="margin-top:10px"><b>Golden Rule of Broadcasting:</b> Pad the shorter shape with leading <code>1</code>s. Working right → left, every axis pair must either be <b>equal</b> or have at least one <b>1</b>.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Indexing, Boolean Masks &amp; Axes (Colab/Local Cheat-Sheet)</h2>
+  <p>Slicing a NumPy array creates a <b>view</b> (zero copy!). Use <code>.copy()</code> when you don't want edits mutating the original array. Copy-ready NumPy code:</p>
+<pre class="code"><code>import numpy as np
+
+# Indian Quick-Commerce daily revenue (4 cities x 3 days, in ₹k)
+rev = np.array([
+    [120, 145, 160],  # Pune
+    [210, 195, 240],  # Mumbai
+    [180, 220, 205],  # Bengaluru
+    [ 95, 110, 130],  # Kochi
+])
+
+print(rev.shape)             # (4, 3)
+print(rev[:, 2])             # Day 3 across all cities -> [160, 240, 205, 130]
+print(rev[rev &gt; 200])        # Boolean mask -> [210, 240, 220, 205]
+
+# Broadcasting: apply city bonus multipliers shape (4, 1)
+bonus = np.array([[1.10], [1.05], [1.08], [1.15]])
+adj = rev * bonus            # shape (4, 3)!
+
+print("Per day (axis=0):", rev.sum(axis=0))   # [605, 670, 735]
+print("Per city (axis=1):", rev.mean(axis=1)) # [141.7, 215.0, 201.7, 111.7]</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Interactive Vectorization Speed Race</h2>
+  <p>Adjust array size <code>N</code> to compare how many operations &amp; milliseconds a Python <code>for</code> loop takes vs vectorized C-level NumPy (typical laptop benchmark):</p>
+  <div class="viz3d-panel">
+    <div class="ctrl-row">
+      <label class="note" for="vecN">Array Size N: <b id="vecNLbl">1,000,000 elements</b></label>
+      <input type="range" id="vecN" min="3" max="7" value="6" step="1" aria-label="Array size power of 10">
+    </div>
+    <div class="hud-row" style="margin-top:8px">
+      <span class="hud-pill" style="border-color:#fb7185" id="vecLoop">Python for-loop: ~140 ms</span>
+      <span class="hud-pill em" id="vecNumpy">NumPy vectorized: ~2.8 ms</span>
+      <span class="hud-pill saf" id="vecSpeed">Speedup: ~50× faster!</span>
+    </div>
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:.82rem">Python loop <div style="height:14px;border-radius:8px;background:#fb7185;width:100%;transition:width .3s" id="barLoop"></div></div>
+      <div style="font-size:.82rem">NumPy C/SIMD <div style="height:14px;border-radius:8px;background:#34d399;width:2%;transition:width .3s" id="barNp"></div></div>
+    </div>
+  </div>
+</section>

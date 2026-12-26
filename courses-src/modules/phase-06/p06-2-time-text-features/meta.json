@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p06-2",
+  "fileName": "p06-2-time-text-features.html",
+  "title": "Time-Based, Cyclical & Text Feature Engineering",
+  "phaseBadge": "PHASE 6 · MODULE 2 OF 2 (PART 17/56)",
+  "heroTitle": "Time &amp; Text Features: <span style=\"color:#facc15\">3D Cyclical Helix</span> &amp; N-Grams",
+  "heroSubtitle": "Stop telling models that December (12) is far away from January (1)! Build leak-free lags, rolling windows, 3D Sin/Cos cyclical coordinates, and high-signal text n-gram &amp; keyword features.",
+  "heroCanvasId": "canvas-p062-hero",
+  "chips": ["Week 9", "3D Sin/Cos Helix", "Lag & Rolling Windows", "Text N-Grams", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Cyclical Helix"],["#s2","Lags & Leakage Trap"],["#s3","Live Text Features"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CYCLICAL","sin / cos encoding","Map hours (0–23) & months (1–12) onto a circle!","#s1"],
+    ["LAGS","Past values","shift(1) brings yesterday's sales into today's row.","#s2"],
+    ["ROLLING","Leak-free windows","ALWAYS shift(1) BEFORE rolling(3).mean()!","#s2"],
+    ["N-GRAMS","Word & phrase pairs","Capture 'not good' vs 'good' bigrams cleanly.","#s3"],
+    ["FLAGS","Domain keywords","is_urgent, exclamation_count, sentiment ratios.","#s3"]
+  ],
+  "concepts": {
+    "cyclical": {"name":"Cyclical Sin / Cos Encoding","step":"#s1","label":"Step 1"},
+    "lags": {"name":"Lag & Leak-Free Rolling Windows","step":"#s2","label":"Step 2"},
+    "textfeat": {"name":"Text Stats, Keyword Flags & N-Grams","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["cyclical","Cyclical Encoding","Transforming periodic features (hour, weekday, month) into sin(2πx/P) and cos(2πx/P) so the wrap-around stays adjacent.","\\bcyclical\\b"],
+    ["lag","Lag Feature","A past observation shifted forward (e.g. sales_lag_1 = yesterday's sales) used to predict today.","\\blag\\b"],
+    ["rolling","Rolling Window","Aggregates over the previous k rows (e.g. 3-day moving average) — ALWAYS call shift(1) first so you don't peek at today's target!","\\brolling\\b"],
+    ["ngram","N-Gram","Contiguous sequence of n words: unigrams ('fast'), bigrams ('super fast'), trigrams ('not very good').","\\bn-?grams?\\b"]
+  ],
+  "completeTitle": "Phase 6 Complete — Ready for Machine Learning!",
+  "completeMsg": "You've conquered NumPy, Pandas, EDA, Data Cleaning & Feature Engineering! Submit to unlock Phase 7: Pune Realty Detective ML Lab (Part 18/56)!"
+}
