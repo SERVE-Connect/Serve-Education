@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-03-fraud",
+  "fileName": "p18-03-credit-card-fraud-detection.html",
+  "title": "Project #3: Credit Card & UPI Fraud Detection",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #3 (PART 46/57)",
+  "heroTitle": "Project #3: <span style=\"color:#ef4444\">Fraud Detection</span> (0.2% Rare!)",
+  "heroSubtitle": "A dummy model that says \"LEGIT\" to every card swipe gets <b>99.8% accuracy</b> — and misses 100% of fraud! Orbit a 3D Imbalanced Cost Cube, tune your cutoff to minimize real ₹ losses, and master PR-AUC!",
+  "heroCanvasId": "canvas-p183-hero",
+  "chips": ["Capstone #3", "3D Cost Cube", "0.2% Imbalance", "PR-AUC & SMOTE", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Imbalance & Cost Cube"],["#s2","₹ Loss Minimizer"],["#s3","Production Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["IMBALANCE","0.2% fraud rate","Accuracy lies — always track PR-AUC & Recall!","#s1"],
+    ["VELOCITY","Real-time features","Txns in last 5 min, geo-jump, device hash.","#s3"],
+    ["SAMPLE","SMOTE / class_weight","Oversample ONLY inside training fold!","#s3"],
+    ["COST","FN vs FP asymmetry","Missed fraud ₹12,000 vs false SMS check ₹50!","#s2"],
+    ["LATENCY","< 30 ms scoring","Approve/OTP-challenge/Block inline at checkout.","#s3"]
+  ],
+  "concepts": {
+    "imbalance": {"name":"Extreme Class Imbalance & PR-AUC","step":"#s1","label":"Step 1"},
+    "cost": {"name":"Asymmetric Cost Matrix (FN vs FP)","step":"#s2","label":"Step 2"},
+    "realtime": {"name":"Velocity Features & Real-Time Scoring","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["prauc","PR-AUC","Area under the Precision-Recall curve — the gold-standard metric when positives are ultra-rare (<1%).","\\bPR-AUC\\b"],
+    ["smote","SMOTE","Creates synthetic minority examples inside training data ONLY (never touch validation/test!).","\\bSMOTE\\b"],
+    ["velocity","Velocity Feature","Rolling count/sum over recent seconds/minutes per card or UPI ID (e.g., 5 swipes in 60 seconds).","\\bvelocity\\b"]
+  ],
+  "completeTitle": "Project #3 Complete!",
+  "completeMsg": "You can tame ultra-imbalanced fraud systems with real cost curves! Submit to unlock Project #4: Loan Approval & Fairness (Part 47/57)."
+}

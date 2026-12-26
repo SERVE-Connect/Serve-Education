@@ -1,0 +1,63 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Tell Me About a Failure!</h2>
+  <p>In the Behavioral round, the Hiring Manager asks: <i>"Tell me about a time your model failed."</i> What wins instant trust?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Hiring-manager gold! Honest ownership + concrete root-cause debugging (target leakage!) + measurable recovery proves maturity!">STAR story: honestly share leakage/drift caught, exact fix built &amp; prevention guardrail added!</button>
+    <button type="button" class="opt" data-reply="Saying 'I never make mistakes' sounds defensive and inexperienced.">Claim "I have never had a bug or failed model ever."</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Grand Finale Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D 20-Phase Constellation</a><a href="#s2">2. 4-Round Mock Grader</a><a href="#s3">3. STAR &amp; Offer Checklist</a><a href="#practice">Final Exam (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>You Made It to Part 57 of 57 — Full-Stack Data Scientist!</h2>
+  <p>Look how far you've come: <b>Python &amp; OOP → Math &amp; Stats → Real SQLite (210 drills!) → NumPy/Pandas/EDA → Cleaning &amp; Features → Classical ML &amp; Evaluation → Boosting/SHAP → Time Series → NLP &amp; Deep Learning → Transformers/RAG/Agents → FastAPI/Docker → MLflow/Drift → AWS/Azure/GCP/Databricks → Git/PRs → 10 End-to-End Projects → Portfolio → Interviews!</b></p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>बधाई हो! आपने पूरे <b>20 Phases (57 मॉड्यूल)</b> पार कर लिए हैं। इंटरव्यू में हमेशा <b>Think Aloud</b> करें, <b>STAR</b> कहानी में अपने ठोस क़दम और आँकड़े बताएँ, और निडर होकर अवसरों के लिए आवेदन करें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>अभिनंदन! तुम्ही सर्व <b>20 Phases (57 मॉड्यूल्स)</b> पूर्ण केले आहेत. मुलाखतीत नेहमी <b>Think Aloud</b> करा, <b>STAR</b> उत्तरात स्पष्ट आकडेवारी सांगा आणि आत्मविश्वासाने अर्ज करा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>مبارک ہو! آپ نے پورے <b>20 Phases (57 ماڈیولز)</b> مکمل کر لیے ہیں۔ انٹرویو میں ہمیشہ <b>Think Aloud</b> کریں، <b>STAR</b> کہانی میں ٹھوس اعدادوشمار بتائیں اور بھرپور اعتماد کے ساتھ اپلائی کریں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any round above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D Complete 20-Phase Mastery Constellation</h2>
+  <p>Drag to orbit your entire <b>5-Track / 20-Phase Data Science Universe</b> — click a Track button to spotlight its glowing nodes!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-trm="0">All 5 Tracks</button>
+        <button type="button" class="mode-btn" data-trm="1">T1 Foundations</button>
+        <button type="button" class="mode-btn" data-trm="2">T2 Prep &amp; ML</button>
+        <button type="button" class="mode-btn" data-trm="3">T3 DL &amp; GenAI</button>
+        <button type="button" class="mode-btn" data-trm="4">T4 MLOps/Cloud</button>
+        <button type="button" class="mode-btn" data-trm="5">T5 Projects/Jobs</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-grad-3d" aria-label="Interactive 3D 20-phase Data Science mastery constellation"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="grPill">57 / 57 Modules · 20 Phases · 10 Capstones · You Are Ready to Build &amp; Get Hired!</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Interactive 4-Round Mock Interview Rubric Grader</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider"><label for="mkR1"><span>R1 Coding / SQL (1–4)</span><b id="mkR1V">3</b></label><input type="range" id="mkR1" min="1" max="4" value="3"></div>
+      <div class="slider"><label for="mkR2"><span>R2 Stats / A/B (1–4)</span><b id="mkR2V">3</b></label><input type="range" id="mkR2" min="1" max="4" value="3"></div>
+      <div class="slider"><label for="mkR3"><span>R3 ML Case Design (1–4)</span><b id="mkR3V">3</b></label><input type="range" id="mkR3" min="1" max="4" value="3"></div>
+      <div class="slider"><label for="mkR4"><span>R4 STAR Behavioral (1–4)</span><b id="mkR4V">4</b></label><input type="range" id="mkR4" min="1" max="4" value="4"></div>
+    </div>
+    <pre class="out" id="mkOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>30-Day Offer-Ready Action Checklist</h2>
+<pre class="code"><code>Week 1: Pin top 4 end-to-end projects on GitHub (README + metric table + live demo link!)
+Week 2: Refresh 25 SQL window/CTE drills + 25 Python O(n) drills + A/B testing pitfalls
+Week 3: Practice 5 out-loud ML case studies (Clarify -&gt; Metric -&gt; Baseline -&gt; Risks -&gt; Rollout)
+Week 4: Write 4 crisp STAR stories (Impact, Conflict, Failure/Leakage, Ownership) &amp; apply!</code></pre>
+<div class="callout"><b>Final Note from Margdarshak:</b> You don't need to know everything before applying — consistent curiosity, clean engineering, honest metrics, and kindness to users make extraordinary Data Scientists. Best wishes on your journey!</div>
+</section>

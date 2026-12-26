@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p20-1",
+  "fileName": "p20-1-python-sql-stats-interviews.html",
+  "title": "Interview Prep 1: Python, SQL & Statistics Rounds",
+  "phaseBadge": "PHASE 20 · MODULE 1 OF 3 (PART 55/57)",
+  "heroTitle": "Nail <span style=\"color:#38bdf8\">Python, SQL &amp; Stats</span> Rounds",
+  "heroSubtitle": "Clear Round 1 with calm speed! Orbit a 3D Screening Readiness Cube, run live Python/SQL/Stats flash-drills covering window functions, hash-maps, p-values &amp; A/B testing pitfalls, and solve real timed coding patterns.",
+  "heroCanvasId": "canvas-p201-hero",
+  "chips": ["Phase 20", "3D Mastery Cube", "Flash-Drill Trainer", "Top Patterns", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Readiness Cube"],["#s2","Live Flash-Drill Deck"],["#s3","Top Cheat Patterns"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CLARIFY","Edge cases first","Ask about NULLs, ties, duplicates & empty inputs!","#s3"],
+    ["PYTHON","O(n) dicts & heaps","Master hash maps, sliding windows & Counter.","#s2"],
+    ["SQL","CTEs + RANK/LAG","Solve top-N-per-group & retention cohorts cleanly.","#s3"],
+    ["STATS","P-value & SRM","Spot peeking, multiple testing & Simpson's paradox!","#s2"],
+    ["VERIFY","Dry-run tiny sample","Trace 3 rows aloud before calling 'done'.","#s1"]
+  ],
+  "concepts": {
+    "python": {"name":"Python O(n) Interview Patterns","step":"#s2","label":"Step 2"},
+    "sql": {"name":"SQL Window, Ties & NULL Edge Cases","step":"#s3","label":"Step 3"},
+    "stats": {"name":"Statistics, A/B Testing & Paradoxes","step":"#s1","label":"Step 1"}
+  },
+  "glossary": [
+    ["simpson","Simpson's Paradox","A trend appears in every subgroup separately but reverses when groups are combined (e.g. uneven traffic mix!).","\\bSimpson"],
+    ["peeking","A/B Peeking","Stopping an experiment early the moment p < 0.05 appears — wildly inflates false-positive rate above α!","\\bpeeking\\b"],
+    ["denserank","DENSE_RANK vs RANK","Both tie equal rows, but RANK skips numbers (1,1,3) whereas DENSE_RANK never skips (1,1,2).","DENSE_RANK"]
+  ],
+  "completeTitle": "Phase 20 · Module 1 Complete!",
+  "completeMsg": "Your technical screening fundamentals are razor-sharp! Submit to unlock ML Theory & Business Case Studies (Part 56/57)."
+}

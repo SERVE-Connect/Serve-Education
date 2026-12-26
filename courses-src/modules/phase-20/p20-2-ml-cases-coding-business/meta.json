@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p20-2",
+  "fileName": "p20-2-ml-cases-coding-business.html",
+  "title": "Interview Prep 2: ML Theory, Case Studies & Business Solving",
+  "phaseBadge": "PHASE 20 · MODULE 2 OF 3 (PART 56/57)",
+  "heroTitle": "Think Like a <span style=\"color:#818cf8\">Senior Data Scientist</span>",
+  "heroSubtitle": "Open-ended case rounds separate junior coders from hired DS leads! Orbit a 3D Case-Study Framework Cube (Clarify → Metric → Baseline → Risks → Rollout) and walk through Swiggy ETA, UPI Fraud &amp; OTT Churn cases!",
+  "heroCanvasId": "canvas-p202-hero",
+  "chips": ["Phase 20", "3D Case Framework", "Product Cases", "ML Theory", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Framework Cube"],["#s2","Case Study Simulator"],["#s3","ML Theory Cheat Grid"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CLARIFY","Goal & constraints","Who uses predictions? Latency, budget, latency SLA?","#s1"],
+    ["METRIC","North-star + guard","Pair primary KPI with a guardrail metric!","#s2"],
+    ["BASELINE","Simple before deep","Heuristic → LogReg/LightGBM → Deep/LLM!","#s3"],
+    ["RISKS","Leakage, drift, bias","Name 2 failure modes proactively before asked!","#s3"],
+    ["ROLLOUT","A/B + Canary plan","Shadow → 5% canary → full ramp + monitoring.","#s2"]
+  ],
+  "concepts": {
+    "framework": {"name":"5-Step DS Case Study Framework","step":"#s1","label":"Step 1"},
+    "business": {"name":"Metric Design & Guardrail Metrics","step":"#s2","label":"Step 2"},
+    "theory": {"name":"ML Theory (Bias-Variance, L1/L2, Trees)","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["guardrail","Guardrail Metric","Secondary metric ensuring you don't break user trust or revenue while optimizing the primary goal (e.g., delivery cancellations while speeding ETA!).","\\bguardrail\\b"],
+    ["bv","Bias-Variance Trade-off","High bias = underfitting (too simple); high variance = overfitting (memorizing noise). Ensembles & regularization balance both!","\\bbias-variance\\b"],
+    ["l1l2","L1 (Lasso) vs L2 (Ridge)","L1 adds |w| penalty producing sparse zero weights (feature selection); L2 adds w² penalty shrinking weights smoothly.","\\bLasso\\b"]
+  ],
+  "completeTitle": "Phase 20 · Module 2 Complete!",
+  "completeMsg": "You can structure ambiguous ML case studies like a staff DS! Submit to unlock the GRAND FINALE: Full Mock Interview & Roadmap Graduation (Part 57/57)!"
+}

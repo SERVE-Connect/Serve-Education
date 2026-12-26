@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-04-loan",
+  "fileName": "p18-04-loan-approval-prediction.html",
+  "title": "Project #4: Loan Approval Prediction & Explainability",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #4 (PART 47/57)",
+  "heroTitle": "Project #4: <span style=\"color:#10b981\">Loan Approval</span> &amp; Fairness",
+  "heroSubtitle": "Banks can't just say \"Computer says NO\" — regulators require transparent reasons! Orbit a 3D SHAP-style Approval Factor Waterfall, test CIBIL &amp; Debt-to-Income sliders live, and audit disparate-impact fairness.",
+  "heroCanvasId": "canvas-p184-hero",
+  "chips": ["Capstone #4", "3D Factor Waterfall", "CIBIL & DTI", "Fairness Audit", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Approval Waterfall"],["#s2","Underwriting Simulator"],["#s3","Fairness + SHAP Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CREDIT","CIBIL & DTI ratio","Debt-to-Income & repayment history lead signal.","#s2"],
+    ["TRAIN","Calibrated model","Match predicted default odds to real rates!","#s3"],
+    ["EXPLAIN","Adverse action reason","Surface top SHAP drivers for every decline.","#s1"],
+    ["AUDIT","Disparate impact ≥0.8","Check approval parity across protected groups.","#s3"],
+    ["GOVERN","Human-in-the-loop","Escalate borderline applications to underwriters.","#s2"]
+  ],
+  "concepts": {
+    "dti": {"name":"Underwriting Features (CIBIL & DTI)","step":"#s2","label":"Step 2"},
+    "explain": {"name":"Reason Codes & Explainability","step":"#s1","label":"Step 1"},
+    "fairness": {"name":"Fairness & Disparate Impact Ratio","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["dti","DTI (Debt-to-Income Ratio)","Total monthly EMIs divided by gross monthly income — lenders typically flag DTI > 0.45 as stretched.","\\bDTI\\b"],
+    ["dir","Disparate Impact Ratio","Approval rate of unprivileged group divided by privileged group; the classic four-fifths rule flags < 0.80.","\\bdisparate impact\\b"],
+    ["adverse","Adverse Action Notice","Clear human-readable reason explaining WHY a loan was declined (e.g., 'High DTI ratio 54%').","\\badverse action\\b"]
+  ],
+  "completeTitle": "Project #4 Complete!",
+  "completeMsg": "You built a fair, explainable lending model ready for real audits! Submit to unlock Project #5: Retail Sales Forecasting (Part 48/57)."
+}

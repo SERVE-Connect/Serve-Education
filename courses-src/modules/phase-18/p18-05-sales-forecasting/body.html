@@ -1,0 +1,58 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The Zero-Sales Division Crash!</h2>
+  <p>A neighborhood kirana item sold <b>0 units</b> on a store holiday. What happens if your automated weekly evaluation calls <b>MAPE</b> directly?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Bullseye! MAPE divides by actual = 0 (infinity/NaN)! Use WAPE or sMAPE for retail SKUs with zero-sale days!">Division by zero (inf / NaN) — switch to WAPE or sMAPE!</button>
+    <button type="button" class="opt" data-reply="No! MAPE breaks completely whenever any single actual value equals zero.">MAPE automatically outputs 0.0%</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Project Blueprint</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Forecast Wave</a><a href="#s2">2. Exponential Smoothing α Lab</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>Forecast Demand — Beat Festive Stock-Outs &amp; Waste</h2>
+  <p>Retail sales jump 2×–3× around <b>Diwali, Eid, and monsoon back-to-school</b>! Great forecasting mixes <b>lag features + holiday flags</b>, evaluates with <b>walk-forward CV</b>, and predicts <b>P50 &amp; P90 quantile ranges</b> so ops teams size safety stock smartly.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>Sales Forecasting</b> में कभी random split न करें — हमेशा <b>Walk-Forward CV</b> करें! दिवाली/त्योहार flags जोड़ें और शून्य बिक्री वाले दिनों के लिए <b>MAPE</b> के बजाय <b>WAPE</b> चुनें!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>Sales Forecasting</b> मध्ये कधीही random split करू नका — नेहमी <b>Walk-Forward CV</b> वापरा! सणांचे flags जोडा आणि शून्य विक्रीच्या दिवसांसाठी <b>WAPE</b> वापरा!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Sales Forecasting</b> میں کبھی random split نہ کریں — ہمیشہ <b>Walk-Forward CV</b> کریں! تہواروں کے flags شامل کریں اور صفر فروخت والے دنوں کے لیے <b>WAPE</b> چنیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D Multi-Store Seasonal Forecast Wave (Actual vs Forecast)</h2>
+  <p>Drag to orbit! Watch Store A (Metro) vs Store B (Tier-2) surge during Oct–Nov festive peaks alongside the glowing amber forecast ribbon:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-slm="fest">Festive Peak (Diwali Oct–Nov)</button>
+        <button type="button" class="mode-btn" data-slm="flat">Compare vs Naive Mean</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-sales-3d" aria-label="Interactive 3D seasonal retail sales forecast wave"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="slPill">Seasonal Forecast tracks Diwali surge · WAPE = 7.4% (vs Naive 28.6%!)</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Interactive Exponential Smoothing (α) Tuner</h2>
+  <div class="lab-card">
+    <div class="sliders-grid">
+      <div class="slider"><label for="slAlpha"><span>Smoothing α (0.1 smooth → 0.9 reactive)</span><b id="slAlphaV">0.50</b></label><input type="range" id="slAlpha" min="0.1" max="0.9" step="0.1" value="0.5"></div>
+    </div>
+    <pre class="out" id="slOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Leak-Free Lag Feature + Walk-Forward Pattern</h2>
+<pre class="code"><code># Always shift(1) BEFORE rolling so today's actual sales never leak into today's prediction!
+df["lag_7"] = df.groupby("store_id")["sales"].shift(7)
+df["roll_mean_14"] = (
+    df.groupby("store_id")["sales"]
+      .transform(lambda s: s.shift(1).rolling(14).mean())
+)
+df["is_diwali_week"] = df["date"].isin(DIWALI_DATES).astype(int)</code></pre>
+</section>

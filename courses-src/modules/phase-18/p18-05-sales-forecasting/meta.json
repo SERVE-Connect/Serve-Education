@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p18-05-sales",
+  "fileName": "p18-05-sales-forecasting.html",
+  "title": "Project #5: Retail Sales Forecasting",
+  "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #5 (PART 48/57)",
+  "heroTitle": "Project #5: <span style=\"color:#38bdf8\">Sales Forecasting</span> (Diwali Peaks!)",
+  "heroSubtitle": "Overstocking wastes working capital; understocking loses festive sales! Orbit a 3D Multi-Store Seasonal Forecast Wave across 12 months, tune smoothing α live, and evaluate forecasts with MAPE &amp; sMAPE!",
+  "heroCanvasId": "canvas-p185-hero",
+  "chips": ["Capstone #5", "3D Seasonal Wave", "Walk-Forward CV", "MAPE & sMAPE", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Forecast Wave"],["#s2","Smoothing α Tuner"],["#s3","Production Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CLEAN","Zero-fill & outliers","Distinguish stock-out zeros from true zero demand!","#s1"],
+    ["FEATURES","Lags + Diwali flags","Add t-7, t-30 lags, rolling mean & holiday calendar.","#s3"],
+    ["SPLIT","Walk-forward CV","Never shuffle time! Always train past → test future.","#s3"],
+    ["EVAL","MAPE / sMAPE / WAPE","Track % error safely even when actuals are small.","#s2"],
+    ["STOCK","Safety buffer cone","Turn P50/P90 quantiles into reorder stock levels!","#s1"]
+  ],
+  "concepts": {
+    "lags": {"name":"Holiday & Lag Features + Stock-outs","step":"#s1","label":"Step 1"},
+    "metrics": {"name":"Forecast Metrics (MAPE vs sMAPE vs WAPE)","step":"#s2","label":"Step 2"},
+    "cv": {"name":"Walk-Forward Cross-Validation","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["mape","MAPE","Mean Absolute Percentage Error: avg(|actual−pred| / actual). Watch out — divides by zero when actual = 0!","\\bMAPE\\b"],
+    ["wape","WAPE","Weighted Absolute Percentage Error: sum(|actual−pred|) / sum(actual) — rock-solid for intermittent retail SKUs!","\\bWAPE\\b"],
+    ["walkforward","Walk-Forward CV","Time-series evaluation sliding the training cutoff strictly forward so the model never peeks into the future.","\\bwalk-forward\\b"]
+  ],
+  "completeTitle": "Project #5 Complete!",
+  "completeMsg": "You can forecast seasonal Indian retail demand cleanly without future leakage! Submit to unlock Project #6: Movie Recommendation System (Part 49/57)."
+}

@@ -1,0 +1,61 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The Stopword Disaster!</h2>
+  <p>A beginner removes default English stopwords from <code>"This phone is not good at all"</code> — leaving <code>"phone good"</code>! What fixes this instantly in a TF-IDF baseline?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="YES! Keep negation words ('not', 'no', 'never') AND enable ngram_range=(1, 2) so 'not good' becomes a negative feature!">Keep negation words ('not', 'no', 'never') &amp; use (1, 2)-grams</button>
+    <button type="button" class="opt" data-reply="Stemming cannot undo deleting the word 'not'!">Run Porter Stemmer twice</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+<section id="contents">
+  <h2><span class="n">≡</span>Project Blueprint</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Polarity Space</a><a href="#s2">2. Live Review Scorer</a><a href="#s3">3. TF-IDF + LogReg Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+<section id="goal">
+  <h2><span class="n">0</span>Listen to 100,000 Customer Voices in Seconds</h2>
+  <p>E-commerce &amp; food-delivery teams track sentiment spikes per SKU and city! Always ship a fast <b>TF-IDF (1,2)-gram + LogisticRegression baseline</b> first (interpretable word weights!) before reaching for heavier transformer models for sarcasm &amp; Hinglish.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>stopword</b> हटाते समय <code>not/no/never</code> कभी न हटाएँ! <b>TF-IDF bigrams (1,2)</b> से <code>"not good"</code> साफ़ पकड़ा जाता है और <b>Macro-F1</b> तीनों वर्गों (Pos/Neu/Neg) का निष्पक्ष स्कोर देता है!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>stopword</b> काढताना <code>not/no/never</code> कधीही काढू नका! <b>TF-IDF bigrams (1,2)</b> ने <code>"not good"</code> अचूक पकडले जाते आणि <b>Macro-F1</b> तिन्ही वर्गांचा संतुलित गुण देतो!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>stopword</b> ہٹاتے وقت <code>not/no/never</code> کبھی نہ ہٹائیں! <b>TF-IDF bigrams (1,2)</b> سے <code>"not good"</code> صحیح پکڑا جاتا ہے اور <b>Macro-F1</b> تینوں کلاسز کا منصفانہ اسکور دیتا ہے!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+<section id="s1">
+  <h2><span class="n">1</span>3D Sentiment Polarity &amp; Word-Weight Space</h2>
+  <p>Drag to orbit! Green positive tokens pull right, coral negative tokens pull left, and negation bigrams like <b>"not good"</b> flip direction completely:</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-snm="all">All Tokens</button>
+        <button type="button" class="mode-btn" data-snm="neg">Highlight Negation Flips</button>
+      </div>
+    </div>
+    <div class="viz3d-stage"><canvas id="canvas-sent-3d" aria-label="Interactive 3D sentiment polarity space"></canvas></div>
+    <div class="hud-row"><span class="hud-pill saf" id="snPill">Green = Positive (+weight) · Coral = Negative (−weight) · Amber = Neutral</span></div>
+  </div>
+</section>
+<section id="s2">
+  <h2><span class="n">2</span>Live Review Sentiment Scorer (with Negation Flip!)</h2>
+  <div class="lab-card">
+    <div class="row">
+      <input type="text" id="snInput" value="Fast delivery and mast battery, but camera is not good" style="flex:1;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line)" aria-label="Product review text">
+      <button type="button" class="btn small" id="snBtn">Analyze</button>
+    </div>
+    <pre class="out" id="snOut" aria-live="polite"></pre>
+  </div>
+</section>
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready Negation-Safe TF-IDF + LogisticRegression</h2>
+<pre class="code"><code>from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+pipe = Pipeline([
+    ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),
+    ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
+])
+pipe.fit(X_train_reviews, y_train_labels)  # labels: negative / neutral / positive</code></pre>
+</section>
