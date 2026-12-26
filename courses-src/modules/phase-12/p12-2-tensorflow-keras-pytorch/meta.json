@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p12-2",
+  "fileName": "p12-2-tensorflow-keras-pytorch.html",
+  "title": "TensorFlow, Keras & PyTorch Side-by-Side",
+  "phaseBadge": "PHASE 12 · MODULE 2 OF 3 (PART 32/56)",
+  "heroTitle": "TensorFlow, Keras &amp; <span style=\"color:#f87171\">PyTorch</span> Mastery",
+  "heroSubtitle": "Stop memorizing two separate worlds! Inspect a 3D Tensor Batch Cube, translate fluently between Keras &amp; PyTorch training loops, and master AdamW, Dropout, BatchNorm &amp; Parameter Counting.",
+  "heroCanvasId": "canvas-p122-hero",
+  "chips": ["Week 18", "3D Tensor Cube", "PyTorch ↔ Keras", "AdamW & Dropout", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Tensor Shapes"],["#s2","PyTorch ↔ Keras"],["#s3","Regularizers"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["TENSOR","GPU ndarrays","Rank 0–4: scalar, vec, matrix, RGB batch (B,C,H,W).","#s1"],
+    ["AUTOGRAD","Automatic ∂L/∂w","Computes backprop dynamically every batch!","#s2"],
+    ["EPOCH / BATCH","Mini-batch SGD","1 epoch = 1 full pass over training dataset.","#s2"],
+    ["ZERO_GRAD","PyTorch ritual!","Clear old gradients before loss.backward()!","#s2"],
+    ["DROPOUT / NORM","Generalize fast","Randomly drop neurons during train; OFF at eval!","#s3"]
+  ],
+  "concepts": {
+    "tensor": {"name":"Tensor Shapes & Parameter Counting","step":"#s1","label":"Step 1"},
+    "frameworks": {"name":"PyTorch vs TensorFlow / Keras","step":"#s2","label":"Step 2"},
+    "reg": {"name":"Dropout, BatchNorm & AdamW","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["tensor","Tensor","Multi-dimensional GPU-accelerated array with automatic differentiation (autograd) tracking.","\\btensor\\b"],
+    ["epoch","Epoch vs Batch","A batch is one mini-slice (e.g. 32 rows) per weight update; an epoch is one full pass across every training row.","\\bepoch\\b"],
+    ["dropout","Dropout","Randomly zeroes p% of neurons during training (forces redundancy!) — automatically disabled in model.eval()!","\\bDropout\\b"],
+    ["adamw","AdamW Optimizer","Adaptive moment optimizer with decoupled weight decay — modern default for both vision &amp; LLMs!","\\bAdamW\\b"]
+  ],
+  "completeTitle": "Phase 12 · Module 2 Complete!",
+  "completeMsg": "You can build & debug real deep learning training loops in both Keras & PyTorch! Submit to unlock CNN, RNN & LSTM Basics."
+}

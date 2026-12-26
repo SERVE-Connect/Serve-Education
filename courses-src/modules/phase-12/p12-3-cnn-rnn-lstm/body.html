@@ -1,0 +1,69 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Why Not Feed a 224×224 Photo Into a Plain Dense Layer?</h2>
+  <p>A single <code>224×224×3</code> RGB image has <b>150,528 pixels</b>. Connecting that directly to just 1,000 Dense neurons creates <b>150 MILLION weights</b> in layer 1 alone — and forgets where edges live! What solves this?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Exact! A tiny shared 3×3 filter uses just 27 weights per channel and spots edges anywhere on the image (translation equivariance)!">CNN shared sliding 3×3 filters (weight sharing!)</button>
+    <button type="button" class="opt" data-reply="Nope — adding even more Dense neurons explodes memory to billions of weights and overfits immediately!">Add 10,000 more Dense neurons</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Sliding Conv Filter</a><a href="#s2">2. RNN &amp; LSTM Gate Flow</a><a href="#s3">3. PyTorch CNN/LSTM Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Spatial Eyes (CNN) &amp; Temporal Memory (RNN/LSTM)</h2>
+  <p><b>CNNs</b> conquered computer vision (medical X-rays, crop disease detection) by scanning 2D neighborhoods with tiny shared filters. <b>RNNs &amp; LSTMs</b> process time &amp; text step-by-step — introducing the gated memory highway that inspired modern Transformers!</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><b>CNN</b> एक छोटा filter पूरे चित्र पर खिसकाकर edges/shapes पहचानता है: output आकार = <code>⌊(N + 2P − K)/S⌋ + 1</code>। <b>LSTM</b> के 3 gates (<i>Forget, Input, Output</i>) लंबी जानकारी को सुरक्षित रखते हैं!</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><b>CNN</b> लहान filter संपूर्ण चित्रावर फिरवून edges व आकार ओळखतो: <code>⌊(N + 2P − K)/S⌋ + 1</code>. <b>LSTM</b> चे 3 gates (<i>Forget, Input, Output</i>) दीर्घकालीन स्मृती जपतात!</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>CNN</b> ایک چھوٹا فلٹر پوری تصویر پر چلا کر کنارے اور شکلیں پہچانتا ہے۔ <b>LSTM</b> کے 3 gates (<i>Forget, Input, Output</i>) طویل مدتی یادداشت محفوظ رکھتے ہیں!</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Sliding Convolution Filter Volume</h2>
+  <p>Watch the glowing gold <b>3×3 kernel</b> glide across a <b>5×5 image grid</b> producing a <b>3×3 feature map</b> (with stride 1, padding 0) — tap any patch step to inspect the active window!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage">
+      <canvas id="canvas-cnn-3d" aria-label="Interactive 3D CNN sliding convolution kernel"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="convStep">Kernel Position: <b id="convLbl">Row 0, Col 0 (auto-gliding!)</b></label>
+      <input type="range" id="convStep" min="0" max="8" value="0" step="1">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="convPill">Output Size Formula: ⌊(5 + 2·0 − 3) / 1⌋ + 1 = 3×3 feature map!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>LSTM Cell Gates Explorer</h2>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-gate="forget">1. Forget Gate (fₜ)</button>
+    <button type="button" class="mode-btn" data-gate="input">2. Input Gate (iₜ)</button>
+    <button type="button" class="mode-btn" data-gate="output">3. Output Gate (oₜ)</button>
+  </div>
+  <div class="card" id="gateCard" aria-live="polite"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Copy-Ready PyTorch CNN &amp; LSTM Snippets</h2>
+<pre class="code"><code>import torch.nn as nn
+
+# Mini CNN for 28x28 grayscale digits
+cnn = nn.Sequential(
+    nn.Conv2d(1, 16, kernel_size=3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Conv2d(16, 32, kernel_size=3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+    nn.Flatten(), nn.Linear(32 * 7 * 7, 10)
+)
+
+# LSTM for sequence classification / forecasting
+lstm = nn.LSTM(input_size=16, hidden_size=64, num_layers=2, batch_first=True, dropout=0.2)</code></pre>
+</section>

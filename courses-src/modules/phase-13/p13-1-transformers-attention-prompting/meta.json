@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p13-1",
+  "fileName": "p13-1-transformers-attention-prompting.html",
+  "title": "Transformers, Attention, LLMs & Prompt Engineering",
+  "phaseBadge": "PHASE 13 · MODULE 1 OF 3 (PART 34/56)",
+  "heroTitle": "Transformers: <span style=\"color:#facc15\">3D Self-Attention</span> &amp; LLMs",
+  "heroSubtitle": "Unlock how Gemini, GPT &amp; Claude really think! Orbit a 3D Self-Attention Q×K Matrix Cube, tune Temperature token sampling live, and master structured Prompt Engineering.",
+  "heroCanvasId": "canvas-p131-hero",
+  "chips": ["Week 20", "3D Q×K Attention", "Temperature Tuner", "Prompt Patterns", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D Attention Matrix"],["#s2","Temperature Sampler"],["#s3","Prompt Engineering"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["TOKENS","Subword BPE","Text → token IDs + positional encoding!","#s2"],
+    ["Q / K / V","Query, Key, Value","Every token asks every other token: 'Who matters?'","#s1"],
+    ["ATTENTION","softmax(QKᵀ/√dₖ)·V","Computes parallel long-range focus in O(1) depth!","#s1"],
+    ["NEXT TOKEN","Logits → Sample","Temperature &amp; Top-p control creativity vs focus.","#s2"],
+    ["PROMPTING","Few-shot &amp; JSON","Clear role + constraints + examples = reliable outputs.","#s3"]
+  ],
+  "concepts": {
+    "attention": {"name":"Self-Attention (Q, K, V) & Transformers","step":"#s1","label":"Step 1"},
+    "sampling": {"name":"Temperature, Top-p & Token Decoding","step":"#s2","label":"Step 2"},
+    "prompting": {"name":"Prompt Engineering Patterns","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["attention","Self-Attention","Lets every token weigh all other tokens simultaneously via softmax(QKᵀ / √dₖ) · V.","\\bself-?attention\\b"],
+    ["temperature","Temperature (T)","Divides logits before softmax: low T (0–0.2) = focused/factual; high T (0.9+) = creative/diverse.","\\btemperature\\b"],
+    ["fewshot","Few-Shot Prompting","Including 2–5 clean input→output examples inside the prompt to dramatically sharpen LLM accuracy &amp; format.","\\bfew-shot\\b"]
+  ],
+  "completeTitle": "Phase 13 · Module 1 Complete!",
+  "completeMsg": "You understand Attention, Temperature decoding & structured Prompt Engineering! Submit to unlock Embeddings, Vector DBs & RAG."
+}

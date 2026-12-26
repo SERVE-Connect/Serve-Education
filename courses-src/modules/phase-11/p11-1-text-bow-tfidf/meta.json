@@ -1,0 +1,32 @@
+{
+  "id": "course-ds-p11-1",
+  "fileName": "p11-1-text-bow-tfidf.html",
+  "title": "Text Preprocessing, Bag of Words & TF-IDF",
+  "phaseBadge": "PHASE 11 · MODULE 1 OF 2 (PART 29/56)",
+  "heroTitle": "NLP Foundations: <span style=\"color:#c084fc\">Tokenization</span>, BoW &amp; TF-IDF",
+  "heroSubtitle": "Turn raw Hindi/English reviews into clean numerical matrices! Watch a 3D Sparse Document-Term TF-IDF Heatmap light up and run a live Tokenizer → Stopword → Stemmer pipeline right in your browser.",
+  "heroCanvasId": "canvas-p111-hero",
+  "chips": ["Week 17", "3D TF-IDF Heatmap", "Stem vs Lemma", "Live Pipeline", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D TF-IDF Matrix"],["#s2","Live Text Pipeline"],["#s3","Scikit-Learn Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["CLEAN","Normalize text","Lowercase, strip HTML, URLs &amp; noisy punctuation.","#s2"],
+    ["TOKENIZE","Split into words","Break sentences into tokens (or subwords!).","#s2"],
+    ["STOPWORDS","Trim filler","Remove 'the', 'is', 'and' — keep 'not'!","#s2"],
+    ["STEM / LEMMA","Root words","running → run (lemma keeps valid dictionary word).","#s2"],
+    ["BOW / TF-IDF","Words → Vectors","Reward rare informative words, dampen common ones!","#s1"]
+  ],
+  "concepts": {
+    "prep": {"name":"Tokenization, Stopwords & Lemmatization","step":"#s2","label":"Step 2"},
+    "bow": {"name":"Bag of Words Representation","step":"#s1","label":"Step 1"},
+    "tfidf": {"name":"TF-IDF Weighting","step":"#s1","label":"Step 1"}
+  },
+  "glossary": [
+    ["tokenization","Tokenization","Splitting raw text into units (words, punctuation, or subword pieces like BPE) that models can index.","\\btokeniz"],
+    ["stemming","Stemming vs Lemmatization","Stemming chops suffixes crudely ('studies'→'studi'); Lemmatization uses vocabulary/POS rules ('studies'→'study').","\\bstemming\\b"],
+    ["bow","Bag of Words (BoW)","Counts how many times each vocabulary word appears in a document — ignores word order!","\\bBag of Words\\b"],
+    ["tfidf","TF-IDF","Term Frequency × Inverse Document Frequency — boosts distinctive keywords while down-weighting ubiquitous terms.","\\bTF-IDF\\b"]
+  ],
+  "completeTitle": "Phase 11 · Module 1 Complete!",
+  "completeMsg": "You can convert messy text into sharp TF-IDF feature matrices! Submit to unlock Word2Vec, Sentiment Analysis & Text Classification."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "course-ds-p13-3",
+  "fileName": "p13-3-ai-agents-langchain-llamaindex.html",
+  "title": "AI Agents, LangChain & LlamaIndex",
+  "phaseBadge": "PHASE 13 · MODULE 3 OF 3 (PART 36/56)",
+  "heroTitle": "AI Agents: <span style=\"color:#34d399\">ReAct Loops</span>, LangChain &amp; LlamaIndex",
+  "heroSubtitle": "Move from single prompts to safe, tool-using agents! Step through a 3D ReAct Thought→Action→Observation loop, compare LangChain vs LlamaIndex, and engineer strict guardrails &amp; step budgets.",
+  "heroCanvasId": "canvas-p133-hero",
+  "chips": ["Week 20", "3D ReAct Loop", "Tool Calling", "LangChain / LlamaIndex", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","3D ReAct Agent Trace"],["#s2","LangChain vs LlamaIndex"],["#s3","Guardrails & Safety"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","practice","score"],
+  "flow": [
+    ["THOUGHT","Reason step","LLM plans what info or tool it needs next.","#s1"],
+    ["ACTION","Call typed tool","Executes SQL, calculator, search or API safely.","#s1"],
+    ["OBSERVATION","Read real output","Feeds tool JSON back into agent context.","#s1"],
+    ["GUARDRAIL","Cap &amp; validate","Max steps, allowlisted tools &amp; injection shield!","#s3"],
+    ["ANSWER","Final cited reply","Stops loop cleanly once verified!","#s1"]
+  ],
+  "concepts": {
+    "react": {"name":"ReAct Agent Loop & Tool Calling","step":"#s1","label":"Step 1"},
+    "frameworks": {"name":"LangChain vs LlamaIndex","step":"#s2","label":"Step 2"},
+    "safety": {"name":"Agent Guardrails & Infinite-Loop Limits","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["react","ReAct Pattern","Reasoning + Acting loop: Thought → Action (Tool Call) → Observation → repeat until Final Answer.","\\bReAct\\b"],
+    ["toolcalling","Tool / Function Calling","Giving an LLM typed JSON schemas so it requests Python/API calls cleanly instead of guessing arithmetic!","\\btool calling\\b"],
+    ["guardrails","Agent Guardrails","Hard safety limits: max_steps budget, read-only permissions, schema validation &amp; human approval for destructive actions.","\\bguardrails?\\b"]
+  ],
+  "completeTitle": "Phase 13 Complete — NLP, DL & GenAI Mastery!",
+  "completeMsg": "🎉 36 consecutive interactive 3D modules complete! Next up in Wave 5: Deployment (FastAPI/Docker), MLOps, Cloud & Git/GitHub."
+}
