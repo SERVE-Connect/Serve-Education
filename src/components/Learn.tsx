@@ -174,9 +174,10 @@ export function Learn({
   const [sharingCourse, setSharingCourse] = useState<Course | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
 
-  // Intermediate Part Completion Goodies Modal
+  // Intermediate Part Completion Goodies / Retry Modal
   const [partCelebration, setPartCelebration] = useState<{
     isOpen: boolean;
+    passed: boolean;
     course: Course;
     nextCourse?: Course;
     earnedXp: number;
@@ -521,38 +522,66 @@ export function Learn({
         return;
       }
 
-      // 1. SERVE Tutorial postMessage event (from house-price-prediction-tutorial_17f13d69.html)
+      // 1. SERVE Tutorial postMessage event (from v3 interactive courses)
       if (event.data.type === 'serve-tutorial-result') {
         const payload = event.data.payload;
         if (!payload || !activeCourse || !learningData) return;
 
         const maxPoints = Number(payload.max) || 100;
         const scorePoints = Number(payload.score) || 0;
+        const finishedItems = Number(payload.finished ?? 0);
+        const totalItems = Number(payload.total ?? 0);
         const percentage = Math.min(100, Math.round((scorePoints / maxPoints) * 100));
+
+        // Reject completely empty submissions (0 exercises attempted)
+        if (totalItems > 0 && finishedItems <= 0) {
+          courseIframeRef.current?.contentWindow?.postMessage({
+            type: 'serve-tutorial-error',
+            message: `Complete the Practice Zone exercises first (0 of ${totalItems} attempted). Score at least 50% to submit and unlock the next module.`
+          }, '*');
+          notify('⚠️ Attempt the Practice Zone exercises before submitting your score.');
+          return;
+        }
+
+        const passed = percentage >= 50;
+        const existingScore = learningData.testScores.find(s => s.courseId === activeCourse.id);
+        const bestScorePoints = existingScore ? Math.max(existingScore.score, scorePoints) : scorePoints;
+        const bestPct = existingScore ? Math.max(existingScore.percentage, percentage) : percentage;
+        const bestPassed = passed || Boolean(existingScore?.passed);
 
         const newScore: TestScore = {
           testId: `test-${Date.now()}`,
           courseId: activeCourse.id,
           courseTitle: payload.tutorialTitle || activeCourse.title,
           quizTitle: `${payload.tutorialTitle || activeCourse.title} (Practice & Labs)`,
-          score: scorePoints,
+          score: bestScorePoints,
           maxScore: maxPoints,
-          percentage,
+          percentage: bestPct,
           date: Date.now(),
-          passed: percentage >= 50
+          passed: bestPassed
         };
 
         const updatedScores = [newScore, ...learningData.testScores.filter(s => s.courseId !== activeCourse.id)];
-        const earnedXp = Math.max(60, scorePoints * 2);
+
+        // Fair XP: never award free XP for failing attempts (<50%), and only grant delta on improvements
+        let earnedXp = 0;
+        if (passed) {
+          const fullXp = Math.max(60, Math.round(scorePoints * 2));
+          if (!existingScore?.passed) {
+            earnedXp = fullXp;
+          } else if (scorePoints > existingScore.score) {
+            earnedXp = Math.max(0, Math.round((scorePoints - existingScore.score) * 2));
+          }
+        }
         const updatedXp = (learningData.xp || 0) + earnedXp;
 
-        const progressPct = payload.total > 0 
-          ? Math.min(100, Math.round(((payload.finished || 0) / payload.total) * 100)) 
-          : 100;
+        const progressPct = totalItems > 0 
+          ? Math.min(100, Math.round((finishedItems / totalItems) * 100)) 
+          : (passed ? 100 : 0);
 
         const updatedProgress = {
           ...learningData.courseProgress,
-          [activeCourse.id]: progressPct
+          [activeCourse.id]: Math.max(learningData.courseProgress[activeCourse.id] || 0, progressPct)
         };
 
         // Convert tutorial items into student prep/checklist records
@@ -561,12 +590,13 @@ export function Learn({
           payload.items.forEach((item: any, idx: number) => {
             const prepId = `prep-${activeCourse.id}-${idx}`;
             const existingIdx = updatedPreps.findIndex(p => p.id === prepId || p.title === item.label);
-            const isDone = Boolean(item.status && (item.status.includes('Correct') || item.status.includes('Done')));
+            const st = String(item.status || '').toLowerCase();
+            const isDone = st.includes('correct') || st.includes('done') || st === 'right';
             if (existingIdx >= 0) {
               updatedPreps[existingIdx] = {
                 ...updatedPreps[existingIdx],
-                completed: isDone,
-                completedAt: isDone ? Date.now() : undefined
+                completed: isDone || updatedPreps[existingIdx].completed,
+                completedAt: isDone ? Date.now() : updatedPreps[existingIdx].completedAt
               };
             } else {
               updatedPreps.push({
@@ -601,9 +631,9 @@ export function Learn({
           });
           const totScore = seriesScores.reduce((acc, s) => acc + s.score, 0);
           const totMax = seriesScores.reduce((acc, s) => acc + s.maxScore, 0);
-          const compositePct = totMax > 0 ? Math.round((totScore / totMax) * 100) : percentage;
+          const compositePct = totMax > 0 ? Math.round((totScore / totMax) * 100) : bestPct;
 
-          if (compositePct >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
+          if (passed && compositePct >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
             const newCert: Certificate = {
               id: `cert-${Date.now()}`,
               courseId: activeCourse.id,
@@ -627,11 +657,12 @@ export function Learn({
             };
             updatedCerts.push(newCert);
             notify(`🎓 Course Completed! Collated Verified SERVE Certificate earned (+${earnedXp + 100} XP)`);
+          } else if (passed) {
+            notify(`🎉 Concluding Part Passed! Final composite score: ${compositePct}%${earnedXp ? ` (+${earnedXp} XP)` : ''}`);
           } else {
-            notify(`🎉 Concluding Part Submitted! Final composite score: ${compositePct}% (+${earnedXp} XP)`);
+            notify(`⚠️ Attempt saved (${percentage}%). Score at least 50% to pass and earn your certificate.`);
           }
         } else {
-          // Intermediate Part - trigger celebration goodies animation & unlock next part
           const nextPartNum = (activeCourse.partNumber || 1) + 1;
           const nextCourse = courses.find(c => 
             (activeCourse.courseSeriesId ? c.courseSeriesId === activeCourse.courseSeriesId : c.folderId === activeCourse.folderId) &&
@@ -640,17 +671,22 @@ export function Learn({
 
           setPartCelebration({
             isOpen: true,
+            passed,
             course: activeCourse,
             nextCourse,
             earnedXp,
             score: percentage,
             unlockedPartTitle: nextCourse ? nextCourse.title : `Part ${nextPartNum}`
           });
-          notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked (+${earnedXp} XP)`);
+          if (passed) {
+            notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked${earnedXp ? ` (+${earnedXp} XP)` : ''}`);
+          } else {
+            notify(`⚠️ Not passed yet (${percentage}%). Score at least 50% to unlock Part ${nextPartNum}.`);
+          }
         }
 
-        // If student profile details are incomplete/generic, prompt onboarding form
-        if (!userProfileName || userProfileName === 'Learner') {
+        // If student profile details are incomplete/generic, prompt onboarding form on pass
+        if (passed && (!userProfileName || userProfileName === 'Learner')) {
           setTimeout(() => {
             onPromptOnboarding?.();
           }, 1500);
@@ -658,10 +694,12 @@ export function Learn({
 
         const attemptCount = updatedScores.filter(s => s.courseId === activeCourse.id).length;
 
-        // Acknowledge back to the embedded iframe to display success message
+        // Acknowledge back to the embedded iframe with pass status
         courseIframeRef.current?.contentWindow?.postMessage({
           type: 'serve-tutorial-saved',
-          attempt: attemptCount
+          attempt: attemptCount,
+          passed,
+          percentage
         }, '*');
 
         const newData: UserLearningData = {
@@ -683,25 +721,31 @@ export function Learn({
         const payload = event.data.payload;
         if (!payload || !activeCourse || !learningData) return;
 
+        const maxScore = Number(payload.maxScore) || 1;
+        const rawScore = Number(payload.score) || 0;
+        const percentage = Math.min(100, Math.round(payload.percentage ?? ((rawScore / maxScore) * 100)));
+        const passed = percentage >= 50 && payload.passed !== false;
+        const existingScore = learningData.testScores.find(s => s.courseId === activeCourse.id);
+
         const newScore: TestScore = {
           testId: `test-${Date.now()}`,
           courseId: activeCourse.id,
           courseTitle: activeCourse.title,
           quizTitle: payload.quizTitle || activeCourse.title,
-          score: payload.score ?? 0,
-          maxScore: payload.maxScore ?? 1,
-          percentage: payload.percentage ?? Math.round(((payload.score || 0) / (payload.maxScore || 1)) * 100),
+          score: existingScore ? Math.max(existingScore.score, rawScore) : rawScore,
+          maxScore,
+          percentage: existingScore ? Math.max(existingScore.percentage, percentage) : percentage,
           date: Date.now(),
-          passed: Boolean(payload.passed)
+          passed: passed || Boolean(existingScore?.passed)
         };
 
         const updatedScores = [newScore, ...learningData.testScores.filter(s => s.courseId !== activeCourse.id)];
-        const earnedXp = payload.xp || (newScore.passed ? 80 : 30);
+        const earnedXp = passed && !existingScore?.passed ? (payload.xp || 80) : 0;
         const updatedXp = (learningData.xp || 0) + earnedXp;
 
         const updatedProgress = {
           ...learningData.courseProgress,
-          [activeCourse.id]: 100
+          [activeCourse.id]: passed ? 100 : Math.max(learningData.courseProgress[activeCourse.id] || 0, percentage)
         };
 
         // Check if this course is the concluding part
@@ -714,7 +758,7 @@ export function Learn({
         let updatedCerts = [...learningData.certificates];
 
         if (isConcluding) {
-          if (newScore.percentage >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
+          if (passed && newScore.percentage >= 50 && !updatedCerts.some(c => c.courseId === activeCourse.id)) {
             const newCert: Certificate = {
               id: `cert-${Date.now()}`,
               courseId: activeCourse.id,
@@ -727,8 +771,10 @@ export function Learn({
             };
             updatedCerts.push(newCert);
             notify(`🎉 Score saved! Certificate earned for ${activeCourse.title} (+${earnedXp} XP)`);
+          } else if (passed) {
+            notify(`🎉 Scoreboard updated! ${newScore.percentage}% saved to your ID${earnedXp ? ` (+${earnedXp} XP)` : ''}`);
           } else {
-            notify(`🎉 Scoreboard updated! ${newScore.percentage}% saved to your ID (+${earnedXp} XP)`);
+            notify(`⚠️ Attempt saved (${percentage}%). Score at least 50% to pass.`);
           }
         } else {
           const nextPartNum = (activeCourse.partNumber || 1) + 1;
@@ -739,16 +785,21 @@ export function Learn({
 
           setPartCelebration({
             isOpen: true,
+            passed,
             course: activeCourse,
             nextCourse,
             earnedXp,
-            score: newScore.percentage,
+            score: percentage,
             unlockedPartTitle: nextCourse ? nextCourse.title : `Part ${nextPartNum}`
           });
-          notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked (+${earnedXp} XP)`);
+          if (passed) {
+            notify(`🎉 Part ${activeCourse.partNumber || 1} Complete! Next part unlocked${earnedXp ? ` (+${earnedXp} XP)` : ''}`);
+          } else {
+            notify(`⚠️ Not passed yet (${percentage}%). Score at least 50% to unlock Part ${nextPartNum}.`);
+          }
         }
 
-        if (!userProfileName || userProfileName === 'Learner') {
+        if (passed && (!userProfileName || userProfileName === 'Learner')) {
           setTimeout(() => {
             onPromptOnboarding?.();
           }, 1500);
@@ -2633,7 +2684,7 @@ export function Learn({
         onClose={() => setPwaModalState({ isOpen: false })}
       />
 
-      {/* MODAL 5: INTERMEDIATE PART COMPLETION GOODIES MODAL */}
+      {/* MODAL 5: INTERMEDIATE PART COMPLETION GOODIES / RETRY MODAL */}
       <AnimatePresence>
         {partCelebration && partCelebration.isOpen && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -2643,65 +2694,98 @@ export function Learn({
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               className="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 md:p-8 text-center shadow-2xl border border-slate-200 dark:border-slate-800 relative overflow-hidden"
             >
-              <div className="absolute -top-12 -right-12 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-12 -left-12 w-36 h-36 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
+              <div className={`absolute -top-12 -right-12 w-36 h-36 ${partCelebration.passed ? 'bg-amber-400/20' : 'bg-rose-400/15'} rounded-full blur-2xl pointer-events-none`} />
+              <div className={`absolute -bottom-12 -left-12 w-36 h-36 ${partCelebration.passed ? 'bg-indigo-500/20' : 'bg-amber-500/15'} rounded-full blur-2xl pointer-events-none`} />
 
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-amber-600 text-white flex items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30">
-                <Sparkles size={32} />
+              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-tr ${partCelebration.passed ? 'from-amber-400 to-amber-600 shadow-amber-500/30' : 'from-rose-500 to-amber-500 shadow-rose-500/25'} text-white flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                {partCelebration.passed ? <Sparkles size={32} /> : <ShieldAlert size={32} />}
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">
-                <CheckCircle size={13} /> Score Saved ({partCelebration.score}%)
-              </div>
+              {partCelebration.passed ? (
+                <>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">
+                    <CheckCircle size={13} /> Passed ({partCelebration.score}%)
+                  </div>
 
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
-                🎉 Part {partCelebration.course.partNumber || 1} Complete!
-              </h3>
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                    🎉 Part {partCelebration.course.partNumber || 1} Complete!
+                  </h3>
 
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-amber-950/40 border border-amber-200 dark:border-amber-800/80 mb-6 text-left">
-                <div className="text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                  <Trophy size={14} className="text-amber-600" />
-                  <span>Reward Goodies Unlocked</span>
-                </div>
-                <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                  ⚡ <b>+{partCelebration.earnedXp} XP</b> added to your student profile!
-                </p>
-                <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
-                  🚀 You can now access <b>{partCelebration.unlockedPartTitle || 'the next advanced hands-on lab'}</b>!
-                </p>
-              </div>
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-amber-950/40 border border-amber-200 dark:border-amber-800/80 mb-6 text-left">
+                    <div className="text-xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                      <Trophy size={14} className="text-amber-600" />
+                      <span>Reward Goodies Unlocked</span>
+                    </div>
+                    {partCelebration.earnedXp > 0 && (
+                      <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
+                        ⚡ <b>+{partCelebration.earnedXp} XP</b> added to your student profile!
+                      </p>
+                    )}
+                    <p className="text-xs text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
+                      🚀 You can now access <b>{partCelebration.unlockedPartTitle || 'the next advanced hands-on lab'}</b>!
+                    </p>
+                  </div>
 
-              <div className="flex flex-col gap-2.5">
-                {partCelebration.nextCourse ? (
-                  <button
-                    onClick={() => {
-                      const next = partCelebration.nextCourse;
-                      setPartCelebration(null);
-                      if (next) {
-                        handleSelectCourse(next);
-                        setTimeout(() => scrollToPlayer(), 200);
-                      }
-                    }}
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-500/25 transition-all"
-                  >
-                    <span>Continue to Next Part</span>
-                    <ArrowRight size={16} />
-                  </button>
-                ) : (
+                  <div className="flex flex-col gap-2.5">
+                    {partCelebration.nextCourse ? (
+                      <button
+                        onClick={() => {
+                          const next = partCelebration.nextCourse;
+                          setPartCelebration(null);
+                          if (next) {
+                            handleSelectCourse(next);
+                            setTimeout(() => scrollToPlayer(), 200);
+                          }
+                        }}
+                        className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-500/25 transition-all"
+                      >
+                        <span>Continue to Next Part</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => setPartCelebration(null)}
+                        className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm"
+                      >
+                        Continue
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setPartCelebration(null)}
+                      className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 py-1 font-semibold"
+                    >
+                      Stay on current course
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold mb-3">
+                    <Lock size={13} /> Not Passed Yet ({partCelebration.score}%)
+                  </div>
+
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                    Keep Practicing — Part {partCelebration.course.partNumber || 1}
+                  </h3>
+
+                  <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 mb-6 text-left">
+                    <p className="text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
+                      You scored <b>{partCelebration.score}%</b>, but at least <b>50%</b> is required to unlock <b>{partCelebration.unlockedPartTitle || 'the next part'}</b>.
+                    </p>
+                    <p className="text-xs text-rose-800 dark:text-rose-300 mt-1.5 leading-relaxed">
+                      No XP was awarded for this attempt. Revisit your weak spots in the Practice Zone, use <b>Reset &amp; Retry</b>, and submit again once you pass!
+                    </p>
+                  </div>
+
                   <button
                     onClick={() => setPartCelebration(null)}
-                    className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm"
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-rose-500/20 transition-all"
                   >
-                    Continue
+                    <RefreshCw size={15} />
+                    <span>Review &amp; Retry Practice</span>
                   </button>
-                )}
-                <button
-                  onClick={() => setPartCelebration(null)}
-                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 py-1 font-semibold"
-                >
-                  Stay on current course
-                </button>
-              </div>
+                </>
+              )}
             </motion.div>
           </div>
         )}

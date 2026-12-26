@@ -1206,15 +1206,52 @@ window.SERVE_PY = (function(){
       if(d.need && +d.need.exp) NEED.exp = +d.need.exp;
       renderInvite();
     } else if(d.type === 'serve-tutorial-saved'){
-      $('#appMsg').className='msg ok';
-      $('#appMsg').textContent='Saved to your Margdarshak profile! Attempt #' + (d.attempt || 1) + '.';
-      $('#submitApp').disabled = true;
+      var passed = d.passed !== false;
+      var pctLbl = (d.percentage !== undefined && d.percentage !== null) ? ' (' + d.percentage + '%)' : '';
+      if(passed){
+        $('#appMsg').className='msg ok';
+        $('#appMsg').textContent='Saved & passed' + pctLbl + '! Attempt #' + (d.attempt || 1) + ' synced to your Margdarshak profile.';
+        $('#submitApp').disabled = true;
+      } else {
+        $('#appMsg').className='msg bad';
+        $('#appMsg').innerHTML='Attempt #' + (d.attempt || 1) + ' saved' + pctLbl + '. At least <b>50%</b> is required to unlock the next module — review your weak spots and <button type="button" class="btn light small" id="retryBtnMsg" style="margin-left:6px">🔁 Reset &amp; Retry</button>';
+        var rb = $('#retryBtnMsg'); if(rb) rb.onclick = resetPractice;
+        $('#submitApp').disabled = false;
+      }
     } else if(d.type === 'serve-tutorial-error'){
       $('#appMsg').className='msg bad';
       $('#appMsg').textContent=String(d.message || 'Could not save. Please try again.');
       $('#submitApp').disabled = false;
     }
   });
+
+  function resetPractice(){
+    EX.forEach(function(o){
+      o.status='new'; o.got=0; o.detail=''; o.hints=0; o.checks=0; o.failedBefore=false; o.bestTxt='';
+      var el = o.el; if(!el) return;
+      if(o.type==='mcq'){
+        $$('.opt', el).forEach(function(b){ b.disabled=false; b.classList.remove('ok','bad'); });
+        var w=$('.why', el); if(w) w.hidden=true;
+      } else if(o.type==='fill'){
+        var inp=$('.blank', el), btn=$('.chk', el), msg=$('.msg', el), w=$('.why', el);
+        if(inp){ inp.disabled=false; inp.value=''; }
+        if(btn) btn.disabled=false;
+        if(msg){ msg.className='msg'; msg.textContent=''; }
+        if(w) w.hidden=true;
+      } else if(o.type==='code'){
+        var res=$('.res', el), hints=$('.hints', el);
+        if(res) res.innerHTML='';
+        if(hints) hints.innerHTML='';
+        $$('.hb', el).forEach(function(h, idx){ h.disabled = idx !== 0; });
+      }
+    });
+    startedAt=null; lastAt=null; doneBadge=false;
+    var sub=$('#submitApp'); if(sub) sub.disabled=false;
+    var am=$('#appMsg'); if(am){ am.className='msg'; am.textContent=''; }
+    refresh();
+    toast('Practice reset — give it another shot!');
+    var p=$('#practice'); if(p && p.scrollIntoView) p.scrollIntoView({behavior:'smooth'});
+  }
 
   /* Next step, Scoreboard & Mastery */
   function bandOf(p){ return p>=90?['🟦','Mastered']:p>=70?['🟩','Good']:p>=40?['🟨','Fair']:['🟥','Weak']; }
@@ -1231,11 +1268,14 @@ window.SERVE_PY = (function(){
         if(p<70 && p<wp){ wp=p; weak=k; }
       });
       var left = core.filter(function(o){ return o.status==='new'; });
-      if(weak){ var c=CONCEPTS[weak]; h='👉 <b>Next step:</b> '+esc(c.name)+' ('+Math.round(wp)+'%). <a href="'+c.step+'">Revisit '+esc(c.label)+'</a>, then try Second Look below.'; }
+      var pctNow = Math.round(corePct());
+      if(left.length && weak){ var c=CONCEPTS[weak]; h='👉 <b>Next step:</b> '+esc(c.name)+' ('+Math.round(wp)+'%). <a href="'+c.step+'">Revisit '+esc(c.label)+'</a>, then finish the remaining '+left.length+' item(s).'; }
       else if(left.length) h='👉 <b>Next step:</b> <a href="#ex-'+left[0].id+'">'+esc(left[0].label)+'</a> ('+left.length+' left).';
-      else h='🏁 <b>Core complete!</b> Press <b>Submit score</b> below to save progress and unlock the next module.';
+      else if(pctNow < 50){ h='⚠️ <b>Score is '+pctNow+'% (50% required to unlock next module).</b> Revisit your weak spots above, try <b>Second Look</b>, then <button type="button" class="btn light small" id="retryBtnNext">🔁 Reset &amp; Retry</button>'; }
+      else h='🏁 <b>Core passed ('+pctNow+'%)!</b> Press <b>Submit score</b> below to save progress and unlock the next module.';
     }
     el.innerHTML = h;
+    var rbn = $('#retryBtnNext'); if(rbn) rbn.onclick = resetPractice;
   }
   function checkBadges(){
     var core = EX.filter(function(o){ return !o.bonus; });
@@ -1270,7 +1310,7 @@ window.SERVE_PY = (function(){
     });
     var mast = $('#mast'); if(mast) mast.innerHTML = mh;
     renderMeta();
-    var allDone = core.length > 0 && fin === core.length;
+    var allDone = core.length > 0 && fin === core.length && pc >= 50;
     var badge = $('#badge'); if(badge) badge.hidden = !allDone;
     if(allDone && !doneBadge){ doneBadge = true; lsSet(K('done'), String(Date.now())); }
     renderBadges(); checkBadges(); renderNext(); renderProg();
@@ -1334,21 +1374,34 @@ window.SERVE_PY = (function(){
     if(isGuest()){ openSignin(); return; }
     var tot=0, max=0, fin=0, coreN=0;
     EX.forEach(function(o){ if(o.bonus) return; coreN++; tot+=o.got; max+=o.max; if(o.status!=='new') fin++; });
+    var pct = max ? Math.round(tot/max*100) : 0;
+    var am = $('#appMsg');
+    if(coreN > 0 && fin === 0){
+      if(am){ am.className='msg bad'; am.innerHTML='Complete the <a href="#practice">Practice Zone</a> exercises first (0 of ' + coreN + ' attempted). At least <b>50%</b> is required to unlock the next module.'; }
+      toast('Complete the practice exercises before submitting!');
+      return;
+    }
+    if(coreN > 0 && fin < coreN && pct < 50){
+      if(am){ am.className='msg bad'; am.innerHTML='You have attempted ' + fin + ' of ' + coreN + ' items (' + pct + '%). Finish more <a href="#practice">Practice Zone</a> exercises to reach at least <b>50%</b> before submitting.'; }
+      toast('Score is ' + pct + '% — finish more exercises to reach 50%!');
+      return;
+    }
     var payload = {
       tutorialId: TUT_ID, tutorialTitle: TUT_TITLE,
       score: Math.round(tot*10)/10, max: max, finished: fin, total: coreN,
       startedAt: startedAt || Date.now(), timeTakenSec: Math.round(((lastAt||Date.now())-(startedAt||Date.now()))/1000),
       items: EX.map(function(o){ return { label:o.label, status:o.status==='new'?'not done':o.status, pts:o.got, max:o.max, detail:String(o.detail||'').slice(0,1500) }; })
     };
-    $('#appMsg').className='msg'; $('#appMsg').textContent='Saving to your Margdarshak profile…'; subBtn.disabled=true;
+    if(am){ am.className='msg'; am.textContent='Saving to your Margdarshak profile…'; } subBtn.disabled=true;
     try { parent.postMessage({ type:'serve-tutorial-result', payload: payload }, '*'); }
-    catch(err){ $('#appMsg').className='msg bad'; $('#appMsg').textContent='Could not reach Margdarshak.'; subBtn.disabled=false; }
+    catch(err){ if(am){ am.className='msg bad'; am.textContent='Could not reach Margdarshak.'; } subBtn.disabled=false; }
   };
 
-  /* Participation Certificate PNG (only when signed in — no HTML download!) */
+  /* Participation Certificate PNG (only when signed in & >=50% — no HTML download!) */
   var certBtn = $('#cert');
   if(certBtn) certBtn.onclick = function(){
     if(!learnerName){ $('#certMsg').className='msg bad'; $('#certMsg').textContent='Sign in to Margdarshak to generate your certificate with your name.'; return; }
+    if(corePct() < 50){ $('#certMsg').className='msg bad'; $('#certMsg').textContent='Score at least 50% on core exercises to earn your certificate.'; return; }
     var tot=0, max=0; EX.forEach(function(o){ if(o.bonus) return; tot+=o.got; max+=o.max; });
     var c=document.createElement('canvas'); c.width=1200; c.height=850; var x=c.getContext('2d');
     x.fillStyle='#fff'; x.fillRect(0,0,1200,850); x.strokeStyle='#0b2a5b'; x.lineWidth=14; x.strokeRect(25,25,1150,800);
