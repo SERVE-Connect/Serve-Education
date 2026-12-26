@@ -1,0 +1,34 @@
+{
+  "id": "course-ds-p02-2",
+  "fileName": "p02-2-hypothesis-ci-ab-testing.html",
+  "title": "Hypothesis Testing, Confidence Intervals & A/B Testing",
+  "phaseBadge": "PHASE 2 · MODULE 2 OF 4 (PART 5/56)",
+  "heroTitle": "Hypothesis Testing &amp; <span style=\"color:#f472b6\">A/B Labs</span>",
+  "heroSubtitle": "Stop guessing if a product lift is real or just luck. Master p-values, Type I/II errors, confidence intervals, and ship data-backed decisions with a 3D Rejection Landscape and UPI Checkout A/B simulator.",
+  "heroCanvasId": "canvas-p022-hero",
+  "chips": ["Week 3", "3D p-value Stage", "UPI A/B Lab", "Pyodide Z-Test", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","H0, p-value & Errors"],["#s2","Confidence Intervals"],["#s3","3D A/B Lab"],["#s4","Python Z-Test"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Frame","Null H₀ vs Alt H₁","Default assumption: no real lift.","#s1"],
+    ["Test","Compute z / t & p","How surprising is the observed lift?","#s1"],
+    ["Bound","Confidence Interval","Plausible range for the true effect.","#s2"],
+    ["Decide","Ship or hold A/B","Balance α, power & business cost.","#s3"],
+    ["Code","Verify in Python","Run two-proportion z-test live.","#s4"]
+  ],
+  "concepts": {
+    "hyp": {"name":"H₀, H₁ & p-values","step":"#s1","label":"Step 1"},
+    "errors": {"name":"Type I / Type II Errors","step":"#s1","label":"Step 1"},
+    "ci": {"name":"Confidence Intervals","step":"#s2","label":"Step 2"},
+    "ab": {"name":"A/B Testing Design","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["h0","Null Hypothesis (H₀)","The skeptical baseline claiming any observed difference is pure random chance.","H₀"],
+    ["pvalue","p-value","Probability of seeing data at least this extreme IF H₀ were actually true.","p-values?"],
+    ["type1","Type I Error (False Positive)","Shipping a fake winner when there is no real lift (controlled by α, usually 0.05).","Type I"],
+    ["type2","Type II Error (False Negative)","Missing a genuine winner because sample size was too small.","Type II"],
+    ["ci","Confidence Interval","Range built so 95% of repeated experiments trap the true unknown parameter.","confidence intervals?"]
+  ],
+  "completeTitle": "Phase 2 · Module 2 Complete!",
+  "completeMsg": "You can run rigorous A/B tests and call out misleading p-values. Submit to unlock Module 3: Probability & Bayes!"
+}

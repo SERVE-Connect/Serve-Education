@@ -1,0 +1,85 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The NULL Trap!</h2>
+  <p>You want all customers who signed up <b>without</b> a referral. You run <code>SELECT * FROM customers WHERE referred_by = NULL;</code> — and get <b>0 rows!</b> Why?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Nope! Several organic signups really have NULL in referred_by. In SQL, NULL means 'unknown', so NULL = NULL is UNKNOWN, never True!">Every customer was referred</button>
+    <button type="button" class="opt" data-reply="100% right! In SQL you must write WHERE referred_by IS NULL (or IS NOT NULL). Classic #1 SQL interview trap!">Because NULL = NULL is never True — use IS NULL!</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#schema">DB Schema</a><a href="#s1">1. 3D Pipeline</a><a href="#s2">2. Filter &amp; Sort</a><a href="#s3">3. Live SQLite Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>Talk Directly to Databases with SQL</h2>
+  <p>Almost every real Data Science project begins by pulling data out of a warehouse using <b>SQL</b>. Throughout Phase 3 you'll run <b>real SQLite queries</b> in your browser on our Indian Quick-Commerce dataset (15 customers, 12 products, 30 orders, 30 payments, 10 employees).</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>SQL लिखने का क्रम <code>SELECT → FROM → WHERE → ORDER BY → LIMIT</code> होता है, लेकिन SQL इसे असल में <code>FROM → WHERE → SELECT → ORDER BY → LIMIT</code> के क्रम में चलाता है। <code>NULL</code> जाँचने के लिए हमेशा <code>IS NULL</code> लिखें।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>SQL लिहिताना आपण <code>SELECT</code> आधी लिहितो, पण डेटाबेस <code>FROM → WHERE → SELECT → ORDER BY → LIMIT</code> या क्रमाने चालवतो. <code>NULL</code> तपासण्यासाठी नेहमी <code>IS NULL</code> वापरा.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>SQL لکھتے وقت <code>SELECT</code> پہلے آتا ہے، مگر ڈیٹابیس اسے <code>FROM → WHERE → SELECT → ORDER BY → LIMIT</code> کی ترتیب سے چلاتا ہے۔ <code>NULL</code> چیک کرنے کے لیے ہمیشہ <code>IS NULL</code> لکھیں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="schema">
+  <h2><span class="n">DB</span>Quick-Commerce Database Schema</h2>
+  <div class="sql-schema">
+    <div class="sql-tbl-card"><b>customers (15 rows)</b>customer_id, name, city, state, tier, signup_date, referred_by</div>
+    <div class="sql-tbl-card"><b>products (12 rows)</b>product_id, product_name, category, price_inr, cost_inr, stock</div>
+    <div class="sql-tbl-card"><b>orders (30 rows)</b>order_id, customer_id, product_id, qty, order_date, status, delivery_mins, payment_method, discount_pct</div>
+    <div class="sql-tbl-card"><b>payments (30 rows)</b>payment_id, order_id, amount_inr, paid_status, paid_at</div>
+    <div class="sql-tbl-card"><b>employees (10 rows)</b>emp_id, name, role, dept, manager_id, salary_lakh, city, hire_date</div>
+  </div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D SQL Logical Execution Pipeline</h2>
+  <p>Click through the stages below to see why <b>SQL executes clauses differently from the order you type them!</b></p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-sqp="0">1. FROM orders</button>
+        <button type="button" class="mode-btn" data-sqp="1">2. WHERE Delivered</button>
+        <button type="button" class="mode-btn" data-sqp="2">3. SELECT cols</button>
+        <button type="button" class="mode-btn" data-sqp="3">4. DISTINCT / ORDER</button>
+        <button type="button" class="mode-btn" data-sqp="4">5. LIMIT 5</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-sqlpipe-3d" aria-label="Interactive 3D SQL clause execution pipeline"></canvas>
+    </div>
+    <div class="hud-row"><span class="hud-pill saf" id="sqpInfo">FROM orders: loads all 30 raw rows into memory</span></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Essential Clauses Cheat-Sheet</h2>
+<pre class="code"><code>-- Filter with AND/OR, IN, BETWEEN, LIKE, IS NULL
+SELECT DISTINCT product_name, price_inr
+FROM products
+WHERE category IN ('Electronics', 'Fitness')
+  AND price_inr BETWEEN 500 AND 2000
+  AND product_name LIKE '%Pro%'
+ORDER BY price_inr DESC
+LIMIT 5;</code></pre>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Live SQLite Query Lab</h2>
+  <p>Type any SQLite query against <code>customers</code>, <code>products</code>, <code>orders</code>, <code>payments</code>, or <code>employees</code> and press <b>Run SQL</b>!</p>
+  <textarea class="editor sm" id="sqlEd1" spellcheck="false" aria-label="Live SQLite editor">SELECT order_id, order_date, payment_method, delivery_mins
+FROM orders
+WHERE status = 'Delivered' AND delivery_mins &lt;= 15
+ORDER BY delivery_mins ASC
+LIMIT 8;</textarea>
+  <div class="row">
+    <button type="button" class="btn em" id="sqlRun1">▶ Run SQL Query</button>
+    <span class="note" id="sqlState1"></span>
+  </div>
+  <div id="sqlOut1" aria-live="polite"><p class="note">Results render as a live table here…</p></div>
+</section>

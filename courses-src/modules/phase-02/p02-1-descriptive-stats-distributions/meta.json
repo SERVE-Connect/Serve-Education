@@ -1,0 +1,36 @@
+{
+  "id": "course-ds-p02-1",
+  "fileName": "p02-1-descriptive-stats-distributions.html",
+  "title": "Descriptive Statistics & Central Limit Theorem",
+  "phaseBadge": "PHASE 2 · MODULE 1 OF 4 (PART 4/56)",
+  "heroTitle": "Descriptive Stats &amp; <span style=\"color:#c084fc\">CLT in 3D</span>",
+  "heroSubtitle": "Feel mean, median, variance, IQR, skewness, kurtosis, normal distributions, and watch wildly skewed populations morph into a glowing Gaussian bell curve live inside our 3D CLT Tower.",
+  "heroCanvasId": "canvas-p021-hero",
+  "chips": ["Week 3", "3D CLT Tower", "Skew & Outliers", "Pyodide Stats", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","Center & Spread"],["#s2","Shape & IQR"],["#s3","3D CLT Lab"],["#s4","Python"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Center","Mean, Median, Mode","Where the typical value sits.","#s1"],
+    ["Spread","Variance, SD, IQR","How widely numbers scatter.","#s1"],
+    ["Shape","Skew & Kurtosis","Are tails heavy or lop-sided?","#s2"],
+    ["Magic","Normal & CLT","Sample means form a bell curve!","#s3"],
+    ["Code","Verify in Python","Compute stats from scratch.","#practice"]
+  ],
+  "concepts": {
+    "center": {"name":"Mean, Median & Mode","step":"#s1","label":"Step 1"},
+    "spread": {"name":"Variance, SD & IQR","step":"#s1","label":"Step 1"},
+    "shape": {"name":"Skewness, Kurtosis & Normal","step":"#s2","label":"Step 2"},
+    "clt": {"name":"Central Limit Theorem","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["mean","Mean","Sum of values divided by count — strongly pulled by extreme outliers.","\\bmean\\b"],
+    ["median","Median","Middle value after sorting — rock-solid against extreme outliers like billionaire salaries.","\\bmedian\\b"],
+    ["variance","Variance / SD","Average squared deviation from the mean (SD is its square root in original units).","\\bvariance\\b"],
+    ["iqr","IQR (Interquartile Range)","Q3 − Q1 (middle 50% spread); flags outliers beyond Q1−1.5×IQR or Q3+1.5×IQR.","\\bIQR\\b"],
+    ["skew","Skewness","Measures asymmetry: right-skewed income pulls Mean > Median.","skewness"],
+    ["kurtosis","Kurtosis","Measures tail heaviness — high kurtosis means frequent extreme shocks.","kurtosis"],
+    ["clt","Central Limit Theorem (CLT)","Averages of repeated random samples approach a Normal bell curve regardless of population shape.","CLT"]
+  ],
+  "completeTitle": "Phase 2 · Module 1 Complete!",
+  "completeMsg": "You can summarize any dataset honestly and explain why the CLT powers A/B testing. Submit to unlock Module 2!"
+}

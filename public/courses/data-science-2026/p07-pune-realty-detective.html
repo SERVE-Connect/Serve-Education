@@ -185,6 +185,31 @@ details.help summary{cursor:pointer;font-weight:800;min-height:42px;display:flex
 @media(max-width:540px){.wrap{padding:0 10px 84px}.v3-nav{margin:0 -10px}section{padding:16px 14px}.viz3d-stage{height:255px}}
 @media(prefers-reduced-motion:reduce){.stn{animation:none!important}html{scroll-behavior:auto}.v3-reveal section{opacity:1!important;transform:none!important}}
 body.motion-paused .stn{animation:none!important}
+/* Drill Banks (50+ Python / 200+ SQL) */
+.bank-wrap{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);margin:14px 0}
+.bank-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.bank-filters{display:grid;grid-template-columns:1.6fr 1fr 1.2fr .9fr;gap:8px;margin-bottom:12px}
+@media(max-width:640px){.bank-filters{grid-template-columns:1fr 1fr}}
+.bank-filters input,.bank-filters select{min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px;font:600 12.5px/1 "Manrope",sans-serif}
+.bank-list{display:grid;gap:7px}
+.bank-item{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.bank-item.done{border-color:rgba(16,185,129,.5)}
+.bank-row{width:100%;display:flex;align-items:center;gap:8px;padding:10px 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;font:700 13px/1.3 "Manrope",sans-serif;flex-wrap:wrap}
+.bank-row:hover{background:var(--chip)}
+.bank-id{font:700 11.5px/1 "DM Mono",monospace;color:var(--muted);min-width:56px}
+.bank-title{flex:1;min-width:160px}
+.bank-badge{font:800 10px/1 "DM Mono",monospace;padding:4px 8px;border-radius:999px;text-transform:uppercase}
+.bank-badge.d-easy{background:rgba(16,185,129,.18);color:var(--emerald)}
+.bank-badge.d-medium{background:rgba(255,153,51,.18);color:var(--saffron)}
+.bank-badge.d-hard{background:rgba(251,113,133,.2);color:var(--rose)}
+.bank-tag{font:600 10.5px/1 "DM Mono",monospace;color:var(--muted);background:var(--chip);padding:4px 8px;border-radius:999px}
+.bank-body{padding:12px;border-top:1px solid var(--line);background:var(--bg)}
+.bank-pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.sql-schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin:10px 0}
+.sql-tbl-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font:600 11.5px/1.45 "DM Mono",monospace}
+.sql-tbl-card b{display:block;color:var(--cyan);font-size:12.5px;margin-bottom:3px}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.mini-proj{border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:0 14px 14px 0;background:var(--bg);padding:12px 14px;margin:12px 0}
 
 </style>
 </head>
@@ -496,6 +521,7 @@ _check()</script></div></div>
 <script>
 window.SERVE_CFG = {"id": "course-ml-detective", "title": "Pune Realty Detective: Interactive 3D ML Lab", "concepts": {"cleaning": {"name": "Data Clinic & Cleaning", "step": "#clinic", "label": "Data Clinic"}, "regression": {"name": "Linear Line & Residuals", "step": "#wobbler", "label": "3D Regression Lab"}, "loss": {"name": "MSE vs MAE & Outliers", "step": "#wobbler", "label": "3D Loss Bowl"}, "inference": {"name": "Fair-Value Detective Work", "step": "#case", "label": "Case File"}}, "glossary": [["outlier", "Outlier", "An extreme or unusual data point far away from the main trend, such as a luxury penthouse or a typing mistake.", "\\boutliers?\\b"], ["residual", "Residual (Error)", "The gap between reality and prediction: actual − predicted. Positive means under-priced by the model; negative means over-priced.", "\\bresiduals?\\b"], ["mse", "MSE (Mean Squared Error)", "Average of squared residuals. Squaring punishes huge misses harshly, making MSE very sensitive to outliers.", "\\bMSE\\b"], ["mae", "MAE (Mean Absolute Error)", "Average of absolute residuals |actual − predicted|. Easier to interpret in ₹ Lakh and calmer around outliers.", "\\bMAE\\b"], ["ols", "OLS (Ordinary Least Squares)", "The exact mathematical formula that picks the slope m and intercept c minimizing MSE.", "\\bOLS\\b"], ["duplicate", "Duplicate Row", "The exact same record appearing twice, which secretly double-weights that house during training.", "\\bduplicates?\\b"], ["garbage", "Garbage In, Garbage Out", "Even the smartest ML algorithm cannot fix broken units, typos, or missing rows in its training table.", "Garbage In, Garbage Out"]], "recallBank": [{"c": "cleaning", "q": "Why check for duplicate rows BEFORE train/test split?", "o": ["Duplicates speed up pandas", "To prevent data leakage between train and test", "To lower disk space only"], "a": 1, "w": "Duplicates split across train and test let the model peek at test answers."}, {"c": "loss", "q": "Which metric reacts more violently to a single huge outlier?", "o": ["MAE", "MSE", "Both react identically"], "a": 1, "w": "MSE squares errors, magnifying big misses dramatically."}, {"c": "inference", "q": "A residual of -₹40 Lakh means:", "o": ["Asking price is ₹40L below what the model expects", "Model error cannot be negative", "Area is negative"], "a": 0, "w": "Residual = actual − predicted, so negative means far below the expected trend."}], "flow": [["Inspect", "Spot fishy listings", "A model trained on dirty data learns garbage.", "#clinic"], ["Fit", "Drag the best line", "Tune slope m and intercept c to shrink error.", "#wobbler"], ["Measure", "MAE vs MSE bowl", "See how outliers yank squared error.", "#wobbler"], ["Investigate", "Crack the quote", "Use residuals to spot overpriced deals.", "#case"], ["Code", "Verify in Python", "Write functions tested live in Pyodide.", "#practice"]], "sections": ["goal", "clinic", "wobbler", "case", "playground", "practice", "score"], "inviteNeed": {"exp": 2}};
 window.SERVE_PRELUDES = {};
+window.SERVE_BANKS = {};
 </script>
 <script>
 /* Security guard against scraped/rehosted copies + Margdarshak postMessage bridge */
@@ -1434,6 +1460,219 @@ window.SERVE_PY = (function(){
   if(parent !== window){ try { parent.postMessage({ type:'serve-tutorial-ready' }, '*'); } catch(e){} }
 
   window.SERVE_CORE = { award: award, toast: toast, esc: esc, fmt: fmt, copyText: copyText, tabKey: tabKey, setRes: setRes, lsGet: lsGet, lsSet: lsSet, K: K };
+})();
+
+</script>
+<script>
+/* Reusable paginated/filterable Python & SQLite Drill Bank Engine */
+(function(){
+  'use strict';
+  var banks = window.SERVE_BANKS || {};
+  var bankIds = Object.keys(banks);
+  if(!bankIds.length) return;
+
+  function esc(s){ return window.SERVE_CORE ? window.SERVE_CORE.esc(s) : String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  function renderTableHtml(rows, cols){
+    if(!rows || !rows.length) return '<p class="note">(0 rows returned)</p>';
+    var th = cols.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join('');
+    var tb = rows.slice(0, 40).map(function(r){ return '<tr>'+r.map(function(v){ return '<td>'+esc(v===null?'NULL':v)+'</td>'; }).join('')+'</tr>'; }).join('');
+    return '<div class="tw"><table><thead><tr>'+th+'</tr></thead><tbody>'+tb+'</tbody></table></div>' +
+      (rows.length > 40 ? '<p class="note">Showing first 40 of '+rows.length+' rows.</p>' : '');
+  }
+
+  /* Optional standalone SQL runner widget support */
+  window.SERVE_SQL = {
+    run: function(preludeName, sqlText){
+      var pre = (window.SERVE_PRELUDES && window.SERVE_PRELUDES[preludeName]) || '';
+      var code = "import json, time\nt0=time.time()\n__cur__ = __con__.execute(" + JSON.stringify(sqlText) + ")\n__cols__ = [d[0] for d in (__cur__.description or [])]\n__rows__ = [list(r) for r in __cur__.fetchall()]\nprint(json.dumps({'cols':__cols__,'rows':__rows__,'ms':round((time.time()-t0)*1000,1)}))\n";
+      return window.SERVE_PY.run(code, '', { prelude: pre }).then(function(r){
+        if(r.timeout) return { error: 'Query timed out.' };
+        if(r.error) return { error: window.SERVE_PY.friendlyErr(r.error) };
+        try {
+          var parsed = JSON.parse(r.out.trim().split('\n').pop());
+          parsed.html = renderTableHtml(parsed.rows, parsed.cols);
+          return parsed;
+        } catch(e){
+          return { raw: r.out, html: '<pre class="out">'+esc(r.out)+'</pre>' };
+        }
+      });
+    },
+    renderTableHtml: renderTableHtml
+  };
+
+  bankIds.forEach(function(bankId){
+    var cfg = banks[bankId];
+    var host = document.getElementById(cfg.mountId || ('bank-' + bankId));
+    if(!host) return;
+    var items = cfg.items || [];
+    var storeKey = window.SERVE_CORE ? window.SERVE_CORE.K('bank_' + bankId) : ('serve_bank_' + bankId);
+    var solved = {};
+    try { solved = JSON.parse(lsGet(storeKey) || '{}') || {}; } catch(e){}
+
+    var state = { diff:'All', topic:'All', status:'All', q:'', page:1, pageSize:8, openId:null };
+    var topics = ['All'];
+    items.forEach(function(it){ if(it.topic && topics.indexOf(it.topic) < 0) topics.push(it.topic); });
+
+    function getFiltered(){
+      var q = state.q.trim().toLowerCase();
+      return items.filter(function(it){
+        if(state.diff !== 'All' && it.diff !== state.diff) return false;
+        if(state.topic !== 'All' && it.topic !== state.topic) return false;
+        if(state.status === 'Solved' && !solved[it.id]) return false;
+        if(state.status === 'Unsolved' && solved[it.id]) return false;
+        if(q && (it.title + ' ' + it.prompt + ' ' + it.topic + ' ' + it.id).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+    }
+
+    function render(){
+      var solvedCount = items.filter(function(it){ return solved[it.id]; }).length;
+      var filtered = getFiltered();
+      var totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if(state.page > totalPages) state.page = totalPages;
+      var start = (state.page - 1) * state.pageSize;
+      var slice = filtered.slice(start, start + state.pageSize);
+      var pct = items.length ? Math.round(solvedCount / items.length * 100) : 0;
+
+      var topicOpts = topics.map(function(t){ return '<option value="'+esc(t)+'"'+(state.topic===t?' selected':'')+'>'+esc(t==='All'?'All Topics':t)+'</option>'; }).join('');
+      var html = '<div class="bank-wrap">' +
+        '<div class="bank-head">' +
+          '<div><b>' + esc(cfg.title || 'Practice Drill Bank') + '</b><div class="note">' + solvedCount + ' / ' + items.length + ' solved (' + pct + '%) · ' + filtered.length + ' matching</div></div>' +
+          '<div class="prog" style="flex:1;max-width:260px;min-width:140px"><i style="width:'+pct+'%"></i></div>' +
+        '</div>' +
+        '<div class="bank-filters">' +
+          '<input type="search" class="bank-search" placeholder="Search questions…" value="'+esc(state.q)+'" aria-label="Search drill questions">' +
+          '<select class="bank-diff" aria-label="Filter by difficulty">' + ['All','Easy','Medium','Hard'].map(function(d){ return '<option value="'+d+'"'+(state.diff===d?' selected':'')+'>'+(d==='All'?'All Levels':d)+'</option>'; }).join('') + '</select>' +
+          '<select class="bank-topic" aria-label="Filter by topic">' + topicOpts + '</select>' +
+          '<select class="bank-status" aria-label="Filter by status">' + ['All','Unsolved','Solved'].map(function(s){ return '<option value="'+s+'"'+(state.status===s?' selected':'')+'>'+s+'</option>'; }).join('') + '</select>' +
+        '</div>' +
+        '<div class="bank-list">';
+
+      if(!slice.length){
+        html += '<div class="note" style="padding:14px;text-align:center">No questions match those filters.</div>';
+      } else {
+        slice.forEach(function(it){
+          var isDone = !!solved[it.id];
+          var isOpen = state.openId === it.id;
+          html += '<div class="bank-item'+(isDone?' done':'')+'" data-bid="'+esc(it.id)+'">' +
+            '<button type="button" class="bank-row" data-toggle="'+esc(it.id)+'">' +
+              '<span class="bank-id">'+(isDone?'✅ ':'○ ')+esc(it.id)+'</span>' +
+              '<span class="bank-title">'+esc(it.title)+'</span>' +
+              '<span class="bank-badge d-'+esc(it.diff.toLowerCase())+'">'+esc(it.diff)+'</span>' +
+              '<span class="bank-tag">'+esc(it.topic)+'</span>' +
+            '</button>';
+          if(isOpen){
+            html += '<div class="bank-body">' +
+              '<p>'+it.prompt+'</p>' +
+              '<textarea class="editor sm bank-ed" spellcheck="false" aria-label="'+esc(it.title)+'">'+esc(it.starter || '')+'</textarea>' +
+              '<div class="row">' +
+                '<button type="button" class="btn small bank-run">▶ '+(cfg.mode==='sql'?'Run & Grade SQL':'Run & Grade Python')+'</button>' +
+                '<button type="button" class="btn light small bank-hint">Hint</button>' +
+                '<button type="button" class="btn light small bank-sol">Show Solution</button>' +
+              '</div>' +
+              '<div class="bank-hint-box" hidden></div>' +
+              '<div class="bank-res" aria-live="polite"></div>' +
+            '</div>';
+          }
+          html += '</div>';
+        });
+      }
+      html += '</div>' +
+        '<div class="bank-pager">' +
+          '<button type="button" class="btn light small bank-prev"'+(state.page<=1?' disabled':'')+'>← Prev</button>' +
+          '<span class="note">Page '+state.page+' of '+totalPages+'</span>' +
+          '<button type="button" class="btn light small bank-next"'+(state.page>=totalPages?' disabled':'')+'>Next →</button>' +
+        '</div>' +
+      '</div>';
+
+      host.innerHTML = html;
+
+      var sInput = host.querySelector('.bank-search');
+      if(sInput) sInput.oninput = function(){ state.q = this.value; state.page = 1; render(); host.querySelector('.bank-search').focus(); };
+      host.querySelector('.bank-diff').onchange = function(){ state.diff = this.value; state.page = 1; render(); };
+      host.querySelector('.bank-topic').onchange = function(){ state.topic = this.value; state.page = 1; render(); };
+      host.querySelector('.bank-status').onchange = function(){ state.status = this.value; state.page = 1; render(); };
+      host.querySelector('.bank-prev').onclick = function(){ if(state.page>1){ state.page--; render(); } };
+      host.querySelector('.bank-next').onclick = function(){ if(state.page<totalPages){ state.page++; render(); } };
+
+      Array.prototype.slice.call(host.querySelectorAll('.bank-row')).forEach(function(btn){
+        btn.onclick = function(){ state.openId = state.openId === btn.dataset.toggle ? null : btn.dataset.toggle; render(); };
+      });
+
+      if(state.openId){
+        var activeItem = items.filter(function(x){ return x.id === state.openId; })[0];
+        var box = host.querySelector('.bank-item[data-bid="'+state.openId+'"]');
+        if(activeItem && box){
+          var ta = box.querySelector('.bank-ed');
+          if(window.SERVE_CORE && ta) window.SERVE_CORE.tabKey(ta);
+          var hintBox = box.querySelector('.bank-hint-box');
+          var resBox = box.querySelector('.bank-res');
+          box.querySelector('.bank-hint').onclick = function(){
+            hintBox.hidden = false;
+            hintBox.innerHTML = '<div class="hint"><b>Hint:</b> '+esc(activeItem.hint || 'Break the problem into small steps and test your output.')+'</div>';
+          };
+          box.querySelector('.bank-sol').onclick = function(){
+            hintBox.hidden = false;
+            hintBox.innerHTML = '<div class="hint"><b>Reference Solution:</b><pre class="code" style="margin:6px 0 0"><code>'+esc(activeItem.solution || '')+'</code></pre></div>';
+          };
+          box.querySelector('.bank-run').onclick = function(){
+            var runBtn = this; runBtn.disabled = true;
+            resBox.innerHTML = '<p class="note">Grading in browser engine…</p>';
+            var pre = (window.SERVE_PRELUDES && cfg.prelude) ? (window.SERVE_PRELUDES[cfg.prelude] || '') : '';
+            var userCode = ta.value;
+            var runPromise;
+            if(cfg.mode === 'sql'){
+              var pyWrap = "import json\n__user_sql__ = " + JSON.stringify(userCode) + "\n__sol_sql__ = " + JSON.stringify(activeItem.solution) + "\n" +
+                "__u_cur__ = __con__.execute(__user_sql__)\n__u_cols__ = [d[0] for d in (__u_cur__.description or [])]\n__u_rows__ = [list(r) for r in __u_cur__.fetchall()]\n" +
+                "__s_cur__ = __con__.execute(__sol_sql__)\n__s_rows__ = [list(r) for r in __s_cur__.fetchall()]\n" +
+                "__ordered__ = " + (activeItem.ordered ? "True" : "False") + "\n" +
+                "def __norm__(rows):\n  return [[round(v,4) if isinstance(v,float) else v for v in r] for r in rows]\n" +
+                "__un__, __sn__ = __norm__(__u_rows__), __norm__(__s_rows__)\n" +
+                "__ok__ = (__un__ == __sn__) if __ordered__ else (sorted(map(str,__un__)) == sorted(map(str,__sn__)))\n" +
+                "print(json.dumps({'ok':__ok__,'cols':__u_cols__,'rows':__u_rows__,'expected_n':len(__sn__)}))\n";
+              runPromise = window.SERVE_PY.run(pyWrap, '', { prelude: pre });
+            } else {
+              runPromise = window.SERVE_PY.run(userCode, activeItem.tests || '', { prelude: pre });
+            }
+            runPromise.then(function(r){
+              if(r.timeout){ resBox.innerHTML = '<p class="msg bad">Timed out — check for an infinite loop.</p>'; return; }
+              if(r.error){ resBox.innerHTML = '<p class="msg bad">⚠ '+esc(window.SERVE_PY.friendlyErr(r.error))+'</p>'; return; }
+              if(cfg.mode === 'sql'){
+                var parsed = JSON.parse(r.out.trim().split('\n').pop());
+                var tbl = renderTableHtml(parsed.rows, parsed.cols);
+                if(parsed.ok){
+                  solved[activeItem.id] = 1; lsSet(storeKey, JSON.stringify(solved));
+                  resBox.innerHTML = '<p class="msg ok">✅ Exact match! ('+parsed.rows.length+' row(s))</p>'+tbl;
+                  if(window.SERVE_CORE) window.SERVE_CORE.award('explorer');
+                  setTimeout(render, 600);
+                } else {
+                  resBox.innerHTML = '<p class="msg bad">❌ Output did not match expected result (your rows: '+parsed.rows.length+', expected: '+parsed.expected_n+').</p>'+tbl;
+                }
+              } else {
+                var pass = 0, html = '<ul class="tr">';
+                (r.tests || []).forEach(function(t){ var ok=!!t[1]; if(ok) pass++; html += '<li class="'+(ok?'p':'f')+'">'+(ok?'✅ ':'❌ ')+esc(t[0])+'</li>'; });
+                html += '</ul>';
+                if(r.tests && pass === r.tests.length){
+                  solved[activeItem.id] = 1; lsSet(storeKey, JSON.stringify(solved));
+                  resBox.innerHTML = html + '<p class="msg ok">🎉 Passed all checks! Drill marked solved.</p>';
+                  if(window.SERVE_CORE) window.SERVE_CORE.award('explorer');
+                  setTimeout(render, 600);
+                } else {
+                  resBox.innerHTML = html + '<p class="msg bad">Some checks failed — adjust and retry.</p>';
+                }
+              }
+            }).catch(function(){
+              resBox.innerHTML = '<p class="msg bad">Needs internet to load Python/SQLite engine.</p>';
+            }).then(function(){ runBtn.disabled = false; });
+          };
+        }
+      }
+    }
+    render();
+  });
 })();
 
 </script>

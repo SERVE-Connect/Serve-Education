@@ -1,0 +1,138 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: The Tie-Breaker!</h2>
+  <p>Three Quick-Commerce payments tied for 4th place at <b>₹2,249.10</b> (orders 1002, 1013, 1024). The next order is ₹1,767. What ranks do <code>RANK()</code> and <code>DENSE_RANK()</code> give ₹1,767?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Almost — ROW_NUMBER() would give 7, while RANK() skips ties too! DENSE_RANK never leaves gaps.">Both give 5</button>
+    <button type="button" class="opt" data-reply="Nailed it! Top 3 are 1,2,3 → three ties at 4,4,4 → RANK() jumps to 7, whereas DENSE_RANK() continues smoothly to 5! That's asked in almost every DS SQL screen.">RANK() = 7, DENSE_RANK() = 5</button>
+    <button type="button" class="opt" data-reply="Swapped! Remember: DENSE means packed tight with NO gaps (1,2,3,4,4,4,5).">RANK() = 5, DENSE_RANK() = 7</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Window Frame</a><a href="#s2">2. CTEs &amp; Recursion</a><a href="#s3">3. 3 Case Studies</a><a href="#bank">4. 210 SQL Drills</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>GROUP BY Collapses; Window Functions Preserve!</h2>
+  <p>In real analytics, managers constantly ask: <i>"Show me every individual order, PLUS its rank in its city, PLUS the running total, PLUS how much it jumped over the previous order."</i> <b>Window functions</b> and <b>CTEs</b> let you answer that cleanly in a single readable query — no messy spreadsheets needed.</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b><code>GROUP BY</code> पंक्तियों को जोड़कर छोटा कर देता है, जबकि Window Function (<code>OVER (PARTITION BY ... ORDER BY ...)</code>) हर पंक्ति को बनाए रखते हुए रैंक, running total और <code>LAG/LEAD</code> निकालता है। <code>WITH RECURSIVE</code> से बॉस-टीम (org chart) जैसा पेड़ ट्रेस करें।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b><code>GROUP BY</code> ओळी एकत्र करून कमी करतो, पण Window Function (<code>OVER (PARTITION BY ... ORDER BY ...)</code>) प्रत्येक ओळ तशीच ठेवून रँक, running total व <code>LAG/LEAD</code> काढतो. <code>WITH RECURSIVE</code> ने org chart सारखी उतरंड शोधा.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>GROUP BY</code> قطاروں کو سمیٹ کر کم کر دیتا ہے، جبکہ Window Function ہر قطار کو برقرار رکھتے ہوئے رینک، رننگ ٹوٹل اور <code>LAG/LEAD</code> نکالتا ہے۔ <code>WITH RECURSIVE</code> کے ذریعے آرگنائزیشن چارٹ جیسے درخت کو آسانی سے تلاش کریں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>3D Sliding Window Frame Ribbon</h2>
+  <p>Drag the <b>Active Row Slider</b> and switch window modes to watch the glowing 3D glass window frame glide across the <b>real top 8 Quick-Commerce payments</b> (including the famous 3-way tie at ₹2,249.10!).</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <div class="viz3d-modes">
+        <button type="button" class="mode-btn on" data-wmode="rank">Tie Check: RN / RANK / DENSE</button>
+        <button type="button" class="mode-btn" data-wmode="running">Running SUM Frame</button>
+        <button type="button" class="mode-btn" data-wmode="lag">LAG / LEAD Delta</button>
+        <button type="button" class="mode-btn" data-wmode="part">PARTITION BY City</button>
+      </div>
+    </div>
+    <div class="viz3d-stage">
+      <canvas id="canvas-win-3d" aria-label="Interactive 3D SQL sliding window frame visualizer"></canvas>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <label class="note" for="winSlider">Active Row: <b id="winRowLbl">#4 (Order 1002 · ₹2,249.1)</b></label>
+      <input type="range" id="winSlider" min="0" max="7" value="3" step="1" aria-label="Active row index">
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill em" id="winMetric">ROW_NUMBER=4 · RANK=4 · DENSE_RANK=4</span>
+      <span class="hud-pill saf" id="winNote">3 orders tie at ₹2,249.10 — drag slider to row #7 (₹1,767) to watch RANK jump to 7!</span>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>CTEs, Subqueries &amp; Recursive Hierarchies</h2>
+  <div class="sim-grid">
+    <div>
+      <h3 style="margin-top:0">Readable CTE + Top-1 per Category</h3>
+      <pre class="code"><code>WITH prod_rev AS (
+  SELECT p.category, p.product_name,
+         SUM(o.qty * p.price_inr) AS rev
+  FROM orders o
+  JOIN products p ON o.product_id = p.product_id
+  WHERE o.status = 'Delivered'
+  GROUP BY p.category, p.product_name
+),
+ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY category ORDER BY rev DESC
+  ) AS rn
+  FROM prod_rev
+)
+SELECT category, product_name, rev
+FROM ranked WHERE rn = 1;</code></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Recursive CTE: Org Chart Depth</h3>
+      <pre class="code"><code>WITH RECURSIVE org AS (
+  -- Anchor: CEO (no manager)
+  SELECT emp_id, name, manager_id, 0 AS depth
+  FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  -- Recursive step: direct reports
+  SELECT e.emp_id, e.name, e.manager_id, o.depth + 1
+  FROM employees e
+  JOIN org o ON e.manager_id = o.emp_id
+)
+SELECT name, depth FROM org
+ORDER BY depth, name;</code></pre>
+    </div>
+  </div>
+  <div class="note"><b>Subquery rule of thumb:</b> Use <code>EXISTS</code> for fast existence checks (stops at first match!), scalar subqueries for comparing to <code>AVG()</code>, and <b>CTEs</b> whenever logic has 2+ steps.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>3 Real-World Business Case Studies (Live SQLite)</h2>
+  <p>Run all three end-to-end analytics case studies straight on our Quick-Commerce database:</p>
+  <div class="sim-grid" style="margin-bottom:10px">
+    <div class="card"><b>Case 1 · City SLA &amp; Repeat Revenue</b><p class="note">Rank cities by average delivery speed vs total delivered revenue to spot where to open the next dark store.</p></div>
+    <div class="card"><b>Case 2 · Pareto Cumulative Share</b><p class="note">Compute each product's running share (%) of total delivered revenue using <code>SUM() OVER</code>.</p></div>
+    <div class="card"><b>Case 3 · Referral Chain Depth</b><p class="note">Use <code>WITH RECURSIVE</code> on <code>customers.referred_by</code> to measure viral growth depth from seed users!</p></div>
+  </div>
+  <div class="viz3d-modes" style="margin-bottom:8px">
+    <button type="button" class="mode-btn on" data-case="c1">Case 1: Dark-Store SLA vs Revenue</button>
+    <button type="button" class="mode-btn" data-case="c2">Case 2: Revenue Pareto (% Share)</button>
+    <button type="button" class="mode-btn" data-case="c3">Case 3: Viral Referral Tree</button>
+    <button type="button" class="mode-btn" data-case="c4">Bonus: Tie Ranking Check</button>
+  </div>
+  <textarea class="editor sm" id="sqlEd1" spellcheck="false" aria-label="Case study SQLite editor">WITH city_stats AS (
+  SELECT c.city,
+         COUNT(*) AS delivered_orders,
+         ROUND(AVG(o.delivery_mins), 1) AS avg_mins,
+         ROUND(SUM(o.qty * p.price_inr), 2) AS revenue_inr
+  FROM orders o
+  JOIN customers c ON o.customer_id = c.customer_id
+  JOIN products p  ON o.product_id = p.product_id
+  WHERE o.status = 'Delivered'
+  GROUP BY c.city
+)
+SELECT city, delivered_orders, avg_mins, revenue_inr,
+       RANK() OVER (ORDER BY revenue_inr DESC) AS rev_rank,
+       CASE WHEN avg_mins &gt; 18 THEN 'Needs Dark Store' ELSE 'SLA Healthy' END AS action
+FROM city_stats
+ORDER BY revenue_inr DESC;</textarea>
+  <div class="row">
+    <button type="button" class="btn em" id="sqlRun1">▶ Run Case Study SQL</button>
+    <span class="note" id="sqlState1"></span>
+  </div>
+  <div id="sqlOut1" aria-live="polite"><p class="note">Case study table renders here…</p></div>
+</section>
+
+<section id="bank">
+  <h2><span class="n">4</span>210-Question SQL Interview Drill Bank</h2>
+  <p>Every single query below was <b>auto-verified against real SQLite3</b>! Filter by difficulty (Easy / Medium / Hard), topic (Window Functions, CTEs, Joins, Recursive CTEs, Subqueries…), or search keywords. Progress saves automatically in your browser.</p>
+  <div id="bank-sql210"></div>
+</section>

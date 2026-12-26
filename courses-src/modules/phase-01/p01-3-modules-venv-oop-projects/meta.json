@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p01-3",
+  "fileName": "p01-3-modules-venv-oop-projects.html",
+  "title": "Modules, Virtual Envs, OOP & 55 Python Drills",
+  "phaseBadge": "PHASE 1 · MODULE 3 OF 3 (PART 3/56)",
+  "heroTitle": "Modules, OOP &amp; <span style=\"color:#818cf8\">55 Python Drills</span>",
+  "heroSubtitle": "Organize real projects with modules, isolated virtual environments, and OOP classes — build 2 mini Python projects, then sharpen your interview muscles on 55 live auto-graded coding questions.",
+  "heroCanvasId": "canvas-p013-hero",
+  "chips": ["Week 2", "3D OOP Lab", "2 Mini Projects", "55 Coding Drills", "Pyodide Live"],
+  "nav": [["#warm","Warm-up"],["#s1","Modules & venv"],["#s2","OOP & 3D Blueprint"],["#s3","Mini Projects"],["#drills","55 Drills"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","drills","practice","score"],
+  "flow": [
+    ["Import","Modules & packages","Reuse stdlib & PyPI libraries cleanly.","#s1"],
+    ["Isolate","Virtual environments","Keep project dependencies conflict-free.","#s1"],
+    ["Model","OOP classes","Bundle data & behavior into blueprints.","#s2"],
+    ["Build","2 mini projects","Apply everything end-to-end.","#s3"],
+    ["Drill","55 coding questions","Auto-graded Python interview bank.","#drills"]
+  ],
+  "concepts": {
+    "modules": {"name":"Modules, Packages & venv","step":"#s1","label":"Step 1"},
+    "oop": {"name":"OOP Basics (Classes & Inheritance)","step":"#s2","label":"Step 2"},
+    "projects": {"name":"Applied Mini Projects","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["module","Module","A single .py file whose functions/classes you can reuse via import.","\\bmodules?\\b"],
+    ["venv","Virtual Environment (venv)","An isolated Python folder per project so library versions never collide.","virtual environments?"],
+    ["class","Class","A blueprint describing attributes (data) and methods (actions) for objects.","\\bclass(?:es)?\\b"],
+    ["self","self","First parameter inside an instance method pointing to that specific object.","\\bself\\b"],
+    ["inheritance","Inheritance","Creating a child class that reuses and extends a parent class.","inheritance"]
+  ],
+  "completeTitle": "Phase 1 Complete — Python Ready!",
+  "completeMsg": "You conquered Python fundamentals, OOP, mini-projects, and can keep practicing the 55-question bank anytime. Submit your score to unlock Phase 2: Math for Data Science!"
+}

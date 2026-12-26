@@ -1,0 +1,34 @@
+{
+  "id": "course-ds-p01-1",
+  "fileName": "p01-1-python-basics-data-structures.html",
+  "title": "Python Basics & Core Data Structures",
+  "phaseBadge": "PHASE 1 · MODULE 1 OF 3 (PART 1/56)",
+  "heroTitle": "Python Basics &amp; <span style=\"color:#67e8f9\">Core Containers</span>",
+  "heroSubtitle": "Start from zero: master variables, types, operators, strings, lists, tuples, sets, and dictionaries with an interactive 3D Memory & Container Cube and real in-browser Python labs.",
+  "heroCanvasId": "canvas-p011-hero",
+  "chips": ["Week 1", "Zero Prereqs", "~45 mins", "3D Container Lab", "Pyodide Live"],
+  "nav": [["#warm","Warm-up"],["#s1","Types & Ops"],["#s2","Strings"],["#s3","3D Containers"],["#s4","Playground"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","s1","s2","s3","s4","practice","score"],
+  "flow": [
+    ["Variables","Named boxes","Store numbers, text & booleans in memory.","#s1"],
+    ["Operators","Do math & logic","Arithmetic, comparison & boolean tests.","#s1"],
+    ["Strings","Slice & clean text","Index, format f-strings & transform case.","#s2"],
+    ["Containers","Pick the right box","List, Tuple, Set & Dict tradeoffs.","#s3"],
+    ["Run","Verify in Python","Execute real code & pass unit checks.","#practice"]
+  ],
+  "concepts": {
+    "types": {"name":"Variables, Types & Operators","step":"#s1","label":"Step 1"},
+    "strings": {"name":"Strings & Slicing","step":"#s2","label":"Step 2"},
+    "containers": {"name":"Lists, Tuples, Sets & Dicts","step":"#s3","label":"Step 3"}
+  },
+  "glossary": [
+    ["variable","Variable","A named label pointing to a value in memory, e.g. price = 450.","\\bvariables?\\b"],
+    ["mutable","Mutable","Can be changed in place after creation (Lists, Sets, Dicts).","\\bmutable\\b"],
+    ["immutable","Immutable","Cannot be altered after creation (Strings, Tuples, ints, floats).","\\bimmutable\\b"],
+    ["hashable","Hashable","Has a fixed fingerprint so it can act as a Dict key or live in a Set.","\\bhashable\\b"],
+    ["fstring","f-string","Formatted string starting with f\"...\" that inserts variables inside {curly braces}.","f-strings?"],
+    ["dictionary","Dictionary (dict)","Key-value lookup table like a phonebook or JSON object with O(1) fast lookup.","\\bdictionar(?:y|ies)\\b"]
+  ],
+  "completeTitle": "Phase 1 · Module 1 Complete!",
+  "completeMsg": "You can model real-world Indian data using Python's core containers. Submit your score (≥ 50%) to unlock Module 2!"
+}

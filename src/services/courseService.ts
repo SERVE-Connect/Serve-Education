@@ -547,12 +547,14 @@ export async function getFolders(): Promise<CourseFolder[]> {
     }
   }
 
-  // Merge defaults and Data Science track/phase folders if missing
+  // Merge defaults and Data Science roadmap/track/phase folders if missing
   const merged = [...loadedFolders];
   [...DEFAULT_FOLDERS, ...DATA_SCIENCE_FOLDERS].forEach(def => {
     const idx = merged.findIndex(f => f.id === def.id);
     if (idx < 0) {
       merged.push(def);
+    } else if (def.id.startsWith('ds-track-') && def.parentId && merged[idx].parentId !== def.parentId) {
+      merged[idx] = { ...merged[idx], parentId: def.parentId, order: merged[idx].order ?? def.order };
     } else if (def.parentId !== undefined && merged[idx].parentId === undefined) {
       merged[idx] = { ...merged[idx], parentId: def.parentId, order: merged[idx].order ?? def.order };
     }

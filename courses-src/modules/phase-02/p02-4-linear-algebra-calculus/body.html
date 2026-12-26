@@ -1,0 +1,79 @@
+<section id="warm" class="warm">
+  <h2><span class="n">⚡</span>30-Second Warm-Up: Blindfolded on a Mountain</h2>
+  <p>You're standing on a foggy hill trying to reach the lowest valley (minimum loss). The slope right under your feet points <b>steeply UP to the North-East</b> (positive gradient). Which direction should you step?</p>
+  <div id="wm" class="opts">
+    <button type="button" class="opt" data-reply="Walking North-East climbs HIGHER — increasing your error!">North-East (+∇f)</button>
+    <button type="button" class="opt" data-reply="Nailed it! That's the ENTIRE heart of Gradient Descent: weight = weight − learning_rate × gradient!">South-West (−∇f, opposite the gradient)</button>
+  </div>
+  <p class="read" id="wmOut" aria-live="polite"></p>
+</section>
+
+<section id="contents">
+  <h2><span class="n">≡</span>Lesson Map</h2>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+  <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Vectors &amp; Dot</a><a href="#s2">2. 3D Matrix &amp; Eigen</a><a href="#s3">3. 3D Gradient Surface</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
+</section>
+
+<section id="goal">
+  <h2><span class="n">0</span>The Geometry Inside Every Neural Net</h2>
+  <p>Behind every LLM, image classifier, and recommendation engine live just two superpowers: <b>Linear Algebra</b> (moving clouds of vectors cleanly) and <b>Calculus</b> (using gradients to step downhill on error).</p>
+  <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>मैट्रिक्स गुणा डेटा के स्पेस को घुमाता या खींचता है; जो दिशा नहीं घूमती वह <b>eigenvector</b> है। <code>gradient</code> हमेशा सबसे तेज़ चढ़ाई बताता है, इसलिए सीखने के लिए हम उसके विपरीत दिशा (<code>−∇f</code>) में चलते हैं।</div>
+  <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>मॅट्रिक्स गुणाकार डेटा स्पेस फिरवतो किंवा ताणतो; जी दिशा बदलत नाही ती <b>eigenvector</b> असते. <code>gradient</code> नेहमी चढाची दिशा दाखवतो, म्हणून त्रुटी कमी करण्यासाठी आपण <code>−∇f</code> दिशेने जातो.</div>
+  <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>میٹرکس ضرب ڈیٹا کی جگہ کو گھماتا یا کھینچتا ہے؛ جو سمت نہیں گھومتی وہ <b>eigenvector</b> ہے۔ <code>gradient</code> ہمیشہ تیز چڑھائی کی سمت بتاتا ہے اس لیے ہم الٹ سمت (<code>−∇f</code>) چلتے ہیں۔</div>
+  <div class="flow" id="flow"></div>
+  <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>Vectors, Dot Products &amp; Matrices</h2>
+  <p>In ML, a single row is a <b>vector</b> (e.g. <code>x = [1500, 3]</code>). A full table is a <b>matrix</b> <code>X</code>. Computing predictions is just a <b>dot product</b>: <code>w · x = w₁x₁ + w₂x₂</code> — which also measures how closely two embeddings point in the same direction!</p>
+  <div class="why"><b>Matrix multiplication rule:</b> To multiply <code>(m × n)</code> by <code>(n × p)</code>, the inner dimensions <b>must match</b> (<code>n == n</code>), yielding shape <code>(m × p)</code>!</div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>3D Matrix Transformation Grid &amp; Eigenvectors</h2>
+  <p>Drag <b>Scale X (a)</b> and <b>Shear (b)</b> for matrix <code>[[a, b], [0, d]]</code>. Watch the entire grid stretch and tilt — while the <b>gold Eigenvector axis stays locked along its line</b> (scaled only by eigenvalue λ)!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-stage tall">
+      <canvas id="canvas-mat-3d" aria-label="Interactive 2D/3D matrix transformation grid showing eigenvectors staying invariant"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="matInfo">Eigenvalues λ₁ = 1.50, λ₂ = 1.00</span>
+    </div>
+  </div>
+  <div class="sliders-grid">
+    <div class="slider"><label for="matA"><b>Scale X (a)</b><span class="mono" id="matAV">1.5</span></label><input id="matA" type="range" min="0.5" max="2.0" step="0.1" value="1.5"></div>
+    <div class="slider"><label for="matB"><b>Shear (b)</b><span class="mono" id="matBV">0.5</span></label><input id="matB" type="range" min="-1.0" max="1.0" step="0.1" value="0.5"></div>
+    <div class="slider"><label for="matD"><b>Scale Y (d)</b><span class="mono" id="matDV">1.0</span></label><input id="matD" type="range" min="0.5" max="2.0" step="0.1" value="1.0"></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>3D Gradient Surface: Partial Derivatives in Action</h2>
+  <p>For the bowl <code>f(x, y) = x² + 0.6y²</code>, the partial derivatives are <code>∂f/∂x = 2x</code> and <code>∂f/∂y = 1.2y</code>. Press <b>Step Downhill (−∇f)</b> to watch the ball ride the negative gradient straight to <code>(0, 0)</code>!</p>
+  <div class="viz3d-panel">
+    <div class="viz3d-top">
+      <button type="button" class="gd-btn" id="btnGradStep">▶ Step Downhill (−η·∇f)</button>
+      <button type="button" class="mode-btn" id="btnGradReset">Reset Ball</button>
+    </div>
+    <div class="viz3d-stage tall">
+      <canvas id="canvas-grad-3d" aria-label="Interactive 3D bowl surface showing gradient descent steps"></canvas>
+    </div>
+    <div class="hud-row">
+      <span class="hud-pill saf" id="gradInfo">(x, y) = (2.20, 1.80) · f = 6.78</span>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Python Linear Algebra &amp; Gradient Playground</h2>
+  <textarea class="editor" id="pgP024" spellcheck="false" aria-label="Linear algebra and calculus playground"></textarea>
+  <div class="row">
+    <button type="button" class="btn" id="pgP024Run">▶ Run Python</button>
+    <button type="button" class="btn light" id="pgP024Reset">Reset</button>
+    <span class="note" id="pgP024State"></span>
+  </div>
+  <div class="out" id="pgP024Out" aria-live="polite">Click "Run Python" to run matrix math &amp; gradient steps…</div>
+</section>

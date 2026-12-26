@@ -1,0 +1,33 @@
+{
+  "id": "course-ds-p03-1",
+  "fileName": "p03-1-sql-basics.html",
+  "title": "SQL Basics: Querying, Filtering & Sorting",
+  "phaseBadge": "PHASE 3 · MODULE 1 OF 3 (PART 8/56)",
+  "heroTitle": "SQL Basics on <span style=\"color:#34d399\">Real SQLite</span>",
+  "heroSubtitle": "Run genuine SQL queries right inside your browser on an Indian Quick-Commerce database! Master SELECT, WHERE, DISTINCT, ORDER BY, and LIMIT with a 3D Query Execution Pipeline.",
+  "heroCanvasId": "canvas-p031-hero",
+  "chips": ["Week 5", "Real SQLite3", "3D Pipeline", "Quick-Commerce DB", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#schema","Schema"],["#s1","3D Pipeline"],["#s2","Filter & Sort"],["#s3","Live SQL Lab"],["#practice","Practice"],["#score","Scoreboard"]],
+  "sections": ["goal","schema","s1","s2","s3","practice","score"],
+  "flow": [
+    ["FROM","Pick the table","Start with orders, customers or products.","#schema"],
+    ["WHERE","Filter rows","Keep only matching records (IS NULL, LIKE).","#s2"],
+    ["SELECT","Choose columns","Pick & alias only what you need.","#s2"],
+    ["DISTINCT","Drop duplicates","Unique cities, tiers or methods.","#s2"],
+    ["ORDER / LIMIT","Sort & top-N","Rank highest revenue or fastest deliveries.","#s3"]
+  ],
+  "concepts": {
+    "select": {"name":"SELECT, DISTINCT & LIMIT","step":"#s2","label":"Step 2"},
+    "where": {"name":"WHERE, NULL & LIKE","step":"#s2","label":"Step 2"},
+    "order": {"name":"ORDER BY & Execution Order","step":"#s1","label":"Step 1"}
+  },
+  "glossary": [
+    ["select","SELECT","Specifies which columns or expressions to return in the query result.","\\bSELECT\\b"],
+    ["where","WHERE","Filters rows BEFORE grouping/sorting; always use IS NULL instead of = NULL.","\\bWHERE\\b"],
+    ["distinct","DISTINCT","Removes duplicate rows from the final output column set.","\\bDISTINCT\\b"],
+    ["null","NULL","Represents missing/unknown data — never equals 0, '', or even another NULL!","\\bNULL\\b"],
+    ["limit","LIMIT","Caps how many rows SQL returns (great for Top-N queries and fast exploration).","\\bLIMIT\\b"]
+  ],
+  "completeTitle": "Phase 3 · Module 1 Complete!",
+  "completeMsg": "You can slice and explore real relational databases in SQLite. Submit to unlock Intermediate SQL (Joins & Aggregation)!"
+}
