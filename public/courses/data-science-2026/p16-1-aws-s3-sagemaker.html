@@ -302,7 +302,7 @@ html[data-fs=lg] body{font-size:18px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 /* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
-.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
 .sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
 .try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
 .try-sos p{margin:0 0 7px}
@@ -474,7 +474,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D AWS ML Architecture</a><a href="#s2">2. S3 &amp; Spot Cost Estimator</a><a href="#s3">3. boto3 &amp; SageMaker Snippets</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. AWS ML Architecture</a><a href="#s2">2. S3 &amp; Spot Cost Estimator</a><a href="#s3">3. boto3 &amp; SageMaker Snippets</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -492,7 +492,7 @@ html[data-fs=lg] body{font-size:18px}
 
 <section id="s1">
   <h2><span class="n">1</span>Interactive AWS S3 &amp; SageMaker Architecture</h2>
-  <p>Drag to orbit! Switch deployment patterns below to compare <b>Real-Time Endpoint</b>, <b>Serverless Inference</b>, and <b>Batch Transform</b>:</p>
+  <p>Switch deployment patterns below to compare <b>Real-Time Endpoint</b>, <b>Serverless Inference</b>, and <b>Batch Transform</b>:</p>
   <div class="viz2d-box" data-viz2d="mlopsdag" data-preset="aws">
     <p class="note" style="margin:0 0 8px">Click each AWS block from S3 Data Lake → Athena → SageMaker Training → HTTPS Endpoint → CloudWatch!</p></div>
 
@@ -503,14 +503,14 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="S3 Partition Path Builder">city, dt = &#x27;pune&#x27;, &#x27;2026-12-27&#x27;
 print(f&#x27;s3://my-ds-lake/silver/orders/dt={dt}/city={city}/part-000.parquet&#x27;)</textarea>
       <p class="try-hint" hidden>Hive-style dt=... partitioning lets Athena scan 1 day instead of paying for a full year!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>S3 Partition Path Builder</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>S3 Partition Path Builder</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -556,7 +556,7 @@ print(f&#x27;s3://my-ds-lake/silver/orders/dt={dt}/city={city}/part-000.parquet&
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -564,7 +564,7 @@ print(f&#x27;s3://my-ds-lake/silver/orders/dt={dt}/city={city}/part-000.parquet&
 spot_usd = on_demand_usd * 0.30
 print(f&#x27;On-Demand: ₹{hrs*on_demand_usd*inr:,.0f} vs Spot: ₹{hrs*spot_usd*inr:,.0f}&#x27;)</textarea>
       <p class="try-hint" hidden>Multiply by 20 training experiments/month to see huge cloud cost savings!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Spot vs On-Demand Training Cost</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>spot_usd = on_demand_usd * 0.30</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Spot vs On-Demand Training Cost</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>spot_usd = on_demand_usd * 0.30</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -597,7 +597,7 @@ est.fit({"train": "s3://serve-ml-mumbai/churn/v2/train.parquet"})</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -605,7 +605,7 @@ est.fit({"train": "s3://serve-ml-mumbai/churn/v2/train.parquet"})</code></pre>
 forbidden = {&#x27;s3:*&#x27;, &#x27;iam:*&#x27;, &#x27;*&#x27;}
 print(&#x27;Safe policy?&#x27;, not any(a in forbidden for a in actions))</textarea>
       <p class="try-hint" hidden>Always scope IAM roles to specific buckets & prefixes — never wildcard '*'!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>IAM Least-Privilege Check</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>actions = [&#x27;s3:GetObject&#x27;, &#x27;s3:PutObject&#x27;]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>IAM Least-Privilege Check</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>actions = [&#x27;s3:GetObject&#x27;, &#x27;s3:PutObject&#x27;]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Partitioned S3 storage and spot checkpoints routinely cut cloud training and query bills by 60%+.</p><p class="sos-row"><b>🌍 Where is this used?</b> Cloud-native data teams store parquet lakes on Amazon S3 and run managed spot training + autoscaling APIs on SageMaker. <b>Jobs that start here:</b> Cloud Data Engineer, AWS ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.aws.amazon.com/sagemaker/" target="_blank" rel="noopener noreferrer">AWS SageMaker Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -3471,7 +3471,7 @@ window.SERVE_PY = (function(){
     if(fn) fn(el);
   });
 
-  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
   $$('[data-sos-toggle]').forEach(function(btn){
     var tid = btn.getAttribute('aria-controls');
     var panel = tid ? document.getElementById(tid) : null;
@@ -3483,6 +3483,33 @@ window.SERVE_PY = (function(){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && C.award) C.award('explorer');
     };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

@@ -302,7 +302,7 @@ html[data-fs=lg] body{font-size:18px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 /* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
-.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
 .sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
 .try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
 .try-sos p{margin:0 0 7px}
@@ -512,14 +512,14 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Compare Scratch vs Transfer Learning">params_total, params_head = 11_700_000, 512 * 4 + 4
 print(f&#x27;Full ResNet18: {params_total:,} vs Frozen head: {params_head:,} ({params_head/params_total:.3%}!)&#x27;)</textarea>
       <p class="try-hint" hidden>Fine-tuning just the head works even on 300 images per class!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compare Scratch vs Transfer Learning</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compare Scratch vs Transfer Learning</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -542,7 +542,7 @@ print(f&#x27;Full ResNet18: {params_total:,} vs Frozen head: {params_head:,} ({p
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -552,7 +552,7 @@ ex = [math.exp(z) for z in logits]
 probs = [round(e/sum(ex), 3) for e in ex]
 print(&#x27;Class probs:&#x27;, probs, &#x27;| Top-1 conf:&#x27;, max(probs))</textarea>
       <p class="try-hint" hidden>Add a reject rule if max(probs) < 0.60 so blurry/unknown photos ask for a retake!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Softmax Top-1 Confidence</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>logits = [4.2, 1.5, 0.8, 0.2]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Softmax Top-1 Confidence</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>logits = [4.2, 1.5, 0.8, 0.2]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -577,7 +577,7 @@ model.fc = nn.Linear(model.fc.in_features, 4)         # Replace final classifica
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -585,7 +585,7 @@ model.fc = nn.Linear(model.fc.in_features, 4)         # Replace final classifica
 tots = {&#x27;Normal&#x27;: 50, &#x27;Defect_A&#x27;: 25, &#x27;Defect_B&#x27;: 25}
 for k in hits: print(f&#x27;{k:&lt;10} recall = {hits[k]/tots[k]:.0%}&#x27;)</textarea>
       <p class="try-hint" hidden>Always check per-class recall — rare defect classes can hide inside 82% overall accuracy!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Macro Accuracy per Class</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>hits = {&#x27;Normal&#x27;: 46, &#x27;Defect_A&#x27;: 19, &#x27;Defect</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Macro Accuracy per Class</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>hits = {&#x27;Normal&#x27;: 46, &#x27;Defect_A&#x27;: 19, &#x27;Defect</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Transfer learning slashes compute needs by 99% while per-class recall ensures rare defects never slip past.</p><p class="sos-row"><b>🌍 Where is this used?</b> Manufacturing QA, retail cataloging, and healthcare triage fine-tune pretrained CNNs on small labeled image datasets. <b>Jobs that start here:</b> Computer Vision Engineer, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch Transfer Learning ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -3449,7 +3449,7 @@ window.SERVE_PY = (function(){
     if(fn) fn(el);
   });
 
-  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
   $$('[data-sos-toggle]').forEach(function(btn){
     var tid = btn.getAttribute('aria-controls');
     var panel = tid ? document.getElementById(tid) : null;
@@ -3461,6 +3461,33 @@ window.SERVE_PY = (function(){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && C.award) C.award('explorer');
     };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

@@ -302,7 +302,7 @@ html[data-fs=lg] body{font-size:18px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 /* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
-.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
 .sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
 .try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
 .try-sos p{margin:0 0 7px}
@@ -474,7 +474,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Sigmoid Surface</a><a href="#s2">2. Linear vs Logistic</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Sigmoid Surface</a><a href="#s2">2. Linear vs Logistic</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -503,7 +503,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -513,7 +513,7 @@ for z in [-3, -1, 0, 1, 3]:
     p = sigmoid(z)
     print(f&#x27;z={z:+d} → p={p:.3f} → class={int(p &gt;= 0.5)}&#x27;)</textarea>
       <p class="try-hint" hidden>Try z = 0.0, 0.5, and -0.5 with a stricter threshold of 0.70!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Logistic Probability</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>sigmoid()</code>, loops over items one by one.</p><ol><li>Look at <code>p = sigmoid(z)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Logistic Probability</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>sigmoid()</code>, loops over items one by one.</p><ol><li>Look at <code>p = sigmoid(z)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -540,7 +540,7 @@ for z in [-3, -1, 0, 1, 3]:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -551,7 +551,7 @@ def logloss(y, p):
 print(&#x27;Confident RIGHT (y=1, p=0.95):&#x27;, round(logloss(1, 0.95), 3))
 print(&#x27;Confident WRONG (y=1, p=0.05):&#x27;, round(logloss(1, 0.05), 3))</textarea>
       <p class="try-hint" hidden>Try p=0.50 (uncertain coin flip) — notice loss equals ln(2) ≈ 0.693!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Log-Loss (Binary Cross-Entropy)</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>logloss()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>p = max(1e-6, min(1-1e-6, p))</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Log-Loss (Binary Cross-Entropy)</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>logloss()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>p = max(1e-6, min(1-1e-6, p))</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -580,7 +580,7 @@ preds_strict = (probs &gt;= 0.70).astype(int)  # high precision mode!</code></pr
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -588,7 +588,7 @@ preds_strict = (probs &gt;= 0.70).astype(int)  # high precision mode!</code></pr
 w_metro = 0.85
 print(&#x27;Odds multiplier per metro unit:&#x27;, round(math.exp(w_metro), 2), &#x27;×&#x27;)</textarea>
       <p class="try-hint" hidden>Try negative weight w = -0.50 to see odds drop below 1.0×!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Odds Ratio Intuition</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>w_metro = 0.85</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Odds Ratio Intuition</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>w_metro = 0.85</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Interpretable baselines train in milliseconds, stay easy to audit, and set the bar every complex model must beat.</p><p class="sos-row"><b>🌍 Where is this used?</b> Credit scoring, click-through prediction, and marketing conversion models use Linear & Logistic Regression as fast baselines. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener noreferrer">Logistic Regression Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -3452,7 +3452,7 @@ window.SERVE_PY = (function(){
     if(fn) fn(el);
   });
 
-  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
   $$('[data-sos-toggle]').forEach(function(btn){
     var tid = btn.getAttribute('aria-controls');
     var panel = tid ? document.getElementById(tid) : null;
@@ -3464,6 +3464,33 @@ window.SERVE_PY = (function(){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && C.award) C.award('explorer');
     };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

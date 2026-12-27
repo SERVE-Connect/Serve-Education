@@ -302,7 +302,7 @@ html[data-fs=lg] body{font-size:18px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 /* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
-.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
 .sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
 .try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
 .try-sos p{margin:0 0 7px}
@@ -473,7 +473,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Readiness Cube</a><a href="#s2">2. Live Flash-Drill Deck</a><a href="#s3">3. Top Interview Patterns</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Readiness Cube</a><a href="#s2">2. Live Flash-Drill Deck</a><a href="#s3">3. Top Interview Patterns</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 <section id="goal">
@@ -489,7 +489,7 @@ html[data-fs=lg] body{font-size:18px}
 </section>
 <section id="s1">
   <h2><span class="n">1</span>Interactive Screening Readiness Checklist</h2>
-  <p>Drag to orbit! Inspect the 3 high-weight pillars of Round 1 screening:</p>
+  <p>Inspect the 3 high-weight pillars of Round 1 screening:</p>
   <div class="viz2d-box" data-viz2d="checklist" data-preset="iv1">
     <p class="note" style="margin:0 0 8px">Audit your core Python, SQL & Statistics screening readiness before applying!</p></div>
 
@@ -500,7 +500,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -508,7 +508,7 @@ html[data-fs=lg] body{font-size:18px}
 nums = [4, 2, 4, 3, 2, 4, 1, 2, 2]
 print(&#x27;Top 2:&#x27;, Counter(nums).most_common(2))</textarea>
       <p class="try-hint" hidden>Know how to write this cleanly BOTH with Counter and with a manual dict!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Top-2 Frequency Counter (Python IV)</b> snippet imports Python's built-in <code>collections</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>nums = [4, 2, 4, 3, 2, 4, 1, 2, 2]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Top-2 Frequency Counter (Python IV)</b> snippet imports Python's built-in <code>collections</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>nums = [4, 2, 4, 3, 2, 4, 1, 2, 2]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -536,7 +536,7 @@ print(&#x27;Top 2:&#x27;, Counter(nums).most_common(2))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -547,7 +547,7 @@ print(&#x27;Top 2:&#x27;, Counter(nums).most_common(2))</textarea>
         seen[x] = i
 print(two_sum([2, 7, 11, 15], 9))</textarea>
       <p class="try-hint" hidden>Hash maps turn O(n²) nested loops into slick O(n) interview wins!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Two-Sum O(n) Hash Map</b> snippet defines reusable function <code>two_sum()</code>, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>seen = {}</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Two-Sum O(n) Hash Map</b> snippet defines reusable function <code>two_sum()</code>, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>seen = {}</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -576,7 +576,7 @@ def two_sum(nums, target):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -586,7 +586,7 @@ for c, v in rows:
     tot[c] = tot.get(c, 0) + v
 print(tot)</textarea>
       <p class="try-hint" hidden>Clean, readable, zero imports — interviewers love idiomatic Python!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Safe Dict Grouping (Interview Pattern)</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>rows = [(&#x27;Pune&#x27;, 10), (&#x27;Mumbai&#x27;, 20), (&#x27;Pune&#x27;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Safe Dict Grouping (Interview Pattern)</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>rows = [(&#x27;Pune&#x27;, 10), (&#x27;Mumbai&#x27;, 20), (&#x27;Pune&#x27;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Practicing clean O(n) patterns and speaking trade-offs clearly beats memorizing obscure trick questions.</p><p class="sos-row"><b>🌍 Where is this used?</b> First-round tech screens consistently test Python dicts/lists, SQL window functions, and plain-English stats intuition. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener noreferrer">LeetCode SQL/Python Prep ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -3448,7 +3448,7 @@ window.SERVE_PY = (function(){
     if(fn) fn(el);
   });
 
-  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
   $$('[data-sos-toggle]').forEach(function(btn){
     var tid = btn.getAttribute('aria-controls');
     var panel = tid ? document.getElementById(tid) : null;
@@ -3460,6 +3460,33 @@ window.SERVE_PY = (function(){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && C.award) C.award('explorer');
     };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

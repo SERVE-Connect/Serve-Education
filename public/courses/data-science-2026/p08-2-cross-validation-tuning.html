@@ -302,7 +302,7 @@ html[data-fs=lg] body{font-size:18px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 /* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
-.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
 .sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
 .try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
 .try-sos p{margin:0 0 7px}
@@ -474,7 +474,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Search Race</a><a href="#s2">2. K-Fold Rotator</a><a href="#s3">3. Tuning Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Search Race</a><a href="#s2">2. K-Fold Rotator</a><a href="#s3">3. Tuning Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -503,7 +503,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -513,7 +513,7 @@ rand = [(random.uniform(1,3), random.uniform(10,30)) for _ in range(9)]
 print(&#x27;Grid unique A values:&#x27;, len({a for a,_ in grid}))
 print(&#x27;Random unique A values:&#x27;, len({round(a,2) for a,_ in rand}))</textarea>
       <p class="try-hint" hidden>With 9 trials, Random Search tests 9 distinct learning rates vs only 3 in a 3×3 Grid!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Grid vs Random Distinct Coverage</b> snippet imports Python's built-in <code>random</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>grid = [(a, b) for a in [1,2,3] for b in [10,</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Grid vs Random Distinct Coverage</b> snippet imports Python's built-in <code>random</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>grid = [(a, b) for a in [1,2,3] for b in [10,</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -542,7 +542,7 @@ print(&#x27;Random unique A values:&#x27;, len({round(a,2) for a,_ in rand}))</t
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -553,7 +553,7 @@ for f in range(k):
     trn = [x for x in data if x not in val]
     print(f&#x27;Fold {f+1}: VAL={val} | TRN={trn}&#x27;)</textarea>
       <p class="try-hint" hidden>Change k = 5 to k = 2 or k = 10 (Leave-One-Out!) and inspect the splits!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Manual 5-Fold Split Indices</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>data = list(range(10))</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Manual 5-Fold Split Indices</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>data = list(range(10))</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -586,7 +586,7 @@ print("Best CV F1:", search.best_score_, "Params:", search.best_params_)</code><
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -596,7 +596,7 @@ import statistics as st
 print(f&#x27;A: {st.mean(model_a):.3f} ± {st.stdev(model_a):.3f}&#x27;)
 print(f&#x27;B: {st.mean(model_b):.3f} ± {st.stdev(model_b):.3f}&#x27;)</textarea>
       <p class="try-hint" hidden>Model A is far steadier in production even though Model B got lucky on Fold 5!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compare CV Mean ± SD</b> snippet imports Python's built-in <code>statistics</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>model_a = [0.81, 0.82, 0.81, 0.80, 0.81]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compare CV Mean ± SD</b> snippet imports Python's built-in <code>statistics</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>model_a = [0.81, 0.82, 0.81, 0.80, 0.81]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single lucky train/test split can fool you — averaging across folds measures how reliably your model generalizes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before shipping any ML model, engineers lock down robust estimates with K-Fold Cross-Validation and RandomizedSearchCV. <b>Jobs that start here:</b> ML Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-Validation Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -3458,7 +3458,7 @@ window.SERVE_PY = (function(){
     if(fn) fn(el);
   });
 
-  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
   $$('[data-sos-toggle]').forEach(function(btn){
     var tid = btn.getAttribute('aria-controls');
     var panel = tid ? document.getElementById(tid) : null;
@@ -3470,6 +3470,33 @@ window.SERVE_PY = (function(){
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if(open && C.award) C.award('explorer');
     };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

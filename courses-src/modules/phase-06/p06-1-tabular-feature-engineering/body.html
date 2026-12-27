@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Polynomial Lift</a><a href="#s2">2. Ratios, Interactions &amp; Bins</a><a href="#s3">3. Feature Ablation Check</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Polynomial Lift</a><a href="#s2">2. Ratios, Interactions &amp; Bins</a><a href="#s3">3. Feature Ablation Check</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -41,7 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -54,7 +54,7 @@ feats = {
 }
 print(feats)</textarea>
       <p class="try-hint" hidden>Add a distance_km variable and engineer a proximity ratio feature!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Polynomial &amp; Interaction Terms</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>feats = {</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Polynomial &amp; Interaction Terms</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>feats = {</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -80,6 +80,8 @@ df["income_decile"] = pd.qcut(df["income"], q=4, labels=["Q1","Q2","Q3","Q4"])</
 
   <div class="callout-analogy"><span class="callout-lbl">🧠 Ratios Beat Raw Counts</span>Total debt (₹5L) sounds scary — until you divide by income (₹50L → 10% ratio)! Domain ratios often lift tree & linear models far more than switching algorithms.</div>
 
+  
+  <div class="callout-hint"><span class="callout-lbl">🔁 Feature Scaling Recap (Phase 5 → Phase 6)</span>After creating ratios, interactions, or polynomial terms (<code>area²</code> explodes into millions!), apply <code>StandardScaler</code> (linear/SVM/KNN/neural nets), <code>MinMaxScaler</code> (bounded inputs), or <code>RobustScaler</code> (outliers present) <b>inside a Pipeline fit on X_train only</b>.</div>
   <div class="try-it" data-try-mode="python">
     <div class="try-head">
       <span class="try-title">🧪 Try It Yourself — Equal-Width Binning</span>
@@ -87,7 +89,7 @@ df["income_decile"] = pd.qcut(df["income"], q=4, labels=["Q1","Q2","Q3","Q4"])</
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -96,7 +98,7 @@ def bin_age(a):
     return &#x27;GenZ&#x27; if a &lt; 26 else &#x27;Millennial&#x27; if a &lt; 42 else &#x27;Senior&#x27;
 print([(a, bin_age(a)) for a in ages])</textarea>
       <p class="try-hint" hidden>Adjust the cutoffs or add a 'Mid-Career' bucket for ages 30–45!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Equal-Width Binning</b> snippet defines reusable function <code>bin_age()</code>, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>ages = [19, 24, 31, 42, 55, 63]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Equal-Width Binning</b> snippet defines reusable function <code>bin_age()</code>, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>ages = [19, 24, 31, 42, 55, 63]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -128,7 +130,7 @@ print([(a, bin_age(a)) for a in ages])</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
-        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -137,7 +139,7 @@ for name, r2 in scores.items():
     delta = r2 - scores[&#x27;base&#x27;]
     print(f&#x27;{name:&lt;12} R²={r2:.2f} ({delta:+.2f})&#x27;)</textarea>
       <p class="try-hint" hidden>Always drop any feature whose ablation delta turns negative on validation!</p>
-      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Mini Feature Ablation Check</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>scores = {&#x27;base&#x27;: 0.72, &#x27;+ratio&#x27;: 0.81, &#x27;+log_p</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a></div></div>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Mini Feature Ablation Check</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>scores = {&#x27;base&#x27;: 0.72, &#x27;+ratio&#x27;: 0.81, &#x27;+log_p</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A single high-signal domain ratio often boosts validation R² far more than hours of hyperparameter tweaking.</p><p class="sos-row"><b>🌍 Where is this used?</b> Winning tabular models in banking, insurance, and retail come from smart ratios, interactions, and domain bins. <b>Jobs that start here:</b> Data Scientist, Applied ML Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features" target="_blank" rel="noopener noreferrer">Feature Engineering Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
