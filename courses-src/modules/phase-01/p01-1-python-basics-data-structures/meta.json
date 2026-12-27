@@ -4,17 +4,17 @@
   "title": "Python Basics & Core Data Structures",
   "phaseBadge": "PHASE 1 · MODULE 1 OF 3 (PART 1/57)",
   "heroTitle": "Python Basics &amp; <span style=\"color:#67e8f9\">Core Containers</span>",
-  "heroSubtitle": "Start from zero: master variables, types, operators, strings, lists, tuples, sets, and dictionaries with an interactive 3D Memory & Container Cube and real in-browser Python labs.",
+  "heroSubtitle": "Start from zero! Try variables, operators, strings, lists, tuples, sets &amp; dicts with an interactive 2D Memory Slot Visualizer, scratch &amp; flip cards, per-section Try-It sandboxes, and full free Practice Zone access!",
   "heroCanvasId": "canvas-p011-hero",
-  "chips": ["Week 1", "Zero Prereqs", "~45 mins", "3D Container Lab", "Pyodide Live"],
-  "nav": [["#warm","Warm-up"],["#s1","Types & Ops"],["#s2","Strings"],["#s3","3D Containers"],["#s4","Playground"],["#practice","Practice"],["#score","Scoreboard"]],
+  "chips": ["Week 1", "Zero Prereqs", "~45 mins", "2D Slot Lab", "Free Full Core Practice"],
+  "nav": [["#warm","Warm-up"],["#s1","Types & Ops"],["#s2","Strings"],["#s3","2D Containers"],["#s4","Playground"],["#practice","Practice"],["#score","Scoreboard"]],
   "sections": ["goal","s1","s2","s3","s4","practice","score"],
   "flow": [
     ["Variables","Named boxes","Store numbers, text & booleans in memory.","#s1"],
     ["Operators","Do math & logic","Arithmetic, comparison & boolean tests.","#s1"],
     ["Strings","Slice & clean text","Index, format f-strings & transform case.","#s2"],
-    ["Containers","Pick the right box","List, Tuple, Set & Dict tradeoffs.","#s3"],
-    ["Run","Verify in Python","Execute real code & pass unit checks.","#practice"]
+    ["Containers","2D slot explorer","List, Tuple, Set & Dict tradeoffs.","#s3"],
+    ["Run","Verify in Python","Try every section live & pass unit checks.","#practice"]
   ],
   "concepts": {
     "types": {"name":"Variables, Types & Operators","step":"#s1","label":"Step 1"},

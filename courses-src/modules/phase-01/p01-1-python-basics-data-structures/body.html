@@ -13,13 +13,14 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Variables &amp; Ops</a><a href="#s2">2. Strings</a><a href="#s3">3. 3D Container Cube</a><a href="#s4">4. Playground</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Variables &amp; Ops</a><a href="#s2">2. Strings</a><a href="#s3">3. 2D Containers</a><a href="#s4">4. Playground</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
 <section id="goal">
   <h2><span class="n">0</span>Why Python Powers Data Science</h2>
-  <p>Python reads almost like plain English, yet powers Pandas, Scikit-learn, PyTorch, and modern GenAI. Before touching any ML model, you need crystal-clear mastery of how Python stores values and chooses between <b>lists, tuples, sets, and dictionaries</b>.</p>
+  <p>Python reads almost like plain English, yet powers Pandas, Scikit-learn, PyTorch, and modern GenAI. Before touching any ML model, build rock-solid intuition for values, text, and Python's four core containers: <b>lists, tuples, sets, and dictionaries</b>.</p>
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Real-Life Analogy</span>Think of Python containers like kitchen storage: a <b>list</b> is a numbered spice rack you rearrange; a <b>tuple</b> is a sealed masala combo box; a <b>set</b> is a stamp collection with no duplicates; a <b>dict</b> is a recipe index jumping straight from name → quantity!</div>
   <div class="kl" lang="hi"><b>मुख्य विचार (हिन्दी)</b>पायथन में वेरिएबल नामित डिब्बे होते हैं। सही कंटेनर चुनें: क्रमबद्ध बदलाव के लिए <code>list</code>, स्थिर डेटा के लिए <code>tuple</code>, अद्वितीय मानों के लिए <code>set</code> और key→value खोज के लिए <code>dict</code>।</div>
   <div class="kl" lang="mr"><b>मुख्य कल्पना (मराठी)</b>पायथनमध्ये वेरिएबल्स हे नावाचे डबे आहेत. योग्य कंटेनर निवडा: बदलता येणारी यादी <code>list</code>, स्थिर डेटा <code>tuple</code>, युनिक घटक <code>set</code> आणि key→value जोड्यांसाठी <code>dict</code>.</div>
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>پائتھن میں ویری ایبلز نامزد ڈبے ہیں۔ درست کنٹینر چنیں: ترتیب شدہ فہرست <code>list</code>، غیر متغیر <code>tuple</code>، منفرد قدروں کے لیے <code>set</code> اور key→value کے لیے <code>dict</code>۔</div>
@@ -29,7 +30,7 @@
 
 <section id="s1">
   <h2><span class="n">1</span>Variables, Data Types &amp; Operators</h2>
-  <p>A <b>variable</b> attaches a readable name to a value — Python figures out its type dynamically. Notice the difference between regular division (<code>/</code>), floor division (<code>//</code>), remainder (<code>%</code>), and exponent (<code>**</code>).</p>
+  <p>A <b>variable</b> attaches a readable name to a value — Python figures out its type automatically. Notice the difference between regular division (<code>/</code>), floor division (<code>//</code>), remainder (<code>%</code>), and exponent (<code>**</code>).</p>
 <pre class="code"><code>city = "Pune"          # str (immutable text)
 rent_inr = 22000       # int (whole number)
 rating = 4.6           # float (decimal)
@@ -39,7 +40,47 @@ print(type(rent_inr))  # &lt;class 'int'&gt;
 print(25 // 4, 25 % 4) # 6 (quotient), 1 (remainder)
 print(2 ** 5)          # 32 (power)
 print(rent_inr &lt; 25000 and has_metro)  # True</code></pre>
-  <div class="why"><b>Watch out!</b> <code>=</code> assigns a variable, while <code>==</code> compares two values. Also <code>int("42")</code> converts text to a number — adding <code>"42" + 8</code> raises a <code>TypeError</code>!</div>
+
+  <div class="tree-viz" aria-label="Python data type hierarchy">
+    <details open><summary>🐍 Python Core Data Types (Click to expand/collapse)</summary>
+      <details open><summary>🔢 Scalar (Single Values — Immutable)</summary>
+        <p><code>int</code> (42, -5) · <code>float</code> (3.14) · <code>bool</code> (True/False) · <code>NoneType</code> (<code>None</code>)</p>
+      </details>
+      <details><summary>🔤 Text &amp; Sequences</summary>
+        <p><code>str</code> ("Pune", immutable) · <code>list</code> ([1, 2], mutable) · <code>tuple</code> ((18.5, 73.8), immutable)</p>
+      </details>
+      <details><summary>⚡ Hash-Based Fast Lookup (O(1))</summary>
+        <p><code>set</code> ({"IN", "US"}, unique values) · <code>dict</code> ({"Pune": 42}, unique keys → values)</p>
+      </details>
+    </details>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Watch Out — Classic Beginner Bug</span><code>=</code> assigns a variable, while <code>==</code> compares two values. Also <code>int("42")</code> converts text to a number — adding <code>"42" + 8</code> raises a <code>TypeError</code>!</div>
+
+  <div class="scratch-card" data-foil="🪙 Guess first! What do 25 // 4 and 25 % 4 print? (Tap/Scratch)">
+    <div class="scratch-reveal"><b>Answer: 6 and 1!</b> Floor division <code>//</code> drops the decimal (quotient = 6), while modulo <code>%</code> gives the leftover remainder (1). Handy for spotting even/odd rows (<code>n % 2 == 0</code>)!</div>
+    <canvas class="scratch-canvas" aria-label="Scratch to reveal output of 25 // 4 and 25 % 4"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Variables &amp; Operators</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Try variables and operators">flat_rent = 18500
+deposit = flat_rent * 3
+print("Monthly:", flat_rent, "| Deposit: ₹", deposit)
+print("25 // 4 =", 25 // 4, "| 25 % 4 =", 25 % 4)
+print("Is deposit under 60k?", deposit < 60000)</textarea>
+      <p class="try-hint" hidden>Try changing <code>flat_rent</code> to <code>22000</code> and check if <code>deposit &lt; 60000</code> flips to <code>False</code>!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -58,28 +99,65 @@ print(rent_inr &lt; 25000 and has_metro)  # True</code></pre>
 clean = raw.strip().lower()          # "pune, maharashtra"
 parts = clean.split(", ")            # ["pune", "maharashtra"]
 msg = f"City: {parts[0].title()}"    # "City: Pune"  (f-string!)</code></pre>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Real-World India Example</span>Messy address forms arrive as <code>"  bengaluru - 560001  "</code>, <code>"BENGALURU"</code>, and <code>"Bengaluru "</code>. Chaining <code>.strip().title()</code> collapses all three into one clean city key before grouping sales!</div>
+
+  <div class="scratch-card" data-foil="🪙 Predict s[::-1] for s = 'DATA' — Tap/Scratch to reveal!">
+    <div class="scratch-reveal"><b>Answer: 'ATAD'!</b> The slice syntax <code>[start:stop:step]</code> with step <code>-1</code> walks backwards through every character.</div>
+    <canvas class="scratch-canvas" aria-label="Scratch to reveal reversed string"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Clean &amp; Slice Text</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Try string cleaning and slicing">raw = "  pune, maharashtra  "
+clean = raw.strip().title()
+city = clean.split(", ")[0]
+print(f"Cleaned: '{clean}' | City: {city} | Reversed: {city[::-1]}")</textarea>
+      <p class="try-hint" hidden>Try replacing <code>raw</code> with your own hometown and add <code>.upper()</code> or slice <code>[:4]</code>!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
-  <h2><span class="n">3</span>3D Container Explorer: List vs Tuple vs Set vs Dict</h2>
-  <p>Switch modes below and orbit the <b>3D Memory Cube</b> to feel how Python organizes slots, locks immutability, deduplicates via hashing, or maps keys to values.</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-cmode="list">List [ ]</button>
-        <button type="button" class="mode-btn" data-cmode="tuple">Tuple ( )</button>
-        <button type="button" class="mode-btn" data-cmode="set">Set { }</button>
-        <button type="button" class="mode-btn" data-cmode="dict">Dict {k:v}</button>
+  <h2><span class="n">3</span>Interactive 2D Container Explorer: List vs Tuple vs Set vs Dict</h2>
+  <p>Why 2D instead of 3D here? Because memory slots, immutability locks, hash deduplication, and <code>key → value</code> arrows read <b>instantly clearer flat in 2D</b>! Switch tabs and smash <b>+ Push Value</b> to watch each container react:</p>
+  <div class="viz2d-box" data-mem-viz>
+    <div class="viz2d-top">
+      <div class="viz2d-modes">
+        <button type="button" class="mode-btn on" data-mem-mode="list">List [ ]</button>
+        <button type="button" class="mode-btn" data-mem-mode="tuple">Tuple ( )</button>
+        <button type="button" class="mode-btn" data-mem-mode="set">Set { }</button>
+        <button type="button" class="mode-btn" data-mem-mode="dict">Dict {k:v}</button>
       </div>
-      <button type="button" class="gd-btn" id="btnAddItem">+ Push Value</button>
+      <div class="row" style="margin:0">
+        <button type="button" class="gd-btn" data-mem-push>+ Push Value</button>
+        <button type="button" class="btn light small" data-mem-pop>− Pop</button>
+        <button type="button" class="btn light small" data-mem-reset>Reset</button>
+      </div>
     </div>
-    <div class="viz3d-stage tall">
-      <canvas id="canvas-container-3d" aria-label="Interactive 3D Python container visualizer. Drag to orbit."></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="c3dInfo">List: Ordered · Mutable · Allows duplicates · Index O(1)</span>
+    <div class="mem-stage" aria-live="polite"></div>
+    <div class="mem-badges"></div>
+    <p class="note mem-info" style="margin:8px 0 0" aria-live="polite"></p>
+  </div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards — Tap any card to flip!</span>
+    <div class="flip-grid">
+      <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>List [ ]</b><small>Tap to reveal superpower</small></div><div class="flip-back"><b>Ordered &amp; Changeable</b>Best for batching predictions, sorting scores, and keeping duplicates.</div></div></button>
+      <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Tuple ( )</b><small>Tap to reveal superpower</small></div><div class="flip-back"><b>Locked Forever</b>Immutable &amp; hashable — safe for <code>(lat, lng)</code>, image shapes &amp; Dict keys!</div></div></button>
+      <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Set { }</b><small>Tap to reveal superpower</small></div><div class="flip-back"><b>Zero Duplicates</b>Hash buckets kill repeats instantly and test <code>x in s</code> in O(1) time!</div></div></button>
+      <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Dict {k:v}</b><small>Tap to reveal superpower</small></div><div class="flip-back"><b>Instant Lookup</b>Maps unique keys to values — powers JSON APIs, counters &amp; feature maps.</div></div></button>
     </div>
   </div>
+
   <div class="tw">
     <table>
       <thead><tr><th>Container</th><th>Syntax</th><th>Ordered?</th><th>Mutable?</th><th>Duplicates?</th><th>Best Data Science Use</th></tr></thead>
@@ -91,11 +169,32 @@ msg = f"City: {parts[0].title()}"    # "City: Pune"  (f-string!)</code></pre>
       </tbody>
     </table>
   </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compare Containers</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Try Python containers">upi_ids = ["u1", "u2", "u1", "u3", "u2"]
+unique_ids = set(upi_ids)
+counts = {"u1": upi_ids.count("u1"), "u2": upi_ids.count("u2")}
+coords = (18.52, 73.85)  # Pune (lat, lng)
+print("Unique:", sorted(unique_ids), "| Count:", len(unique_ids))
+print("Dict lookup u1:", counts["u1"], "| Tuple:", coords)</textarea>
+      <p class="try-hint" hidden>Try adding <code>"u4"</code> to <code>upi_ids</code> or uncommenting <code>coords[0] = 19.0</code> to see Python raise a <code>TypeError</code>!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s4">
-  <h2><span class="n">4</span>Live Python Playground</h2>
-  <p>Run real Python in your browser. Try changing the IPL player stats or adding a new key to the dictionary!</p>
+  <h2><span class="n">4</span>Full Live Python Playground</h2>
+  <p>Run real Python in your browser. Try changing the city revenues or adding a new key to the dictionary!</p>
   <textarea class="editor" id="pgP011" spellcheck="false" aria-label="Python basics playground"></textarea>
   <div class="row">
     <button type="button" class="btn" id="pgP011Run">▶ Run Python</button>
