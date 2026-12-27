@@ -22,6 +22,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Content-based</b> نئی فلموں کا <b>cold-start</b> مسئلہ حل کرتا ہے جبکہ <b>Collaborative Filtering</b> ملتے جلتے ناظرین کے ذوق سے بہترین تجاویز نکالتا ہے — دونوں کا امتزاج <b>Hybrid Recommender</b> ہے!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Streaming apps, marketplaces, and news feeds blend content tags, user behavior, and diversity to keep discovery engaging. <span class="hook-jobs">Jobs that start here: RecSys Engineer, Machine Learning Scientist.</span></div>
 </section>
 <section id="s1">
   <h2><span class="n">1</span>Interactive Recommender Relevance vs Novelty</h2>
@@ -36,6 +38,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -45,6 +48,7 @@ user = [0.9, 0.2, 0.7]  # [sci-fi, romcom, thriller]
 movies = {&#x27;Interstellar&#x27;:[0.95,0.1,0.7],&#x27;Inception&#x27;:[0.9,0.05,0.9],&#x27;3 Idiots&#x27;:[0.1,0.9,0.2]}
 print([(m, round(cos(user,v),3)) for m,v in movies.items()])</textarea>
       <p class="try-hint" hidden>Change user vector to [0.1, 0.9, 0.3] and watch rankings flip cleanly!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Content-Based Cosine Matcher</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>cos()</code>, loops over items one by one.</p><ol><li>Look at <code>user = [0.9, 0.2, 0.7]  # [sci-fi, romcom, th</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ranking metrics like Precision@K and hybrid cold-start scoring directly mirror how users actually browse feeds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Streaming apps, marketplaces, and news feeds blend content tags, user behavior, and diversity to keep discovery engaging. <b>Jobs that start here:</b> RecSys Engineer, Machine Learning Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/model_evaluation.html#ranking-metrics" target="_blank" rel="noopener noreferrer">Scikit-learn Metrics ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -72,6 +76,7 @@ print([(m, round(cos(user,v),3)) for m,v in movies.items()])</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -79,6 +84,7 @@ print([(m, round(cos(user,v),3)) for m,v in movies.items()])</textarea>
 score = 0.5*content + 0.35*collab + 0.15*pop
 print(&#x27;Hybrid rank score:&#x27;, round(score, 3))</textarea>
       <p class="try-hint" hidden>Shift weights toward collab=0.6 once the user has rich watch history!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Hybrid Score</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>score = 0.5*content + 0.35*collab + 0.15*pop</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ranking metrics like Precision@K and hybrid cold-start scoring directly mirror how users actually browse feeds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Streaming apps, marketplaces, and news feeds blend content tags, user behavior, and diversity to keep discovery engaging. <b>Jobs that start here:</b> RecSys Engineer, Machine Learning Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/model_evaluation.html#ranking-metrics" target="_blank" rel="noopener noreferrer">Scikit-learn Metrics ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -99,6 +105,7 @@ def hybrid_rank(collab_scores, content_scores, alpha=0.65):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -107,6 +114,7 @@ liked = {&#x27;B&#x27;, &#x27;D&#x27;, &#x27;E&#x27;}
 hits = sum(1 for m in recommended[:3] if m in liked)
 print(f&#x27;Precision@3 = {hits}/3 = {hits/3:.2f}&#x27;)</textarea>
       <p class="try-hint" hidden>Always track ranking metrics (Precision@K, NDCG@K, Hit@K), never plain MSE!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Precision@3 Evaluation</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>recommended = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ranking metrics like Precision@K and hybrid cold-start scoring directly mirror how users actually browse feeds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Streaming apps, marketplaces, and news feeds blend content tags, user behavior, and diversity to keep discovery engaging. <b>Jobs that start here:</b> RecSys Engineer, Machine Learning Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/model_evaluation.html#ranking-metrics" target="_blank" rel="noopener noreferrer">Scikit-learn Metrics ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

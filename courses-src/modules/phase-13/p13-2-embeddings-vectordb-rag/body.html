@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Vector DB Search</a><a href="#s2">2. Chunk Size &amp; Overlap Lab</a><a href="#s3">3. Production RAG Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Vector DB Search</a><a href="#s2">2. Chunk Size &amp; Overlap Lab</a><a href="#s3">3. Production RAG Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>RAG</b> میں دستاویزات کو چھوٹے <b>overlapping chunks</b> میں تقسیم کر کے <b>Vector DB</b> میں محفوظ کرتے ہیں اور ہر سوال پر <b>Top-k</b> متعلقہ اقتباسات LLM کو دیتے ہیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <span class="hook-jobs">Jobs that start here: GenAI / RAG Engineer, AI Solutions Architect.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -49,6 +52,7 @@ q = [0.88, 0.25]
 ranked = sorted(((cos(q,v), k) for k,v in db.items()), reverse=True)
 print([(k, round(s,3)) for s,k in ranked])</textarea>
       <p class="try-hint" hidden>Move q to [0.2, 0.9] and confirm metro_faq jumps straight to #1!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Cosine Top-K Vector Retrieval</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>cos()</code>, loops over items one by one.</p><ol><li>Look at <code>db = {&#x27;refund_policy&#x27;:[0.9,0.2],&#x27;metro_faq&#x27;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -78,6 +82,7 @@ print([(k, round(s,3)) for s,k in ranked])</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -86,6 +91,7 @@ sz, ov = 4, 1
 chunks = [&#x27; &#x27;.join(text[i:i+sz]) for i in range(0, len(text)-ov, sz-ov)]
 for i, ch in enumerate(chunks, 1): print(f&#x27;Chunk {i}:&#x27;, ch)</textarea>
       <p class="try-hint" hidden>Change ov = 0 vs ov = 2 and inspect the overlapping words!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Sliding Text Chunker</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>text = &#x27;A B C D E F G H I J&#x27;.split()</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -108,6 +114,7 @@ def rag_answer(query, vectordb, llm, k=4):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -116,6 +123,7 @@ q = &#x27;How long do refunds take?&#x27;
 print(&#x27;Use ONLY this context:&#x27;, ctx)
 print(&#x27;Question:&#x27;, q, &#x27;| If missing, say Unknown.&#x27;)</textarea>
       <p class="try-hint" hidden>Always include citations + an explicit escape hatch ('say Unknown') to curb hallucinations!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Prompt Grounding Wrapper</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>ctx = &#x27;[Doc p.4] Refunds process within 5 bu</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

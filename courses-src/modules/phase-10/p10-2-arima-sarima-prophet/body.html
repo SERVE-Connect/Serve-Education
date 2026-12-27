@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>ARIMA(p,d,q)</b> میں <code>p</code> پچھلی قدریں، <code>d</code> differencing اور <code>q</code> پچھلی غلطیاں ہیں۔ موسم اور تہواروں کے لیے <b>SARIMA</b> یا <b>Prophet</b> چنیں۔ صفر فروخت پر <b>sMAPE</b> استعمال کریں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Inventory planning, server capacity, and quarterly revenue targets use ARIMA, SARIMA, and Prophet with uncertainty bands. <span class="hook-jobs">Jobs that start here: Demand Forecasting Scientist, Ops Analyst.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -46,6 +49,7 @@
 phi, c = 0.85, 22
 print(&#x27;Next step pred:&#x27;, round(c + phi * y[-1], 2))</textarea>
       <p class="try-hint" hidden>Simulate 3 future steps by feeding each prediction back as the next y[-1]!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>AR(1) One-Step Forecast</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>y = [100, 106, 111, 118, 123]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Point guesses hide risk — calibrated confidence intervals tell operations exactly how much buffer stock to hold.</p><p class="sos-row"><b>🌍 Where is this used?</b> Inventory planning, server capacity, and quarterly revenue targets use ARIMA, SARIMA, and Prophet with uncertainty bands. <b>Jobs that start here:</b> Demand Forecasting Scientist, Ops Analyst.</p><div class="sos-links"><a class="chip" href="https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_sarimax_stata.html" target="_blank" rel="noopener noreferrer">statsmodels SARIMAX ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -68,12 +72,14 @@ print(&#x27;Next step pred:&#x27;, round(c + phi * y[-1], 2))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Seasonal Naive Baseline">last_year = [120, 140, 210, 135]
 print(&#x27;Diwali month forecast (snaive):&#x27;, last_year[2])</textarea>
       <p class="try-hint" hidden>Always beat the Seasonal Naive baseline before bragging about deep forecasting models!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Seasonal Naive Baseline</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>last_year = [120, 140, 210, 135]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Point guesses hide risk — calibrated confidence intervals tell operations exactly how much buffer stock to hold.</p><p class="sos-row"><b>🌍 Where is this used?</b> Inventory planning, server capacity, and quarterly revenue targets use ARIMA, SARIMA, and Prophet with uncertainty bands. <b>Jobs that start here:</b> Demand Forecasting Scientist, Ops Analyst.</p><div class="sos-links"><a class="chip" href="https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_sarimax_stata.html" target="_blank" rel="noopener noreferrer">statsmodels SARIMAX ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -106,6 +112,7 @@ forecast = m.predict(future)</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -115,6 +122,7 @@ wape = sum(abs(a-b) for a,b in zip(y,p)) / sum(y)
 rmse = math.sqrt(sum((a-b)**2 for a,b in zip(y,p)) / len(y))
 print(f&#x27;WAPE={wape:.1%} (zero-safe!) | RMSE={rmse:.2f}&#x27;)</textarea>
       <p class="try-hint" hidden>Try doubling the error on 200 and notice how WAPE vs RMSE respond!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute WAPE &amp; RMSE</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>wape = sum(abs(a-b) for a,b in zip(y,p)) / su</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Point guesses hide risk — calibrated confidence intervals tell operations exactly how much buffer stock to hold.</p><p class="sos-row"><b>🌍 Where is this used?</b> Inventory planning, server capacity, and quarterly revenue targets use ARIMA, SARIMA, and Prophet with uncertainty bands. <b>Jobs that start here:</b> Demand Forecasting Scientist, Ops Analyst.</p><div class="sos-links"><a class="chip" href="https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_sarimax_stata.html" target="_blank" rel="noopener noreferrer">statsmodels SARIMAX ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

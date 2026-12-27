@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -461,7 +474,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Vector DB Search</a><a href="#s2">2. Chunk Size &amp; Overlap Lab</a><a href="#s3">3. Production RAG Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Vector DB Search</a><a href="#s2">2. Chunk Size &amp; Overlap Lab</a><a href="#s3">3. Production RAG Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -473,6 +486,8 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>RAG</b> میں دستاویزات کو چھوٹے <b>overlapping chunks</b> میں تقسیم کر کے <b>Vector DB</b> میں محفوظ کرتے ہیں اور ہر سوال پر <b>Top-k</b> متعلقہ اقتباسات LLM کو دیتے ہیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <span class="hook-jobs">Jobs that start here: GenAI / RAG Engineer, AI Solutions Architect.</span></div>
 </section>
 
 <section id="s1">
@@ -488,6 +503,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -498,6 +514,7 @@ q = [0.88, 0.25]
 ranked = sorted(((cos(q,v), k) for k,v in db.items()), reverse=True)
 print([(k, round(s,3)) for s,k in ranked])</textarea>
       <p class="try-hint" hidden>Move q to [0.2, 0.9] and confirm metro_faq jumps straight to #1!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Cosine Top-K Vector Retrieval</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>cos()</code>, loops over items one by one.</p><ol><li>Look at <code>db = {&#x27;refund_policy&#x27;:[0.9,0.2],&#x27;metro_faq&#x27;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -527,6 +544,7 @@ print([(k, round(s,3)) for s,k in ranked])</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -535,6 +553,7 @@ sz, ov = 4, 1
 chunks = [&#x27; &#x27;.join(text[i:i+sz]) for i in range(0, len(text)-ov, sz-ov)]
 for i, ch in enumerate(chunks, 1): print(f&#x27;Chunk {i}:&#x27;, ch)</textarea>
       <p class="try-hint" hidden>Change ov = 0 vs ov = 2 and inspect the overlapping words!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Sliding Text Chunker</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>text = &#x27;A B C D E F G H I J&#x27;.split()</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -557,6 +576,7 @@ def rag_answer(query, vectordb, llm, k=4):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -565,6 +585,7 @@ q = &#x27;How long do refunds take?&#x27;
 print(&#x27;Use ONLY this context:&#x27;, ctx)
 print(&#x27;Question:&#x27;, q, &#x27;| If missing, say Unknown.&#x27;)</textarea>
       <p class="try-hint" hidden>Always include citations + an explicit escape hatch ('say Unknown') to curb hallucinations!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Prompt Grounding Wrapper</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>ctx = &#x27;[Doc p.4] Refunds process within 5 bu</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Grounding answers in retrieved chunks keeps facts current, cuts hallucinations, and adds verifiable citations.</p><p class="sos-row"><b>🌍 Where is this used?</b> Enterprise Q&A bots, legal search, and internal wikis connect LLMs to live private PDFs using Embeddings, Vector DBs, and RAG. <b>Jobs that start here:</b> GenAI / RAG Engineer, AI Solutions Architect.</p><div class="sos-links"><a class="chip" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener noreferrer">Google Gemini RAG ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -2298,6 +2319,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2307,6 +2330,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3413,6 +3445,47 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

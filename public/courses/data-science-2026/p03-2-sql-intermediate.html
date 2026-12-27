@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -462,7 +475,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Joins</a><a href="#s2">2. GROUP BY &amp; HAVING</a><a href="#s3">3. CASE, UNION &amp; Views</a><a href="#s4">4. Live SQL Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Joins</a><a href="#s2">2. GROUP BY &amp; HAVING</a><a href="#s3">3. CASE, UNION &amp; Views</a><a href="#s4">4. Live SQL Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -474,6 +487,8 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>INNER JOIN</code> صرف ملنے والی قطاریں رکھتا ہے؛ <code>LEFT JOIN</code> بائیں جدول کی تمام قطاریں رکھتا ہے (نہ ملنے پر <code>NULL</code>)۔ <code>WHERE</code> گروپ بندی سے <em>پہلے</em> قطاریں فلٹر کرتا ہے، جبکہ <code>HAVING</code> <code>GROUP BY</code> کے <em>بعد</em> گروپس کو فلٹر کرتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <span class="hook-jobs">Jobs that start here: Data Analyst, Analytics Engineer, BI Developer.</span></div>
 </section>
 
 <section id="s1">
@@ -505,6 +520,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -515,6 +531,7 @@ GROUP BY c.customer_id, c.name, c.city
 ORDER BY orders_cnt ASC
 LIMIT 8;</textarea>
       <p class="try-hint" hidden>Add HAVING COUNT(o.order_id) = 0 to list ONLY customers who never ordered!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>LEFT JOIN</code> keeps every row on the left table and fills unmatched right columns with NULL; <code>JOIN</code> combines matching rows across tables using a shared ID key; <code>GROUP BY</code> collapses rows into one bucket per category.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -548,6 +565,7 @@ ORDER BY gross_rev DESC;</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -560,6 +578,7 @@ GROUP BY c.city
 HAVING SUM(p.amount_inr) &gt; 2000
 ORDER BY revenue DESC;</textarea>
       <p class="try-hint" hidden>Lower HAVING SUM(p.amount_inr) > 2000 to > 500 to include more cities!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>JOIN</code> combines matching rows across tables using a shared ID key; <code>GROUP BY</code> collapses rows into one bucket per category; <code>HAVING</code> filters grouped buckets after SUM/COUNT.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -605,6 +624,7 @@ WHERE o.status = 'Delivered';</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -615,6 +635,7 @@ WHERE o.status = 'Delivered';</code></pre>
 FROM payments
 LIMIT 8;</textarea>
       <p class="try-hint" hidden>Wrap this in a GROUP BY tier query to count payments per bucket!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>CASE WHEN</code> labels rows into buckets like SQL's if/elif/else; <code>LIMIT</code> caps how many rows print so the preview stays fast.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -2373,6 +2394,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2382,6 +2405,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3488,6 +3520,47 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

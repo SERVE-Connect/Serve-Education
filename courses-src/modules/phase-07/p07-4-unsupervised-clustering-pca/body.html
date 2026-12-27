@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>K-Means</b> گول گروپس بناتا ہے۔ <b>DBSCAN</b> کسی بھی شکل کے گھنے گروپس ڈھونڈتا ہے اور outliers کو <code>-1</code> کہتا ہے۔ <b>PCA</b> زیادہ سے زیادہ variance برقرار رکھتے ہوئے ڈیٹا کو مختصر کرتا ہے!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Marketing segmentation, fraud outlier detection, and high-dimensional visualization use K-Means, DBSCAN, and PCA on unlabeled data. <span class="hook-jobs">Jobs that start here: Data Scientist, Customer Insights Analyst.</span></div>
 </section>
 
 <section id="s1">
@@ -55,6 +57,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -68,6 +71,7 @@ mean_pt = lambda g: (sum(x for x,_ in g)/len(g), sum(y for _,y in g)/len(g))
 print(&#x27;Cluster 1:&#x27;, g1, &#x27;→ new centroid:&#x27;, mean_pt(g1))
 print(&#x27;Cluster 2:&#x27;, g2, &#x27;→ new centroid:&#x27;, mean_pt(g2))</textarea>
       <p class="try-hint" hidden>Move initial c1 to (4, 4) and notice how cluster assignment changes!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>One K-Means Update Step</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>pts = [(1,1),(2,1),(8,8),(9,7)]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> When labels don't exist yet, clustering discovers hidden user groups and PCA shrinks noisy columns for faster models.</p><p class="sos-row"><b>🌍 Where is this used?</b> Marketing segmentation, fraud outlier detection, and high-dimensional visualization use K-Means, DBSCAN, and PCA on unlabeled data. <b>Jobs that start here:</b> Data Scientist, Customer Insights Analyst.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener noreferrer">Clustering Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -89,6 +93,7 @@ print(&#x27;Cluster 2:&#x27;, g2, &#x27;→ new centroid:&#x27;, mean_pt(g2))</t
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -99,6 +104,7 @@ for i, v in enumerate(eigvals, 1):
     r = v / total; cum += r
     print(f&#x27;PC{i}: {r:.1%} (cumulative {cum:.1%})&#x27;)</textarea>
       <p class="try-hint" hidden>Notice the top 2 principal components already preserve >91% of total variance!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>PCA Explained Variance Ratio</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>eigvals = [4.2, 1.3, 0.35, 0.15]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> When labels don't exist yet, clustering discovers hidden user groups and PCA shrinks noisy columns for faster models.</p><p class="sos-row"><b>🌍 Where is this used?</b> Marketing segmentation, fraud outlier detection, and high-dimensional visualization use K-Means, DBSCAN, and PCA on unlabeled data. <b>Jobs that start here:</b> Data Scientist, Customer Insights Analyst.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener noreferrer">Clustering Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -130,6 +136,7 @@ print("Components kept:", pca.n_components_, "Ratio:", pca.explained_variance_ra
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -137,6 +144,7 @@ print("Components kept:", pca.n_components_, "Ratio:", pca.explained_variance_ra
 sil = (b - a) / max(a, b)
 print(f&#x27;Silhouette score = {sil:.3f} (range -1 to +1; higher is sharper!)&#x27;)</textarea>
       <p class="try-hint" hidden>Try a = 0.70, b = 0.75 (overlapping blobs) and watch silhouette plunge near 0!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Silhouette Intuition</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>sil = (b - a) / max(a, b)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> When labels don't exist yet, clustering discovers hidden user groups and PCA shrinks noisy columns for faster models.</p><p class="sos-row"><b>🌍 Where is this used?</b> Marketing segmentation, fraud outlier detection, and high-dimensional visualization use K-Means, DBSCAN, and PCA on unlabeled data. <b>Jobs that start here:</b> Data Scientist, Customer Insights Analyst.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener noreferrer">Clustering Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

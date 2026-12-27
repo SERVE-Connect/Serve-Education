@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D ReAct Loop</a><a href="#s2">2. LangChain vs LlamaIndex</a><a href="#s3">3. Safety &amp; Tool Schema</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. ReAct Loop</a><a href="#s2">2. LangChain vs LlamaIndex</a><a href="#s3">3. Safety &amp; Tool Schema</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>ReAct Agent</b> اس چکر میں کام کرتا ہے: <i>Thought → Action → Observation → Final Answer</i>۔ ہمیشہ کوڈ میں <b>max_steps</b> اور حفاظتی حدیں لاگو کریں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Autonomous copilots, analytics assistants, and ticket-triage bots pair LLMs with safe typed tools using ReAct agent loops. <span class="hook-jobs">Jobs that start here: AI Agent Engineer, Applied LLM Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -52,6 +55,7 @@ def run_tool(name, arg):
 print(run_tool(&#x27;calc_gst&#x27;, 1000))
 print(run_tool(&#x27;delete_db&#x27;, 1))</textarea>
       <p class="try-hint" hidden>Never give an LLM raw eval() or unrestricted shell/DROP TABLE access!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Tiny Safe Tool Router</b> snippet defines reusable function <code>run_tool()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>TOOLS = {</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Strict tool allowlists, JSON validation, and max-step caps keep autonomous agents useful and safe in production.</p><p class="sos-row"><b>🌍 Where is this used?</b> Autonomous copilots, analytics assistants, and ticket-triage bots pair LLMs with safe typed tools using ReAct agent loops. <b>Jobs that start here:</b> AI Agent Engineer, Applied LLM Engineer.</p><div class="sos-links"><a class="chip" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -74,6 +78,7 @@ print(run_tool(&#x27;delete_db&#x27;, 1))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -83,6 +88,7 @@ while step &lt; max_steps:
     print(f&#x27;Step {step}/{max_steps}: checking tool output...&#x27;)
 print(&#x27;Stopped cleanly — zero infinite API bill!&#x27;)</textarea>
       <p class="try-hint" hidden>Always cap max_steps AND token budget on autonomous loops!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Guard Agent max_steps Loop</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Strict tool allowlists, JSON validation, and max-step caps keep autonomous agents useful and safe in production.</p><p class="sos-row"><b>🌍 Where is this used?</b> Autonomous copilots, analytics assistants, and ticket-triage bots pair LLMs with safe typed tools using ReAct agent loops. <b>Jobs that start here:</b> AI Agent Engineer, Applied LLM Engineer.</p><div class="sos-links"><a class="chip" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -109,6 +115,7 @@ def run_tool_safely(name, kwargs, step, max_steps=5):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -117,6 +124,7 @@ def run_tool_safely(name, kwargs, step, max_steps=5):
 print(&#x27;Good:&#x27;, validate_args({&#x27;amount&#x27;: 500}))
 print(&#x27;Bad :&#x27;, validate_args({&#x27;amount&#x27;: -99}))</textarea>
       <p class="try-hint" hidden>Schema-validate every LLM-generated tool argument before calling production APIs!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Validate Tool JSON Args</b> snippet defines reusable function <code>validate_args()</code>, shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Strict tool allowlists, JSON validation, and max-step caps keep autonomous agents useful and safe in production.</p><p class="sos-row"><b>🌍 Where is this used?</b> Autonomous copilots, analytics assistants, and ticket-triage bots pair LLMs with safe typed tools using ReAct agent loops. <b>Jobs that start here:</b> AI Agent Engineer, Applied LLM Engineer.</p><div class="sos-links"><a class="chip" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

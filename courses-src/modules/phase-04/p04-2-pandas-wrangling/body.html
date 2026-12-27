@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D GroupBy</a><a href="#s2">2. Pandas Cheat-Sheet</a><a href="#s3">3. Pivot &amp; Merge Matrix</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. GroupBy</a><a href="#s2">2. Pandas Cheat-Sheet</a><a href="#s3">3. Pivot &amp; Merge Matrix</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>.iloc</code> پوزیشن سے اور <code>.loc</code> لیبل سے انتخاب کرتا ہے۔ <b>GroupBy</b> تین مراحل میں چلتا ہے: <i>Split → Apply → Combine</i>۔ <code>pd.merge()</code> بالکل SQL <code>JOIN</code> کی طرح دو ٹیبلز جوڑتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Real-world CSVs arrive with messy whitespace, nulls, and split tables — Pandas turns them into analysis-ready summaries. <span class="hook-jobs">Jobs that start here: Data Analyst, Junior Data Scientist.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -51,6 +54,7 @@ for r in RAW_ORDERS:
 for c, v in sorted(rev.items(), key=lambda x: -x[1]):
     print(f&#x27;{c:&lt;12} ₹{v:,.0f}&#x27;)</textarea>
       <p class="try-hint" hidden>Group by r['cat'] instead of r['city'] to rank categories by revenue!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>GroupBy Revenue on Kirana Data</b> snippet uses the pre-loaded messy <code>RAW_ORDERS</code> Indian kirana dataset, imports Python's built-in <code>collections</code> tool(s), loops over items one by one.</p><ol><li>Look at <code>rev = defaultdict(float)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Spend less time fighting spreadsheet crashes and more time answering questions with reproducible groupby and pivot scripts.</p><p class="sos-row"><b>🌍 Where is this used?</b> Real-world CSVs arrive with messy whitespace, nulls, and split tables — Pandas turns them into analysis-ready summaries. <b>Jobs that start here:</b> Data Analyst, Junior Data Scientist.</p><div class="sos-links"><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -91,6 +95,7 @@ piv = pd.pivot_table(df, values="rev", index="city",
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -98,6 +103,7 @@ piv = pd.pivot_table(df, values="rev", index="city",
 valid = [r[&#x27;rating&#x27;] for r in RAW_ORDERS if r[&#x27;rating&#x27;] is not None]
 print(&#x27;Missing IDs:&#x27;, missing, &#x27;| Mean rating:&#x27;, round(sum(valid)/len(valid), 2))</textarea>
       <p class="try-hint" hidden>Try finding the median rating by sorting valid and picking the middle element!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Missing Ratings Audit</b> snippet uses the pre-loaded messy <code>RAW_ORDERS</code> Indian kirana dataset, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>missing = [r[&#x27;id&#x27;] for r in RAW_ORDERS if r[&#x27;rat</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Spend less time fighting spreadsheet crashes and more time answering questions with reproducible groupby and pivot scripts.</p><p class="sos-row"><b>🌍 Where is this used?</b> Real-world CSVs arrive with messy whitespace, nulls, and split tables — Pandas turns them into analysis-ready summaries. <b>Jobs that start here:</b> Data Analyst, Junior Data Scientist.</p><div class="sos-links"><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -120,6 +126,7 @@ print(&#x27;Missing IDs:&#x27;, missing, &#x27;| Mean rating:&#x27;, round(sum(v
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -131,6 +138,7 @@ for r in RAW_ORDERS:
 for k, cnt in sorted(piv.items()):
     print(k, &#x27;→&#x27;, cnt, &#x27;orders&#x27;)</textarea>
       <p class="try-hint" hidden>Sum r['price']*r['qty'] (skipping None!) to turn it into a revenue pivot!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Mini Pivot: City × Category</b> snippet uses the pre-loaded messy <code>RAW_ORDERS</code> Indian kirana dataset, imports Python's built-in <code>collections</code> tool(s), loops over items one by one.</p><ol><li>Look at <code>piv = defaultdict(int)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Spend less time fighting spreadsheet crashes and more time answering questions with reproducible groupby and pivot scripts.</p><p class="sos-row"><b>🌍 Where is this used?</b> Real-world CSVs arrive with messy whitespace, nulls, and split tables — Pandas turns them into analysis-ready summaries. <b>Jobs that start here:</b> Data Analyst, Junior Data Scientist.</p><div class="sos-links"><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

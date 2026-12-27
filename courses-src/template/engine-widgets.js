@@ -175,6 +175,8 @@
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -184,6 +186,15 @@
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -1290,5 +1301,46 @@
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();

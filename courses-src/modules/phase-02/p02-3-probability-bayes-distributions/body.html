@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>Bayes' Theorem نئے ثبوت کے بعد پرانی بنیاد (prior) کو اپڈیٹ کر کے posterior نکالتا ہے۔ Expected Value تمام نتائج کی وزنی اوسط ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Spam filters, medical screening, fraud scoring, and churn alerts all combine base rates with noisy evidence using Bayes' theorem. <span class="hook-jobs">Jobs that start here: Data Scientist, Risk Analyst, Quantitative Analyst.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -46,6 +49,7 @@
 print(&#x27;P(Paid):&#x27;, paid/total)
 print(&#x27;P(Mobile | Paid):&#x27;, round(mobile_and_paid / paid, 3))</textarea>
       <p class="try-hint" hidden>Try computing P(Paid | Mobile) if 600 orders came from mobile!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Conditional Probability</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ignoring the base rate makes even a 95%-accurate test produce mostly false alarms on rare events.</p><p class="sos-row"><b>🌍 Where is this used?</b> Spam filters, medical screening, fraud scoring, and churn alerts all combine base rates with noisy evidence using Bayes' theorem. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Quantitative Analyst.</p><div class="sos-links"><a class="chip" href="https://seeing-theory.brown.edu/conditional-probability/index.html" target="_blank" rel="noopener noreferrer">Seeing Theory: Prob ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -69,6 +73,7 @@ print(&#x27;P(Mobile | Paid):&#x27;, round(mobile_and_paid / paid, 3))</textarea
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -80,6 +85,7 @@ print(&#x27;P(Mobile | Paid):&#x27;, round(mobile_and_paid / paid, 3))</textarea
 print(&#x27;Rare (1%):&#x27;, f&#x27;{bayes(0.01, 0.95, 0.05):.1%}&#x27;)
 print(&#x27;Common (30%):&#x27;, f&#x27;{bayes(0.30, 0.95, 0.05):.1%}&#x27;)</textarea>
       <p class="try-hint" hidden>Change prior to 0.50 (coin flip) and confirm how high the posterior climbs!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Bayes Theorem Function</b> snippet defines reusable function <code>bayes()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>num = prior * sens</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ignoring the base rate makes even a 95%-accurate test produce mostly false alarms on rare events.</p><p class="sos-row"><b>🌍 Where is this used?</b> Spam filters, medical screening, fraud scoring, and churn alerts all combine base rates with noisy evidence using Bayes' theorem. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Quantitative Analyst.</p><div class="sos-links"><a class="chip" href="https://seeing-theory.brown.edu/conditional-probability/index.html" target="_blank" rel="noopener noreferrer">Seeing Theory: Prob ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -115,6 +121,7 @@ print(&#x27;Common (30%):&#x27;, f&#x27;{bayes(0.30, 0.95, 0.05):.1%}&#x27;)</te
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -122,6 +129,7 @@ print(&#x27;Common (30%):&#x27;, f&#x27;{bayes(0.30, 0.95, 0.05):.1%}&#x27;)</te
 ev = sum(p * v for p, v in outcomes)
 print(&#x27;Expected value per ticket: ₹&#x27;, ev)</textarea>
       <p class="try-hint" hidden>Tweak the -500 penalty to -1500 to see the business bet flip negative!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Expected Value (EV)</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>outcomes = [(0.70, 200), (0.20, 0), (0.10, -500)]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Ignoring the base rate makes even a 95%-accurate test produce mostly false alarms on rare events.</p><p class="sos-row"><b>🌍 Where is this used?</b> Spam filters, medical screening, fraud scoring, and churn alerts all combine base rates with noisy evidence using Bayes' theorem. <b>Jobs that start here:</b> Data Scientist, Risk Analyst, Quantitative Analyst.</p><div class="sos-links"><a class="chip" href="https://seeing-theory.brown.edu/conditional-probability/index.html" target="_blank" rel="noopener noreferrer">Seeing Theory: Prob ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

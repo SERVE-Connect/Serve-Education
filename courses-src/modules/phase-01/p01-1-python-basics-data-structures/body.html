@@ -26,6 +26,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>پائتھن میں ویری ایبلز نامزد ڈبے ہیں۔ درست کنٹینر چنیں: ترتیب شدہ فہرست <code>list</code>، غیر متغیر <code>tuple</code>، منفرد قدروں کے لیے <code>set</code> اور key→value کے لیے <code>dict</code>۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above to preview this module.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Every data pipeline, analytics notebook, API, and AI tool in Python starts by storing clean values in the right container. <span class="hook-jobs">Jobs that start here: Data Analyst, Python Developer, Junior Data Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -69,6 +71,7 @@ print(rent_inr &lt; 25000 and has_metro)  # True</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -78,6 +81,7 @@ print("Monthly:", flat_rent, "| Deposit: ₹", deposit)
 print("25 // 4 =", 25 // 4, "| 25 % 4 =", 25 % 4)
 print("Is deposit under 60k?", deposit < 60000)</textarea>
       <p class="try-hint" hidden>Try changing <code>flat_rent</code> to <code>22000</code> and check if <code>deposit &lt; 60000</code> flips to <code>False</code>!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Variables &amp; Operators</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>flat_rent = 18500</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Picking list vs tuple vs set vs dict correctly avoids silent bugs and makes lookups up to 1,000× faster.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every data pipeline, analytics notebook, API, and AI tool in Python starts by storing clean values in the right container. <b>Jobs that start here:</b> Data Analyst, Python Developer, Junior Data Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Python Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
     </div>
   </div>
@@ -114,6 +118,7 @@ msg = f"City: {parts[0].title()}"    # "City: Pune"  (f-string!)</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -122,6 +127,7 @@ clean = raw.strip().title()
 city = clean.split(", ")[0]
 print(f"Cleaned: '{clean}' | City: {city} | Reversed: {city[::-1]}")</textarea>
       <p class="try-hint" hidden>Try replacing <code>raw</code> with your own hometown and add <code>.upper()</code> or slice <code>[:4]</code>!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Clean &amp; Slice Text</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>raw = &quot;  pune, maharashtra  &quot;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Picking list vs tuple vs set vs dict correctly avoids silent bugs and makes lookups up to 1,000× faster.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every data pipeline, analytics notebook, API, and AI tool in Python starts by storing clean values in the right container. <b>Jobs that start here:</b> Data Analyst, Python Developer, Junior Data Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Python Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
     </div>
   </div>
@@ -177,6 +183,7 @@ print(f"Cleaned: '{clean}' | City: {city} | Reversed: {city[::-1]}")</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -187,6 +194,7 @@ coords = (18.52, 73.85)  # Pune (lat, lng)
 print("Unique:", sorted(unique_ids), "| Count:", len(unique_ids))
 print("Dict lookup u1:", counts["u1"], "| Tuple:", coords)</textarea>
       <p class="try-hint" hidden>Try adding <code>"u4"</code> to <code>upi_ids</code> or uncommenting <code>coords[0] = 19.0</code> to see Python raise a <code>TypeError</code>!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compare Containers</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>upi_ids = [&quot;u1&quot;, &quot;u2&quot;, &quot;u1&quot;, &quot;u3&quot;, &quot;u2&quot;]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Picking list vs tuple vs set vs dict correctly avoids silent bugs and makes lookups up to 1,000× faster.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every data pipeline, analytics notebook, API, and AI tool in Python starts by storing clean values in the right container. <b>Jobs that start here:</b> Data Analyst, Python Developer, Junior Data Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Python Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to run live Python right here…</div>
     </div>
   </div>

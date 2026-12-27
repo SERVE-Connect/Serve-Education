@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D API Pipeline</a><a href="#s2">2. REST &amp; Validation Tester</a><a href="#s3">3. Pickle, Joblib, Flask &amp; FastAPI</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. API Pipeline</a><a href="#s2">2. REST &amp; Validation Tester</a><a href="#s3">3. Pickle, Joblib, Flask &amp; FastAPI</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -25,11 +25,13 @@
   <div class="callout"><b>Security Rule #1 — Pickle Executes Arbitrary Code!</b> Never call <code>pickle.load()</code> or <code>joblib.load()</code> on files downloaded from strangers. For cross-language or untrusted sharing, export to <b>ONNX</b> or <b>safetensors</b>. Always bundle <code>model + preprocessor + schema_version</code> together!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above to trace one prediction request.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Every live ML product wraps serialized models behind validated Flask/FastAPI REST endpoints returning fast JSON predictions. <span class="hook-jobs">Jobs that start here: ML Engineer, Backend ML Developer.</span></div>
 </section>
 
 <section id="s1">
   <h2><span class="n">1</span>Interactive REST API Request/Response Flow</h2>
-  <p>Drag to orbit! Switch HTTP scenarios below to watch a live packet travel from the <b>Client App</b> through <b>API Gateway</b>, <b>Pydantic Validator</b>, and <b>In-Memory Joblib Model</b> — or bounce straight back with <b>HTTP 422</b> before touching your model!</p>
+  <p>Switch HTTP scenarios below to watch a live packet travel from the <b>Client App</b> through <b>API Gateway</b>, <b>Pydantic Validator</b>, and <b>In-Memory Joblib Model</b> — or bounce straight back with <b>HTTP 422</b> before touching your model!</p>
   <div class="viz2d-box" data-viz2d="apiflow">
     <p class="note" style="margin:0 0 8px">Toggle Valid Request (200) vs Bad Input (422) to see how FastAPI Pydantic stops corrupt payloads at the door!</p></div>
   <div class="tw">
@@ -53,6 +55,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -64,6 +67,7 @@
 print(predict_api({&#x27;area_sqft&#x27;: 1150}))
 print(predict_api({&#x27;area_sqft&#x27;: -50}))</textarea>
       <p class="try-hint" hidden>Add validation checking bhk is an int between 1 and 6!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Simulate JSON API Request Validation</b> snippet defines reusable function <code>predict_api()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>area = payload.get(&#x27;area_sqft&#x27;)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A model trapped inside a notebook helps nobody — Pydantic validation prevents bad requests from crashing live serving.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every live ML product wraps serialized models behind validated Flask/FastAPI REST endpoints returning fast JSON predictions. <b>Jobs that start here:</b> ML Engineer, Backend ML Developer.</p><div class="sos-links"><a class="chip" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -120,6 +124,7 @@ print(predict_api({&#x27;area_sqft&#x27;: -50}))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -129,6 +134,7 @@ s = json.dumps(weights)
 loaded = json.loads(s)
 print(&#x27;Safe reload:&#x27;, loaded, &#x27;| 1000 sqft →&#x27;, loaded[&#x27;slope&#x27;]*1000 + loaded[&#x27;intercept&#x27;])</textarea>
       <p class="try-hint" hidden>JSON is human-readable, language-agnostic, and immune to pickle code execution!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Serialize Model Weights via JSON</b> snippet imports Python's built-in <code>json</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>weights = {&#x27;slope&#x27;: 0.064, &#x27;intercept&#x27;: 2.1, &#x27;ve</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A model trapped inside a notebook helps nobody — Pydantic validation prevents bad requests from crashing live serving.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every live ML product wraps serialized models behind validated Flask/FastAPI REST endpoints returning fast JSON predictions. <b>Jobs that start here:</b> ML Engineer, Backend ML Developer.</p><div class="sos-links"><a class="chip" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -190,12 +196,14 @@ def predict_flask():
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Flask vs FastAPI Status Codes">codes = {200:&#x27;OK&#x27;, 400:&#x27;Bad Request&#x27;, 401:&#x27;Unauthorized&#x27;, 422:&#x27;Validation Error&#x27;, 500:&#x27;Server Bug&#x27;}
 for k, v in codes.items(): print(f&#x27;HTTP {k}: {v}&#x27;)</textarea>
       <p class="try-hint" hidden>FastAPI auto-generates OpenAPI docs at /docs — huge win over plain Flask!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Flask vs FastAPI Status Codes</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>codes = {200:&#x27;OK&#x27;, 400:&#x27;Bad Request&#x27;, 401:&#x27;Una</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> A model trapped inside a notebook helps nobody — Pydantic validation prevents bad requests from crashing live serving.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every live ML product wraps serialized models behind validated Flask/FastAPI REST endpoints returning fast JSON predictions. <b>Jobs that start here:</b> ML Engineer, Backend ML Developer.</p><div class="sos-links"><a class="chip" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener noreferrer">FastAPI Tutorial ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

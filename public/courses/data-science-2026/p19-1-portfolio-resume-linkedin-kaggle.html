@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{min-width:34px!important;padding:0 9px!important;font-size:.95rem!important;line-height:1!important;border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -406,7 +419,7 @@ html[data-fs=lg] body{font-size:18px}
 <div class="pts" id="ptsFloat" aria-live="polite">⭐ 0 pts</div>
 <div class="wrap">
   <nav class="v3-nav" aria-label="Course sections">
-    <div class="v3-nav-links"><a href="#warm">Warm-up</a><a href="#s1">3D Signal Constellation</a><a href="#s2">XYZ Bullet Builder</a><a href="#s3">README &amp; Profile Templates</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
+    <div class="v3-nav-links"><a href="#warm">Warm-up</a><a href="#s1">Portfolio Checklist</a><a href="#s2">XYZ Bullet Builder</a><a href="#s3">README &amp; Docs</a><a href="#s4">GitHub Profile</a><a href="#s5">Tech Blog Writing</a><a href="#s6">LinkedIn &amp; Kaggle</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
     <div class="v3-nav-tools">
       <button type="button" class="icon-btn" id="fsDec" aria-label="Decrease text size" title="Smaller text">A−</button>
       <button type="button" class="icon-btn" id="fsInc" aria-label="Increase text size" title="Larger text">A+</button>
@@ -425,8 +438,8 @@ html[data-fs=lg] body{font-size:18px}
         </div>
         <span class="tag">PHASE 19 · MODULE 1 OF 1 (PART 54/57)</span>
         <h1>Turn Projects into <span style="color:#a78bfa">Interviews</span>!</h1>
-        <p>Great code hidden in private folders gets zero callbacks! Orbit a Interactive Portfolio Readiness Checklist connecting GitHub, Docs, Tech Blogs, Resume, LinkedIn &amp;amp; Kaggle — and craft recruiter-winning XYZ resume bullets live!</p>
-        <div><span class="chip">Phase 19</span><span class="chip">3D Career Constellation</span><span class="chip">XYZ Resume Builder</span><span class="chip">LinkedIn &amp; Kaggle</span><span class="chip">100 Pts</span></div>
+        <p>Great code hidden in private folders gets zero callbacks! Explore an Interactive Portfolio Readiness Checklist connecting GitHub, Docs, Tech Blogs, Resume, LinkedIn &amp;amp; Kaggle — and craft recruiter-winning XYZ resume bullets live!</p>
+        <div><span class="chip">Phase 19</span><span class="chip">Portfolio Checklist</span><span class="chip">XYZ Resume Builder</span><span class="chip">LinkedIn &amp; Kaggle</span><span class="chip">100 Pts</span></div>
         <div class="lang" role="group" aria-label="Key takeaway language">
           <button type="button" data-l="en" class="on">English</button>
           <button type="button" data-l="hi">हिन्दी</button>
@@ -460,7 +473,7 @@ html[data-fs=lg] body{font-size:18px}
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Signal Constellation</a><a href="#s2">2. Live XYZ Resume Builder</a><a href="#s3">3. README &amp; LinkedIn Templates</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Portfolio Checklist</a><a href="#s2">2. Live XYZ Resume Builder</a><a href="#s3">3. README &amp; Docs</a><a href="#s4">4. GitHub Profile</a><a href="#s5">5. Tech Blog Writing</a><a href="#s6">6. LinkedIn &amp; Kaggle</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 <section id="goal">
@@ -471,10 +484,12 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>XYZ فارمولا</b> اپنائیں: "<b>[X]</b> حاصل کیا، <b>[Y]</b> سے ماپا گیا، <b>[Z]</b> کر کے"! GitHub پر 4–6 صاف README، بلاگ، LinkedIn اور Kaggle پروفائل کو مضبوط بنائیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Hiring managers scan GitHub READMEs, live demo links, quantified resume bullets, and LinkedIn profiles in under 10 seconds. <span class="hook-jobs">Jobs that start here: All Data Science &amp; AI Applicants.</span></div>
 </section>
 <section id="s1">
   <h2><span class="n">1</span>Interactive Portfolio Readiness Checklist</h2>
-  <p>Drag to orbit! Tap any career pillar below to inspect its highest-ROI 30-minute upgrade:</p>
+  <p>Tap any career pillar below to inspect its highest-ROI 30-minute upgrade:</p>
   <div class="viz2d-box" data-viz2d="checklist" data-preset="portfolio">
     <p class="note" style="margin:0 0 8px">Tick off your portfolio pillars honestly to see your real hiring-readiness %!</p></div>
 
@@ -485,6 +500,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -493,6 +509,7 @@ y = &#x27;routing 12k weekly complaints (F1=0.89)&#x27;
 z = &#x27;fine-tuning TF-IDF + Logistic Regression with FastAPI&#x27;
 print(f&#x27;Accomplished {x}, as measured by {y}, by {z}.&#x27;)</textarea>
       <p class="try-hint" hidden>Quantify EVERY bullet with real %/₹/latency metrics — skip vague 'worked on ML'!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Google XYZ Resume Bullet Builder</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>x = &#x27;reduced manual ticket triage time by </code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Concrete metrics (Action + Metric + Method) and working deployed links convert resumes straight into interview calls.</p><p class="sos-row"><b>🌍 Where is this used?</b> Hiring managers scan GitHub READMEs, live demo links, quantified resume bullets, and LinkedIn profiles in under 10 seconds. <b>Jobs that start here:</b> All Data Science &amp; AI Applicants.</p><div class="sos-links"><a class="chip" href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile" target="_blank" rel="noopener noreferrer">GitHub Profile Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -517,12 +534,14 @@ print(f&#x27;Accomplished {x}, as measured by {y}, by {z}.&#x27;)</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Check README Must-Haves">readme = {&#x27;Problem&#x27;:True,&#x27;Dataset&#x27;:True,&#x27;Metric_vs_Baseline&#x27;:True,&#x27;Live_URL&#x27;:True,&#x27;Repro_Steps&#x27;:True}
 print(&#x27;README completeness:&#x27;, f&#x27;{sum(readme.values())/len(readme):.0%}&#x27;)</textarea>
       <p class="try-hint" hidden>Always compare your final model against a simple baseline inside the README!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Check README Must-Haves</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>readme = {&#x27;Problem&#x27;:True,&#x27;Dataset&#x27;:True,&#x27;Metric</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Concrete metrics (Action + Metric + Method) and working deployed links convert resumes straight into interview calls.</p><p class="sos-row"><b>🌍 Where is this used?</b> Hiring managers scan GitHub READMEs, live demo links, quantified resume bullets, and LinkedIn profiles in under 10 seconds. <b>Jobs that start here:</b> All Data Science &amp; AI Applicants.</p><div class="sos-links"><a class="chip" href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile" target="_blank" rel="noopener noreferrer">GitHub Profile Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -554,12 +573,115 @@ Aspiring Data Scientist | Python · SQL · ML · GenAI RAG | Built 10 End-to-End
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Generate LinkedIn Headline">role, stack, proof = &#x27;Data Scientist&#x27;, &#x27;Python · SQL · XGBoost · RAG&#x27;, &#x27;10 Deployed End-to-End Projects&#x27;
 print(f&#x27;{role} | {stack} | {proof}&#x27;)</textarea>
       <p class="try-hint" hidden>Keywords in your headline directly boost recruiter search ranking!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Generate LinkedIn Headline</b> snippet shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Concrete metrics (Action + Metric + Method) and working deployed links convert resumes straight into interview calls.</p><p class="sos-row"><b>🌍 Where is this used?</b> Hiring managers scan GitHub READMEs, live demo links, quantified resume bullets, and LinkedIn profiles in under 10 seconds. <b>Jobs that start here:</b> All Data Science &amp; AI Applicants.</p><div class="sos-links"><a class="chip" href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile" target="_blank" rel="noopener noreferrer">GitHub Profile Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>GitHub Profile &amp; Pinned Project Showcase</h2>
+  <p>Your GitHub profile is your live portfolio home page. Create a special repository named <code>&lt;your-username&gt;/&lt;your-username&gt;</code> with a crisp <code>README.md</code> introducing your focus, top skills, and links to your best 3 deployed projects.</p>
+  <div class="callout-analogy"><span class="callout-lbl">🧠 5-Second Profile Audit</span>Pin <b>4–6 complete, clean repositories</b> (with Problem → Baseline vs Model Metric → Screenshot/GIF → Live App URL → Repro steps). Hide half-finished forks and empty scratch repos!</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Profile Element</th><th>Weak Signal</th><th>Hire-Ready Signal</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pinned Repos</b></td><td>titanic-notebook, test123</td><td>House Price App, Fraud PR-AUC API, RAG Chatbot</td></tr>
+        <tr><td><b>README Top Fold</b></td><td>"My ML project"</td><td>1-line impact + metric table + live demo link</td></tr>
+        <tr><td><b>Hygiene</b></td><td>CSV + .env + .pkl committed</td><td>Clean <code>.gitignore</code> + <code>requirements.txt</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — GitHub Repo Card Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" aria-label="New to this? How, Why &amp; Where it's used" title="New to this? How, Why &amp; Where it's used">🆘</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="GitHub Repo Card Check">repos = [(&#x27;house-price-3d&#x27;, True, True), (&#x27;upi-fraud-xgb&#x27;, True, True), (&#x27;test1&#x27;, False, False)]
+pinned = [name for name, readme, demo in repos if readme and demo]
+print(&#x27;Pin on GitHub Profile:&#x27;, pinned)</textarea>
+      <p class="try-hint" hidden>Mark only repos that have BOTH a real README and a live working demo URL!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this?</b> This snippet filters a list of <code>(repo, has_readme, has_demo)</code> tuples so only portfolio-ready projects appear on your pinned shelf.</p><ol><li>Add one of your own repo ideas to <code>repos</code>.</li><li>Press <b>▶ Run</b> to see which projects pass the bar!</li></ol><p class="sos-row"><b>Why?</b> Recruiters click pinned repos first — broken or empty repos cost you credibility immediately.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every technical recruiter checks GitHub before scheduling ML interviews. <b>Jobs that start here:</b> Data Analyst, Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme" target="_blank" rel="noopener noreferrer">GitHub Profile README ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Technical Blog Writing Playbook</h2>
+  <p>Writing one short 4-minute post per capstone proves you truly understand <i>why</i> your model works — and puts your work directly in front of hiring managers on LinkedIn, Dev.to, Hashnode, and Medium.</p>
+  <div class="tree-viz">
+    <details open><summary>✍️ 5-Part Technical Blog Structure (Publish in 1 Evening)</summary>
+      <details open><summary>1. Hook &amp; Real Problem (2–3 lines)</summary><p>State the real decision &amp; cost: <i>"How we stopped ₹1.8L/day in missed UPI fraud alerts without blocking real shoppers."</i></p></details>
+      <details><summary>2. Data &amp; Leakage Traps</summary><p>Share 1 messy bug or leakage issue you caught — readers love honest engineering lessons!</p></details>
+      <details><summary>3. Baseline → Final Model Table</summary><p>Show a tiny comparison table (Logistic baseline vs tuned XGBoost) plus 1 visual chart/GIF.</p></details>
+      <details><summary>4. Deployment &amp; Trade-Offs</summary><p>Explain threshold choice, latency, Docker/Streamlit link, and what broke along the way.</p></details>
+      <details><summary>5. Takeaways &amp; Links</summary><p>End with 3 bullet takeaways + links to your GitHub repo and live demo.</p></details>
+    </details>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Blog Reading Time Calculator</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" aria-label="New to this? How, Why &amp; Where it's used" title="New to this? How, Why &amp; Where it's used">🆘</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Blog Reading Time Calculator">words = 780
+mins = max(1, round(words / 220))
+print(f&#x27;{words} words ≈ {mins} min read — sweet spot is 3–6 min!&#x27;)</textarea>
+      <p class="try-hint" hidden>Aim for 650–1,300 words (~3–6 min read) with 2 charts or code blocks!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this?</b> Average technical readers skim at ~220 words per minute. Change <code>words</code> to your draft length and press <b>▶ Run</b> to check your estimated reading time.</p><p class="sos-row"><b>Why?</b> Teaching a concept publicly forces deep clarity and creates searchable proof that sets you apart from 90% of applicants.</p><p class="sos-row"><b>🌍 Where is this used?</b> Developer blogs on Hashnode, Dev.to, and Medium frequently turn into inbound referrals and interview talking points. <b>Jobs that start here:</b> Data Scientist, Developer Advocate, Applied AI Engineer.</p><div class="sos-links"><a class="chip" href="https://hashnode.com/" target="_blank" rel="noopener noreferrer">Hashnode ↗</a><a class="chip" href="https://dev.to/" target="_blank" rel="noopener noreferrer">DEV Community ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a></div></div>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>LinkedIn Optimization &amp; Kaggle Profile</h2>
+  <p>Pair <b>LinkedIn</b> (where recruiters search for you) with <b>Kaggle</b> (where you prove hands-on curiosity on public datasets, clean EDA notebooks, and competitions).</p>
+  <div class="flip-grid">
+    <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>LinkedIn Headline</b><small>Tap to reveal formula</small></div><div class="flip-back"><b>Role | Core Stack | Proof</b>e.g. <i>Data Scientist | Python · SQL · XGBoost · RAG | 10 Deployed ML Apps</i></div></div></button>
+    <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>LinkedIn Featured</b><small>Tap to reveal formula</small></div><div class="flip-back"><b>Pin Top 3 Links</b>1) Live Streamlit/HF demo, 2) Top GitHub repo, 3) Best technical blog post!</div></div></button>
+    <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Kaggle Notebooks</b><small>Tap to reveal tip</small></div><div class="flip-back"><b>Story Over Code Dump</b>Add Markdown headings, clean charts, baseline→CV table &amp; clear conclusions!</div></div></button>
+    <button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Kaggle Progression</b><small>Tap to reveal tracks</small></div><div class="flip-back"><b>4 Paths to Stand Out</b>Datasets (curate Indian data!), Notebooks, Discussions, and Competitions.</div></div></button>
+  </div>
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 High-Leverage Kaggle Idea</span>Publish a clean dataset from your hometown (local metro traffic, mandi prices, rainfall, or housing trends) with a starter EDA notebook — original clean datasets earn upvotes far faster than copying Titanic!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Kaggle Tier Progress Tracker</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" aria-label="New to this? How, Why &amp; Where it's used" title="New to this? How, Why &amp; Where it's used">🆘</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Kaggle Tier Progress Tracker">datasets, notebooks, discussions = 2, 4, 10
+print(&#x27;Ready for Contributor/Expert?&#x27;, datasets &gt;= 1 and notebooks &gt;= 3 and discussions &gt;= 5)</textarea>
+      <p class="try-hint" hidden>Try raising notebooks and datasets as you finish Phase 18 capstones!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this?</b> Track your hands-on Kaggle milestones (curated datasets, documented notebooks, helpful discussions) — change the numbers and press <b>▶ Run</b>.</p><p class="sos-row"><b>Why?</b> Recruiters filter LinkedIn by exact stack keywords and value candidates with visible public notebooks on Kaggle.</p><p class="sos-row"><b>🌍 Where is this used?</b> Tech startups and analytics consultancies scout active Kaggle Notebooks & LinkedIn Featured demos directly. <b>Jobs that start here:</b> Data Analyst, Junior Data Scientist, Kaggle-active ML Engineer.</p><div class="sos-links"><a class="chip" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Kaggle Learn ↗</a><a class="chip" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener noreferrer">Kaggle Datasets ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -689,7 +811,7 @@ _check()</script></div></div>
 </div>
 
 <script>
-window.SERVE_CFG = {"id": "course-ds-p19-1", "title": "Portfolio Building: GitHub, Blog, Resume, LinkedIn & Kaggle", "partNumber": 54, "totalParts": 57, "isFirstModule": false, "isConcludingPart": false, "concepts": {"github": {"name": "GitHub Profile & Documentation", "step": "#s3", "label": "Step 3"}, "resume": {"name": "XYZ Resume Bullets & ATS Optimization", "step": "#s2", "label": "Step 2"}, "brand": {"name": "Tech Blogs, LinkedIn & Kaggle Signal", "step": "#s1", "label": "Step 1"}}, "glossary": [["xyz", "XYZ Resume Formula", "Accomplished [X] as measured by [Y], by doing [Z] — replaces vague task lists with proof of impact!", "\\bXYZ\\b"], ["ats", "ATS (Applicant Tracking System)", "Automated software scanning resumes for crisp headings, standard layouts, and relevant skill keywords.", "\\bATS\\b"], ["kaggle", "Kaggle Portfolio", "Public notebooks, clean EDA storytelling, competition medals, and curated datasets proving practical rigor.", "\\bKaggle\\b"]], "recallBank": [{"c": "resume", "q": "What are the 3 parts of Google's XYZ resume bullet?", "o": ["Accomplished X, measured by Y, by doing Z", "Name, age, photo", "Hobby, font, color"], "a": 0, "w": "Lead with impact, prove with numbers, anchor with tools."}], "flow": [["GITHUB", "Pinned top 4 repos", "Clean code + live demo link + screenshots.", "#s3"], ["DOCS", "Recruiter-ready README", "Problem → Approach → Metrics table → Run steps.", "#s3"], ["BLOG", "Teach what you built", "Short Medium/Substack/Dev.to post with visuals.", "#s1"], ["RESUME", "Google XYZ formula", "Accomplished [X], measured by [Y], by doing [Z].", "#s2"], ["NETWORK", "LinkedIn + Kaggle", "Weekly build-in-public posts + clean notebooks.", "#s1"]], "sections": ["goal", "s1", "s2", "s3", "practice", "score"], "inviteNeed": {"exp": 2}};
+window.SERVE_CFG = {"id": "course-ds-p19-1", "title": "Portfolio Building: GitHub, Blog, Resume, LinkedIn & Kaggle", "partNumber": 54, "totalParts": 57, "isFirstModule": false, "isConcludingPart": false, "concepts": {"github": {"name": "GitHub Profile & Documentation", "step": "#s3", "label": "Step 3"}, "resume": {"name": "XYZ Resume Bullets & ATS Optimization", "step": "#s2", "label": "Step 2"}, "brand": {"name": "Tech Blogs, LinkedIn & Kaggle Signal", "step": "#s1", "label": "Step 1"}}, "glossary": [["xyz", "XYZ Resume Formula", "Accomplished [X] as measured by [Y], by doing [Z] — replaces vague task lists with proof of impact!", "\\bXYZ\\b"], ["ats", "ATS (Applicant Tracking System)", "Automated software scanning resumes for crisp headings, standard layouts, and relevant skill keywords.", "\\bATS\\b"], ["kaggle", "Kaggle Portfolio", "Public notebooks, clean EDA storytelling, competition medals, and curated datasets proving practical rigor.", "\\bKaggle\\b"]], "recallBank": [{"c": "resume", "q": "What are the 3 parts of Google's XYZ resume bullet?", "o": ["Accomplished X, measured by Y, by doing Z", "Name, age, photo", "Hobby, font, color"], "a": 0, "w": "Lead with impact, prove with numbers, anchor with tools."}], "flow": [["GITHUB", "Pinned top 4 repos", "Clean code + live demo link + screenshots.", "#s3"], ["DOCS", "Recruiter-ready README", "Problem → Approach → Metrics table → Run steps.", "#s3"], ["BLOG", "Teach what you built", "Short Medium/Substack/Dev.to post with visuals.", "#s1"], ["RESUME", "Google XYZ formula", "Accomplished [X], measured by [Y], by doing [Z].", "#s2"], ["NETWORK", "LinkedIn + Kaggle", "Weekly build-in-public posts + clean notebooks.", "#s1"]], "sections": ["goal", "s1", "s2", "s3", "s4", "s5", "s6", "practice", "score"], "inviteNeed": {"exp": 2}};
 window.SERVE_PRELUDES = {};
 window.SERVE_BANKS = {};
 </script>
@@ -2293,6 +2415,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2302,6 +2426,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3408,6 +3541,47 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) + outside-click / Escape close */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
+  });
+
+  function closeAllSos(exceptTarget){
+    $$('.try-it').forEach(function(box){
+      var panel = box.querySelector('.try-sos');
+      var btn = box.querySelector('[data-try-sos]');
+      if(!panel || !btn || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    $$('[data-sos-toggle]').forEach(function(btn){
+      var tid = btn.getAttribute('aria-controls');
+      var panel = tid ? document.getElementById(tid) : null;
+      if(!panel || panel.hidden) return;
+      if(exceptTarget && (panel.contains(exceptTarget) || btn.contains(exceptTarget))) return;
+      panel.hidden = true;
+      btn.classList.remove('on');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function(e){
+    closeAllSos(e.target);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAllSos(null);
   });
 })();
 

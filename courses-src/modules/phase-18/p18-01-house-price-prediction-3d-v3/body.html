@@ -35,6 +35,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>مشین پرانے گھروں کے ڈیٹا سے سیدھی لکیر <code>price = m × area + c</code> سیکھتی ہے۔ پھر ان دیکھے گھروں پر اوسط غلطی (MAE/RMSE) چیک کر کے Streamlit ویب ایپ بنایا جاتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above to jump through the ML pipeline.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Property websites and banks study past sale prices to estimate what a home is worth — and deploy simple apps anyone can try. <span class="hook-jobs">Jobs that start here: Data Analyst, Junior ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -54,6 +56,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -61,6 +64,7 @@
 for area, p in homes:
     print(f&#x27;{area} sqft, ₹{p}L → ₹{p*1e5/area:,.0f}/sqft&#x27;)</textarea>
       <p class="try-hint" hidden>Price-per-sqft reveals luxury neighborhoods faster than raw price!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What is Pandas, and how do I open a file with it?</b> <b>Pandas</b> is a Python library (a ready-made toolbox) for working with tables, like an Excel sheet. A table inside Pandas is called a <b>DataFrame</b>. <code>pd.read_csv("house_data.csv")</code> opens a CSV and turns it into a DataFrame called <code>data</code>.</p><ol><li>Download <b>house_data.csv</b> above and open <b>Google Colab</b> (free, runs in your browser).</li><li>Click the 📁 Files icon on the left and upload the CSV.</li><li>Run <code>data = pd.read_csv("house_data.csv")</code>, <code>data.head()</code>, and <code>data.isnull().sum()</code> to inspect the table.</li><li>Right here, press <b>▶ Run</b> to explore price-per-sqft for our sample homes!</li></ol><p class="sos-row"><b>Why?</b> A model can only learn from the examples you give it. Clean, correct data matters more than a fancy model.</p><p class="sos-row"><b>🌍 Where is this used?</b> Property websites and banks study past sale prices to estimate what a home is worth. <b>Jobs that start here:</b> Data Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -124,6 +128,7 @@ for area, p in homes:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -131,6 +136,7 @@ for area, p in homes:
     return round(0.052*area + 6.5*bed + 4.0*bath - 0.8*age + 5, 1)
 print(&#x27;2BHK new:&#x27;, est(950,2,2,1), &#x27;L | 3BHK old:&#x27;, est(1350,3,2,15), &#x27;L&#x27;)</textarea>
       <p class="try-hint" hidden>Adjust age to 0 vs 25 and notice the depreciation drag!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What is this straight-line formula?</b> The function <code>est(area, bed, bath, age)</code> multiplies each house fact by a learned weight, then adds a starting value (<code>+5</code>). Try changing <code>area</code> or <code>age</code> and press <b>▶ Run</b> to see how the predicted price in Lakh moves!</p><p class="sos-row"><b>Why?</b> <code>m</code> says how many Lakh each extra square foot adds. <code>c</code> is where the line starts. Training means finding the best <code>m</code> and <code>c</code>.</p><p class="sos-row"><b>🌍 Where is this used?</b> The same straight-line idea estimates many things from one number — for example rent from size, or a used bike's price from its age.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -143,8 +149,15 @@ print(&#x27;2BHK new:&#x27;, est(950,2,2,1), &#x27;L | 3BHK old:&#x27;, est(1350
   <div class="row">
     <button type="button" class="btn" id="pgRun">▶ Run Python</button>
     <button type="button" class="btn light" id="pgReset">Reset code</button>
+    <button type="button" class="btn light small sos-btn" data-sos-toggle aria-expanded="false" aria-controls="pgCodeSos" title="New to this? How, Why & Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
     <span class="note" id="pgState"></span>
   </div>
+  <div class="try-sos" id="pgCodeSos" hidden>
+    <p><b>🆘 New to this? What does this code do?</b> A <b>list</b> like <code>[650, 800]</code> keeps numbers in order. The code finds the best straight line through the points (<code>m</code> and <code>c</code>) using the least-squares formula, then uses it to price <code>new_area</code>.</p>
+    <ol><li>Find the line <code>new_area = 1600</code> (or <code>new_area</code> at the bottom).</li><li>Change it to another area, for example <code>2200</code>.</li><li>Press <b>▶ Run Python</b>.</li><li>Read the last line — that is the predicted price in Lakh.</li></ol>
+    <p class="sos-row"><b>Why?</b> Libraries like Scikit-learn do this maths for you, but seeing it once shows there is no magic.</p>
+    <p class="sos-row"><b>🌍 Where is this used?</b> Training is how apps learn from past data, from price estimates to spam filters. Your code just did a tiny version of it.</p>
+  <div class="sos-links"><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
   <div class="out" id="pgOut" aria-live="polite">Output appears here…</div>
   <details class="help"><summary>Full Scikit-learn training code (for Colab / local VS Code)</summary>
 <pre class="code"><code>import pandas as pd
@@ -214,6 +227,7 @@ print("MAE:", round(mean_absolute_error(y_test, preds), 2), "Lakh")</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -223,6 +237,7 @@ mae = sum(abs(a-b) for a,b in zip(actual,pred))/len(actual)
 rmse = math.sqrt(sum((a-b)**2 for a,b in zip(actual,pred))/len(actual))
 print(f&#x27;MAE=₹{mae:.2f}L | RMSE=₹{rmse:.2f}L&#x27;)</textarea>
       <p class="try-hint" hidden>Always report error in real ₹ Lakhs so stakeholders instantly grasp model trust!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How do I evaluate my model? (step by step)</b> <b>Evaluating</b> means checking how wrong the model is on houses it has <i>never seen</i>. A model that only works on houses it studied is not useful.</p><ol><li><b>Split</b> the data: 80% to learn from (train), 20% to test with.</li><li><b>Train</b> on the 80%: <code>model.fit(...)</code>.</li><li><b>Predict</b> the 20%: <code>model.predict(X_test)</code>.</li><li><b>Compare</b> with real prices using <code>mean_absolute_error</code> (MAE) or RMSE right here!</li></ol><p class="sos-row"><b>Why?</b> With only 12 rows the score is shaky — it shows the method, not a result to trust.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before anyone trusts a model with real money, someone measures its error on houses it has never seen. That is exactly what you just did.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -260,12 +275,14 @@ scikit-learn</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Format Streamlit Resume Bullet">bullet = &#x27;Deployed 3D House Price app (RMSE ₹4.2L, R²=0.91) with FastAPI + Streamlit&#x27;
 print(bullet, f&#x27;({len(bullet)} chars)&#x27;)</textarea>
       <p class="try-hint" hidden>Pair every deployed link with exact error metric + user-facing stack!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How do I build and run the Streamlit app? (step by step)</b></p><ol><li>Create a folder <code>house-price-prediction</code> on your computer and put <code>house_data.csv</code> inside.</li><li>Install the tools: <code>pip install streamlit pandas scikit-learn</code></li><li>Create <code>app.py</code> with the Streamlit snippet above and run <code>streamlit run app.py</code>.</li><li>Deploy free on Hugging Face Spaces or Render — and pair the live URL with the crisp resume bullet below!</li></ol><p class="sos-row"><b>Why?</b> A model on your laptop helps only you. An app gives your idea to the world, and recruiters can click it.</p><p class="sos-row"><b>🌍 Where is this used?</b> Teams turn models into small apps so people who do not code can use them. A live app link plus a clear README is something you can show in an interview.</p><div class="sos-links"><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Get started with Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. p-value &amp; Errors</a><a href="#s2">2. Confidence Intervals</a><a href="#s3">3. 3D UPI A/B Lab</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. p-value &amp; Errors</a><a href="#s2">2. Confidence Intervals</a><a href="#s3">3. UPI A/B Lab</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>p-value &lt; 0.05</code> کا مطلب ہے کہ اگر حقیقی فرق نہ ہو تب بھی اتنا بڑا نتیجہ صرف 5% سے کم بار اتفاقاً آتا۔ Confidence Interval اصل اثر کی ممکنہ حد بتاتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Every checkout redesign, pricing test, and push-notification experiment at consumer apps relies on A/B tests and confidence intervals. <span class="hook-jobs">Jobs that start here: Product Analyst, Experimentation Data Scientist.</span></div>
 </section>
 
 <section id="s1">
@@ -49,6 +51,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -60,6 +63,7 @@ se = math.sqrt(p_pool*(1-p_pool)*(1/n1 + 1/n2))
 z = (p2 - p1) / se
 print(f&#x27;Lift: +{(p2-p1)*100:.1f}% | z = {z:.2f} | Significant (|z|&gt;1.96)? {abs(z) &gt; 1.96}&#x27;)</textarea>
       <p class="try-hint" hidden>Double n1, n2 to 4000 and notice how the exact same +2% lift becomes strongly significant!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Two-Proportion Z-Score</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>p_pool = (p1*n1 + p2*n2) / (n1 + n2)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Without p-values and CIs, teams ship random luck and mistake noisy fluctuations for real product wins.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every checkout redesign, pricing test, and push-notification experiment at consumer apps relies on A/B tests and confidence intervals. <b>Jobs that start here:</b> Product Analyst, Experimentation Data Scientist.</p><div class="sos-links"><a class="chip" href="https://docs.scipy.org/doc/scipy/tutorial/stats.html" target="_blank" rel="noopener noreferrer">SciPy Stats Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -78,6 +82,7 @@ print(f&#x27;Lift: +{(p2-p1)*100:.1f}% | z = {z:.2f} | Significant (|z|&gt;1.96)
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -87,6 +92,7 @@ se = math.sqrt(p*(1-p)/n)
 lo, hi = p - 1.96*se, p + 1.96*se
 print(f&#x27;95% CI: [{lo*100:.2f}%, {hi*100:.2f}%] (±{1.96*se*100:.2f}%)&#x27;)</textarea>
       <p class="try-hint" hidden>Raise n to 10000 and watch the margin of error shrink by √10 ≈ 3.16×!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>95% Confidence Interval</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>se = math.sqrt(p*(1-p)/n)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Without p-values and CIs, teams ship random luck and mistake noisy fluctuations for real product wins.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every checkout redesign, pricing test, and push-notification experiment at consumer apps relies on A/B tests and confidence intervals. <b>Jobs that start here:</b> Product Analyst, Experimentation Data Scientist.</p><div class="sos-links"><a class="chip" href="https://docs.scipy.org/doc/scipy/tutorial/stats.html" target="_blank" rel="noopener noreferrer">SciPy Stats Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -106,6 +112,7 @@ print(f&#x27;95% CI: [{lo*100:.2f}%, {hi*100:.2f}%] (±{1.96*se*100:.2f}%)&#x27;
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -114,6 +121,7 @@ z = 2.15
 p_val = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(2))))
 print(f&#x27;z={z} → two-sided p={p_val:.4f} | Reject H0 at α=0.05? {p_val &lt; 0.05}&#x27;)</textarea>
       <p class="try-hint" hidden>Try z = 1.96 (classic threshold) and z = 2.58 (α=0.01 threshold)!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Exact Two-Sided p-Value</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>z = 2.15</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Without p-values and CIs, teams ship random luck and mistake noisy fluctuations for real product wins.</p><p class="sos-row"><b>🌍 Where is this used?</b> Every checkout redesign, pricing test, and push-notification experiment at consumer apps relies on A/B tests and confidence intervals. <b>Jobs that start here:</b> Product Analyst, Experimentation Data Scientist.</p><div class="sos-links"><a class="chip" href="https://docs.scipy.org/doc/scipy/tutorial/stats.html" target="_blank" rel="noopener noreferrer">SciPy Stats Guide ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

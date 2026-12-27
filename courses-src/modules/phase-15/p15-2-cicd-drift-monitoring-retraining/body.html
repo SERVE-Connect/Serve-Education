@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Data Drift Surface</a><a href="#s2">2. Retraining Policy Simulator</a><a href="#s3">3. CI/CD GitHub Actions YAML</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Data Drift Surface</a><a href="#s2">2. Retraining Policy Simulator</a><a href="#s3">3. CI/CD GitHub Actions YAML</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>CI/CD</b> ہر تبدیلی پر خودکار ٹیسٹ اور معیار کی جانچ چلاتا ہے۔ لائیو ہونے کے بعد <b>PSI</b> سے <b>Data Drift</b> پکڑیں — <code>≥ 0.25</code> پر فوراً retraining الرٹ!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Production models decay silently as markets shift — CI/CD checks, PSI drift monitors, and cooldown rules keep accuracy healthy. <span class="hook-jobs">Jobs that start here: MLOps Engineer, Site Reliability ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -40,6 +42,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -49,6 +52,7 @@ live_p  = [0.08, 0.22, 0.35, 0.35]
 psi = sum((l - t) * math.log(l / t) for t, l in zip(train_p, live_p))
 print(f&#x27;PSI = {psi:.3f} →&#x27;, &#x27;RETRAIN!&#x27; if psi &gt;= 0.25 else &#x27;WATCH&#x27; if psi &gt;= 0.1 else &#x27;OK&#x27;)</textarea>
       <p class="try-hint" hidden>Match live_p exactly to train_p and confirm PSI drops to 0.000!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Population Stability Index</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>train_p = [0.20, 0.30, 0.30, 0.20]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Catching input drift before KPIs crash saves revenue and stops noisy alert fatigue during seasonal spikes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production models decay silently as markets shift — CI/CD checks, PSI drift monitors, and cooldown rules keep accuracy healthy. <b>Jobs that start here:</b> MLOps Engineer, Site Reliability ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.evidentlyai.com/" target="_blank" rel="noopener noreferrer">Evidently Drift Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -80,6 +84,7 @@ print(f&#x27;PSI = {psi:.3f} →&#x27;, &#x27;RETRAIN!&#x27; if psi &gt;= 0.25 e
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -87,6 +92,7 @@ print(f&#x27;PSI = {psi:.3f} →&#x27;, &#x27;RETRAIN!&#x27; if psi &gt;= 0.25 e
 cooldown = 7
 print(&#x27;Retrain now?&#x27;, psi &gt;= 0.25 and days_since_train &gt;= cooldown)</textarea>
       <p class="try-hint" hidden>Raise days_since_train to 10 so cooldown passes and retraining triggers!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Retraining Cooldown Guard</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>cooldown = 7</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Catching input drift before KPIs crash saves revenue and stops noisy alert fatigue during seasonal spikes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production models decay silently as markets shift — CI/CD checks, PSI drift monitors, and cooldown rules keep accuracy healthy. <b>Jobs that start here:</b> MLOps Engineer, Site Reliability ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.evidentlyai.com/" target="_blank" rel="noopener noreferrer">Evidently Drift Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -117,12 +123,14 @@ jobs:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="CI/CD Model Quality Gate">tests = {&#x27;schema_ok&#x27;: True, &#x27;auc_above_85&#x27;: True, &#x27;latency_under_40ms&#x27;: True, &#x27;bias_check&#x27;: True}
 print(&#x27;Deploy allowed?&#x27; , all(tests.values()))</textarea>
       <p class="try-hint" hidden>Flip latency_under_40ms to False and verify CI blocks the rollout automatically!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>CI/CD Model Quality Gate</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>tests = {&#x27;schema_ok&#x27;: True, &#x27;auc_above_85&#x27;: Tr</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Catching input drift before KPIs crash saves revenue and stops noisy alert fatigue during seasonal spikes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production models decay silently as markets shift — CI/CD checks, PSI drift monitors, and cooldown rules keep accuracy healthy. <b>Jobs that start here:</b> MLOps Engineer, Site Reliability ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.evidentlyai.com/" target="_blank" rel="noopener noreferrer">Evidently Drift Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a><a class="chip" href="https://render.com/" target="_blank" rel="noopener noreferrer">Render ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

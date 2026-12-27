@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Tree Partition Blocks</a><a href="#s2">2. Gini vs Entropy</a><a href="#s3">3. Random Forest Vote</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Tree Partition Blocks</a><a href="#s2">2. Gini vs Entropy</a><a href="#s3">3. Random Forest Vote</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>Decision Tree <b>Gini</b> یا <b>Entropy</b> کم کر کے ڈیٹا کو تقسیم کرتا ہے، مگر گہرا درخت overfit ہوتا ہے۔ <b>Random Forest</b> کئی متنوع درختوں کے ووٹ ملا کر variance کم کرتا ہے!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Insurance underwriting, telecom retention, and clinical triage rely on Decision Trees and Random Forests for strong tabular accuracy. <span class="hook-jobs">Jobs that start here: Data Scientist, ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -54,6 +57,7 @@ for cut in [800, 1000, 1200]:
     wg = (len(L)*gini(L) + len(R)*gini(R))/len(data)
     print(f&#x27;cut≤{cut}: Gini={wg:.3f} (L={len(L)}, R={len(R)})&#x27;)</textarea>
       <p class="try-hint" hidden>Add cut=950 and 1100 to spot the single sharpest split!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Find Best Gini Split</b> snippet defines reusable function <code>gini()</code>, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>p1 = sum(ys)/len(ys)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Averaging many diverse trees slashes overfitting while still capturing crisp non-linear feature interactions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Insurance underwriting, telecom retention, and clinical triage rely on Decision Trees and Random Forests for strong tabular accuracy. <b>Jobs that start here:</b> Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/ensemble.html#forest" target="_blank" rel="noopener noreferrer">RandomForest Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -88,6 +92,7 @@ print("OOB Accuracy:", rf.oob_score_)</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -99,6 +104,7 @@ for p in [0.0, 0.2, 0.5, 0.8, 1.0]:
     g = 1 - p**2 - (1-p)**2
     print(f&#x27;p={p:.1f} → Gini={g:.3f} | Entropy={entropy(p):.3f}&#x27;)</textarea>
       <p class="try-hint" hidden>Notice both impurity metrics peak together right at a 50/50 split (p=0.5)!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Gini vs Entropy</b> snippet imports Python's built-in <code>math</code> tool(s), defines reusable function <code>entropy()</code>, loops over items one by one.</p><ol><li>Look at <code>g = 1 - p**2 - (1-p)**2</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Averaging many diverse trees slashes overfitting while still capturing crisp non-linear feature interactions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Insurance underwriting, telecom retention, and clinical triage rely on Decision Trees and Random Forests for strong tabular accuracy. <b>Jobs that start here:</b> Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/ensemble.html#forest" target="_blank" rel="noopener noreferrer">RandomForest Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -126,6 +132,7 @@ for p in [0.0, 0.2, 0.5, 0.8, 1.0]:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used" aria-label="New to this? How, Why &amp; Where it's used">🆘</button>
       </div>
     </div>
     <div class="try-body">
@@ -134,6 +141,7 @@ p, n = 0.65, 9
 maj = sum(math.comb(n, k)*(p**k)*((1-p)**(n-k)) for k in range(n//2+1, n+1))
 print(f&#x27;1 tree: {p:.0%} → Forest of {n} independent trees: {maj:.1%}&#x27;)</textarea>
       <p class="try-hint" hidden>Raise n from 9 to 51 and watch 65% individual voters jump over 98%!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Majority Vote Accuracy (Condorcet)</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>maj = sum(math.comb(n, k)*(p**k)*((1-p)**(n-</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Averaging many diverse trees slashes overfitting while still capturing crisp non-linear feature interactions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Insurance underwriting, telecom retention, and clinical triage rely on Decision Trees and Random Forests for strong tabular accuracy. <b>Jobs that start here:</b> Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/ensemble.html#forest" target="_blank" rel="noopener noreferrer">RandomForest Docs ↗</a><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
