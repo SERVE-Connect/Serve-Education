@@ -39,7 +39,7 @@
   E3.make3D('canvas-p081-hero',{yaw:0.54,pitch:0.38,orbit:0.18,cy:0.58,render:function(ctx,st,proj,u){ drawCM(ctx,proj,u,0.5); }});
   var cC=E3.make3D('canvas-cm-3d',{yaw:0.46,pitch:0.40,orbit:0.06,cy:0.58,zoom:1.15,render:function(ctx,st,proj,u){ drawCM(ctx,proj,u,tau); }});
 
-  var sl=document.getElementById('thSl');
+  var sl=(document.getElementById('thSl')||{value:50})||{value:1,textContent:'',innerHTML:''};
   function upd(){
     tau = +sl.value;
     var m = cmAt(tau);
@@ -47,10 +47,10 @@
     var rec = (m.tp+m.fn) ? m.tp/(m.tp+m.fn) : 0;
     var f1 = (prec+rec) ? 2*prec*rec/(prec+rec) : 0;
     var acc = (m.tp+m.tn)/CASES.length;
-    document.getElementById('thLbl').textContent = tau.toFixed(2);
-    document.getElementById('cmCounts').textContent = 'TP='+m.tp+' · FP='+m.fp+' · FN='+m.fn+' · TN='+m.tn;
-    document.getElementById('cmMetrics').textContent = 'Precision='+Math.round(prec*100)+'% · Recall='+Math.round(rec*100)+'% · F1='+f1.toFixed(2)+' · Acc='+Math.round(acc*100)+'%';
-    cC.redraw(); C.award('explorer');
+    ((document.getElementById('thLbl')||{})||{}).textContent= tau.toFixed(2);
+    (document.getElementById('cmCounts')||{}).textContent= 'TP='+m.tp+' · FP='+m.fp+' · FN='+m.fn+' · TN='+m.tn;
+    (document.getElementById('cmMetrics')||{}).textContent= 'Precision='+Math.round(prec*100)+'% · Recall='+Math.round(rec*100)+'% · F1='+f1.toFixed(2)+' · Acc='+Math.round(acc*100)+'%';
+    if(cC) cC.redraw(); C.award('explorer');
   }
   if(sl){ sl.oninput=upd; upd(); }
 })();

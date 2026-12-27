@@ -39,7 +39,7 @@
     b.onclick=function(){
       depth=+b.dataset.tdepth;
       Array.prototype.slice.call(document.querySelectorAll('[data-tdepth]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('dtPill').textContent=DINFO[depth];
+      (document.getElementById('dtPill')||{}).textContent=DINFO[depth];
       cT.redraw(); C.award('explorer');
     };
   });

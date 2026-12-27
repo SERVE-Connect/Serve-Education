@@ -57,8 +57,8 @@
     b.onclick=function(){
       sMode=b.dataset.smode;
       Array.prototype.slice.call(document.querySelectorAll('[data-smode]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('scPill').textContent=SINFO[sMode][0];
-      document.getElementById('scTip').textContent=SINFO[sMode][1];
+      (document.getElementById('scPill')||{}).textContent=SINFO[sMode][0];
+      (document.getElementById('scTip')||{}).textContent=SINFO[sMode][1];
       cS.redraw(); C.award('explorer');
     };
   });

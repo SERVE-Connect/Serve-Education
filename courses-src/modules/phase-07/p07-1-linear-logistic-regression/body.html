@@ -27,20 +27,28 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Sigmoid Probability Surface &amp; Decision Slice</h2>
+  <h2><span class="n">1</span>Interactive Logistic Sigmoid &amp; Decision Curve</h2>
   <p>Imagine predicting <b>Loan Approval</b> from <code>credit_score</code> (X) and <code>income</code> (Z). Slide the <b>Steepness <code>w</code></b> and <b>Threshold <code>τ</code></b> to watch the translucent green decision plane slice the curved 3D Sigmoid waterfall!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-sig-3d" aria-label="Interactive 3D Logistic Regression sigmoid probability surface"></canvas>
+  <div class="viz2d-box" data-viz2d="sigmoid">
+    <p class="note" style="margin:0 0 8px">Slide weight w, bias b, and feature x — watch ANY linear score z = wx + b squash smoothly into probability p ∈ (0, 1)!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Logistic Probability</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="sigW">Weight steepness <code>w</code>: <b id="sigWLbl">1.2</b></label>
-      <input type="range" id="sigW" min="0.4" max="3.0" value="1.2" step="0.2">
-      <label class="note" for="sigT">Threshold <code>τ</code>: <b id="sigTLbl">0.50</b></label>
-      <input type="range" id="sigT" min="0.2" max="0.8" value="0.5" step="0.05">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="sigPill">σ(0) = 0.50 · Decision slice at p = 0.50 (balanced!)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Logistic Probability">import math
+def sigmoid(z): return 1 / (1 + math.exp(-z))
+for z in [-3, -1, 0, 1, 3]:
+    p = sigmoid(z)
+    print(f&#x27;z={z:+d} → p={p:.3f} → class={int(p &gt;= 0.5)}&#x27;)</textarea>
+      <p class="try-hint" hidden>Try z = 0.0, 0.5, and -0.5 with a stricter threshold of 0.70!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -56,6 +64,29 @@
       <tr><td><b>Regularization</b></td><td>Ridge (L2), Lasso (L1), ElasticNet</td><td><code>C = 1 / λ</code> (smaller C = stronger penalty!)</td></tr>
     </tbody>
   </table></div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>L1 (Lasso)</b><small>Tap to flip</small></div><div class="flip-back"><b>Zeroes Weak Weights</b>Adds λ·|w| penalty — performs automatic feature selection!</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>L2 (Ridge)</b><small>Tap to flip</small></div><div class="flip-back"><b>Shrinks Smoothly</b>Adds λ·w² penalty — tames correlated features without dropping them.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>ElasticNet</b><small>Tap to flip</small></div><div class="flip-back"><b>Best of Both</b>Blends L1 sparsity and L2 stability with l1_ratio.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Log-Loss (Binary Cross-Entropy)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Log-Loss (Binary Cross-Entropy)">import math
+def logloss(y, p):
+    p = max(1e-6, min(1-1e-6, p))
+    return -(y*math.log(p) + (1-y)*math.log(1-p))
+print(&#x27;Confident RIGHT (y=1, p=0.95):&#x27;, round(logloss(1, 0.95), 3))
+print(&#x27;Confident WRONG (y=1, p=0.05):&#x27;, round(logloss(1, 0.05), 3))</textarea>
+      <p class="try-hint" hidden>Try p=0.50 (uncertain coin flip) — notice loss equals ln(2) ≈ 0.693!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -71,4 +102,24 @@ reg = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(X_tr, y_price)
 clf = make_pipeline(StandardScaler(), LogisticRegression(C=1.0)).fit(X_tr, y_bin)
 probs = clf.predict_proba(X_te)[:, 1]
 preds_strict = (probs &gt;= 0.70).astype(int)  # high precision mode!</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Scale Before Regularizing!</span>L1/L2 penalizes large weights <code>|w|</code>. If <code>income</code> is in rupees and <code>age</code> is in years, unscaled regularization punishes the wrong feature!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Odds Ratio Intuition</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Odds Ratio Intuition">import math
+w_metro = 0.85
+print(&#x27;Odds multiplier per metro unit:&#x27;, round(math.exp(w_metro), 2), &#x27;×&#x27;)</textarea>
+      <p class="try-hint" hidden>Try negative weight w = -0.50 to see odds drop below 1.0×!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

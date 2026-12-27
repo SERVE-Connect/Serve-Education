@@ -49,7 +49,7 @@
       bins[bi]++;
     }
     var msg=cltN===1?'Raw '+pop+' population (n=1)':('n='+cltN+' sample means → '+(cltN>=10?'Notice the bell curve emerging!':'getting more symmetric…'));
-    document.getElementById('cltInfo').textContent=msg;
+    (document.getElementById('cltInfo')||{}).textContent=msg;
     if(cClt) cClt.redraw();
   }
   var cClt=E3.make3D('canvas-clt-3d',{yaw:0.32,pitch:0.32,orbit:0.06,cy:0.65,render:function(ctx,st,proj,u){
@@ -61,8 +61,8 @@
       E3.box3(ctx,proj,x,base-h/2,0,15*u,h,26*u,col+'dd',col+'66',col+'44','#fff6');
     });
   }});
-  document.getElementById('cltN').oninput=function(){ cltN=+this.value; document.getElementById('cltNV').textContent=cltN; drawClt(); C.award('explorer'); };
-  document.getElementById('btnDrawClt').onclick=function(){ drawClt(); C.award('explorer'); };
+  ((document.getElementById('cltN')||{value:1})||{}).oninput=function(){ cltN=+this.value; ((document.getElementById('cltNV')||{})||{}).textContent=cltN; drawClt(); C.award('explorer'); };
+  (document.getElementById('btnDrawClt')||{}).onclick=function(){ drawClt(); C.award('explorer'); };
   Array.prototype.slice.call(document.querySelectorAll('[data-pop]')).forEach(function(b){
     b.onclick=function(){ pop=b.dataset.pop; Array.prototype.slice.call(document.querySelectorAll('[data-pop]')).forEach(function(x){ x.classList.toggle('on',x===b); }); drawClt(); };
   });

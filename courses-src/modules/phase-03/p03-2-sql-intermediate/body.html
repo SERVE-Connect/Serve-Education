@@ -28,25 +28,10 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Join Multiplier &amp; Row-Match Visualizer</h2>
+  <h2><span class="n">1</span>Interactive SQL JOIN Venn &amp; Row Matcher</h2>
   <p>Switch join modes below to watch how SQLite pairs rows from <code>customers</code> and <code>orders</code> (or <code>employees</code> with itself!) — and why forgetting an <code>ON</code> clause explodes your row count.</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-jmode="inner">INNER JOIN (30 rows)</button>
-        <button type="button" class="mode-btn" data-jmode="left">LEFT JOIN (32 rows)</button>
-        <button type="button" class="mode-btn" data-jmode="self">SELF JOIN: Emp → Mgr</button>
-        <button type="button" class="mode-btn" data-jmode="cross">CROSS JOIN Trap! (450)</button>
-      </div>
-    </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-join-3d" aria-label="Interactive 3D SQL join row-matching visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="jOutRows">Output: 30 matched order rows</span>
-      <span class="hud-pill saf" id="jInfo">INNER JOIN keeps only customers who actually placed orders (13 active buyers).</span>
-    </div>
-  </div>
+  <div class="viz2d-box" data-viz2d="join">
+    <p class="note" style="margin:0 0 8px">Switch join modes to compare the Venn overlap AND exact output rows with NULL markers!</p></div>
   <div class="sim-grid" style="margin-top:12px">
     <div class="card">
       <b>INNER JOIN</b>
@@ -59,6 +44,29 @@
     <div class="card">
       <b>SELF JOIN</b>
       <p class="note">Join <code>employees e JOIN employees m ON e.manager_id = m.emp_id</code> to map reporting chains!</p>
+    </div>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Duplicate-Key Fanout Trap</span>Joining orders to an un-deduplicated customer table multiplies revenue silently! Always check <code>COUNT(*)</code> before and after a JOIN.</div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — LEFT JOIN Find Non-Buyers</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="LEFT JOIN Find Non-Buyers">SELECT c.name, c.city, COUNT(o.order_id) AS orders_cnt
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.name, c.city
+ORDER BY orders_cnt ASC
+LIMIT 8;</textarea>
+      <p class="try-hint" hidden>Add HAVING COUNT(o.order_id) = 0 to list ONLY customers who never ordered!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -78,6 +86,34 @@ GROUP BY c.city                  -- 2) collapse into city buckets
 HAVING gross_rev &gt;= 4000         -- 3) filter AGGREGATED buckets
 ORDER BY gross_rev DESC;</code></pre>
   <div class="note"><b>SQLite bonus tip:</b> SQLite lets you reference the alias <code>gross_rev</code> in <code>HAVING</code>, whereas PostgreSQL &amp; strict SQL require repeating <code>HAVING SUM(o.qty * p.price_inr) &gt;= 4000</code>. Good habit: write the expression in interviews!</div>
+
+  <div class="scratch-card" data-foil="🪙 Filter raw rows with WHERE or aggregate sums with HAVING?">
+    <div class="scratch-reveal"><b>WHERE</b> filters individual rows <i>before</i> GROUP BY; <b>HAVING</b> filters grouped buckets <i>after</i> SUM/COUNT!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Filter raw rows with WHERE or aggregate sums with HAVING?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — GROUP BY + HAVING</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="GROUP BY + HAVING">SELECT c.city, COUNT(o.order_id) AS orders, ROUND(SUM(p.amount_inr), 0) AS revenue
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN payments p ON o.order_id = p.order_id
+WHERE p.paid_status = &#x27;Success&#x27;
+GROUP BY c.city
+HAVING SUM(p.amount_inr) &gt; 2000
+ORDER BY revenue DESC;</textarea>
+      <p class="try-hint" hidden>Lower HAVING SUM(p.amount_inr) > 2000 to > 500 to include more cities!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -110,6 +146,27 @@ FROM orders o
 JOIN customers c ON o.customer_id = c.customer_id
 JOIN products p  ON o.product_id = p.product_id
 WHERE o.status = 'Delivered';</code></pre>
+    </div>
+  </div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — CASE WHEN Tiering</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="CASE WHEN Tiering">SELECT payment_id, amount_inr,
+  CASE WHEN amount_inr &gt;= 2000 THEN &#x27;VIP&#x27;
+       WHEN amount_inr &gt;= 800 THEN &#x27;Standard&#x27;
+       ELSE &#x27;Small&#x27; END AS tier
+FROM payments
+LIMIT 8;</textarea>
+      <p class="try-hint" hidden>Wrap this in a GROUP BY tier query to count payments per bucket!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>

@@ -64,8 +64,8 @@
     b.onclick = function(){
       bMode = b.dataset.bmode;
       Array.prototype.slice.call(document.querySelectorAll('[data-bmode]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('bcRes').textContent = BINFO[bMode][0];
-      document.getElementById('bcMsg').textContent = BINFO[bMode][1];
+      (document.getElementById('bcRes')||{}).textContent= BINFO[bMode][0];
+      (document.getElementById('bcMsg')||{}).textContent= BINFO[bMode][1];
       cB.redraw(); C.award('explorer');
     };
   });

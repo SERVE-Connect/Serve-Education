@@ -30,12 +30,12 @@
     drawSigSurface(ctx, proj, u, sw, tau);
     var lp=proj(0,-58*u,0); E3.label3(ctx,'Green = Predict 1 (p ≥ '+tau.toFixed(2)+') · Amber = Predict 0',lp.x,lp.y,'#f8fafc',9.4);
   }});
-  var slW=document.getElementById('sigW'), slT=document.getElementById('sigT');
+  var slW=(document.getElementById('sigW')||{value:1}), slT=(document.getElementById('sigT')||{value:0});
   function upd(){
     sw=+slW.value; tau=+slT.value;
-    document.getElementById('sigWLbl').textContent=sw.toFixed(1);
-    document.getElementById('sigTLbl').textContent=tau.toFixed(2);
-    document.getElementById('sigPill').textContent = 'w = '+sw.toFixed(1)+' · Slice τ = '+tau.toFixed(2) + (tau>0.6?' (high precision, fewer false positives!)':(tau<0.4?' (high recall, catches more positives!)':' (balanced threshold!)'));
+    (document.getElementById('sigWLbl')||{}).textContent=sw.toFixed(1);
+    (document.getElementById('sigTLbl')||{}).textContent=tau.toFixed(2);
+    (document.getElementById('sigPill')||{}).textContent= 'w = '+sw.toFixed(1)+' · Slice τ = '+tau.toFixed(2) + (tau>0.6?' (high precision, fewer false positives!)':(tau<0.4?' (high recall, catches more positives!)':' (balanced threshold!)'));
     cS.redraw(); C.award('explorer');
   }
   if(slW && slT){ slW.oninput=upd; slT.oninput=upd; }

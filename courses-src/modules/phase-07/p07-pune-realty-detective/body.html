@@ -50,6 +50,31 @@
     </table>
   </div>
   <div class="why" id="clinicFeedback" aria-live="polite">Tap "Flag Bug" on suspicious rows. Look closely at units, years, duplicates, and missing fields!</div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Field Detective Clue</span>Real property portals frequently list <i>negative area</i>, <i>0 BHK palaces</i>, or <i>duplicate broker posts</i>. Garbage in = garbage predictions out!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Flag Suspicious Listings</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Flag Suspicious Listings">listings = [
+    {&#x27;id&#x27;: 1, &#x27;area&#x27;: 950, &#x27;bhk&#x27;: 2, &#x27;price&#x27;: 65},
+    {&#x27;id&#x27;: 2, &#x27;area&#x27;: -400, &#x27;bhk&#x27;: 2, &#x27;price&#x27;: 55},
+    {&#x27;id&#x27;: 3, &#x27;area&#x27;: 1100, &#x27;bhk&#x27;: 0, &#x27;price&#x27;: 80},
+    {&#x27;id&#x27;: 4, &#x27;area&#x27;: 1250, &#x27;bhk&#x27;: 3, &#x27;price&#x27;: 92},
+]
+bad = [r[&#x27;id&#x27;] for r in listings if r[&#x27;area&#x27;] &lt;= 0 or r[&#x27;bhk&#x27;] &lt;= 0]
+print(&#x27;Flagged IDs:&#x27;, bad)</textarea>
+      <p class="try-hint" hidden>Add a rule flagging price-per-sqft > 0.15 lakh (₹15,000/sqft)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="wobbler">
@@ -101,6 +126,29 @@
     <div class="split-stats" id="detStats"></div>
     <div class="callout" style="margin-bottom:0"><b>Try the Tug-of-War:</b> Click <b>Add ₹220L Penthouse</b>, then press <b>Snap to Best Fit (OLS)</b>. Watch how MSE pulls the line dramatically upward compared to the calm median-friendly MAE — because squaring turns a ₹130L miss into <b>16,900</b> squared error!</div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep the Wobbler in 3D?</span>Seeing the regression line AND residual loss tug-of-war in 3D space makes Ordinary Least Squares (OLS) click immediately when one penthouse pulls the slope!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Fit OLS Slope &amp; Intercept</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Fit OLS Slope &amp; Intercept">x = [600, 800, 1000, 1200, 1500]
+y = [40, 52, 65, 79, 98]
+mx, my = sum(x)/len(x), sum(y)/len(y)
+m = sum((a-mx)*(b-my) for a,b in zip(x,y)) / sum((a-mx)**2 for a in x)
+c = my - m * mx
+print(f&#x27;price ≈ {m:.4f} * area + ({c:.2f}) → 1100 sqft ≈ ₹{m*1100+c:.1f}L&#x27;)</textarea>
+      <p class="try-hint" hidden>Append a penthouse outlier (1600, 260) and watch slope m jump dramatically!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="case">
@@ -118,6 +166,32 @@
   </div>
   <div id="caseCards" class="guess3-grid"></div>
   <div class="why" id="caseResult" aria-live="polite">Classify all three broker quotes to crack the case and earn the 🧪 Explorer badge!</div>
+
+  <div class="scratch-card" data-foil="🪙 Why does Baner demand higher ₹/sqft than distant suburbs?">
+    <div class="scratch-reveal"><b>Location + commute signal!</b> Proximity to IT hubs (Hinjewadi), metro lines, and schools shifts the intercept upward — proving why area alone isn't enough!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why does Baner demand higher ₹/sqft than distant suburbs?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Listing Residuals</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Listing Residuals">pred = lambda area: 0.064 * area + 2.0
+flats = [(&#x27;Baner A&#x27;, 1000, 74), (&#x27;Baner B&#x27;, 1200, 71)]
+for name, area, actual in flats:
+    res = actual - pred(area)
+    tag = &#x27;OVERPRICED&#x27; if res &gt; 5 else &#x27;BARGAIN!&#x27;
+    print(f&#x27;{name}: actual={actual}L, fair={pred(area):.1f}L, diff={res:+.1f}L → {tag}&#x27;)</textarea>
+      <p class="try-hint" hidden>Test a 900 sqft flat listed at ₹52L to see if it flags as a bargain!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="playground">

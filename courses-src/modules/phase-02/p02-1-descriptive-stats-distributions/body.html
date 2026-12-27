@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Center &amp; Spread</a><a href="#s2">2. Skew, Kurtosis &amp; Normal</a><a href="#s3">3. 3D CLT Tower</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Center &amp; Spread</a><a href="#s2">2. Skew, Kurtosis &amp; Normal</a><a href="#s3">3. CLT Tower</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -38,6 +38,28 @@
     <div class="svg-wrap" style="margin-top:8px"><svg id="salSvg" viewBox="0 0 420 96" style="background:rgba(5,12,28,.82);border-radius:10px"></svg></div>
   </div>
   <div class="why"><b>Formulas:</b> Population Variance <code>σ² = Σ(x − μ)² / N</code> · Standard Deviation <code>σ = √σ²</code> · Sample Variance divides by <code>N − 1</code> (Bessel's correction) to stay unbiased.</div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Salary Reports Trap</span>If 9 engineers earn ₹8 LPA and 1 founder earns ₹2 Cr, the <b>Mean</b> jumps to ₹27 LPA — misleading every candidate! Always report <b>Median</b> alongside Mean for skewed money data.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Mean vs Median &amp; SD</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Mean vs Median &amp; SD">import statistics as st
+salaries = [6, 7, 8, 8, 9, 9, 10, 11, 12, 200]
+print(&#x27;Mean:&#x27;, round(st.mean(salaries), 1), &#x27;LPA&#x27;)
+print(&#x27;Median:&#x27;, st.median(salaries), &#x27;LPA&#x27;)
+print(&#x27;SD:&#x27;, round(st.stdev(salaries), 1))</textarea>
+      <p class="try-hint" hidden>Replace 200 with 14 and watch Mean and Median snap right next to each other!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -48,27 +70,58 @@
     <div class="lab-card" style="margin:0"><b>Kurtosis</b><p class="note" style="margin:4px 0 0">Tail heaviness. High kurtosis ("fat tails") warns of rare market crashes or viral traffic spikes.</p></div>
     <div class="lab-card" style="margin:0"><b>Normal Empirical Rule</b><p class="note" style="margin:4px 0 0"><b>68%</b> within ±1σ · <b>95%</b> within ±2σ · <b>99.7%</b> within ±3σ.</p></div>
   </div>
+
+  <div class="scratch-card" data-foil="🪙 In a Normal bell curve, what % of points lie within ±2 standard deviations?">
+    <div class="scratch-reveal"><b>~95.4%!</b> Remember the golden 68–95–99.7 empirical rule for ±1σ, ±2σ, and ±3σ!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 In a Normal bell curve, what % of points lie within ±2 standard deviations?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Quartiles &amp; IQR</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Quartiles &amp; IQR">import statistics as st
+data = [12, 15, 18, 20, 22, 25, 29, 34, 41, 88]
+q1, q2, q3 = st.quantiles(data, n=4)
+iqr = q3 - q1
+print(f&#x27;Q1={q1}, Median={q2}, Q3={q3}, IQR={iqr}&#x27;)
+print(&#x27;Upper outlier fence:&#x27;, q3 + 1.5 * iqr)</textarea>
+      <p class="try-hint" hidden>Check whether 88 crosses the upper fence (Q3 + 1.5×IQR)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
-  <h2><span class="n">3</span>3D Central Limit Theorem (CLT) Sampling Tower</h2>
+  <h2><span class="n">3</span>Interactive CLT Histogram & Bell Curve</h2>
   <p>Pick a non-normal population (<b>Skewed Income</b> or <b>Uniform Dice</b>), increase sample size <code>n</code>, and draw 400 random samples. Watch the <b>3D bars magically converge into a symmetric bell curve!</b></p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-pop="skew">Skewed Population</button>
-        <button type="button" class="mode-btn" data-pop="uniform">Flat Dice (Uniform)</button>
-      </div>
-      <div class="viz3d-modes">
-        <button type="button" class="gd-btn" id="btnDrawClt">▶ Draw 400 Sample Means</button>
+  <div class="viz2d-box" data-viz2d="clt">
+    <p class="note" style="margin:0 0 8px">Slide sample size n from 1 → 30 and watch skewed/bimodal data morph into a tight Gaussian bell curve!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simulate CLT in Pure Python</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage tall">
-      <canvas id="canvas-clt-3d" aria-label="Interactive 3D Central Limit Theorem histogram morphing into a bell curve"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="cltInfo">Sample size n = 1 · Raw population shape</span>
-      <label style="font:700 12px/1 'DM Mono',monospace;color:#dbe6fb;display:flex;align-items:center;gap:8px">n = <span id="cltNV">1</span><input id="cltN" type="range" min="1" max="30" step="1" value="1" style="width:120px;accent-color:#ff9933"></label>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simulate CLT in Pure Python">import random, statistics as st
+random.seed(42)
+pop = [random.expovariate(1/10) for _ in range(500)]
+means = [st.mean(random.choices(pop, k=30)) for _ in range(200)]
+print(&#x27;Raw pop SD:&#x27;, round(st.stdev(pop), 2))
+print(&#x27;Means (n=30) SD:&#x27;, round(st.stdev(means), 2), &#x27;≈ popSD/√30 =&#x27;, round(st.stdev(pop)/30**0.5, 2))</textarea>
+      <p class="try-hint" hidden>Change k=30 to k=5 and confirm the SD of sample means grows much wider!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>

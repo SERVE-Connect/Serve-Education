@@ -36,7 +36,7 @@
     b.onclick=function(){
       stage=+b.dataset.sqp;
       Array.prototype.slice.call(document.querySelectorAll('[data-sqp]')).forEach(function(x){ x.classList.toggle('on',x===b); });
-      document.getElementById('sqpInfo').textContent=MSG[stage];
+      (document.getElementById('sqpInfo')||{}).textContent=MSG[stage];
       cP.redraw(); C.award('explorer');
     };
   });

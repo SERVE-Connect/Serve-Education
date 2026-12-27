@@ -107,8 +107,8 @@
     b.onclick = function(){
       jMode = b.dataset.jmode;
       Array.prototype.slice.call(document.querySelectorAll('[data-jmode]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('jOutRows').textContent = JINFO[jMode][0];
-      document.getElementById('jInfo').textContent = JINFO[jMode][1];
+      (document.getElementById('jOutRows')||{}).textContent= JINFO[jMode][0];
+      (document.getElementById('jInfo')||{}).textContent= JINFO[jMode][1];
       cJ.redraw(); C.award('explorer');
     };
   });

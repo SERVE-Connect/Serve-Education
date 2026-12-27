@@ -51,8 +51,8 @@
   }});
   function updO(){
     var stt=stats(getVals());
-    document.getElementById('outStats').textContent = 'Mean = '+stt.mean.toFixed(1)+' min · Median = '+stt.med.toFixed(1)+' min · Range = '+stt.rng+'m';
-    document.getElementById('outTip').textContent = oMode==='raw' ? '48m storm outlier drags Mean well above Median!' : (oMode==='clip' ? 'Winsorized to 29m fence — preserves row count while taming pull.' : 'Outlier row dropped — Mean converges right toward Median!');
+    (document.getElementById('outStats')||{}).textContent= 'Mean = '+stt.mean.toFixed(1)+' min · Median = '+stt.med.toFixed(1)+' min · Range = '+stt.rng+'m';
+    (document.getElementById('outTip')||{}).textContent= oMode==='raw' ? '48m storm outlier drags Mean well above Median!' : (oMode==='clip' ? 'Winsorized to 29m fence — preserves row count while taming pull.' : 'Outlier row dropped — Mean converges right toward Median!');
   }
   updO();
   Array.prototype.slice.call(document.querySelectorAll('[data-omode]')).forEach(function(b){

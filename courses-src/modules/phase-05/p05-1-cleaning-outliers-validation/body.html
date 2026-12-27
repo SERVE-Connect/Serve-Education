@@ -27,22 +27,28 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Outlier Shift &amp; Winsorization Lab</h2>
+  <h2><span class="n">1</span>Interactive IQR Box Plot &amp; Outlier Fence</h2>
   <p>Drag the outlier strategy buttons to compare how <b>keeping</b>, <b>winsorizing (clipping to fence)</b>, or <b>dropping</b> extreme delivery times (like Delhi's 48-minute storm delay!) shifts the Mean vs Median towers!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-omode="raw">Raw (48m outlier active)</button>
-        <button type="button" class="mode-btn" data-omode="clip">Winsorize (Clip to 29m fence)</button>
-        <button type="button" class="mode-btn" data-omode="drop">Drop Outlier Row</button>
+  <div class="viz2d-box" data-viz2d="boxplot">
+    <p class="note" style="margin:0 0 8px">Drag the top flat price slider across the 1.5×IQR red fence — watch Mean chase the outlier while Median stays steady!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Winsorize (Cap) Outliers</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-out-3d" aria-label="Interactive 3D outlier boxplot and mean shift visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="outStats">Mean = 21.1 min · Median = 16.5 min · Spread = 38m</span>
-      <span class="hud-pill saf" id="outTip">Notice the Median barely budges while the Mean swings wildly!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Winsorize (Cap) Outliers">vals = [24, 30, 34, 38, 42, 46, 52, 140]
+cap = 74.5  # Q3 + 1.5 * IQR
+capped = [min(v, cap) for v in vals]
+print(&#x27;Raw mean:&#x27;, round(sum(vals)/len(vals), 1))
+print(&#x27;Winsorized mean:&#x27;, round(sum(capped)/len(capped), 1))</textarea>
+      <p class="try-hint" hidden>Lower cap to 55 or add a low outlier (2) to see two-sided capping!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -65,6 +71,27 @@ df = df.drop_duplicates(subset=["city", "cat", "price", "qty", "date"])
 q1, q3 = df["mins"].quantile([0.25, 0.75])
 iqr = q3 - q1
 df["mins_clipped"] = df["mins"].clip(q1 - 1.5*iqr, q3 + 1.5*iqr)</code></pre>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Messy City Names Break Dashboards</span>In Indian e-commerce tables, <code>'  pune '</code>, <code>'PUNE'</code>, and <code>'Pune'</code> show up as 3 separate cities in GROUP BY until you normalize with <code>.strip().title()</code>!</div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Clean &amp; Deduplicate Kirana Cities</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Clean &amp; Deduplicate Kirana Cities">raw_cities = [r[&#x27;city&#x27;] for r in RAW_ORDERS]
+clean_cities = sorted({c.strip().title() for c in raw_cities})
+print(&#x27;Raw unique:&#x27;, len(set(raw_cities)), &#x27;→ Clean unique:&#x27;, len(clean_cities))
+print(clean_cities)</textarea>
+      <p class="try-hint" hidden>Check duplicate order IDs using len(ids) - len(set(ids))!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -72,4 +99,30 @@ df["mins_clipped"] = df["mins"].clip(q1 - 1.5*iqr, q3 + 1.5*iqr)</code></pre>
   <p>Production pipelines run automated <b>data contracts</b> (like <code>Pandera</code> or <code>Great Expectations</code>) before every training job. Click <b>Run Audit</b> on our messy Kirana sample:</p>
   <button type="button" class="btn em" id="runValBtn">🛡️ Run Kirana Schema Audit</button>
   <div id="valOut" class="tw" style="margin-top:10px" aria-live="polite"></div>
+
+  <div class="scratch-card" data-foil="🪙 Why fit imputers ONLY on X_train, never the full dataset?">
+    <div class="scratch-reveal"><b>Data Leakage!</b> Computing median/mean on test rows sneaks future distribution info into training, inflating CV scores falsely.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why fit imputers ONLY on X_train, never the full dataset?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Schema Validation Rules</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Schema Validation Rules">errors = []
+for r in RAW_ORDERS:
+    if r[&#x27;price&#x27;] is None or r[&#x27;price&#x27;] &lt;= 0: errors.append((&#x27;bad_price&#x27;, r[&#x27;id&#x27;]))
+    if r[&#x27;mins&#x27;] is None or r[&#x27;mins&#x27;] &lt; 0 or r[&#x27;mins&#x27;] &gt; 120: errors.append((&#x27;bad_mins&#x27;, r[&#x27;id&#x27;]))
+    if r[&#x27;rating&#x27;] is not None and not (1 &lt;= r[&#x27;rating&#x27;] &lt;= 5): errors.append((&#x27;bad_rating&#x27;, r[&#x27;id&#x27;]))
+print(&#x27;Validation errors found:&#x27;, len(errors), errors[:5])</textarea>
+      <p class="try-hint" hidden>Add a rule requiring r['qty'] >= 1 and check if every row passes!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

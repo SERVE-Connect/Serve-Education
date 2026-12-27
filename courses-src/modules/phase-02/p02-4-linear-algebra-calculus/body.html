@@ -30,23 +30,55 @@
   <h2><span class="n">1</span>Vectors, Dot Products &amp; Matrices</h2>
   <p>In ML, a single row is a <b>vector</b> (e.g. <code>x = [1500, 3]</code>). A full table is a <b>matrix</b> <code>X</code>. Computing predictions is just a <b>dot product</b>: <code>w · x = w₁x₁ + w₂x₂</code> — which also measures how closely two embeddings point in the same direction!</p>
   <div class="why"><b>Matrix multiplication rule:</b> To multiply <code>(m × n)</code> by <code>(n × p)</code>, the inner dimensions <b>must match</b> (<code>n == n</code>), yielding shape <code>(m × p)</code>!</div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Dot Product = Similarity Score</span>Every RAG vector database and Netflix recommender runs dot products: pointing the same way = huge positive score, perpendicular (90°) = 0 (unrelated), opposite = negative!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Dot Product &amp; Cosine</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Dot Product &amp; Cosine">import math
+a, b = [3, 4], [6, 8]
+dot = sum(x*y for x,y in zip(a,b))
+na = math.sqrt(sum(x*x for x in a))
+nb = math.sqrt(sum(y*y for y in b))
+print(&#x27;Dot:&#x27;, dot, &#x27;| Cosine sim:&#x27;, round(dot/(na*nb), 3))</textarea>
+      <p class="try-hint" hidden>Change b to [-4, 3] (perpendicular) and watch cosine similarity snap to 0.0!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>3D Matrix Transformation Grid &amp; Eigenvectors</h2>
+  <h2><span class="n">2</span>2D Matrix Transformation Grid &amp; Determinant</h2>
   <p>Drag <b>Scale X (a)</b> and <b>Shear (b)</b> for matrix <code>[[a, b], [0, d]]</code>. Watch the entire grid stretch and tilt — while the <b>gold Eigenvector axis stays locked along its line</b> (scaled only by eigenvalue λ)!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage tall">
-      <canvas id="canvas-mat-3d" aria-label="Interactive 2D/3D matrix transformation grid showing eigenvectors staying invariant"></canvas>
+  <div class="viz2d-box" data-viz2d="mat2d">
+    <p class="note" style="margin:0 0 8px">Watch the unit square warp & area scale by |det(A)| in crisp 2D (while the 3D Gradient Surface below stays 3D!).</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — 2×2 Matrix Multiply &amp; det</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="matInfo">Eigenvalues λ₁ = 1.50, λ₂ = 1.00</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="2×2 Matrix Multiply &amp; det">A = [[1.2, 0.7], [0.0, 1.0]]
+v = [2, 1]
+Av = [A[0][0]*v[0] + A[0][1]*v[1], A[1][0]*v[0] + A[1][1]*v[1]]
+det = A[0][0]*A[1][1] - A[0][1]*A[1][0]
+print(&#x27;A·v =&#x27;, Av, &#x27;| det(A) =&#x27;, round(det, 2))</textarea>
+      <p class="try-hint" hidden>Try A = [[1, 2], [2, 4]] and check what det(A) equals (singular!)</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
-  </div>
-  <div class="sliders-grid">
-    <div class="slider"><label for="matA"><b>Scale X (a)</b><span class="mono" id="matAV">1.5</span></label><input id="matA" type="range" min="0.5" max="2.0" step="0.1" value="1.5"></div>
-    <div class="slider"><label for="matB"><b>Shear (b)</b><span class="mono" id="matBV">0.5</span></label><input id="matB" type="range" min="-1.0" max="1.0" step="0.1" value="0.5"></div>
-    <div class="slider"><label for="matD"><b>Scale Y (d)</b><span class="mono" id="matDV">1.0</span></label><input id="matD" type="range" min="0.5" max="2.0" step="0.1" value="1.0"></div>
   </div>
 </section>
 
@@ -63,6 +95,30 @@
     </div>
     <div class="hud-row">
       <span class="hud-pill saf" id="gradInfo">(x, y) = (2.20, 1.80) · f = 6.78</span>
+    </div>
+  </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep Gradient Surface in 3D?</span>Unlike matrices on a flat grid, a loss function <code>L(w₁, w₂)</code> genuinely curves as a 3D bowl — so orbiting it lets you see valleys, saddles & why Gradient Descent walks straight downhill!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — 2D Gradient Descent Step</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="2D Gradient Descent Step">w1, w2, lr = 4.0, -3.0, 0.15
+for step in range(1, 6):
+    g1, g2 = 2*w1, 4*w2  # ∂/∂w of w1² + 2·w2²
+    w1 -= lr * g1
+    w2 -= lr * g2
+    loss = w1**2 + 2*w2**2
+    print(f&#x27;step {step}: w=({w1:.2f},{w2:.2f}) loss={loss:.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Raise lr from 0.15 to 0.55 and watch w2 overshoot and bounce wildly!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>

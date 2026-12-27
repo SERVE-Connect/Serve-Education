@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Modules &amp; venv</a><a href="#s2">2. 3D OOP Lab</a><a href="#s3">3. Mini Projects</a><a href="#drills">4. 55 Python Drills</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Modules &amp; venv</a><a href="#s2">2. 2D OOP Lab</a><a href="#s3">3. Mini Projects</a><a href="#drills">4. 55 Python Drills</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -40,24 +40,34 @@ pip freeze &gt; requirements.txt</code></pre>
 import math
 from statistics import mean
 import numpy as np          # community alias convention</code></pre>
+
+  <div class="tree-viz"><details open><summary>📦 Python Packaging Hierarchy</summary><details open><summary>Module (.py file)</summary><p>A single reusable Python file like <code>utils.py</code> imported with <code>import utils</code>.</p></details><details><summary>Package (folder + __init__.py)</summary><p>A bundle of modules like <code>sklearn.linear_model</code>.</p></details><details><summary>Virtual Environment (.venv)</summary><p>Isolated Python + pip sandbox per project so Pandas 1.x and 2.x never collide!</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Modules &amp; Standard Library</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Modules &amp; Standard Library">import math, statistics
+marks = [72, 85, 91, 68, 84]
+print(&#x27;Mean:&#x27;, statistics.mean(marks))
+print(&#x27;Sqrt(144):&#x27;, math.sqrt(144))</textarea>
+      <p class="try-hint" hidden>Try adding statistics.median(marks) and statistics.stdev(marks)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>OOP Basics &amp; 3D Class Blueprint Explorer</h2>
+  <h2><span class="n">2</span>OOP Basics &amp; 2D Class Blueprint Explorer</h2>
   <p>Scikit-learn itself is pure OOP: <code>model = LinearRegression()</code> instantiates a class; <code>model.fit(X, y)</code> updates its internal state; <code>model.predict(X_new)</code> reuses it! Toggle instances below in 3D:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-oop="blueprint">Class Blueprint</button>
-        <button type="button" class="mode-btn" data-oop="instances">Spawn 3 Objects</button>
-        <button type="button" class="mode-btn" data-oop="inherit">Inheritance Tree</button>
-      </div>
-    </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-oop-3d" aria-label="Interactive 3D OOP class blueprint and object instance visualizer"></canvas>
-    </div>
-    <div class="hud-row"><span class="hud-pill saf" id="oopInfo">Class = Blueprint · Defines __init__ attributes &amp; methods</span></div>
-  </div>
+  <div class="viz2d-box" data-viz2d="uml">
+    <p class="note" style="margin:0 0 8px">Click + New Account() to stamp independent object instances from one blueprint class!</p></div>
 <pre class="code"><code>class Student:
     def __init__(self, name, score):
         self.name = name          # instance attribute
@@ -72,6 +82,34 @@ class Scholar(Student):           # inheritance!
 
 s1 = Scholar("Ananya", 94)
 print(s1.name, s1.passed(), s1.badge())  # Ananya True Merit</code></pre>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>__init__(self)</b><small>Tap to flip</small></div><div class="flip-back"><b>Constructor</b>Runs automatically when creating a new object to attach starter attributes.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>self</b><small>Tap to flip</small></div><div class="flip-back"><b>This Instance</b>Points to the specific object receiving the method call so instances stay isolated.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Inheritance</b><small>Tap to flip</small></div><div class="flip-back"><b>Reuse & Extend</b>Child class borrows parent methods and overrides only what differs.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Build a Mini Class</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Build a Mini Class">class Flat:
+    def __init__(self, area, bhk):
+        self.area = area
+        self.bhk = bhk
+    def price_lakh(self, rate=0.065):
+        return round(self.area * rate, 1)
+
+f1 = Flat(950, 2)
+f2 = Flat(1400, 3)
+print(f1.bhk, &#x27;BHK → ₹&#x27;, f1.price_lakh(), &#x27;L&#x27;)
+print(f2.bhk, &#x27;BHK → ₹&#x27;, f2.price_lakh(), &#x27;L&#x27;)</textarea>
+      <p class="try-hint" hidden>Add a new method price_per_bhk(self) and test it on f1 and f2!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -83,6 +121,27 @@ print(s1.name, s1.passed(), s1.badge())  # Ananya True Merit</code></pre>
   <div class="mini-proj" style="border-left-color:var(--emerald)">
     <h4 style="margin-bottom:4px">Mini Project B · Student Marks &amp; Grade Analyzer</h4>
     <p class="note">Read a CSV of student marks, compute mean/median/topper per subject with <code>statistics</code>, assign A/B/C grades, and output a clean JSON summary report.</p>
+  </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Ship Small, Ship Real</span>Don't wait for a 1,000-line masterpiece! A clean 60-line CLI expense tracker pushed to GitHub with a README proves real engineering skill.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Mini Expense Tracker</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Mini Expense Tracker">expenses = [(&#x27;Chai&#x27;, 40), (&#x27;Metro&#x27;, 60), (&#x27;Book&#x27;, 350)]
+total = sum(amt for _, amt in expenses)
+top = max(expenses, key=lambda x: x[1])
+print(f&#x27;Total: ₹{total} | Biggest: {top[0]} (₹{top[1]})&#x27;)</textarea>
+      <p class="try-hint" hidden>Add a grocery tuple to expenses and compute the average spend!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 

@@ -46,7 +46,7 @@
     b.onclick=function(){
       oopMode=b.dataset.oop;
       Array.prototype.slice.call(document.querySelectorAll('[data-oop]')).forEach(function(x){ x.classList.toggle('on',x===b); });
-      document.getElementById('oopInfo').textContent=INFO[oopMode];
+      (document.getElementById('oopInfo')||{}).textContent=INFO[oopMode];
       cOop.redraw(); C.award('explorer');
     };
   });

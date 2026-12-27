@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. If &amp; Loops</a><a href="#s2">2. 3D Call Stack</a><a href="#s3">3. Try / Except</a><a href="#s4">4. CSV &amp; JSON Files</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. If &amp; Loops</a><a href="#s2">2. 2D Call Stack</a><a href="#s3">3. Try / Except</a><a href="#s4">4. CSV &amp; JSON Files</a><a href="#practice">Practice</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -37,33 +37,64 @@ for idx, amt in enumerate(valid, start=1):
     if amt == 0:
         continue
     print(f"#{idx}: ₹{amt} ({tier})")</code></pre>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 UPI Fraud Rule Analogy</span>Every bank uses <code>if/elif/else</code> guardrails: flag orders over ₹50,000 at midnight, else approve normally. List comprehensions let you filter 10,000 transactions in one crisp readable line!</div>
+
+  <div class="scratch-card" data-foil="🪙 Quick guess: [x*x for x in range(4) if x % 2 == 0] = ?">
+    <div class="scratch-reveal"><b>[0, 4]!</b> Only even values 0 and 2 pass <code>if x % 2 == 0</code>, giving 0²=0 and 2²=4.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Quick guess: [x*x for x in range(4) if x % 2 == 0] = ?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Loops &amp; Comprehensions</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Loops &amp; Comprehensions">orders = [450, 1200, 300, 2800, 750]
+big = [x for x in orders if x &gt;= 1000]
+print(&#x27;Big orders:&#x27;, big, &#x27;| Total:&#x27;, sum(big))</textarea>
+      <p class="try-hint" hidden>Lower the threshold from 1000 to 500 and add len(big) to see how many match!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>Functions &amp; 3D Call-Stack Visualizer</h2>
+  <h2><span class="n">2</span>Functions &amp; 2D Call-Stack Visualizer</h2>
   <p>Every time a function calls another function, Python pushes a fresh frame onto the <b>call stack</b>. Click the step buttons below to watch frames stack up — or watch an uncaught error unwind the stack!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-stk="0">1. main()</button>
-        <button type="button" class="mode-btn" data-stk="1">2. load_data()</button>
-        <button type="button" class="mode-btn" data-stk="2">3. parse_price()</button>
-        <button type="button" class="mode-btn" data-stk="3">4. Catch ValueError!</button>
-      </div>
-    </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-stack-3d" aria-label="Interactive 3D call stack and exception unwind visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="stkInfo">Frame 1: main() starts the pipeline</span>
-    </div>
-  </div>
+  <div class="viz2d-box" data-viz2d="stack">
+    <p class="note" style="margin:0 0 8px">Why 2D? Function call frames stack flat like sticky notes — LIFO push/pop reads instantly clear without 3D orbit!</p></div>
 <pre class="code"><code>def discount_price(price, pct=10, *args, **kwargs):
     """Reusable function with default parameter."""
     return round(price * (1 - pct / 100), 2)
 
 print(discount_price(1000))        # 900.0
 print(discount_price(1000, pct=25))# 750.0</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Functions &amp; Default Args</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Functions &amp; Default Args">def apply_gst(amount, rate=0.18):
+    return round(amount * (1 + rate), 2)
+
+print(&#x27;Standard 18%:&#x27;, apply_gst(1000))
+print(&#x27;Food 5%:&#x27;, apply_gst(1000, rate=0.05))</textarea>
+      <p class="try-hint" hidden>Try adding a 3rd parameter discount=0 so apply_gst(1000, discount=100) subtracts before GST!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -78,6 +109,31 @@ print(discount_price(1000, pct=25))# 750.0</code></pre>
         return None
     finally:
         pass  # always runs (cleanup/logging)</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Use Bare <code>except:</code></span>A bare <code>except:</code> swallows KeyboardInterrupt and hides real bugs! Catch specific exceptions like <code>ValueError</code> or <code>ZeroDivisionError</code> so bad rows log cleanly without silencing crashes.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Safe Parsing with try/except</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Safe Parsing with try/except">raw = [&quot;1200&quot;, &quot;N/A&quot;, &quot;850&quot;, &quot;bad&quot;, &quot;400&quot;]
+clean = []
+for x in raw:
+    try:
+        clean.append(int(x))
+    except ValueError:
+        print(&quot;Skipped bad row:&quot;, x)
+print(&quot;Valid total:&quot;, sum(clean))</textarea>
+      <p class="try-hint" hidden>Add '250' and '0' to raw, or count skipped rows with a counter!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s4">
