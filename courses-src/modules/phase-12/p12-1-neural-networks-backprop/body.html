@@ -27,21 +27,27 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Neural Network Forward &amp; Backward Signal Flow</h2>
+  <h2><span class="n">1</span>Interactive 2D MLP &amp; Activation Explorer</h2>
   <p>Toggle between <b>Forward Pass (cyan)</b> computing the prediction and <b>Backpropagation (rose)</b> sending ∂Loss/∂w gradients backwards to tune every weight!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-mlp="fwd">▶ Forward Pass (x → ŷ → Loss)</button>
-        <button type="button" class="mode-btn" data-mlp="bwd">◀ Backprop Pass (∂L/∂w flows back!)</button>
-        <button type="button" class="mode-btn" data-mlp="van">⚠️ Vanishing Gradient (Deep Sigmoid)</button>
+  <div class="viz2d-box" data-viz2d="mlp">
+    <p class="note" style="margin:0 0 8px">Switch activations (ReLU / Sigmoid / Tanh) on this clean 2D MLP diagram — sharper than spinning spheres!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Single Perceptron Forward</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-mlp-3d" aria-label="Interactive 3D neural network forward and backprop visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="mlpPill">Forward Pass: inputs multiply weights → ReLU → prediction ŷ!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Single Perceptron Forward">x, w, b = [2.0, 3.0], [0.5, -0.2], 0.1
+z = sum(a*c for a,c in zip(x,w)) + b
+relu = max(0.0, z)
+print(f&#x27;z = {z:.2f} → ReLU(z) = {relu:.2f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Flip x[1] to 10.0 to watch negative z get clamped cleanly to 0 by ReLU!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -55,6 +61,30 @@
     <button type="button" class="mode-btn" data-act="gelu">GELU (Transformers!)</button>
   </div>
   <div class="card" id="actCard" aria-live="polite"></div>
+
+  <div class="scratch-card" data-foil="🪙 Why did Sigmoid stall deep 10-layer networks?">
+    <div class="scratch-reveal"><b>Vanishing Gradients!</b> Sigmoid's max slope is only 0.25 — multiplying 0.25 × 0.25 across 10 layers shrinks early gradients near 0!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why did Sigmoid stall deep 10-layer networks?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compare Activation Derivatives</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compare Activation Derivatives">import math
+for z in [-2, 0, 2]:
+    s = 1/(1+math.exp(-z))
+    print(f&#x27;z={z:+d}: ReLU′={int(z&gt;0)} | Sigmoid′={s*(1-s):.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice ReLU′ stays a crisp 1.0 for every positive input!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -69,4 +99,26 @@ for step in range(5):
     w -= lr * (dz * x)        # chain rule: dL/dw = dL/dz * dz/dw
     b -= lr * (dz * 1.0)
     print(f"step {step}: z={z:.2f}, loss={loss:.2f}")</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — 1-Neuron Backprop Step (Pure Python)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="1-Neuron Backprop Step (Pure Python)">x, y, w, lr = 2.0, 10.0, 1.5, 0.1
+for step in range(1, 6):
+    pred = w * x
+    loss = (pred - y) ** 2
+    grad = 2 * (pred - y) * x  # chain rule!
+    w -= lr * grad
+    print(f&#x27;step {step}: w={w:.3f}, pred={pred:.2f}, loss={loss:.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Change lr from 0.1 to 0.02 (slow) or 0.3 (explodes!)</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

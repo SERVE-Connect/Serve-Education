@@ -44,6 +44,28 @@
       <span class="hud-pill em" id="tenPill">Tabular 2D: (32, 10) → 32 samples × 10 engineered features</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep Tensor Ranks in 3D?</span>Jumping from 0D scalar → 1D vector → 2D matrix → 3D image tensor <code>(H, W, C)</code> is inherently geometric!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Tensor Element Count</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Tensor Element Count">shapes = {&#x27;scalar&#x27;: (), &#x27;vector&#x27;: (128,), &#x27;batch_tabular&#x27;: (64, 20), &#x27;batch_rgb&#x27;: (32, 224, 224, 3)}
+for k, s in shapes.items():
+    n = 1
+    for d in s: n *= d
+    print(f&#x27;{k:&lt;15} {str(s):&lt;18} → {n:,} floats ({n*4/1024:.1f} KB fp32)&#x27;)</textarea>
+      <p class="try-hint" hidden>Double batch 32 → 64 to see GPU memory double immediately!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -76,6 +98,26 @@ model.fit(X_tr, y_tr, batch_size=32, epochs=10,
           validation_split=0.2)</code></pre>
     </div>
   </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 PyTorch vs Keras in 1 Line</span>Keras is like an automatic car (fast <code>model.fit()</code> prototyping); PyTorch is a manual sports car (explicit training loop beloved by researchers & LLM teams!).</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Count Dense Layer Params</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Count Dense Layer Params">in_f, out_f = 128, 64
+params = in_f * out_f + out_f  # weights + biases
+print(f&#x27;Linear({in_f}, {out_f}) → {params:,} trainable params&#x27;)</textarea>
+      <p class="try-hint" hidden>Try (512, 256) to see why parameter counts explode fast in MLP layers!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -84,5 +126,26 @@ model.fit(X_tr, y_tr, batch_size=32, epochs=10,
     <div class="card"><b>Dropout</b><p class="note">Randomly drops 20–50% of activations during training. Always call <code>model.eval()</code> in PyTorch before validating!</p></div>
     <div class="card"><b>BatchNorm / LayerNorm</b><p class="note">Stabilizes internal activations so training converges way faster. CNNs love BatchNorm; Transformers love LayerNorm!</p></div>
     <div class="card"><b>Dense Params Formula</b><p class="note"><code>(in_features × out_features) + out_features (biases)</code>. E.g. 10 → 32 = 352 trainable weights!</p></div>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Dropout Scaling Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Dropout Scaling Check">import random; random.seed(1)
+p_drop = 0.25
+vals = [1.0, 2.0, 3.0, 4.0]
+out = [0.0 if random.random()&lt;p_drop else v/(1-p_drop) for v in vals]
+print(&#x27;In :&#x27;, vals, &#x27;sum=&#x27;, sum(vals))
+print(&#x27;Out:&#x27;, [round(x,2) for x in out], &#x27;sum≈&#x27;, round(sum(out),2))</textarea>
+      <p class="try-hint" hidden>Inverted dropout divides survivors by (1-p) so test-time needs zero scaling!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>

@@ -38,7 +38,7 @@
     b.onclick=function(){
       rgm=b.dataset.rgm;
       Array.prototype.slice.call(document.querySelectorAll('[data-rgm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('rgPill').textContent=MODES[rgm].pill;
+      (document.getElementById('rgPill')||{}).textContent=MODES[rgm].pill;
       cR.redraw(); C.award('explorer');
     };
   });
@@ -53,7 +53,7 @@
       out.textContent=REPLIES[b.dataset.rgt];
       rgm=b.dataset.rgt==='refund'?'ok':(b.dataset.rgt==='wifi'?'miss':'atk');
       Array.prototype.slice.call(document.querySelectorAll('[data-rgm]')).forEach(function(x){x.classList.toggle('on',x.dataset.rgm===rgm);});
-      document.getElementById('rgPill').textContent=MODES[rgm].pill;
+      (document.getElementById('rgPill')||{}).textContent=MODES[rgm].pill;
       cR.redraw(); C.award('explorer');
     };
   });

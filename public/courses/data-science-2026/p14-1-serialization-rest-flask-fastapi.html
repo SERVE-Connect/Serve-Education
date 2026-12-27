@@ -379,6 +379,18 @@ html[data-fs=lg] body{font-size:18px}
 .gs-compare div{border:1px solid var(--line);border-radius:12px;padding:8px;background:#091020;text-align:center}
 .gs-compare small{color:#cbd5e1;font:700 11px "DM Mono",monospace}
 .gs-compare svg{width:100%;max-width:210px;height:auto;margin-top:4px}
+.att-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 4px}
+.att-tok{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:68px;transition:transform .15s,border-color .15s}
+.att-tok.sel{border-color:#ffbe55;transform:translateY(-3px)}
+.att-tok small{font:700 10.5px "DM Mono",monospace;opacity:.9;margin-top:3px}
+.pipe-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;padding:8px 0}
+.pipe-node{padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:center;font-size:.8rem;opacity:.7;transition:all .2s}
+.pipe-node.done{border-color:var(--emerald);opacity:.95}
+.pipe-node.on{border-color:var(--saffron);background:var(--warnbg);opacity:1;transform:translateY(-2px)}
+.cl-list{display:flex;flex-direction:column;gap:6px}
+.cl-item{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.87rem}
+.cl-item.on{border-color:var(--emerald);background:var(--okbg)}
+.cl-item input{width:16px;height:16px;accent-color:#10b981}
 /* Print-Friendly E-Book View */
 @media print{
   .v3-nav,.pts,.bar,.viz3d-zoom,.ebook-footer,.copy,.try-it,.dlg,.gls,.toast{display:none!important}
@@ -465,23 +477,10 @@ html[data-fs=lg] body{font-size:18px}
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D ML Request → Validation → Model → Response Pipeline</h2>
+  <h2><span class="n">1</span>Interactive REST API Request/Response Flow</h2>
   <p>Drag to orbit! Switch HTTP scenarios below to watch a live packet travel from the <b>Client App</b> through <b>API Gateway</b>, <b>Pydantic Validator</b>, and <b>In-Memory Joblib Model</b> — or bounce straight back with <b>HTTP 422</b> before touching your model!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-apim="ok">POST /predict (200 OK)</button>
-        <button type="button" class="mode-btn" data-apim="bad">POST /predict (422 Invalid!)</button>
-        <button type="button" class="mode-btn" data-apim="health">GET /health (200)</button>
-      </div>
-    </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-api-3d" aria-label="Interactive 3D ML REST API pipeline"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="apiPill">200 OK · Client → Gateway → Pydantic ✓ → Joblib (3 ms) → {"price_lakh": 96.4}</span>
-    </div>
-  </div>
+  <div class="viz2d-box" data-viz2d="apiflow">
+    <p class="note" style="margin:0 0 8px">Toggle Valid Request (200) vs Bad Input (422) to see how FastAPI Pydantic stops corrupt payloads at the door!</p></div>
   <div class="tw">
     <table>
       <thead><tr><th>HTTP Code</th><th>Meaning</th><th>Typical ML API Trigger</th></tr></thead>
@@ -494,6 +493,28 @@ html[data-fs=lg] body{font-size:18px}
         <tr><td><b>500 Server Error</b></td><td>Bug/crash</td><td>Model file missing or unhandled <code>NaN</code> crash</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simulate JSON API Request Validation</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simulate JSON API Request Validation">def predict_api(payload):
+    area = payload.get(&#x27;area_sqft&#x27;)
+    if not isinstance(area, (int, float)) or area &lt;= 0:
+        return 422, {&#x27;error&#x27;: &#x27;area_sqft must be &gt; 0&#x27;}
+    return 200, {&#x27;price_lakh&#x27;: round(area * 0.064, 1)}
+print(predict_api({&#x27;area_sqft&#x27;: 1150}))
+print(predict_api({&#x27;area_sqft&#x27;: -50}))</textarea>
+      <p class="try-hint" hidden>Add validation checking bhk is an int between 1 and 6!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -537,6 +558,28 @@ html[data-fs=lg] body{font-size:18px}
         <tr><td>Best Use</td><td>Tiny legacy tools / templates</td><td>Production ML, microservices &amp; GenAI backends</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Unpickle Untrusted Files!</span>Python's <code>pickle.load()</code> can execute arbitrary code inside crafted files! Only load artifacts you trained/signed yourself — prefer ONNX or safetensors for model sharing.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Serialize Model Weights via JSON</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Serialize Model Weights via JSON">import json
+weights = {&#x27;slope&#x27;: 0.064, &#x27;intercept&#x27;: 2.1, &#x27;version&#x27;: &#x27;v3.1&#x27;}
+s = json.dumps(weights)
+loaded = json.loads(s)
+print(&#x27;Safe reload:&#x27;, loaded, &#x27;| 1000 sqft →&#x27;, loaded[&#x27;slope&#x27;]*1000 + loaded[&#x27;intercept&#x27;])</textarea>
+      <p class="try-hint" hidden>JSON is human-readable, language-agnostic, and immune to pickle code execution!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -588,6 +631,23 @@ def predict_flask():
     if data.get("area_sqft", 0) &lt;= 100:
         return jsonify({"error": "area_sqft must be &gt; 100"}), 422
     return jsonify({"price_lakh": 96.4, "model_version": bundle["version"]}), 200</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Flask vs FastAPI Status Codes</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Flask vs FastAPI Status Codes">codes = {200:&#x27;OK&#x27;, 400:&#x27;Bad Request&#x27;, 401:&#x27;Unauthorized&#x27;, 422:&#x27;Validation Error&#x27;, 500:&#x27;Server Bug&#x27;}
+for k, v in codes.items(): print(f&#x27;HTTP {k}: {v}&#x27;)</textarea>
+      <p class="try-hint" hidden>FastAPI auto-generates OpenAPI docs at /docs — huge win over plain Flask!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 
@@ -3044,6 +3104,394 @@ window.SERVE_PY = (function(){
       var sg = document.createElement('div'); sg.className='sliders-grid';
       sg.appendChild(sliderRow('Folds (k)', 3, 7, 1, 5, function(v){ return 'k = '+v; }, function(v){ k=v; active=0; draw(); }));
       root.appendChild(top); root.appendChild(sg); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    /* PR-D Visualizers (Phases 9–20) */
+    boost: function(root){
+      var step = 1, mode = 0;
+      var resid = [[42, -30, 18, -12, 26], [24, -17, 10, -7, 15], [13, -9, 6, -4, 8], [7, -5, 3, -2, 4]];
+      var out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var rs = resid[step];
+        var mae = rs.reduce(function(a,b){return a+Math.abs(b);},0)/rs.length;
+        if(mode===1){
+          out.innerHTML = '<div class="gb-wrap"><div class="gb-box"><b>Bagging (Random Forest)</b><span>Trees train <b>in parallel</b> on bootstrap copies → slashes <b>variance</b></span></div><div class="gb-arrow">vs</div><div class="gb-box ok"><b>Boosting (XGBoost / LGBM)</b><span>Trees train <b>sequentially</b> on residuals → slashes <b>bias</b></span></div></div>';
+          info.textContent = 'Rule of thumb: Random Forest wins quickly on noisy data with minimal tuning; XGBoost/LightGBM/CatBoost win tabular leaderboards when tuned!';
+          return;
+        }
+        out.innerHTML = '<div class="sc-bars">' + rs.map(function(r,i){
+          var w = Math.max(6, Math.abs(r)/45*100);
+          return '<div class="sc-row"><span class="mono">y'+i+'</span><div class="sc-track"><i style="width:'+w.toFixed(1)+'%;background:'+(r>=0?'#34d399':'#fb7185')+'"></i></div><b class="mono">'+(r>=0?'+':'')+r+'L</b></div>';
+        }).join('') + '</div>';
+        info.textContent = 'Round ' + step + ': Each new weak tree predicts the leftover residual errors (scaled by learning rate η=0.45). Mean |Error| dropped to ₹' + mae.toFixed(1) + 'L!';
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(['Sequential Boosting','Bagging vs Boosting'], 0, function(i){ mode=i; draw(); }));
+      var sg = document.createElement('div'); sg.className='sliders-grid';
+      sg.appendChild(sliderRow('Boosting Rounds', 0, 3, 1, 1, function(v){ return 'Trees: '+(v===0?'Base':v); }, function(v){ step=v; draw(); }));
+      root.appendChild(top); root.appendChild(sg); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    shap: function(root){
+      var idx = 0;
+      var cases = [
+        {name:'Baner 3BHK (1450 sqft)', base:50, feats:[['area_sqft=1450',+18],['metro_km=0.4',+9],['bhk=3',+4],['age_yrs=12',-6],['floor=1',-3]]},
+        {name:'Distant 1BHK (520 sqft)', base:50, feats:[['area_sqft=520',-16],['metro_km=6.2',-8],['bhk=1',-5],['age_yrs=1',+6],['parking=yes',+2]]}
+      ];
+      var out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var cs = cases[idx], tot = cs.base + cs.feats.reduce(function(a,b){return a+b[1];},0);
+        out.innerHTML = '<div class="sc-bars"><div class="sc-row"><span class="mono">Base</span><div class="sc-track"><i style="width:55%;background:#94a3b8"></i></div><b class="mono">₹'+cs.base+'L</b></div>' +
+          cs.feats.map(function(f){
+            var w = Math.max(8, Math.abs(f[1])/20*100);
+            return '<div class="sc-row"><span class="mono" style="grid-column:auto;font-size:10.5px">'+esc(f[0].split('=')[0])+'</span><div class="sc-track"><i style="width:'+w.toFixed(1)+'%;background:'+(f[1]>=0?'#34d399':'#fb7185')+'"></i></div><b class="mono">'+(f[1]>=0?'+':'')+f[1]+'L</b></div>';
+          }).join('') +
+          '<div class="sc-row"><span class="mono">Pred</span><div class="sc-track"><i style="width:'+Math.min(100,tot/85*100).toFixed(1)+'%;background:#ffbe55"></i></div><b class="mono">₹'+tot+'L</b></div></div>';
+        info.textContent = cs.name + ': SHAP guarantees exact additivity — Base (₹' + cs.base + 'L) + sum of feature pushes = exact prediction ₹' + tot + 'L!';
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(cases.map(function(c){return c.name;}), 0, function(i){ idx=i; draw(); }));
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    tsdecomp: function(root){
+      var view = 0, win = 4;
+      var cv = mkCv(640, 220, 'Time series decomposition plot');
+      var info = mkInfo();
+      var raw = []; for(var t=0;t<24;t++) raw.push(100 + t*3.2 + Math.sin(t*Math.PI/3)*22 + ((t%3===0)?6:-4));
+      function draw(){
+        var ctx = dprCanvas(cv, 640, 220); if(!ctx) return;
+        ctx.fillStyle='#091020'; ctx.fillRect(0,0,640,220);
+        function px(i){ return 42 + i/23*556; }
+        function py(v, lo, hi){ return 188 - (v-lo)/(hi-lo)*150; }
+        var series = raw, col = '#67e8f9', lo = 75, hi = 205, lbl = 'Raw Sales + Moving Average (gold)';
+        if(view===1){ series = raw.map(function(_,t){return 100+t*3.2;}); col='#34d399'; lbl='Trend Component (long-run growth)'; }
+        if(view===2){ series = raw.map(function(_,t){return Math.sin(t*Math.PI/3)*22;}); col='#a78bfa'; lo=-30; hi=30; lbl='Seasonality Component (repeating cycle)'; }
+        if(view===3){ series = raw.map(function(_,t){return (t%3===0)?6:-4;}); col='#fb7185'; lo=-12; hi=12; lbl='Residual Noise (random surprises)'; }
+        ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.beginPath();
+        series.forEach(function(v,i){ if(i===0) ctx.moveTo(px(i),py(v,lo,hi)); else ctx.lineTo(px(i),py(v,lo,hi)); });
+        ctx.stroke();
+        if(view===0){
+          ctx.strokeStyle='#ffbe55'; ctx.lineWidth=2.2; ctx.beginPath();
+          for(var j=win-1;j<24;j++){
+            var s=0; for(var k=j-win+1;k<=j;k++) s+=raw[k];
+            var ma=s/win;
+            if(j===win-1) ctx.moveTo(px(j),py(ma,lo,hi)); else ctx.lineTo(px(j),py(ma,lo,hi));
+          }
+          ctx.stroke();
+        }
+        ctx.fillStyle='#cbd5e1'; ctx.font='700 12px "DM Mono",monospace'; ctx.fillText(lbl, 42, 20);
+        info.textContent = view===0 ? 'Moving Average (window=' + win + ') smooths away seasonal spikes and noise so the upward trend pops out clearly!' : 'Additive decomposition splits every timestamp: y(t) = Trend(t) + Seasonality(t) + Residual(t).';
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(['Raw + MA','Trend','Seasonality','Noise'], 0, function(i){ view=i; draw(); }));
+      var sg = document.createElement('div'); sg.className='sliders-grid';
+      sg.appendChild(sliderRow('MA Window', 2, 8, 1, 4, function(v){ return v+' periods'; }, function(v){ win=v; draw(); }));
+      root.appendChild(top); root.appendChild(sg); root.appendChild(cv); root.appendChild(info); draw();
+    },
+
+    forecast: function(root){
+      var h = 6;
+      var cv = mkCv(640, 210, 'Forecast horizon and confidence fan');
+      var info = mkInfo();
+      var hist = [102,108,116,112,124,132,129,140,148,144,158,166];
+      function draw(){
+        var ctx = dprCanvas(cv, 640, 210); if(!ctx) return;
+        ctx.fillStyle='#091020'; ctx.fillRect(0,0,640,210);
+        var tot = 12 + h;
+        function px(i){ return 42 + i/(tot-1)*556; }
+        function py(v){ return 188 - (v-90)/145*150; }
+        // Fan
+        ctx.fillStyle='rgba(255,153,51,.22)'; ctx.beginPath();
+        for(var f=0;f<=h;f++){ var yhat=166+f*5.4, wid=f*4.2; var x=px(11+f); if(f===0) ctx.moveTo(x,py(yhat+wid)); else ctx.lineTo(x,py(yhat+wid)); }
+        for(var f2=h;f2>=0;f2--){ var yhat2=166+f2*5.4, wid2=f2*4.2; ctx.lineTo(px(11+f2),py(yhat2-wid2)); }
+        ctx.closePath(); ctx.fill();
+        // History
+        ctx.strokeStyle='#67e8f9'; ctx.lineWidth=2.8; ctx.beginPath();
+        hist.forEach(function(v,i){ if(i===0) ctx.moveTo(px(i),py(v)); else ctx.lineTo(px(i),py(v)); });
+        ctx.stroke();
+        // Forecast line
+        ctx.strokeStyle='#ffbe55'; ctx.setLineDash([6,4]); ctx.lineWidth=2.6; ctx.beginPath();
+        ctx.moveTo(px(11),py(166));
+        for(var f3=1;f3<=h;f3++) ctx.lineTo(px(11+f3),py(166+f3*5.4));
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle='#cbd5e1'; ctx.font='700 12px "DM Mono",monospace';
+        ctx.fillText('History (cyan)  →  Forecast +' + h + ' months (gold)  |  95% fan widens ±' + (h*4.2).toFixed(0), 42, 20);
+        info.textContent = 'Further horizons compound uncertainty! Always validate ARIMA/SARIMA/Prophet using walk-forward time splits — never random train_test_split!';
+      }
+      var sg = document.createElement('div'); sg.className='sliders-grid';
+      sg.appendChild(sliderRow('Forecast Horizon', 2, 10, 1, 6, function(v){ return '+'+v+' mo'; }, function(v){ h=v; draw(); }));
+      root.appendChild(sg); root.appendChild(cv); root.appendChild(info); draw();
+    },
+
+    tfidf: function(root){
+      var idx = 0;
+      var docs = [
+        {name:'Doc 1: Fast delivery', terms:[['the',0.00],['delivery',0.12],['was',0.00],['blazing',0.72],['fast',0.48]]},
+        {name:'Doc 2: Late refund', terms:[['the',0.00],['refund',0.68],['delivery',0.12],['delayed',0.74],['days',0.41]]},
+        {name:'Doc 3: Fresh mango', terms:[['fresh',0.63],['alphonso',0.89],['mango',0.76],['the',0.00],['best',0.32]]}
+      ];
+      var out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var d = docs[idx];
+        out.innerHTML = '<div class="sc-bars">' + d.terms.map(function(t){
+          return '<div class="sc-row"><span class="mono" style="width:auto">'+t[0]+'</span><div class="sc-track"><i style="width:'+Math.max(3,t[1]*100).toFixed(0)+'%;background:'+(t[1]>=0.6?'#34d399':t[1]===0?'#64748b':'#38bdf8')+'"></i></div><b class="mono">'+t[1].toFixed(2)+'</b></div>';
+        }).join('') + '</div>';
+        info.textContent = d.name + ': Common filler words ("the", "was") crush toward 0.00 via IDF, while rare topic keywords ("alphonso", "delayed") light up!';
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(docs.map(function(d){return d.name;}), 0, function(i){ idx=i; draw(); }));
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    mlp: function(root){
+      var act = 0;
+      var acts = ['ReLU: max(0,z)','Sigmoid: 1/(1+e^-z)','Tanh: [-1,+1]'];
+      var cv = mkCv(640, 200, '2D MLP neural network diagram');
+      var info = mkInfo();
+      function draw(){
+        var ctx = dprCanvas(cv, 640, 200); if(!ctx) return;
+        ctx.fillStyle='#091020'; ctx.fillRect(0,0,640,200);
+        var cols = [[110,[55,100,145]],[320,[40,80,120,160]],[530,[78,122]]];
+        // Connections
+        for(var l=0;l<2;l++){
+          cols[l][1].forEach(function(y1,i){
+            cols[l+1][1].forEach(function(y2,j){
+              ctx.strokeStyle = (i+j)%2===0 ? 'rgba(56,189,248,.48)' : 'rgba(255,153,51,.36)';
+              ctx.lineWidth = 1.4 + ((i+j)%3)*0.6;
+              ctx.beginPath(); ctx.moveTo(cols[l][0],y1); ctx.lineTo(cols[l+1][0],y2); ctx.stroke();
+            });
+          });
+        }
+        var names=['Input (3)','Hidden (4 · '+acts[act].split(':')[0]+')','Output (2)'];
+        cols.forEach(function(col, ci){
+          col[1].forEach(function(y){
+            ctx.fillStyle = ci===0?'#38bdf8':ci===1?'#a78bfa':'#34d399';
+            ctx.beginPath(); ctx.arc(col[0], y, 13, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
+          });
+          ctx.fillStyle='#cbd5e1'; ctx.font='700 11.5px "DM Mono",monospace';
+          ctx.fillText(names[ci], col[0]-36, 22);
+        });
+        info.textContent = act===0 ? 'ReLU kills negative activations cleanly and prevents vanishing gradients — default hidden-layer workhorse!' : (act===1 ? 'Sigmoid squashes into (0,1) — great for binary OUTPUT probabilities, slow inside deep hidden layers.' : 'Tanh centers around 0 in (-1,+1) — useful in RNN/LSTM gates.');
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(acts, 0, function(i){ act=i; draw(); }));
+      root.appendChild(top); root.appendChild(cv); root.appendChild(info); draw();
+    },
+
+    attn: function(root){
+      var words = ['The','flat','near','metro','was','quiet'];
+      var W = [
+        [0.4,0.4,0.1,0.05,0.03,0.02],
+        [0.08,0.3,0.12,0.22,0.06,0.22],
+        [0.04,0.25,0.2,0.45,0.02,0.04],
+        [0.02,0.28,0.22,0.38,0.03,0.07],
+        [0.03,0.36,0.05,0.1,0.16,0.3],
+        [0.02,0.46,0.06,0.18,0.12,0.16]
+      ];
+      var sel = 5, out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var row = W[sel];
+        out.innerHTML = '<div class="att-row">' + words.map(function(w,i){
+          var a = row[i];
+          return '<button type="button" class="att-tok'+(i===sel?' sel':'')+'" data-wi="'+i+'" style="background:rgba(56,189,248,'+(0.08+a*0.85).toFixed(2)+')"><b>'+w+'</b><small>'+(a*100).toFixed(0)+'%</small></button>';
+        }).join('') + '</div>';
+        Array.prototype.forEach.call(out.querySelectorAll('[data-wi]'), function(b){
+          b.onclick = function(){ sel=+b.dataset.wi; draw(); if(C.award) C.award('explorer'); };
+        });
+        var best = 0; row.forEach(function(v,i){ if(i!==sel && v>row[best]) best=i; });
+        info.textContent = 'Query "' + words[sel] + '" pays strongest attention to "' + words[best] + '" (' + (row[best]*100).toFixed(0) + '%) — softmax(QKᵀ / √d) lets every token read context directly!';
+      }
+      root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    ragflow: function(root){
+      var steps = [
+        ['1. Chunk Docs','Split PDFs into 400-token overlapping chunks with page metadata so answers cite exact sources.'],
+        ['2. Embed','Convert each chunk into a dense vector (e.g. 768–1536 floats) capturing semantic meaning.'],
+        ['3. Vector Search','Embed the user question and fetch top-k closest chunks by cosine similarity in FAISS/Chroma/pgvector.'],
+        ['4. Ground Prompt','Inject ONLY retrieved chunks into the prompt with rule: "Answer strictly from context or say I don\'t know."'],
+        ['5. Cited Answer','LLM synthesizes a fresh answer citing [Doc p.4] — slashing hallucinations & keeping facts up-to-date!']
+      ];
+      var s = 0, out = document.createElement('div'), info = mkInfo();
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(steps.map(function(x){return x[0];}), 0, function(i){ s=i; draw(); }));
+      function draw(){
+        out.innerHTML = '<div class="pipe-strip">' + steps.map(function(x,i){ return '<div class="pipe-node'+(i===s?' on':i<s?' done':'')+'"><b>'+x[0]+'</b></div>'; }).join('') + '</div>';
+        info.textContent = steps[s][0] + ' — ' + steps[s][1];
+      }
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    agentloop: function(root){
+      var steps = [
+        ['Thought','User asks: "Compare Q3 revenue vs target." I need live DB numbers before answering.'],
+        ['Tool Call','sql_query("SELECT SUM(amount_inr) FROM payments WHERE paid_status=\'Success\'")'],
+        ['Observation','Tool returned: ₹48,200 (Target was ₹45,000 → +7.1% beat!).'],
+        ['Final Answer','Q3 succeeded revenue hit ₹48,200 — beating the ₹45,000 target by ₹3,200 (+7.1%).']
+      ];
+      var s = 0, out = document.createElement('div'), info = mkInfo();
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(steps.map(function(x){return x[0];}), 0, function(i){ s=i; draw(); }));
+      function draw(){
+        out.innerHTML = '<div class="stk-col">' + steps.slice(0, s+1).map(function(x,i){
+          return '<div class="stk-frame'+(i===s?' top':'')+'"><span class="stk-tag">'+x[0]+'</span><code style="margin-left:0">'+esc(x[1])+'</code></div>';
+        }).join('') + '</div>';
+        info.textContent = 'ReAct Pattern: Agents iterate Thought → Action → Observation until confident — always set max_steps & read-only tools!';
+      }
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    apiflow: function(root){
+      var ok = 0, out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var req = ok===0 ? '{"area_sqft": 1150, "bhk": 2, "city": "Pune"}' : '{"area_sqft": -50, "bhk": "two"}';
+        var res = ok===0 ? 'HTTP 200 OK\n{"predicted_price_lakh": 74.2, "model_ver": "v3.1"}' : 'HTTP 422 Unprocessable Entity\n{"detail": "area_sqft must be > 0; bhk must be int"}';
+        out.innerHTML = '<div class="gb-wrap"><div class="gb-box"><b>POST /predict</b><code>'+esc(req)+'</code></div><div class="gb-arrow">→ Pydantic + joblib →</div><div class="gb-box '+(ok===0?'ok':'')+'"><b>Response</b><code>'+esc(res)+'</code></div></div>';
+        info.textContent = ok===0 ? 'Valid payload passes Pydantic schema validation, runs model.predict(), and returns fast JSON (<15 ms)!' : 'FastAPI rejects corrupt inputs at the door with HTTP 422 BEFORE they can crash your model!';
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(['Valid Request (200)','Bad Input (422)'], 0, function(i){ ok=i; draw(); }));
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    docker: function(root){
+      var layers = [
+        ['1. FROM python:3.12-slim','Base OS + Python (~130 MB) — cached across projects!'],
+        ['2. COPY requirements.txt .','Put deps BEFORE app code so code edits keep pip cache!'],
+        ['3. RUN pip install -r requirements.txt','Installs FastAPI/scikit-learn once (~200 MB layer).'],
+        ['4. COPY app/ ./app','Copies your fast-changing code (rebuilds in <1 second!).'],
+        ['5. CMD uvicorn app.main:app --port 8000','Starts reproducible API container identically on laptop & cloud!']
+      ];
+      var s = 1, out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        out.innerHTML = '<div class="stk-col">' + layers.slice().reverse().map(function(l,i){
+          var orig = layers.length - 1 - i;
+          return '<div class="stk-frame'+(orig===s?' top':'')+'"><span class="stk-tag">'+(orig<=2?'CACHED':'LAYER')+'</span><b>'+esc(l[0])+'</b></div>';
+        }).join('') + '</div>';
+        info.textContent = layers[s][1];
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(['Base','Reqs','Pip','App','CMD'], 1, function(i){ s=i; draw(); }));
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    mlopsdag: function(root){
+      var PRESETS = {
+        mlops: [['1. Data Check','Validate schema & nulls'],['2. Pipeline Fit','ColumnTransformer + Model'],['3. MLflow Track','Log params, RMSE, artifact'],['4. Registry','Stage → Production gate'],['5. Serve & Watch','Monitor drift & latency']],
+        aws: [['1. Amazon S3','Store raw CSV/Parquet & model.tar.gz'],['2. Glue / Athena','SQL prep over data lake'],['3. SageMaker Train','Managed GPU/CPU jobs'],['4. Endpoint','Auto-scaling HTTPS API'],['5. CloudWatch','Latency, 5xx & drift alarms']],
+        lakehouse: [['1. Raw Bronze','Ingest raw JSON/CSV streams'],['2. Clean Silver','Deduplicate, validate, join'],['3. Gold Features','Feature tables & ML aggregates'],['4. Vertex / Azure ML','Train & register champion'],['5. Databricks SQL','BI dashboards + governance']]
+      };
+      var nodes = PRESETS[root.dataset.preset || 'mlops'] || PRESETS.mlops;
+      var s = 0, out = document.createElement('div'), info = mkInfo();
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(nodes.map(function(n){return n[0];}), 0, function(i){ s=i; draw(); }));
+      function draw(){
+        out.innerHTML = '<div class="pipe-strip">' + nodes.map(function(n,i){ return '<div class="pipe-node'+(i===s?' on':i<s?' done':'')+'"><b>'+n[0]+'</b></div>'; }).join('') + '</div>';
+        info.textContent = nodes[s][0] + ' — ' + nodes[s][1];
+      }
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    drift: function(root){
+      var shift = 0.6;
+      var cv = mkCv(640, 210, 'Training vs live data drift curves');
+      var info = mkInfo();
+      function draw(){
+        var ctx = dprCanvas(cv, 640, 210); if(!ctx) return;
+        ctx.fillStyle='#091020'; ctx.fillRect(0,0,640,210);
+        function px(x){ return 42 + (x+3)/9*556; }
+        function py(y){ return 178 - y/0.44*140; }
+        ctx.strokeStyle='#67e8f9'; ctx.lineWidth=2.6; ctx.beginPath();
+        for(var x=-3;x<=6;x+=0.1){ if(x===-3) ctx.moveTo(px(x),py(normPdf(x,0,1))); else ctx.lineTo(px(x),py(normPdf(x,0,1))); }
+        ctx.stroke();
+        ctx.strokeStyle = shift >= 1.2 ? '#fb7185' : (shift >= 0.5 ? '#ffbe55' : '#34d399');
+        ctx.lineWidth=2.6; ctx.beginPath();
+        for(var x2=-3;x2<=6;x2+=0.1){ if(x2===-3) ctx.moveTo(px(x2),py(normPdf(x2,shift,1))); else ctx.lineTo(px(x2),py(normPdf(x2,shift,1))); }
+        ctx.stroke();
+        var psi = (shift * shift) * 0.25;
+        var st = psi >= 0.25 ? '🚨 MAJOR DRIFT — RETRAIN!' : (psi >= 0.10 ? '⚠️ MODERATE DRIFT — WATCH' : '✅ STABLE (OK)');
+        ctx.fillStyle='#cbd5e1'; ctx.font='700 12px "DM Mono",monospace';
+        ctx.fillText('Train (cyan) vs Live (color)  |  PSI ≈ ' + psi.toFixed(2) + '  |  ' + st, 42, 22);
+        info.textContent = psi >= 0.25 ? 'PSI ≥ 0.25 means real-world user behavior shifted heavily since training — trigger your automated retraining pipeline!' : (psi >= 0.10 ? 'PSI between 0.10 and 0.25 signals mild covariate drift — inspect top drifted features.' : 'Live distribution closely matches training baseline (PSI < 0.10). Keep serving!');
+      }
+      var sg = document.createElement('div'); sg.className='sliders-grid';
+      sg.appendChild(sliderRow('Live Mean Shift (σ)', 0, 2.2, 0.1, 0.6, function(v){ return '+'+v.toFixed(1)+'σ'; }, function(v){ shift=v; draw(); }));
+      root.appendChild(sg); root.appendChild(cv); root.appendChild(info); draw();
+    },
+
+    gitgraph: function(root){
+      var s = 2;
+      var msgs = [
+        'Start on clean main branch with baseline model (v1.0).',
+        'git checkout -b feat/xgboost — isolate experiments safely off main!',
+        'Commit feature engineering & CV results onto feature branch.',
+        'Open Pull Request → CI runs pytest + lint + review check!',
+        'Merge PR into main & delete branch — clean linear history!'
+      ];
+      var out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var svg = '<svg viewBox="0 0 420 110" class="join-svg" style="max-width:460px;margin:0 auto;display:block">' +
+          '<line x1="40" y1="35" x2="'+(s>=4?380:140)+'" y2="35" stroke="#67e8f9" stroke-width="4"/>' +
+          (s>=1 ? '<path d="M110,35 C135,35 135,78 160,78 L'+(s>=3?290:230)+',78'+(s>=4?' C320,78 320,35 350,35':'')+'" fill="none" stroke="#ffbe55" stroke-width="3.5"/>' : '') +
+          '<circle cx="50" cy="35" r="9" fill="#67e8f9"/><circle cx="110" cy="35" r="9" fill="#67e8f9"/>' +
+          (s>=1?'<circle cx="170" cy="78" r="8" fill="#ffbe55"/>':'') +
+          (s>=2?'<circle cx="230" cy="78" r="8" fill="#ffbe55"/>':'') +
+          (s>=3?'<circle cx="290" cy="78" r="8" fill="#a78bfa"/>':'') +
+          (s>=4?'<circle cx="350" cy="35" r="10" fill="#34d399"/>':'') +
+          '<text x="34" y="20" fill="#67e8f9" font-size="11" font-weight="800">main</text>' +
+          (s>=1?'<text x="150" y="100" fill="#ffbe55" font-size="11" font-weight="800">feat/xgboost</text>':'') + '</svg>';
+        out.innerHTML = svg; info.textContent = msgs[s];
+      }
+      var top = document.createElement('div'); top.className='viz2d-top';
+      top.appendChild(btnBar(['1. Main','2. Branch','3. Commit','4. PR Review','5. Merge'], 2, function(i){ s=i; draw(); }));
+      root.appendChild(top); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    capstone: function(root){
+      var P = {
+        churn:{lbl:'Retention Offer Cutoff', min:0.2, max:0.85, val:0.45, k1:'Saved Users', k2:'Offer Cost', desc:'Lower threshold rescues more churners (high Recall), yet sends extra discount coupons to loyal users!'},
+        fraud:{lbl:'Block Threshold (p)', min:0.15, max:0.95, val:0.70, k1:'Fraud Caught', k2:'False Blocks', desc:'Strict alerts stop big fraud losses — tune so angry legitimate card declines stay low!'},
+        loan:{lbl:'Approval Risk Cutoff', min:0.2, max:0.85, val:0.55, k1:'Safe Loans', k2:'Default Risk', desc:'Tighter cutoffs slash NPAs while trading off approved loan volume — balance expected profit!'},
+        sales:{lbl:'Safety Stock Buffer', min:0.1, max:0.9, val:0.50, k1:'In-Stock Rate', k2:'Overstock Cost', desc:'Higher forecast quantiles cut stockouts during Diwali spikes while raising warehouse holding cost.'},
+        rec:{lbl:'Catalog Diversity Weight', min:0.0, max:1.0, val:0.35, k1:'Relevance Hit@10', k2:'Novelty', desc:'Pure cosine similarity repeats blockbusters; blending novelty keeps homepages fresh & sticky!'},
+        sent:{lbl:'Negative Escalation Cutoff', min:0.2, max:0.9, val:0.50, k1:'Escalations Caught', k2:'Agent Load', desc:'Tune ticket routing so angry reviews reach human support quickly without flooding queues.'},
+        attr:{lbl:'HR Check-in Threshold', min:0.2, max:0.85, val:0.45, k1:'Retained Talent', k2:'Stay Interviews', desc:'Focus proactive stay-interviews on highest-risk teams — explain drivers via SHAP!'}
+      };
+      var cfg = P[root.dataset.preset || 'churn'] || P.churn;
+      var th = cfg.val, out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var r = Math.min(98, Math.max(12, Math.round((1.05 - th) * 105)));
+        var c = Math.min(95, Math.max(8, Math.round((1.0 - th) * 85 + 6)));
+        out.innerHTML = '<div class="sc-bars"><div class="sc-row"><span class="mono" style="width:auto">'+cfg.k1+'</span><div class="sc-track"><i style="width:'+r+'%;background:#34d399"></i></div><b class="mono">'+r+'%</b></div>' +
+          '<div class="sc-row"><span class="mono" style="width:auto">'+cfg.k2+'</span><div class="sc-track"><i style="width:'+c+'%;background:#fb7185"></i></div><b class="mono">'+c+'%</b></div></div>';
+        info.textContent = cfg.desc;
+      }
+      var sg = document.createElement('div'); sg.className='sliders-grid';
+      sg.appendChild(sliderRow(cfg.lbl, cfg.min, cfg.max, 0.05, cfg.val, function(v){ return v.toFixed(2); }, function(v){ th=v; draw(); }));
+      root.appendChild(sg); root.appendChild(out); root.appendChild(info); draw();
+    },
+
+    checklist: function(root){
+      var P = {
+        portfolio:['Clean GitHub README with problem, metrics & GIF demo','Pinned 3+ end-to-end repos (not just titanic.ipynb)','Live Streamlit/HF Space deployed URL working','1 technical blog explaining trade-offs clearly','Quantified resume bullets (Action + Metric + Impact)','LinkedIn headline + Featured projects updated'],
+        iv1:['Write window fn ranking top-2 per group from memory','Explain WHERE vs HAVING vs GROUP BY execution order','Handle None/duplicates/dict.get cleanly in Python','Compute Mean/Median/IQR & explain skewed salaries','Walk through Bayes Base-Rate Fallacy on a 100-grid','Explain p-value & 95% CI in plain English'],
+        case:['Clarify business goal & primary metric FIRST','Estimate baseline + data sources + leakage risks','Start with simple interpretable model before XGB/LLM','Propose offline CV metric + online A/B guardrail','Cover edge cases, cold-start, drift & monitoring','Summarize trade-offs clearly in 60 seconds']
+      };
+      var items = P[root.dataset.preset || 'portfolio'] || P.portfolio;
+      var done = items.map(function(){ return false; });
+      var out = document.createElement('div'), info = mkInfo();
+      function draw(){
+        var n = done.filter(Boolean).length, pct = Math.round(n/items.length*100);
+        out.innerHTML = '<div class="prog" style="margin:4px 0 10px"><i style="width:'+pct+'%"></i></div><div class="cl-list">' +
+          items.map(function(txt,i){ return '<label class="cl-item'+(done[i]?' on':'')+'"><input type="checkbox" data-ci="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(txt)+'</span></label>'; }).join('') + '</div>';
+        Array.prototype.forEach.call(out.querySelectorAll('[data-ci]'), function(cb){
+          cb.onchange = function(){ done[+cb.dataset.ci] = cb.checked; draw(); if(C.award) C.award('explorer'); };
+        });
+        info.textContent = n + '/' + items.length + ' ready (' + pct + '%).' + (pct===100 ? ' 🎉 Ready to shine in applications & interviews!' : ' Tap each item honestly to track your readiness!');
+      }
+      root.appendChild(out); root.appendChild(info); draw();
     }
   };
 
@@ -3111,8 +3559,8 @@ window.SERVE_PY = (function(){
     b.onclick = function(){
       mode = b.dataset.apim;
       Array.prototype.slice.call(document.querySelectorAll('[data-apim]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('apiPill').textContent = MODES[mode].pill;
-      cA.redraw();
+      (document.getElementById('apiPill')||{}).textContent= MODES[mode].pill;
+      if(cA) cA.redraw();
       C.award('explorer');
     };
   });
@@ -3140,8 +3588,8 @@ window.SERVE_PY = (function(){
       mode = 'ok';
     }
     Array.prototype.slice.call(document.querySelectorAll('[data-apim]')).forEach(function(x){ x.classList.toggle('on', x.dataset.apim===mode); });
-    document.getElementById('apiPill').textContent = MODES[mode].pill;
-    cA.redraw();
+    (document.getElementById('apiPill')||{}).textContent= MODES[mode].pill;
+    if(cA) cA.redraw();
   }
   if(areaEl){
     areaEl.oninput = runReq; bhkEl.oninput = runReq; cityEl.onchange = runReq;

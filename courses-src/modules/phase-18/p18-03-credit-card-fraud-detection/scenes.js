@@ -30,7 +30,7 @@
     b.onclick=function(){
       fm=b.dataset.frm;
       Array.prototype.slice.call(document.querySelectorAll('[data-frm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('frPill').textContent=MODES[fm].pill;
+      (document.getElementById('frPill')||{}).textContent=MODES[fm].pill;
       cF.redraw(); C.award('explorer');
     };
   });

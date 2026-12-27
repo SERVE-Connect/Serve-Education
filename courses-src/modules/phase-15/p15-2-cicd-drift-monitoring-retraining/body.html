@@ -27,23 +27,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Live Data-Drift Distribution Surface (PSI Monitor)</h2>
+  <h2><span class="n">1</span>Interactive Data-Drift &amp; PSI Monitor</h2>
   <p>Drag the <b>Distribution Shift</b> slider to watch today's <b>Live Serving Traffic (coral)</b> pull away from the <b>Training Baseline (cyan)</b> in 3D space — and watch <b>PSI</b> flip the system status live!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="row" style="margin:0;width:100%">
-        <label class="note" for="drShift" style="color:#dbe6fb">Distribution Shift (σ): <b id="drShiftV">0.30</b></label>
-        <input type="range" id="drShift" min="0" max="2.4" step="0.1" value="0.3" style="flex:1;max-width:300px;accent-color:#fb7185">
+  <div class="viz2d-box" data-viz2d="drift">
+    <p class="note" style="margin:0 0 8px">Slide Live Mean Shift (0σ → +2.2σ) to watch PSI jump from STABLE → WATCH → RETRAIN!</p></div>
+  <p class="note"><b>Rule of thumb for PSI:</b> <code>&lt; 0.10</code> Stable · <code>0.10 – 0.25</code> Slight/Moderate Shift (Monitor) · <code>≥ 0.25</code> Significant Drift (Alert &amp; Retrain check!).</p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Population Stability Index</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-drift-3d" aria-label="Interactive 3D data drift PSI distribution surface"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="drPill">PSI = 0.04 · HEALTHY (&lt; 0.10) — Keep Serving!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Population Stability Index">import math
+train_p = [0.20, 0.30, 0.30, 0.20]
+live_p  = [0.08, 0.22, 0.35, 0.35]
+psi = sum((l - t) * math.log(l / t) for t, l in zip(train_p, live_p))
+print(f&#x27;PSI = {psi:.3f} →&#x27;, &#x27;RETRAIN!&#x27; if psi &gt;= 0.25 else &#x27;WATCH&#x27; if psi &gt;= 0.1 else &#x27;OK&#x27;)</textarea>
+      <p class="try-hint" hidden>Match live_p exactly to train_p and confirm PSI drops to 0.000!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
-  <p class="note"><b>Rule of thumb for PSI:</b> <code>&lt; 0.10</code> Stable · <code>0.10 – 0.25</code> Slight/Moderate Shift (Monitor) · <code>≥ 0.25</code> Significant Drift (Alert &amp; Retrain check!).</p>
 </section>
 
 <section id="s2">
@@ -61,6 +69,26 @@
       </div>
     </div>
     <div id="retOut" class="tw" aria-live="polite"></div>
+  </div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Festive Season Concept Drift</span>During Diwali / Big Billion Days, basket sizes spike and gift-buyers flood apps — a fraud model trained on normal Tuesdays throws massive false positives unless calibrated!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Retraining Cooldown Guard</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Retraining Cooldown Guard">days_since_train, psi = 3, 0.29
+cooldown = 7
+print(&#x27;Retrain now?&#x27;, psi &gt;= 0.25 and days_since_train &gt;= cooldown)</textarea>
+      <p class="try-hint" hidden>Raise days_since_train to 10 so cooldown passes and retraining triggers!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -81,4 +109,21 @@ jobs:
       - name: Quality Gate (F1 &gt;= 0.85, PSI &lt; 0.25)
         run: python scripts/eval_gate.py --min-f1 0.85 --max-latency-ms 50</code></pre>
 <p class="note"><b>Pro tip:</b> Never auto-deploy a retrained model blindly! Pair <b>auto-retrain</b> with an automated <b>champion vs challenger eval gate</b> + <b>5% canary rollout</b> + instant rollback!</p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — CI/CD Model Quality Gate</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="CI/CD Model Quality Gate">tests = {&#x27;schema_ok&#x27;: True, &#x27;auc_above_85&#x27;: True, &#x27;latency_under_40ms&#x27;: True, &#x27;bias_check&#x27;: True}
+print(&#x27;Deploy allowed?&#x27; , all(tests.values()))</textarea>
+      <p class="try-hint" hidden>Flip latency_under_40ms to False and verify CI blocks the rollout automatically!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

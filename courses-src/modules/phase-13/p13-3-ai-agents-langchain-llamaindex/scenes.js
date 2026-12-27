@@ -43,8 +43,8 @@
     b.onclick=function(){
       step=+b.dataset.ag;
       Array.prototype.slice.call(document.querySelectorAll('[data-ag]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('agPill').textContent=MSG[step];
-      cA.redraw(); C.award('explorer');
+      (document.getElementById('agPill')||{}).textContent=MSG[step];
+      (cA&&cA.redraw()); C.award('explorer');
     };
   });
 })();

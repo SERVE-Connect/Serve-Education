@@ -23,7 +23,7 @@
     b.onclick=function(){
       ivm=b.dataset.ivm;
       Array.prototype.slice.call(document.querySelectorAll('[data-ivm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('ivPill').textContent=PILL[ivm];
+      (document.getElementById('ivPill')||{}).textContent=PILL[ivm];
       cI.redraw(); C.award('explorer');
     };
   });

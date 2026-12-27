@@ -24,17 +24,33 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Sentiment Polarity &amp; Word-Weight Space</h2>
+  <h2><span class="n">1</span>Interactive Sentiment Escalation Tuner</h2>
   <p>Drag to orbit! Green positive tokens pull right, coral negative tokens pull left, and negation bigrams like <b>"not good"</b> flip direction completely:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-snm="all">All Tokens</button>
-        <button type="button" class="mode-btn" data-snm="neg">Highlight Negation Flips</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="sent">
+    <p class="note" style="margin:0 0 8px">Slide Negative Escalation Cutoff to route angry reviews to agents fast!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Negation-Aware Sentiment Scorer</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-sent-3d" aria-label="Interactive 3D sentiment polarity space"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="snPill">Green = Positive (+weight) · Coral = Negative (−weight) · Amber = Neutral</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Negation-Aware Sentiment Scorer">pos, neg = {&#x27;good&#x27;,&#x27;great&#x27;,&#x27;fast&#x27;,&#x27;fresh&#x27;}, {&#x27;bad&#x27;,&#x27;slow&#x27;,&#x27;broken&#x27;}
+def score(text):
+    ws = text.lower().split(); s = 0
+    for i, w in enumerate(ws):
+        val = 1 if w in pos else -1 if w in neg else 0
+        if i &gt; 0 and ws[i-1] in (&#x27;not&#x27;,&#x27;never&#x27;): val = -val
+        s += val
+    return s
+for t in [&#x27;Great fast delivery&#x27;, &#x27;Not good at all&#x27;]: print(t, &#x27;→&#x27;, score(t))</textarea>
+      <p class="try-hint" hidden>Test 'not bad' — negation flipping catches the positive undertone cleanly!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -45,6 +61,27 @@
       <button type="button" class="btn small" id="snBtn">Analyze</button>
     </div>
     <pre class="out" id="snOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Code-Mixed Hinglish Reviews</span>Real Indian apps see <i>“delivery bahut fast thi, mast packaging!”</i> — multilingual models (XLM-RoBERTa / MuRIL) or Hinglish lexicons drastically beat English-only pipelines.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Normalize Slang &amp; Punctuation</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Normalize Slang &amp; Punctuation">raw = &#x27;Baaad!! sooooo slow...&#x27; 
+import re
+clean = re.sub(r&#x27;(.)\1{2,}&#x27;, r&#x27;\1\1&#x27;, raw.lower())
+print(&#x27;Cleaned:&#x27;, clean)</textarea>
+      <p class="try-hint" hidden>Collapsing elongated characters merges 'sooooo' and 'soo' into one token!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -58,4 +95,21 @@ pipe = Pipeline([
     ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
 ])
 pipe.fit(X_train_reviews, y_train_labels)  # labels: negative / neutral / positive</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Escalate High-Risk Complaints</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Escalate High-Risk Complaints">reviews = [(&#x27;Refund missing 10 days&#x27;, 0.94), (&#x27;Packaging okay&#x27;, 0.31)]
+print([r for r, p_neg in reviews if p_neg &gt;= 0.70])</textarea>
+      <p class="try-hint" hidden>Pair probabilities with SLA routing so urgent billing complaints skip the queue!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

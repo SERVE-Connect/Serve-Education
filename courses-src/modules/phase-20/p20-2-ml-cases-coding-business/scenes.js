@@ -24,8 +24,8 @@
     b.onclick=function(){
       sel=+b.dataset.csm;
       Array.prototype.slice.call(document.querySelectorAll('[data-csm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('csPill').textContent=STEPS[sel].p;
-      cC.redraw(); C.award('explorer');
+      (document.getElementById('csPill')||{}).textContent=STEPS[sel].p;
+      (cC&&cC.redraw()); C.award('explorer');
     };
   });
   var CASES={

@@ -43,10 +43,10 @@
     b.onclick = function(){
       dkm = b.dataset.dkm;
       Array.prototype.slice.call(document.querySelectorAll('[data-dkm]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('dkPill').textContent = dkm === 'smart'
+      (document.getElementById('dkPill')||{}).textContent= dkm === 'smart'
         ? 'Smart Order · pip install CACHED (0s) → Rebuild = 1.8 s!'
         : 'Slow Order · Editing app.py invalidates pip install → Rebuild = 45.2 s!';
-      cD.redraw(); C.award('explorer');
+      (cD&&cD.redraw()); C.award('explorer');
     };
   });
 

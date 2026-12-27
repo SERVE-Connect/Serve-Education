@@ -30,7 +30,7 @@
       pfm=b.dataset.pfm;
       Array.prototype.slice.call(document.querySelectorAll('[data-pfm]')).forEach(function(x){x.classList.toggle('on',x===b);});
       var pill=NODES.filter(function(n){return n.k===pfm;})[0].p;
-      document.getElementById('pfPill').textContent=pill;
+      (document.getElementById('pfPill')||{}).textContent=pill;
       cP.redraw(); C.award('explorer');
     };
   });

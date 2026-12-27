@@ -24,17 +24,28 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Attrition Risk Cube (Overtime × Satisfaction × Tenure)</h2>
+  <h2><span class="n">1</span>Interactive Attrition Retention Planner</h2>
   <p>Toggle between <b>Overtime = Yes</b> vs <b>No</b> to see how burnout stacks sharply with low satisfaction:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-atm="all">All Teams</button>
-        <button type="button" class="mode-btn" data-atm="ot">Overtime Burnout Zone</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="attr">
+    <p class="note" style="margin:0 0 8px">Tune HR Check-in Threshold to balance Retained Talent vs Stay-Interview load!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Estimate Replacement Cost</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-attr-3d" aria-label="Interactive 3D employee attrition risk cube"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="atPill">Overall Attrition: 16% · Overtime = Yes jumps to 31% risk!</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Estimate Replacement Cost">team_size, attrition_rate, salary_lakh = 80, 0.18, 14
+leavers = round(team_size * attrition_rate)
+cost = leavers * (salary_lakh * 0.75)  # ~75% of annual CTC
+print(f&#x27;{leavers} exits/yr ≈ ₹{cost:.1f}L replacement cost&#x27;)</textarea>
+      <p class="try-hint" hidden>Hiring, onboarding, and lost productivity typically cost 0.5×–1.5× annual salary!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -47,6 +58,26 @@
     </div>
     <pre class="out" id="atOut" aria-live="polite"></pre>
   </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Ethics & Privacy First!</span>HR attrition scores must guide <i>supportive check-ins</i> (workload, growth, comp fairness) — never automated punishment or firing! Aggregate insights at team level when possible.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Engineer Burnout Interaction Feature</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Engineer Burnout Interaction Feature">overtime, satisfaction = 1, 1  # yes overtime, low sat (1..4)
+burnout_flag = int(overtime == 1 and satisfaction &lt;= 2)
+print(&#x27;High-risk burnout flag:&#x27;, burnout_flag)</textarea>
+      <p class="try-hint" hidden>Interaction flags expose combined pressures trees need deeper splits to catch!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 <section id="s3">
   <h2><span class="n">3</span>Copy-Ready High-Signal HR Feature Engineering</h2>
@@ -55,4 +86,21 @@ df["compa_ratio"] = df["salary_inr"] / df["band_midpoint_inr"]
 df["promo_stagnation"] = df["years_since_last_promo"] / (df["years_at_company"] + 1)
 df["burnout_flag"] = ((df["overtime"] == "Yes") &amp; (df["job_satisfaction"] &lt;= 2)).astype(int)
 # Privacy guard: aggregate dashboard views to groups with n &gt;= 10 employees!</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Top-K Retention Uplift Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Top-K Retention Uplift Check">saved_if_acted, avg_cost_l = 5, 10.5
+print(f&#x27;Preventing just {saved_if_acted} exits saves ₹{saved_if_acted*avg_cost_l:.1f}L/yr!&#x27;)</textarea>
+      <p class="try-hint" hidden>Presenting rupee savings wins executive buy-in far faster than quoting F1=0.74!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

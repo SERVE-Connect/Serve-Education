@@ -54,8 +54,8 @@
     b.onclick = function(){
       mode = b.dataset.apim;
       Array.prototype.slice.call(document.querySelectorAll('[data-apim]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('apiPill').textContent = MODES[mode].pill;
-      cA.redraw();
+      (document.getElementById('apiPill')||{}).textContent= MODES[mode].pill;
+      if(cA) cA.redraw();
       C.award('explorer');
     };
   });
@@ -83,8 +83,8 @@
       mode = 'ok';
     }
     Array.prototype.slice.call(document.querySelectorAll('[data-apim]')).forEach(function(x){ x.classList.toggle('on', x.dataset.apim===mode); });
-    document.getElementById('apiPill').textContent = MODES[mode].pill;
-    cA.redraw();
+    (document.getElementById('apiPill')||{}).textContent= MODES[mode].pill;
+    if(cA) cA.redraw();
   }
   if(areaEl){
     areaEl.oninput = runReq; bhkEl.oninput = runReq; cityEl.onchange = runReq;

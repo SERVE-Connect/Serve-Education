@@ -57,11 +57,11 @@
   function updD(){
     if(!sl) return;
     shift = +sl.value;
-    document.getElementById('drShiftV').textContent = shift.toFixed(2);
+    (document.getElementById('drShiftV')||{}).textContent= shift.toFixed(2);
     var psi = computePsi(shift);
     var msg = psi >= 0.25 ? 'MAJOR DRIFT (≥ 0.25) — Trigger Retrain Check!' : (psi >= 0.10 ? 'MODERATE SHIFT (0.10–0.25) — Monitor Closely' : 'HEALTHY (< 0.10) — Keep Serving!');
-    document.getElementById('drPill').textContent = 'PSI = ' + psi.toFixed(2) + ' · ' + msg;
-    cDr.redraw();
+    (document.getElementById('drPill')||{}).textContent= 'PSI = ' + psi.toFixed(2) + ' · ' + msg;
+    (cDr&&cDr.redraw());
   }
   if(sl){ sl.oninput = function(){ updD(); C.award('explorer'); }; updD(); }
 

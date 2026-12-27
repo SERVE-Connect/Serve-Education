@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Forecast Horizon Cone</a><a href="#s2">2. ARIMA / SARIMA / Prophet</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Forecast Horizon Cone</a><a href="#s2">2. ARIMA / SARIMA / Prophet</a><a href="#s3">3. Production Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -27,18 +27,26 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>Interactive 3D Forecast Horizon &amp; Uncertainty Cone</h2>
+  <h2><span class="n">1</span>Interactive Forecast Horizon &amp; 95% Fan</h2>
   <p>Slide the <b>Forecast Horizon <code>h</code></b> to see how the 95% confidence ribbon fans wider every step ahead — reminding stakeholders why month +1 is crisp while month +8 is wide!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-fc-3d" aria-label="Interactive 3D time series forecast horizon cone"></canvas>
+  <div class="viz2d-box" data-viz2d="forecast">
+    <p class="note" style="margin:0 0 8px">Drag Forecast Horizon +2 → +10 months to watch the 95% confidence fan widen with uncertainty!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — AR(1) One-Step Forecast</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="fcH">Forecast Horizon <code>h</code>: <b id="fcHLbl">6 steps ahead</b></label>
-      <input type="range" id="fcH" min="1" max="8" value="6" step="1">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="fcPill">95% Band Width at step +6: ±29.4 units (uncertainty grows ~√h!)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="AR(1) One-Step Forecast">y = [100, 106, 111, 118, 123]
+phi, c = 0.85, 22
+print(&#x27;Next step pred:&#x27;, round(c + phi * y[-1], 2))</textarea>
+      <p class="try-hint" hidden>Simulate 3 future steps by feeding each prediction back as the next y[-1]!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -49,6 +57,25 @@
     <div class="card"><b>ARIMA(p, d, q)</b><p class="note">Best for short, clean, non-seasonal series. Read <b>PACF → p</b> and <b>ACF → q</b>.</p></div>
     <div class="card"><b>SARIMA(p,d,q)(P,D,Q,m)</b><p class="note">Adds seasonal memory! Use <code>m=12</code> for monthly data or <code>m=7</code> for daily retail.</p></div>
     <div class="card"><b>Prophet (Meta)</b><p class="note">Effortless missing dates, changepoints &amp; <b>India holiday calendar</b> (Diwali, Holi, Eid, Independence Day).</p></div>
+  </div>
+
+  <div class="tree-viz"><details open><summary>📈 ARIMA vs SARIMA vs Prophet</summary><details open><summary>ARIMA(p,d,q)</summary><p>Great for short non-seasonal stationary series without holidays.</p></details><details><summary>SARIMA(..., m)</summary><p>Adds seasonal cycle m (e.g. m=12 monthly, m=7 daily!).</p></details><details><summary>Prophet</summary><p>Handles Diwali/Eid holidays, missing days, and trend changepoints cleanly.</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Seasonal Naive Baseline</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Seasonal Naive Baseline">last_year = [120, 140, 210, 135]
+print(&#x27;Diwali month forecast (snaive):&#x27;, last_year[2])</textarea>
+      <p class="try-hint" hidden>Always beat the Seasonal Naive baseline before bragging about deep forecasting models!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -69,4 +96,26 @@ m.add_country_holidays(country_name="IN")
 m.fit(df_ds_y)  # columns must be named 'ds' and 'y'!
 future = m.make_future_dataframe(periods=90)
 forecast = m.predict(future)</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ MAPE Explodes Near Zero!</span>If actual sales = 0 on a closed store day, <code>|y - ŷ| / y</code> divides by zero! Prefer <b>WAPE</b> (<code>Σ|e| / Σ|y|</code>) or <b>sMAPE</b> in retail.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute WAPE &amp; RMSE</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute WAPE &amp; RMSE">import math
+y, p = [100, 0, 200, 150], [95, 5, 185, 160]
+wape = sum(abs(a-b) for a,b in zip(y,p)) / sum(y)
+rmse = math.sqrt(sum((a-b)**2 for a,b in zip(y,p)) / len(y))
+print(f&#x27;WAPE={wape:.1%} (zero-safe!) | RMSE={rmse:.2f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Try doubling the error on 200 and notice how WAPE vs RMSE respond!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

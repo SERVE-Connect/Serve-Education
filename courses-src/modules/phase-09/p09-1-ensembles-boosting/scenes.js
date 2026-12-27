@@ -32,9 +32,9 @@
   function upd(){
     stage=+sl.value;
     var mse = TRUE_Y.reduce(function(acc,y,i){ var d=y-predAt(i,stage); return acc+d*d; },0)/TRUE_Y.length;
-    document.getElementById('bstMLbl').textContent='Stage '+stage+' (η = 0.4)';
-    document.getElementById('bstPill').textContent='Stage '+stage+' Residual RMSE = '+Math.sqrt(mse).toFixed(2)+' (green ŷ approaches true y!)';
-    cB.redraw(); C.award('explorer');
+    (document.getElementById('bstMLbl')||{}).textContent='Stage '+stage+' (η = 0.4)';
+    (document.getElementById('bstPill')||{}).textContent='Stage '+stage+' Residual RMSE = '+Math.sqrt(mse).toFixed(2)+' (green ŷ approaches true y!)';
+    (cB&&cB.redraw()); C.award('explorer');
   }
   if(sl){ sl.oninput=upd; upd(); }
 })();

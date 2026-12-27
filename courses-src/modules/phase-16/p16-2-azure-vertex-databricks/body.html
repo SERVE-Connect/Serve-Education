@@ -27,22 +27,27 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Medallion Lakehouse Stack (Bronze → Silver → Gold)</h2>
+  <h2><span class="n">1</span>Interactive Medallion Lakehouse Architecture</h2>
   <p>Drag to orbit! Click any Lakehouse tier below to inspect data quality, schema rules, and Delta ACID protection:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-lkh="gold">Gold · ML &amp; BI Ready</button>
-        <button type="button" class="mode-btn" data-lkh="silver">Silver · Clean &amp; Joined</button>
-        <button type="button" class="mode-btn" data-lkh="bronze">Bronze · Raw Immutable</button>
-        <button type="button" class="mode-btn" data-lkh="unity">Unity Catalog / Governance</button>
+  <div class="viz2d-box" data-viz2d="mlopsdag" data-preset="lakehouse">
+    <p class="note" style="margin:0 0 8px">Step through the Medallion Lakehouse flow: Bronze (raw) → Silver (clean) → Gold (features) → Vertex/Azure → BI!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Medallion Row Quality Funnel</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-lakehouse-3d" aria-label="Interactive 3D Databricks Medallion Lakehouse stack"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="lkhPill">Gold Layer · Aggregated features, KPIs &amp; Feature Store tables feeding dashboards &amp; models</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Medallion Row Quality Funnel">bronze, dupes, bad_schema = 10000, 320, 180
+silver = bronze - dupes - bad_schema
+gold_users = 2150
+print(f&#x27;Bronze {bronze} → Silver {silver} ({silver/bronze:.1%} clean) → Gold {gold_users} feature rows&#x27;)</textarea>
+      <p class="try-hint" hidden>Never train ML directly on messy Bronze tables — build reusable Gold features!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -58,6 +63,25 @@
       <button type="button" class="btn light small" data-mcf="genai">GenAI &amp; Serving</button>
     </div>
     <div class="tw" id="mcTbl"></div>
+  </div>
+
+  <div class="tree-viz"><details open><summary>☁️ Quick Multi-Cloud Rosetta Stone</summary><details open><summary>Object Storage</summary><p>AWS S3  ↔  Azure ADLS Gen2  ↔  Google Cloud Storage (GCS)</p></details><details><summary>Managed ML</summary><p>AWS SageMaker  ↔  Azure ML  ↔  GCP Vertex AI</p></details><details><summary>Data Warehouse</summary><p>Redshift  ↔  Synapse / Fabric  ↔  BigQuery</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Cloud Storage Mapping Dict</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Cloud Storage Mapping Dict">MAP = {&#x27;storage&#x27;:{&#x27;AWS&#x27;:&#x27;S3&#x27;,&#x27;GCP&#x27;:&#x27;GCS&#x27;,&#x27;Azure&#x27;:&#x27;ADLS&#x27;}, &#x27;ml&#x27;:{&#x27;AWS&#x27;:&#x27;SageMaker&#x27;,&#x27;GCP&#x27;:&#x27;Vertex AI&#x27;,&#x27;Azure&#x27;:&#x27;Azure ML&#x27;}}
+for svc, clouds in MAP.items(): print(svc, &#x27;→&#x27;, clouds)</textarea>
+      <p class="try-hint" hidden>Add a 'warehouse' key mapping Redshift / BigQuery / Synapse!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -78,4 +102,22 @@ aiplatform.init(project="my-ds-prod", location="asia-south1")  # Mumbai!
 from azure.ai.ml import MLClient
 from azure.identity import DefaultAzureCredential
 ml_client = MLClient(DefaultAzureCredential(), "sub-id", "rg-ml", "ws-mumbai")</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Delta Time-Travel Cost Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Delta Time-Travel Cost Check">versions = {1: &#x27;raw&#x27;, 2: &#x27;cleaned&#x27;, 3: &#x27;fixed_nulls&#x27;}
+current = 3
+print(&#x27;Rolling back 3 → 2:&#x27;, versions[2])</textarea>
+      <p class="try-hint" hidden>Delta Lake snapshots let you audit exact historical data behind any past model!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

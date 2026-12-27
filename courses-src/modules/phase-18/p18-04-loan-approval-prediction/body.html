@@ -24,17 +24,27 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Approval Factor Waterfall (SHAP Contributions)</h2>
+  <h2><span class="n">1</span>Interactive Loan Approval &amp; Risk Cutoff</h2>
   <p>Drag to orbit! Inspect how each feature pushes an applicant's approval score up (green) or down (coral) from the base approval score (<code>50</code>):</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-lnm="good">Applicant A: Approved (81)</button>
-        <button type="button" class="mode-btn" data-lnm="bad">Applicant B: Declined (34)</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="loan">
+    <p class="note" style="margin:0 0 8px">Adjust Approval Risk Cutoff to balance Safe Loans Approved vs Default (NPA) Risk!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Debt-to-Income (DTI) Ratio</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-loan-3d" aria-label="Interactive 3D loan approval SHAP waterfall"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="lnPill">Applicant A · Base 50 + CIBIL(+18) + Low DTI(+12) + Stable Job(+8) − Small History(-7) = 81 APPROVED</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Debt-to-Income (DTI) Ratio">income, existing_emi, new_emi = 85000, 12000, 18000
+dti = (existing_emi + new_emi) / income
+print(f&#x27;DTI = {dti:.1%} →&#x27;, &#x27;SAFE&#x27; if dti &lt; 0.40 else &#x27;RISKY&#x27;)</textarea>
+      <p class="try-hint" hidden>Banks flag FOIR/DTI above 40–50% regardless of headline salary!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -47,6 +57,26 @@
     </div>
     <pre class="out" id="lnOut" aria-live="polite"></pre>
   </div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>CIBIL Score</b><small>Tap to flip</small></div><div class="flip-back"><b>Credit History</b>750+ unlocks best rates; thin-file borrowers need alt signals.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Disparate Impact</b><small>Tap to flip</small></div><div class="flip-back"><b>Fairness Check</b>Compare approval rates across demographic groups (0.8–1.25 rule).</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Reason Codes</b><small>Tap to flip</small></div><div class="flip-back"><b>Auditability</b>Top 3 negative SHAP factors explain every rejection clearly.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Disparate Impact Fairness Ratio</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Disparate Impact Fairness Ratio">rate_a, rate_b = 0.68, 0.58
+ratio = min(rate_a, rate_b) / max(rate_a, rate_b)
+print(f&#x27;Fairness ratio = {ratio:.2f} →&#x27;, &#x27;PASS (≥0.80)&#x27; if ratio &gt;= 0.8 else &#x27;REVIEW BIAS&#x27;)</textarea>
+      <p class="try-hint" hidden>Always audit fairness across protected slices before launch!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 <section id="s3">
   <h2><span class="n">3</span>Copy-Ready Fairness Audit + Reason Code Extraction</h2>
@@ -57,4 +87,22 @@ def disparate_impact_ratio(rate_group_a, rate_group_b):
 # Extract top-2 adverse-action reasons from SHAP values for declined applicant
 top_neg = sorted(zip(feature_names, shap_row), key=lambda kv: kv[1])[:2]
 reasons = [f"{name} ({val:+.2f})" for name, val in top_neg]</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Top Adverse Reason Extractor</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Top Adverse Reason Extractor">shap = {&#x27;dti&#x27;: -0.32, &#x27;cibil&#x27;: +0.18, &#x27;late_payments&#x27;: -0.21, &#x27;tenure&#x27;: +0.05}
+reasons = sorted((v,k) for k,v in shap.items() if v &lt; 0)
+print(&#x27;Rejection reasons:&#x27;, reasons)</textarea>
+      <p class="try-hint" hidden>Human-readable reason codes turn ML rejections into actionable guidance!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

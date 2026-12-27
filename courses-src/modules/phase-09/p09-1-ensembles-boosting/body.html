@@ -27,18 +27,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Stage-by-Stage Residual Shrinkage Visualizer</h2>
+  <h2><span class="n">1</span>Interactive Boosting Residual Shrinkage</h2>
   <p>Slide through boosting stages (<code>M = 0 → 5</code>) to watch the <b>rose error towers (residuals)</b> collapse toward zero as each new weak tree adds a small scaled step <code>η · tree(x)</code>!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-boost-3d" aria-label="Interactive 3D gradient boosting residual shrinkage"></canvas>
+  <div class="viz2d-box" data-viz2d="boost">
+    <p class="note" style="margin:0 0 8px">Slide Boosting Rounds to watch residual errors shrink step-by-step, or toggle Bagging vs Boosting!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simulate Gradient Boosting Residuals</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="bstM">Boosting Stage <code>M</code>: <b id="bstMLbl">Stage 2 (learning_rate η = 0.4)</b></label>
-      <input type="range" id="bstM" min="0" max="5" value="2" step="1">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="bstPill">RMSE shrunk sharply from 22.8 → 8.2!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simulate Gradient Boosting Residuals">y = [40, 75, 55, 90, 60]
+pred = [sum(y)/len(y)] * len(y)
+lr = 0.45
+for r in range(1, 5):
+    res = [yi - pi for yi, pi in zip(y, pred)]
+    pred = [pi + lr * ri for pi, ri in zip(pred, res)]
+    mae = sum(abs(yi - pi) for yi, pi in zip(y, pred)) / len(y)
+    print(f&#x27;Round {r}: MAE = {mae:.2f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Raise lr to 0.9 or run 8 rounds to watch MAE plunge!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -54,6 +67,27 @@
       <tr><td><b>CatBoost</b></td><td>Symmetric (oblivious)</td><td>Effortless raw categorical columns + low tuning needed</td></tr>
     </tbody>
   </table></div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>XGBoost</b><small>Tap to flip</small></div><div class="flip-back"><b>Depth-Wise Champion</b>Regularized trees + sparsity awareness — rock-solid tabular default.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>LightGBM</b><small>Tap to flip</small></div><div class="flip-back"><b>Leaf-Wise Speed</b>Histogram splits grow fastest on 1M+ rows with low RAM.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>CatBoost</b><small>Tap to flip</small></div><div class="flip-back"><b>Native Categoricals</b>Ordered boosting handles string columns cleanly out-of-the-box.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — AdaBoost Error Weight Bump</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="AdaBoost Error Weight Bump">import math
+err = 0.25
+alpha = 0.5 * math.log((1 - err) / err)
+print(f&#x27;Weak learner error={err:.0%} → vote weight α={alpha:.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Try err = 0.05 (strong) vs err = 0.49 (barely better than coin flip)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -70,4 +104,26 @@ xgb.fit(X_tr, y_tr, eval_set=[(X_va, y_va)], verbose=False)
 lgbm = LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=31)
 cat  = CatBoostClassifier(iterations=500, learning_rate=0.05,
                           cat_features=["city", "cat"], verbose=0)</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Watch Early Stopping!</span>Boosting 1,000 trees without <code>early_stopping_rounds</code> memorizes noise! Always monitor a validation fold and stop when val loss stops improving.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simple Ensemble Blend</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simple Ensemble Blend">rf = [72, 48, 88]
+xgb = [76, 44, 91]
+cat = [74, 46, 89]
+blend = [round((a+b+c)/3, 1) for a,b,c in zip(rf,xgb,cat)]
+print(&#x27;Blended preds:&#x27;, blend)</textarea>
+      <p class="try-hint" hidden>Give XGBoost 50% weight (0.5*b + 0.25*a + 0.25*c) and compare!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

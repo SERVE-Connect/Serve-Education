@@ -24,21 +24,28 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Career Signal Constellation</h2>
+  <h2><span class="n">1</span>Interactive Portfolio Readiness Checklist</h2>
   <p>Drag to orbit! Tap any career pillar below to inspect its highest-ROI 30-minute upgrade:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-pfm="github">GitHub</button>
-        <button type="button" class="mode-btn" data-pfm="docs">Docs/README</button>
-        <button type="button" class="mode-btn" data-pfm="blog">Tech Blog</button>
-        <button type="button" class="mode-btn" data-pfm="resume">Resume</button>
-        <button type="button" class="mode-btn" data-pfm="linkedin">LinkedIn</button>
-        <button type="button" class="mode-btn" data-pfm="kaggle">Kaggle</button>
+  <div class="viz2d-box" data-viz2d="checklist" data-preset="portfolio">
+    <p class="note" style="margin:0 0 8px">Tick off your portfolio pillars honestly to see your real hiring-readiness %!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Google XYZ Resume Bullet Builder</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-port-3d" aria-label="Interactive 3D career portfolio signal constellation"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="pfPill">GitHub · Pin 4–6 end-to-end repos with live URLs, clean folders &amp; green CI badges!</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Google XYZ Resume Bullet Builder">x = &#x27;reduced manual ticket triage time by 42%&#x27;
+y = &#x27;routing 12k weekly complaints (F1=0.89)&#x27;
+z = &#x27;fine-tuning TF-IDF + Logistic Regression with FastAPI&#x27;
+print(f&#x27;Accomplished {x}, as measured by {y}, by {z}.&#x27;)</textarea>
+      <p class="try-hint" hidden>Quantify EVERY bullet with real %/₹/latency metrics — skip vague 'worked on ML'!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -50,6 +57,25 @@
       <div class="slider"><label for="pfZ"><span>Method / Stack (Z)</span></label><input type="text" id="pfZ" value="training LightGBM with profit-based thresholding &amp; FastAPI" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--line)"></div>
     </div>
     <pre class="out" id="pfOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Stand Out in Indian Hiring Loops</span>Recruiters spend ~8 seconds scanning a resume. Put <b>3 deployed live project links</b> (GitHub + Streamlit/HF Space + 1 concise blog) right below your summary!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Check README Must-Haves</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Check README Must-Haves">readme = {&#x27;Problem&#x27;:True,&#x27;Dataset&#x27;:True,&#x27;Metric_vs_Baseline&#x27;:True,&#x27;Live_URL&#x27;:True,&#x27;Repro_Steps&#x27;:True}
+print(&#x27;README completeness:&#x27;, f&#x27;{sum(readme.values())/len(readme):.0%}&#x27;)</textarea>
+      <p class="try-hint" hidden>Always compare your final model against a simple baseline inside the README!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -71,4 +97,21 @@ What decision does this model improve? Rows, time range, target &amp; leakage ch
 
 ## LinkedIn Headline Formula
 Aspiring Data Scientist | Python · SQL · ML · GenAI RAG | Built 10 End-to-End Deployed Apps</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Generate LinkedIn Headline</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Generate LinkedIn Headline">role, stack, proof = &#x27;Data Scientist&#x27;, &#x27;Python · SQL · XGBoost · RAG&#x27;, &#x27;10 Deployed End-to-End Projects&#x27;
+print(f&#x27;{role} | {stack} | {proof}&#x27;)</textarea>
+      <p class="try-hint" hidden>Keywords in your headline directly boost recruiter search ranking!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

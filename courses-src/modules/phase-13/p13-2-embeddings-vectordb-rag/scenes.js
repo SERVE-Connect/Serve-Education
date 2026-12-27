@@ -38,8 +38,8 @@
     b.onclick=function(){
       rq=b.dataset.rq;
       Array.prototype.slice.call(document.querySelectorAll('[data-rq]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('ragPill').textContent=QUERIES[rq].lbl;
-      cR.redraw(); C.award('explorer');
+      (document.getElementById('ragPill')||{}).textContent=QUERIES[rq].lbl;
+      (cR&&cR.redraw()); C.award('explorer');
     };
   });
 
