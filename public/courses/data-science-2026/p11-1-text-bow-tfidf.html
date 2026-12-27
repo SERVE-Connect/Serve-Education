@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -473,6 +486,8 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Stemming</b> صرف لفظ کا آخر کاٹتا ہے، جبکہ <b>Lemmatization</b> درست لغوی اصل لفظ دیتا ہے۔ <b>TF-IDF</b> عام الفاظ کا وزن کم اور خاص الفاظ کا وزن زیادہ کرتا ہے!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Ticket routing, search engines, and resume matchers convert raw text into clean TF-IDF feature vectors every day. <span class="hook-jobs">Jobs that start here: NLP Engineer, Search / Data Scientist.</span></div>
 </section>
 
 <section id="s1">
@@ -488,6 +503,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -499,6 +515,7 @@ for word in [&#x27;fast&#x27;, &#x27;mango&#x27;, &#x27;refund&#x27;]:
     idf = math.log((N + 1) / (df + 1)) + 1
     print(f&#x27;{word:&lt;8} df={df} → IDF={idf:.3f}&#x27;)</textarea>
       <p class="try-hint" hidden>Notice 'fast' appears in 2 docs so its IDF weight is lower than unique 'mango'!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Real TF-IDF Score</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>docs = [&#x27;fast fresh mango&#x27;, &#x27;fast delivery to</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Good cleaning and IDF weighting amplify rare topic signals while silencing noisy filler words.</p><p class="sos-row"><b>🌍 Where is this used?</b> Ticket routing, search engines, and resume matchers convert raw text into clean TF-IDF feature vectors every day. <b>Jobs that start here:</b> NLP Engineer, Search / Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction" target="_blank" rel="noopener noreferrer">TF-IDF Vectorizer ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -523,6 +540,7 @@ for word in [&#x27;fast&#x27;, &#x27;mango&#x27;, &#x27;refund&#x27;]:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -533,6 +551,7 @@ clean = [w for w in tokens if w not in stop]
 print(&#x27;Before:&#x27;, tokens)
 print(&#x27;After :&#x27;, clean)</textarea>
       <p class="try-hint" hidden>Add 'not' to stop — then pause and realize why dropping 'not' breaks sentiment!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Clean &amp; Remove Stop Words</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>stop = {&#x27;the&#x27;,&#x27;is&#x27;,&#x27;was&#x27;,&#x27;a&#x27;,&#x27;and&#x27;,&#x27;to&#x27;}</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Good cleaning and IDF weighting amplify rare topic signals while silencing noisy filler words.</p><p class="sos-row"><b>🌍 Where is this used?</b> Ticket routing, search engines, and resume matchers convert raw text into clean TF-IDF feature vectors every day. <b>Jobs that start here:</b> NLP Engineer, Search / Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction" target="_blank" rel="noopener noreferrer">TF-IDF Vectorizer ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -560,6 +579,7 @@ print("Test Accuracy:", pipe.score(X_test_texts, y_test))</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -567,6 +587,7 @@ print("Test Accuracy:", pipe.score(X_test_texts, y_test))</code></pre>
 doc = &#x27;fresh mango sweet mango cold mango&#x27;
 print(dict(Counter(doc.split())))</textarea>
       <p class="try-hint" hidden>Add another fruit and inspect the resulting sparse vocabulary dict!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Bag-of-Words Counter</b> snippet imports Python's built-in <code>collections</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>doc = &#x27;fresh mango sweet mango cold mango&#x27;</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Good cleaning and IDF weighting amplify rare topic signals while silencing noisy filler words.</p><p class="sos-row"><b>🌍 Where is this used?</b> Ticket routing, search engines, and resume matchers convert raw text into clean TF-IDF feature vectors every day. <b>Jobs that start here:</b> NLP Engineer, Search / Data Scientist.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction" target="_blank" rel="noopener noreferrer">TF-IDF Vectorizer ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -2302,6 +2323,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2311,6 +2334,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3417,6 +3449,20 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
   });
 })();
 

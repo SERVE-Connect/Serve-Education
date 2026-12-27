@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -473,6 +486,8 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ماڈل بنانے سے پہلے ڈیٹا کو ضرور دیکھیں! <b>Univariate</b> = 1 کالم، <b>Bivariate</b> = 2 کالم، <b>Multivariate</b> = 3+ کالم۔ اور یاد رکھیں: <i>باہمی تعلق (Correlation) ہمیشہ وجہ (Causation) نہیں ہوتا</i>!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Before building any model, analysts plot distributions, outliers, and correlations to catch bugs and persuade stakeholders. <span class="hook-jobs">Jobs that start here: Data Analyst, BI Developer, Data Journalist.</span></div>
 </section>
 
 <section id="s1">
@@ -488,6 +503,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -499,6 +515,7 @@ num = sum((x-mx)*(y-my) for x,y in zip(area,price))
 den = math.sqrt(sum((x-mx)**2 for x in area) * sum((y-my)**2 for y in price))
 print(&#x27;Pearson r =&#x27;, round(num/den, 4))</textarea>
       <p class="try-hint" hidden>Reverse price to simulate a negative relationship and check r!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Compute Pearson Correlation r</b> snippet imports Python's built-in <code>math</code> tool(s), loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>area = [600, 800, 1000, 1200, 1500, 1800]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Numbers alone hide patterns — a clean chart spots bad sensors, skewed targets, and non-linear trends in seconds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before building any model, analysts plot distributions, outliers, and correlations to catch bugs and persuade stakeholders. <b>Jobs that start here:</b> Data Analyst, BI Developer, Data Journalist.</p><div class="sos-links"><a class="chip" href="https://seaborn.pydata.org/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Seaborn Intro ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -525,12 +542,14 @@ print(&#x27;Pearson r =&#x27;, round(num/den, 4))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Kirana Univariate Profile">mins = [r[&#x27;mins&#x27;] for r in RAW_ORDERS if r[&#x27;mins&#x27;] is not None]
 print(f&#x27;n={len(mins)} min={min(mins)} max={max(mins)} avg={sum(mins)/len(mins):.1f} mins&#x27;)</textarea>
       <p class="try-hint" hidden>Profile non-null r['price'] values the exact same way — notice the wide spread!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Kirana Univariate Profile</b> snippet uses the pre-loaded messy <code>RAW_ORDERS</code> Indian kirana dataset, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>mins = [r[&#x27;mins&#x27;] for r in RAW_ORDERS if r[&#x27;m</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Numbers alone hide patterns — a clean chart spots bad sensors, skewed targets, and non-linear trends in seconds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before building any model, analysts plot distributions, outliers, and correlations to catch bugs and persuade stakeholders. <b>Jobs that start here:</b> Data Analyst, BI Developer, Data Journalist.</p><div class="sos-links"><a class="chip" href="https://seaborn.pydata.org/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Seaborn Intro ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -575,6 +594,7 @@ fig.show()</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -582,6 +602,7 @@ fig.show()</code></pre>
 high = [(r[&#x27;id&#x27;], r[&#x27;cat&#x27;], r[&#x27;price&#x27;]) for r in RAW_ORDERS if r[&#x27;price&#x27;] is not None and r[&#x27;price&#x27;] &gt;= thresh]
 print(&#x27;High-ticket orders:&#x27;, high)</textarea>
       <p class="try-hint" hidden>Raise thresh or check delivery mins > 30 to catch slow-delivery outliers!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Detect Outlier Rows (EDA)</b> snippet uses the pre-loaded messy <code>RAW_ORDERS</code> Indian kirana dataset, loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>thresh = 2000</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Numbers alone hide patterns — a clean chart spots bad sensors, skewed targets, and non-linear trends in seconds.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before building any model, analysts plot distributions, outliers, and correlations to catch bugs and persuade stakeholders. <b>Jobs that start here:</b> Data Analyst, BI Developer, Data Journalist.</p><div class="sos-links"><a class="chip" href="https://seaborn.pydata.org/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Seaborn Intro ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -2317,6 +2338,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2326,6 +2349,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3432,6 +3464,20 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
   });
 })();
 

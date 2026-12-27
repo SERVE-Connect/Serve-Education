@@ -25,6 +25,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>GROUP BY</code> قطاروں کو سمیٹ کر کم کر دیتا ہے، جبکہ Window Function ہر قطار کو برقرار رکھتے ہوئے رینک، رننگ ٹوٹل اور <code>LAG/LEAD</code> نکالتا ہے۔ <code>WITH RECURSIVE</code> کے ذریعے آرگنائزیشن چارٹ جیسے درخت کو آسانی سے تلاش کریں۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Interview loops and growth teams rely on CTEs and window functions for cohort retention, running totals, and top-N rankings. <span class="hook-jobs">Jobs that start here: Senior Data Analyst, Analytics Engineer, Data Scientist.</span></div>
 </section>
 
 <section id="s1">
@@ -42,6 +44,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -53,6 +56,7 @@ JOIN customers c ON o.customer_id = c.customer_id
 WHERE p.paid_status = &#x27;Success&#x27;
 LIMIT 10;</textarea>
       <p class="try-hint" hidden>Replace RANK() with DENSE_RANK() or ROW_NUMBER() and compare ties!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>JOIN</code> combines matching rows across tables using a shared ID key; <code>OVER</code> runs a window calculation without collapsing individual rows; <code>WHERE</code> filters individual rows before grouping or sorting.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> Window functions compute rankings and rolling trends without collapsing the detail rows you need beside them.</p><p class="sos-row"><b>🌍 Where is this used?</b> Interview loops and growth teams rely on CTEs and window functions for cohort retention, running totals, and top-N rankings. <b>Jobs that start here:</b> Senior Data Analyst, Analytics Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/windowfunctions.html" target="_blank" rel="noopener noreferrer">SQLite Window Fns ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -107,6 +111,7 @@ ORDER BY depth, name;</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -117,6 +122,7 @@ ORDER BY depth, name;</code></pre>
 )
 SELECT n AS day_num, n * 100 AS target_inr FROM nums;</textarea>
       <p class="try-hint" hidden>Try walking employees (emp_id, name, manager_id) recursively for an org chart!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>WITH RECURSIVE</code> builds a repeating sequence/tree step by step; <code>WHERE</code> filters individual rows before grouping or sorting.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> Window functions compute rankings and rolling trends without collapsing the detail rows you need beside them.</p><p class="sos-row"><b>🌍 Where is this used?</b> Interview loops and growth teams rely on CTEs and window functions for cohort retention, running totals, and top-N rankings. <b>Jobs that start here:</b> Senior Data Analyst, Analytics Engineer, Data Scientist.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/windowfunctions.html" target="_blank" rel="noopener noreferrer">SQLite Window Fns ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

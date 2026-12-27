@@ -22,6 +22,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>کیس اسٹڈی میں براہِ راست ماڈل کا نام نہ لیں — پہلے <b>Clarify → Metric (+ Guardrail) → Simple Baseline → Risks → A/B Rollout</b> کی ترتیب اپنائیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Senior DS & PM loops evaluate how you structure ambiguous business problems into metrics, baselines, and safe A/B rollouts. <span class="hook-jobs">Jobs that start here: Data Scientist, Senior Analyst, ML Engineer.</span></div>
 </section>
 <section id="s1">
   <h2><span class="n">1</span>Interactive ML Case-Study Rubric</h2>
@@ -36,6 +38,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -43,6 +46,7 @@
 extra_rev = users * lift_pp * aov
 print(f&#x27;Expected incremental revenue: ₹{extra_rev:,.0f}/mo&#x27;)</textarea>
       <p class="try-hint" hidden>Translating +0.5% conversion lift into ₹60L/mo instantly impresses PMs & VPs!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Estimate Online A/B Impact</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>extra_rev = users * lift_pp * aov</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Leading with business KPI, leakage checks, and unit economics signals real-world product maturity instantly.</p><p class="sos-row"><b>🌍 Where is this used?</b> Senior DS & PM loops evaluate how you structure ambiguous business problems into metrics, baselines, and safe A/B rollouts. <b>Jobs that start here:</b> Data Scientist, Senior Analyst, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener noreferrer">Google ML Rules ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -67,6 +71,7 @@ print(f&#x27;Expected incremental revenue: ₹{extra_rev:,.0f}/mo&#x27;)</textar
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -74,6 +79,7 @@ print(f&#x27;Expected incremental revenue: ₹{extra_rev:,.0f}/mo&#x27;)</textar
 ltv = monthly_margin / churn
 print(f&#x27;LTV = ₹{ltv:,.0f} | LTV/CAC = {ltv/cac:.2f}× (healthy &gt; 3×)&#x27;)</textarea>
       <p class="try-hint" hidden>Connecting ML metrics to LTV/CAC separates senior data scientists from notebook coders!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Quick Unit Economics Check</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>ltv = monthly_margin / churn</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Leading with business KPI, leakage checks, and unit economics signals real-world product maturity instantly.</p><p class="sos-row"><b>🌍 Where is this used?</b> Senior DS & PM loops evaluate how you structure ambiguous business problems into metrics, baselines, and safe A/B rollouts. <b>Jobs that start here:</b> Data Scientist, Senior Analyst, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener noreferrer">Google ML Rules ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -99,12 +105,14 @@ print(f&#x27;LTV = ₹{ltv:,.0f} | LTV/CAC = {ltv/cac:.2f}× (healthy &gt; 3×)&
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Bias vs Variance Checklist">diag = {&#x27;High Train Err + High Val Err&#x27;: &#x27;Underfit → richer features/model&#x27;, &#x27;Low Train Err + High Val Err&#x27;: &#x27;Overfit → regularize/more data&#x27;}
 for k, v in diag.items(): print(k, &#x27;⇒&#x27;, v)</textarea>
       <p class="try-hint" hidden>Memorize that 2-line diagnostic table for every ML system design round!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Bias vs Variance Checklist</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>diag = {&#x27;High Train Err + High Val Err&#x27;: &#x27;Und</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Leading with business KPI, leakage checks, and unit economics signals real-world product maturity instantly.</p><p class="sos-row"><b>🌍 Where is this used?</b> Senior DS & PM loops evaluate how you structure ambiguous business problems into metrics, baselines, and safe A/B rollouts. <b>Jobs that start here:</b> Data Scientist, Senior Analyst, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener noreferrer">Google ML Rules ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

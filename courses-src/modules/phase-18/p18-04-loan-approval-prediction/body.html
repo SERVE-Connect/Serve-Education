@@ -22,6 +22,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>قرض ماڈل کو صرف ہاں/نہیں نہیں بلکہ <b>وجوہات (SHAP reason codes)</b> بھی بتانی ہوتی ہیں! <b>DTI</b> اور <b>CIBIL</b> اہم اشارے ہیں اور <b>Disparate Impact Ratio ≥ 0.80</b> سے انصاف جانچیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Digital lenders combine credit scores, DTI ratios, and fairness audits to approve good borrowers with clear rejection reasons. <span class="hook-jobs">Jobs that start here: Credit Risk Scientist, Fintech ML Engineer.</span></div>
 </section>
 <section id="s1">
   <h2><span class="n">1</span>Interactive Loan Approval &amp; Risk Cutoff</h2>
@@ -36,6 +38,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -43,6 +46,7 @@
 dti = (existing_emi + new_emi) / income
 print(f&#x27;DTI = {dti:.1%} →&#x27;, &#x27;SAFE&#x27; if dti &lt; 0.40 else &#x27;RISKY&#x27;)</textarea>
       <p class="try-hint" hidden>Banks flag FOIR/DTI above 40–50% regardless of headline salary!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Debt-to-Income (DTI) Ratio</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>dti = (existing_emi + new_emi) / income</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Reason codes and disparate-impact checks turn raw predictions into auditable, fair lending decisions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Digital lenders combine credit scores, DTI ratios, and fairness audits to approve good borrowers with clear rejection reasons. <b>Jobs that start here:</b> Credit Risk Scientist, Fintech ML Engineer.</p><div class="sos-links"><a class="chip" href="https://shap.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">SHAP Loan Guide ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -67,6 +71,7 @@ print(f&#x27;DTI = {dti:.1%} →&#x27;, &#x27;SAFE&#x27; if dti &lt; 0.40 else &
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -74,6 +79,7 @@ print(f&#x27;DTI = {dti:.1%} →&#x27;, &#x27;SAFE&#x27; if dti &lt; 0.40 else &
 ratio = min(rate_a, rate_b) / max(rate_a, rate_b)
 print(f&#x27;Fairness ratio = {ratio:.2f} →&#x27;, &#x27;PASS (≥0.80)&#x27; if ratio &gt;= 0.8 else &#x27;REVIEW BIAS&#x27;)</textarea>
       <p class="try-hint" hidden>Always audit fairness across protected slices before launch!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Disparate Impact Fairness Ratio</b> snippet shows results below using <code>print()</code>.</p><ol><li>Look at <code>ratio = min(rate_a, rate_b) / max(rate_a, rate</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Reason codes and disparate-impact checks turn raw predictions into auditable, fair lending decisions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Digital lenders combine credit scores, DTI ratios, and fairness audits to approve good borrowers with clear rejection reasons. <b>Jobs that start here:</b> Credit Risk Scientist, Fintech ML Engineer.</p><div class="sos-links"><a class="chip" href="https://shap.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">SHAP Loan Guide ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -95,6 +101,7 @@ reasons = [f"{name} ({val:+.2f})" for name, val in top_neg]</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -102,6 +109,7 @@ reasons = [f"{name} ({val:+.2f})" for name, val in top_neg]</code></pre>
 reasons = sorted((v,k) for k,v in shap.items() if v &lt; 0)
 print(&#x27;Rejection reasons:&#x27;, reasons)</textarea>
       <p class="try-hint" hidden>Human-readable reason codes turn ML rejections into actionable guidance!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Top Adverse Reason Extractor</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>shap = {&#x27;dti&#x27;: -0.32, &#x27;cibil&#x27;: +0.18, &#x27;late_p</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Reason codes and disparate-impact checks turn raw predictions into auditable, fair lending decisions.</p><p class="sos-row"><b>🌍 Where is this used?</b> Digital lenders combine credit scores, DTI ratios, and fairness audits to approve good borrowers with clear rejection reasons. <b>Jobs that start here:</b> Credit Risk Scientist, Fintech ML Engineer.</p><div class="sos-links"><a class="chip" href="https://shap.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">SHAP Loan Guide ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

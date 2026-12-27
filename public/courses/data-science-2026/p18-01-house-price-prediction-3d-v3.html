@@ -301,6 +301,19 @@ html[data-fs=lg] body{font-size:18px}
 .try-out{background:#040914;color:#6ee7b7;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:8px 11px;font:12.3px/1.45 "DM Mono",monospace;white-space:pre-wrap;min-height:36px;margin-top:8px}
 .try-out.err{color:#fda4af;border-color:rgba(251,113,133,.45)}
 .try-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* Expandable SOS (How / Why / Where) Novice Guide inside .try-it & standalone playgrounds */
+.sos-btn{border-color:rgba(245,158,11,.55)!important;color:var(--saffron)!important;background:rgba(245,158,11,.08)!important}
+.sos-btn.on,.sos-btn:hover{background:rgba(245,158,11,.2)!important;border-color:var(--saffron)!important}
+.try-sos{margin-top:9px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(245,158,11,.45);border-left:5px solid var(--saffron);background:var(--warnbg);color:var(--ink);font-size:.87rem;line-height:1.5;animation:slot-pop .22s ease}
+.try-sos p{margin:0 0 7px}
+.try-sos p:last-child{margin-bottom:0}
+.try-sos ol{margin:5px 0 8px 18px;padding:0}
+.try-sos li{margin:3px 0}
+.try-sos .sos-row{margin-top:7px;padding-top:7px;border-top:1px dashed rgba(245,158,11,.35)}
+.try-sos .sos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.try-sos .chip{font-size:.78rem;padding:4px 10px;text-decoration:none}
+.hook{margin:12px 0 4px;padding:10px 14px;border-radius:14px;border:1px solid rgba(16,185,129,.35);border-left:5px solid var(--emerald);background:rgba(16,185,129,.08);color:var(--ink);font-size:.89rem;line-height:1.48}
+.hook .hook-jobs{display:inline-block;margin-top:4px;font-weight:700;color:var(--emerald)}
 /* Audio Perk Pill (installed app) */
 .audio-btn.locked-perk{opacity:.82;border-style:dashed;border-color:rgba(255,153,51,.55)}
 /* Data-Driven 2D Visualizers (PR-C / PR-D) */
@@ -484,6 +497,8 @@ html[data-fs=lg] body{font-size:18px}
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>مشین پرانے گھروں کے ڈیٹا سے سیدھی لکیر <code>price = m × area + c</code> سیکھتی ہے۔ پھر ان دیکھے گھروں پر اوسط غلطی (MAE/RMSE) چیک کر کے Streamlit ویب ایپ بنایا جاتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above to jump through the ML pipeline.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Property websites and banks study past sale prices to estimate what a home is worth — and deploy simple apps anyone can try. <span class="hook-jobs">Jobs that start here: Data Analyst, Junior ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -503,6 +518,7 @@ html[data-fs=lg] body{font-size:18px}
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -510,6 +526,7 @@ html[data-fs=lg] body{font-size:18px}
 for area, p in homes:
     print(f&#x27;{area} sqft, ₹{p}L → ₹{p*1e5/area:,.0f}/sqft&#x27;)</textarea>
       <p class="try-hint" hidden>Price-per-sqft reveals luxury neighborhoods faster than raw price!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What is Pandas, and how do I open a file with it?</b> <b>Pandas</b> is a Python library (a ready-made toolbox) for working with tables, like an Excel sheet. A table inside Pandas is called a <b>DataFrame</b>. <code>pd.read_csv("house_data.csv")</code> opens a CSV and turns it into a DataFrame called <code>data</code>.</p><ol><li>Download <b>house_data.csv</b> above and open <b>Google Colab</b> (free, runs in your browser).</li><li>Click the 📁 Files icon on the left and upload the CSV.</li><li>Run <code>data = pd.read_csv("house_data.csv")</code>, <code>data.head()</code>, and <code>data.isnull().sum()</code> to inspect the table.</li><li>Right here, press <b>▶ Run</b> to explore price-per-sqft for our sample homes!</li></ol><p class="sos-row"><b>Why?</b> A model can only learn from the examples you give it. Clean, correct data matters more than a fancy model.</p><p class="sos-row"><b>🌍 Where is this used?</b> Property websites and banks study past sale prices to estimate what a home is worth. <b>Jobs that start here:</b> Data Analyst, Junior ML Engineer.</p><div class="sos-links"><a class="chip" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab ↗</a><a class="chip" href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener noreferrer">10 minutes to pandas ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -573,6 +590,7 @@ for area, p in homes:
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -580,6 +598,7 @@ for area, p in homes:
     return round(0.052*area + 6.5*bed + 4.0*bath - 0.8*age + 5, 1)
 print(&#x27;2BHK new:&#x27;, est(950,2,2,1), &#x27;L | 3BHK old:&#x27;, est(1350,3,2,15), &#x27;L&#x27;)</textarea>
       <p class="try-hint" hidden>Adjust age to 0 vs 25 and notice the depreciation drag!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What is this straight-line formula?</b> The function <code>est(area, bed, bath, age)</code> multiplies each house fact by a learned weight, then adds a starting value (<code>+5</code>). Try changing <code>area</code> or <code>age</code> and press <b>▶ Run</b> to see how the predicted price in Lakh moves!</p><p class="sos-row"><b>Why?</b> <code>m</code> says how many Lakh each extra square foot adds. <code>c</code> is where the line starts. Training means finding the best <code>m</code> and <code>c</code>.</p><p class="sos-row"><b>🌍 Where is this used?</b> The same straight-line idea estimates many things from one number — for example rent from size, or a used bike's price from its age.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener noreferrer">LinearRegression Docs ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -592,7 +611,14 @@ print(&#x27;2BHK new:&#x27;, est(950,2,2,1), &#x27;L | 3BHK old:&#x27;, est(1350
   <div class="row">
     <button type="button" class="btn" id="pgRun">▶ Run Python</button>
     <button type="button" class="btn light" id="pgReset">Reset code</button>
+    <button type="button" class="btn light small sos-btn" data-sos-toggle aria-expanded="false" aria-controls="pgCodeSos" title="New to this? How, Why & Where it's used">🆘 New to this?</button>
     <span class="note" id="pgState"></span>
+  </div>
+  <div class="try-sos" id="pgCodeSos" hidden>
+    <p><b>🆘 New to this? What does this code do?</b> A <b>list</b> like <code>[650, 800]</code> keeps numbers in order. The code finds the best straight line through the points (<code>m</code> and <code>c</code>) using the least-squares formula, then uses it to price <code>new_area</code>.</p>
+    <ol><li>Find the line <code>new_area = 1600</code> (or <code>new_area</code> at the bottom).</li><li>Change it to another area, for example <code>2200</code>.</li><li>Press <b>▶ Run Python</b>.</li><li>Read the last line — that is the predicted price in Lakh.</li></ol>
+    <p class="sos-row"><b>Why?</b> Libraries like Scikit-learn do this maths for you, but seeing it once shows there is no magic.</p>
+    <p class="sos-row"><b>🌍 Where is this used?</b> Training is how apps learn from past data, from price estimates to spam filters. Your code just did a tiny version of it.</p>
   </div>
   <div class="out" id="pgOut" aria-live="polite">Output appears here…</div>
   <details class="help"><summary>Full Scikit-learn training code (for Colab / local VS Code)</summary>
@@ -663,6 +689,7 @@ print("MAE:", round(mean_absolute_error(y_test, preds), 2), "Lakh")</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -672,6 +699,7 @@ mae = sum(abs(a-b) for a,b in zip(actual,pred))/len(actual)
 rmse = math.sqrt(sum((a-b)**2 for a,b in zip(actual,pred))/len(actual))
 print(f&#x27;MAE=₹{mae:.2f}L | RMSE=₹{rmse:.2f}L&#x27;)</textarea>
       <p class="try-hint" hidden>Always report error in real ₹ Lakhs so stakeholders instantly grasp model trust!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How do I evaluate my model? (step by step)</b> <b>Evaluating</b> means checking how wrong the model is on houses it has <i>never seen</i>. A model that only works on houses it studied is not useful.</p><ol><li><b>Split</b> the data: 80% to learn from (train), 20% to test with.</li><li><b>Train</b> on the 80%: <code>model.fit(...)</code>.</li><li><b>Predict</b> the 20%: <code>model.predict(X_test)</code>.</li><li><b>Compare</b> with real prices using <code>mean_absolute_error</code> (MAE) or RMSE right here!</li></ol><p class="sos-row"><b>Why?</b> With only 12 rows the score is shaky — it shows the method, not a result to trust.</p><p class="sos-row"><b>🌍 Where is this used?</b> Before anyone trusts a model with real money, someone measures its error on houses it has never seen. That is exactly what you just did.</p><div class="sos-links"><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html" target="_blank" rel="noopener noreferrer">train_test_split ↗</a><a class="chip" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html" target="_blank" rel="noopener noreferrer">mean_absolute_error ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -709,12 +737,14 @@ scikit-learn</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
       <textarea class="try-ed" spellcheck="false" aria-label="Format Streamlit Resume Bullet">bullet = &#x27;Deployed 3D House Price app (RMSE ₹4.2L, R²=0.91) with FastAPI + Streamlit&#x27;
 print(bullet, f&#x27;({len(bullet)} chars)&#x27;)</textarea>
       <p class="try-hint" hidden>Pair every deployed link with exact error metric + user-facing stack!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How do I build and run the Streamlit app? (step by step)</b></p><ol><li>Create a folder <code>house-price-prediction</code> on your computer and put <code>house_data.csv</code> inside.</li><li>Install the tools: <code>pip install streamlit pandas scikit-learn</code></li><li>Create <code>app.py</code> with the Streamlit snippet above and run <code>streamlit run app.py</code>.</li><li>Deploy free on Hugging Face Spaces or Render — and pair the live URL with the crisp resume bullet below!</li></ol><p class="sos-row"><b>Why?</b> A model on your laptop helps only you. An app gives your idea to the world, and recruiters can click it.</p><p class="sos-row"><b>🌍 Where is this used?</b> Teams turn models into small apps so people who do not code can use them. A live app link plus a clear README is something you can show in an interview.</p><div class="sos-links"><a class="chip" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener noreferrer">Get started with Streamlit ↗</a><a class="chip" href="https://huggingface.co/spaces" target="_blank" rel="noopener noreferrer">Hugging Face Spaces ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -2479,6 +2509,8 @@ window.SERVE_PY = (function(){
     var rstBtn = box.querySelector('[data-try-reset]');
     var hintBtn = box.querySelector('[data-try-hint]');
     var hintEl = box.querySelector('.try-hint');
+    var sosBtn = box.querySelector('[data-try-sos]');
+    var sosEl = box.querySelector('.try-sos');
     if(!ed || !out || !runBtn) return;
     var starter = ed.value;
     if(C.tabKey) C.tabKey(ed);
@@ -2488,6 +2520,15 @@ window.SERVE_PY = (function(){
       out.textContent = 'Reset to starter snippet. Click ▶ Run to execute!';
     };
     if(hintBtn && hintEl) hintBtn.onclick = function(){ hintEl.hidden = !hintEl.hidden; };
+    if(sosBtn && sosEl){
+      sosBtn.onclick = function(){
+        var open = sosEl.hidden;
+        sosEl.hidden = !open;
+        sosBtn.classList.toggle('on', open);
+        sosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open && C.award) C.award('explorer');
+      };
+    }
     runBtn.onclick = function(){
       if(!window.SERVE_PY){
         out.className = 'try-out err';
@@ -3594,6 +3635,20 @@ window.SERVE_PY = (function(){
   $$('[data-viz2d]').forEach(function(el){
     var fn = VIZ[el.dataset.viz2d];
     if(fn) fn(el);
+  });
+
+  /* 6. Standalone 🆘 How/Why/Where toggle buttons (for full playgrounds) */
+  $$('[data-sos-toggle]').forEach(function(btn){
+    var tid = btn.getAttribute('aria-controls');
+    var panel = tid ? document.getElementById(tid) : null;
+    if(!panel) return;
+    btn.onclick = function(){
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && C.award) C.award('explorer');
+    };
   });
 })();
 

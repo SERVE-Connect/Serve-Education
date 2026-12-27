@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>CNN</b> ایک چھوٹا فلٹر پوری تصویر پر چلا کر کنارے اور شکلیں پہچانتا ہے۔ <b>LSTM</b> کے 3 gates (<i>Forget, Input, Output</i>) طویل مدتی یادداشت محفوظ رکھتے ہیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Medical imaging, defect inspection, OCR, and sequence sensors run on CNN spatial filters and RNN/LSTM memory gates. <span class="hook-jobs">Jobs that start here: Computer Vision Engineer, Deep Learning Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -51,6 +53,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -59,6 +62,7 @@ print(&#x27;224x224, k=3, no pad:&#x27;, out_sz(224, 3, 0, 1))
 print(&#x27;224x224, k=3, pad=1:&#x27;, out_sz(224, 3, 1, 1))
 print(&#x27;224x224, stride=2:&#x27;, out_sz(224, 3, 1, 2))</textarea>
       <p class="try-hint" hidden>Notice pad=1 keeps 224×224 unchanged ('same' padding)!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>CNN Output Spatial Size</b> snippet defines reusable function <code>out_sz()</code>, shows results below using <code>print()</code>.</p><ol><li>Scan the lines from top to bottom to see the input and calculation.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> CNNs share weights across pixels to recognize objects anywhere in a frame; LSTM gates preserve long-range context.</p><p class="sos-row"><b>🌍 Where is this used?</b> Medical imaging, defect inspection, OCR, and sequence sensors run on CNN spatial filters and RNN/LSTM memory gates. <b>Jobs that start here:</b> Computer Vision Engineer, Deep Learning Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch CNN Tutorial ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -82,6 +86,7 @@ print(&#x27;224x224, stride=2:&#x27;, out_sz(224, 3, 1, 2))</textarea>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -90,6 +95,7 @@ kernel = [[1,0,-1],[1,0,-1],[1,0,-1]]
 edge = sum(patch[r][c]*kernel[r][c] for r in range(3) for c in range(3))
 print(&#x27;Vertical edge response:&#x27;, edge)</textarea>
       <p class="try-hint" hidden>Change patch to all 10s (flat sky) and confirm edge response drops to 0!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Tiny 3×3 Edge Kernel Dot</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>patch = [[10,10,0],[10,10,0],[10,10,0]]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> CNNs share weights across pixels to recognize objects anywhere in a frame; LSTM gates preserve long-range context.</p><p class="sos-row"><b>🌍 Where is this used?</b> Medical imaging, defect inspection, OCR, and sequence sensors run on CNN spatial filters and RNN/LSTM memory gates. <b>Jobs that start here:</b> Computer Vision Engineer, Deep Learning Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch CNN Tutorial ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -116,6 +122,7 @@ lstm = nn.LSTM(input_size=16, hidden_size=64, num_layers=2, batch_first=True, dr
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -124,6 +131,7 @@ for t, x in enumerate([0.8, 0.2, 0.9, -0.5], 1):
     h = round(0.5 * h + 0.7 * x, 3)
     print(f&#x27;t={t}: x={x:+.1f} → h={h:+.3f}&#x27;)</textarea>
       <p class="try-hint" hidden>Notice how early tokens decay smoothly by 0.5^t — why LSTMs add a cell-state highway!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>RNN Hidden State Rollout</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>h = 0.0</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> CNNs share weights across pixels to recognize objects anywhere in a frame; LSTM gates preserve long-range context.</p><p class="sos-row"><b>🌍 Where is this used?</b> Medical imaging, defect inspection, OCR, and sequence sensors run on CNN spatial filters and RNN/LSTM memory gates. <b>Jobs that start here:</b> Computer Vision Engineer, Deep Learning Engineer.</p><div class="sos-links"><a class="chip" href="https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html" target="_blank" rel="noopener noreferrer">PyTorch CNN Tutorial ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

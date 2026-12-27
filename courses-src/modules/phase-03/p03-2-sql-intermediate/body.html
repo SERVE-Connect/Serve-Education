@@ -25,6 +25,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><code>INNER JOIN</code> صرف ملنے والی قطاریں رکھتا ہے؛ <code>LEFT JOIN</code> بائیں جدول کی تمام قطاریں رکھتا ہے (نہ ملنے پر <code>NULL</code>)۔ <code>WHERE</code> گروپ بندی سے <em>پہلے</em> قطاریں فلٹر کرتا ہے، جبکہ <code>HAVING</code> <code>GROUP BY</code> کے <em>بعد</em> گروپس کو فلٹر کرتا ہے۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <span class="hook-jobs">Jobs that start here: Data Analyst, Analytics Engineer, BI Developer.</span></div>
 </section>
 
 <section id="s1">
@@ -56,6 +58,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -66,6 +69,7 @@ GROUP BY c.customer_id, c.name, c.city
 ORDER BY orders_cnt ASC
 LIMIT 8;</textarea>
       <p class="try-hint" hidden>Add HAVING COUNT(o.order_id) = 0 to list ONLY customers who never ordered!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>LEFT JOIN</code> keeps every row on the left table and fills unmatched right columns with NULL; <code>JOIN</code> combines matching rows across tables using a shared ID key; <code>GROUP BY</code> collapses rows into one bucket per category.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -99,6 +103,7 @@ ORDER BY gross_rev DESC;</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -111,6 +116,7 @@ GROUP BY c.city
 HAVING SUM(p.amount_inr) &gt; 2000
 ORDER BY revenue DESC;</textarea>
       <p class="try-hint" hidden>Lower HAVING SUM(p.amount_inr) > 2000 to > 500 to include more cities!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>JOIN</code> combines matching rows across tables using a shared ID key; <code>GROUP BY</code> collapses rows into one bucket per category; <code>HAVING</code> filters grouped buckets after SUM/COUNT.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -156,6 +162,7 @@ WHERE o.status = 'Delivered';</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -166,6 +173,7 @@ WHERE o.status = 'Delivered';</code></pre>
 FROM payments
 LIMIT 8;</textarea>
       <p class="try-hint" hidden>Wrap this in a GROUP BY tier query to count payments per bucket!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? What does this SQL do?</b> This snippet runs live against the built-in <code>qc_db</code> database — here <code>CASE WHEN</code> labels rows into buckets like SQL's if/elif/else; <code>LIMIT</code> caps how many rows print so the preview stays fast.</p><ol><li>Read the <code>FROM</code> / <code>JOIN</code> tables first so you know where rows come from.</li><li>Press <b>▶ Run</b> to inspect the real output table (up to 15 rows).</li><li>Change one filter, column, or <code>LIMIT</code> number and press <b>▶ Run</b> again to test your intuition!</li></ol><p class="sos-row"><b>Why?</b> One sloppy JOIN can silently double-count revenue — mastering LEFT JOIN, GROUP BY, and HAVING keeps numbers trustworthy.</p><p class="sos-row"><b>🌍 Where is this used?</b> Revenue dashboards join customers, orders, payments, and product catalogs daily to answer executive questions accurately. <b>Jobs that start here:</b> Data Analyst, Analytics Engineer, BI Developer.</p><div class="sos-links"><a class="chip" href="https://www.sqlite.org/queryplanner.html" target="_blank" rel="noopener noreferrer">SQLite Queries ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

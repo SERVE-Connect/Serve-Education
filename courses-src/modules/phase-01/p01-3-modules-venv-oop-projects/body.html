@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b>ہر پروجیکٹ کے لیے الگ ورچوئل ماحول (<code>venv</code>) بنائیں تاکہ لائبریری ورژن نہ ٹکرائیں۔ OOP میں <code>class</code> ایک نقشہ ہے اور آبجیکٹ اس کی عملی مثال۔</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Production teams organize Python code into packages inside isolated virtual environments and model entities with classes. <span class="hook-jobs">Jobs that start here: Junior Software Engineer, Data Engineer, ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -50,6 +52,7 @@ import numpy as np          # community alias convention</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -58,6 +61,7 @@ marks = [72, 85, 91, 68, 84]
 print(&#x27;Mean:&#x27;, statistics.mean(marks))
 print(&#x27;Sqrt(144):&#x27;, math.sqrt(144))</textarea>
       <p class="try-hint" hidden>Try adding statistics.median(marks) and statistics.stdev(marks)!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Modules &amp; Standard Library</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>marks = [72, 85, 91, 68, 84]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Clean classes and .venv sandboxes ensure your project runs identically on your laptop, CI, and production servers.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production teams organize Python code into packages inside isolated virtual environments and model entities with classes. <b>Jobs that start here:</b> Junior Software Engineer, Data Engineer, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">Python Classes ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -92,6 +96,7 @@ print(s1.name, s1.passed(), s1.badge())  # Ananya True Merit</code></pre>
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -107,6 +112,7 @@ f2 = Flat(1400, 3)
 print(f1.bhk, &#x27;BHK → ₹&#x27;, f1.price_lakh(), &#x27;L&#x27;)
 print(f2.bhk, &#x27;BHK → ₹&#x27;, f2.price_lakh(), &#x27;L&#x27;)</textarea>
       <p class="try-hint" hidden>Add a new method price_per_bhk(self) and test it on f1 and f2!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Build a Mini Class</b> snippet defines reusable function <code>__init__()</code>, shows results below using <code>print()</code>.</p><ol><li>Look at <code>f1 = Flat(950, 2)</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Clean classes and .venv sandboxes ensure your project runs identically on your laptop, CI, and production servers.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production teams organize Python code into packages inside isolated virtual environments and model entities with classes. <b>Jobs that start here:</b> Junior Software Engineer, Data Engineer, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">Python Classes ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -132,6 +138,7 @@ print(f2.bhk, &#x27;BHK → ₹&#x27;, f2.price_lakh(), &#x27;L&#x27;)</textarea
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -140,6 +147,7 @@ total = sum(amt for _, amt in expenses)
 top = max(expenses, key=lambda x: x[1])
 print(f&#x27;Total: ₹{total} | Biggest: {top[0]} (₹{top[1]})&#x27;)</textarea>
       <p class="try-hint" hidden>Add a grocery tuple to expenses and compute the average spend!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Mini Expense Tracker</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>expenses = [(&#x27;Chai&#x27;, 40), (&#x27;Metro&#x27;, 60), (&#x27;Book&#x27;,</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Clean classes and .venv sandboxes ensure your project runs identically on your laptop, CI, and production servers.</p><p class="sos-row"><b>🌍 Where is this used?</b> Production teams organize Python code into packages inside isolated virtual environments and model entities with classes. <b>Jobs that start here:</b> Junior Software Engineer, Data Engineer, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">Python Classes ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>

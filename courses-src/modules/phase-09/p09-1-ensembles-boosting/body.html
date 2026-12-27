@@ -24,6 +24,8 @@
   <div class="kl" lang="ur"><b>بنیادی خیال (اردو)</b><b>Boosting</b> میں ہر نیا درخت پچھلے درختوں کی بچی ہوئی غلطی (<b>residual = y − ŷ</b>) درست کرتا ہے۔ <code>learning_rate</code> کم رکھیں اور <b>Early Stopping</b> لگائیں!</div>
   <div class="flow" id="flow"></div>
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
+
+  <div class="hook">🌍 <b>Where is this used?</b> Banking risk, pricing engines, and Kaggle medal solutions rely on XGBoost, LightGBM, and CatBoost for tabular datasets. <span class="hook-jobs">Jobs that start here: Senior Data Scientist, ML Engineer.</span></div>
 </section>
 
 <section id="s1">
@@ -39,6 +41,7 @@
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -51,6 +54,7 @@ for r in range(1, 5):
     mae = sum(abs(yi - pi) for yi, pi in zip(y, pred)) / len(y)
     print(f&#x27;Round {r}: MAE = {mae:.2f}&#x27;)</textarea>
       <p class="try-hint" hidden>Raise lr to 0.9 or run 8 rounds to watch MAE plunge!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Simulate Gradient Boosting Residuals</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>y = [40, 75, 55, 90, 60]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Sequential boosting turns weak trees into a high-accuracy ensemble by focusing each round on leftover mistakes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Banking risk, pricing engines, and Kaggle medal solutions rely on XGBoost, LightGBM, and CatBoost for tabular datasets. <b>Jobs that start here:</b> Senior Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">XGBoost Docs ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -77,6 +81,7 @@ for r in range(1, 5):
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -85,6 +90,7 @@ err = 0.25
 alpha = 0.5 * math.log((1 - err) / err)
 print(f&#x27;Weak learner error={err:.0%} → vote weight α={alpha:.3f}&#x27;)</textarea>
       <p class="try-hint" hidden>Try err = 0.05 (strong) vs err = 0.49 (barely better than coin flip)!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>AdaBoost Error Weight Bump</b> snippet imports Python's built-in <code>math</code> tool(s), shows results below using <code>print()</code>.</p><ol><li>Look at <code>err = 0.25</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Sequential boosting turns weak trees into a high-accuracy ensemble by focusing each round on leftover mistakes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Banking risk, pricing engines, and Kaggle medal solutions rely on XGBoost, LightGBM, and CatBoost for tabular datasets. <b>Jobs that start here:</b> Senior Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">XGBoost Docs ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
@@ -114,6 +120,7 @@ cat  = CatBoostClassifier(iterations=500, learning_rate=0.05,
         <button type="button" class="btn small" data-try-run>▶ Run</button>
         <button type="button" class="btn light small" data-try-reset>Reset</button>
         <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+        <button type="button" class="btn light small sos-btn" data-try-sos aria-expanded="false" title="New to this? How, Why &amp; Where it's used">🆘 Guide</button>
       </div>
     </div>
     <div class="try-body">
@@ -123,6 +130,7 @@ cat = [74, 46, 89]
 blend = [round((a+b+c)/3, 1) for a,b,c in zip(rf,xgb,cat)]
 print(&#x27;Blended preds:&#x27;, blend)</textarea>
       <p class="try-hint" hidden>Give XGBoost 50% weight (0.5*b + 0.25*a + 0.25*c) and compare!</p>
+      <div class="try-sos" hidden><p><b>🆘 New to this? How to read this snippet:</b> This <b>Simple Ensemble Blend</b> snippet loops over items one by one, shows results below using <code>print()</code>.</p><ol><li>Look at <code>rf = [72, 48, 88]</code> — that sets the starter input.</li><li>Press <b>▶ Run</b> first (the very first run warms up in-browser Python once).</li><li>Change one number or word, press <b>▶ Run</b> again, and hit <b>Reset</b> anytime to start fresh!</li></ol><p class="sos-row"><b>Why?</b> Sequential boosting turns weak trees into a high-accuracy ensemble by focusing each round on leftover mistakes.</p><p class="sos-row"><b>🌍 Where is this used?</b> Banking risk, pricing engines, and Kaggle medal solutions rely on XGBoost, LightGBM, and CatBoost for tabular datasets. <b>Jobs that start here:</b> Senior Data Scientist, ML Engineer.</p><div class="sos-links"><a class="chip" href="https://xgboost.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">XGBoost Docs ↗</a></div></div>
       <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
