@@ -49,8 +49,8 @@
     b.onclick = function(){
       dmode = b.dataset.dag;
       Array.prototype.slice.call(document.querySelectorAll('[data-dag]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('dagPill').textContent = DAGS[dmode].pill;
-      cG.redraw(); C.award('explorer');
+      (document.getElementById('dagPill')||{}).textContent= DAGS[dmode].pill;
+      (cG&&cG.redraw()); C.award('explorer');
     };
   });
 

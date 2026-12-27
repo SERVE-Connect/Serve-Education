@@ -46,6 +46,24 @@
     <button type="button" class="btn light small" id="cpCsv">Copy CSV text</button>
   </div>
   <div class="why"><b>Data hygiene tip:</b> Before training in pandas, always inspect gaps with <code>df.isnull().sum()</code> and remove duplicate listings with <code>df.drop_duplicates()</code>.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Inspect Price-per-Sqft Feature</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Inspect Price-per-Sqft Feature">homes = [(950, 62), (1250, 86), (1600, 118)]
+for area, p in homes:
+    print(f&#x27;{area} sqft, ₹{p}L → ₹{p*1e5/area:,.0f}/sqft&#x27;)</textarea>
+      <p class="try-hint" hidden>Price-per-sqft reveals luxury neighborhoods faster than raw price!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -95,6 +113,26 @@
     </div>
     <div class="svg-wrap"><svg id="fitSvg" viewBox="0 0 420 185" role="img" aria-label="Underfitting vs good fit vs overfitting chart" style="background:rgba(5,12,28,.8);border-radius:12px"></svg></div>
     <div class="split-stats" id="fitReadout"></div>
+  </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Flagship 3D House Lab</span>All 3 original 3D models in this capstone stay 3D because floor area, bedrooms, loss bowls, and feature space genuinely shine spatially!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Quick Linear House Estimate</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Quick Linear House Estimate">def est(area, bed, bath, age):
+    return round(0.052*area + 6.5*bed + 4.0*bath - 0.8*age + 5, 1)
+print(&#x27;2BHK new:&#x27;, est(950,2,2,1), &#x27;L | 3BHK old:&#x27;, est(1350,3,2,15), &#x27;L&#x27;)</textarea>
+      <p class="try-hint" hidden>Adjust age to 0 vs 25 and notice the depreciation drag!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -168,6 +206,26 @@ print("MAE:", round(mean_absolute_error(y_test, preds), 2), "Lakh")</code></pre>
     <div class="guess3-grid" id="beatGrid"></div>
     <div class="split-stats" id="beatScore"></div>
   </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compare MAE vs RMSE on Split</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compare MAE vs RMSE on Split">import math
+actual, pred = [62, 86, 118, 74], [60, 89, 108, 76]
+mae = sum(abs(a-b) for a,b in zip(actual,pred))/len(actual)
+rmse = math.sqrt(sum((a-b)**2 for a,b in zip(actual,pred))/len(actual))
+print(f&#x27;MAE=₹{mae:.2f}L | RMSE=₹{rmse:.2f}L&#x27;)</textarea>
+      <p class="try-hint" hidden>Always report error in real ₹ Lakhs so stakeholders instantly grasp model trust!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s5">
@@ -194,6 +252,23 @@ streamlit
 pandas
 scikit-learn</code></pre>
   <p class="note">Run locally with: <code>streamlit run app.py</code></p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Format Streamlit Resume Bullet</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Format Streamlit Resume Bullet">bullet = &#x27;Deployed 3D House Price app (RMSE ₹4.2L, R²=0.91) with FastAPI + Streamlit&#x27;
+print(bullet, f&#x27;({len(bullet)} chars)&#x27;)</textarea>
+      <p class="try-hint" hidden>Pair every deployed link with exact error metric + user-facing stack!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="extras">

@@ -41,6 +41,27 @@
       <span class="hud-pill em" id="convPill">Output Size Formula: ⌊(5 + 2·0 − 3) / 1⌋ + 1 = 3×3 feature map!</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep Conv Filters in 3D?</span>Seeing a 3×3×C kernel slide across image height, width, AND RGB depth shows why CNNs slash parameters compared to flattening pixels.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — CNN Output Spatial Size</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="CNN Output Spatial Size">def out_sz(H, k=3, pad=0, stride=1): return (H - k + 2*pad)//stride + 1
+print(&#x27;224x224, k=3, no pad:&#x27;, out_sz(224, 3, 0, 1))
+print(&#x27;224x224, k=3, pad=1:&#x27;, out_sz(224, 3, 1, 1))
+print(&#x27;224x224, stride=2:&#x27;, out_sz(224, 3, 1, 2))</textarea>
+      <p class="try-hint" hidden>Notice pad=1 keeps 224×224 unchanged ('same' padding)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -51,6 +72,27 @@
     <button type="button" class="mode-btn" data-gate="output">3. Output Gate (oₜ)</button>
   </div>
   <div class="card" id="gateCard" aria-live="polite"></div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Forget Gate</b><small>Tap to flip</small></div><div class="flip-back"><b>Drop Old News</b>Sigmoid 0..1 decides what irrelevant past info exits the cell state.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Input Gate</b><small>Tap to flip</small></div><div class="flip-back"><b>Write New Fact</b>Adds relevant current token info onto the conveyor belt.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Output Gate</b><small>Tap to flip</small></div><div class="flip-back"><b>Expose Hidden State</b>Filters what the cell reveals to the next layer & prediction head.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Tiny 3×3 Edge Kernel Dot</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Tiny 3×3 Edge Kernel Dot">patch = [[10,10,0],[10,10,0],[10,10,0]]
+kernel = [[1,0,-1],[1,0,-1],[1,0,-1]]
+edge = sum(patch[r][c]*kernel[r][c] for r in range(3) for c in range(3))
+print(&#x27;Vertical edge response:&#x27;, edge)</textarea>
+      <p class="try-hint" hidden>Change patch to all 10s (flat sky) and confirm edge response drops to 0!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -66,4 +108,23 @@ cnn = nn.Sequential(
 
 # LSTM for sequence classification / forecasting
 lstm = nn.LSTM(input_size=16, hidden_size=64, num_layers=2, batch_first=True, dropout=0.2)</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — RNN Hidden State Rollout</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="RNN Hidden State Rollout">h = 0.0
+for t, x in enumerate([0.8, 0.2, 0.9, -0.5], 1):
+    h = round(0.5 * h + 0.7 * x, 3)
+    print(f&#x27;t={t}: x={x:+.1f} → h={h:+.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice how early tokens decay smoothly by 0.5^t — why LSTMs add a cell-state highway!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

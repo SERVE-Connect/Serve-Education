@@ -4,7 +4,7 @@
   "title": "Project #8: Employee Attrition Prediction",
   "phaseBadge": "PHASE 18 · CAPSTONE PROJECT #8 (PART 51/57)",
   "heroTitle": "Project #8: <span style=\"color:#f59e0b\">Employee Attrition</span> (HR AI)",
-  "heroSubtitle": "Replacing a skilled engineer costs 6–12 months of salary! Orbit a 3D Attrition Risk Cube (Overtime × Satisfaction × Tenure), model retention savings live, and build privacy-first HR analytics.",
+  "heroSubtitle": "Replacing a skilled engineer costs 6–12 months of salary! Orbit a Interactive Attrition Retention Planner, model retention savings live, and build privacy-first HR analytics.",
   "heroCanvasId": "canvas-p188-hero",
   "chips": ["Capstone #8", "3D Risk Cube", "Privacy Ethics", "Retention Budget", "100 Pts"],
   "nav": [["#warm","Warm-up"],["#s1","3D Attrition Cube"],["#s2","Cost-Savings Planner"],["#s3","Ethical HR Code"],["#practice","Practice"],["#score","Scoreboard"]],

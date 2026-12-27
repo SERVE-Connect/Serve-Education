@@ -34,8 +34,8 @@
   var sl=document.getElementById('tsExp');
   if(sl) sl.oninput=function(){
     sep=(+sl.value)/100;
-    document.getElementById('tsExpLbl').textContent=sl.value+'%'+(sep<0.2?' (Collapsed)':' (Pulled Apart!)');
-    cT.redraw(); C.award('explorer');
+    (document.getElementById('tsExpLbl')||{}).textContent=sl.value+'%'+(sep<0.2?' (Collapsed)':' (Pulled Apart!)');
+    (cT&&cT.redraw()); C.award('explorer');
   };
   var ma=document.getElementById('maW');
   if(ma) ma.oninput=function(){

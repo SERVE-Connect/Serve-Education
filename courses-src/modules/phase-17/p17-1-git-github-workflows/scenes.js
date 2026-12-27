@@ -82,7 +82,7 @@
       G.branches[G.headBranch] = id;
       G.nextX += 38;
       updatePill('Committed ' + id + ' on ' + G.headBranch + '!');
-      cG.redraw(); C.award('explorer');
+      (cG&&cG.redraw()); C.award('explorer');
     };
     document.getElementById('gitBranchBtn').onclick = function(){
       if(G.hasFeat){ updatePill('Branch feat/xgb already exists — use Switch HEAD or Merge!'); return; }
@@ -90,13 +90,13 @@
       G.branches['feat/xgb'] = G.branches.main;
       G.headBranch = 'feat/xgb';
       updatePill('Created & switched to feat/xgb (branched off ' + G.branches.main + ')!');
-      cG.redraw(); C.award('explorer');
+      (cG&&cG.redraw()); C.award('explorer');
     };
     document.getElementById('gitSwitchBtn').onclick = function(){
       if(!G.hasFeat){ updatePill('Create feat/xgb first!'); return; }
       G.headBranch = (G.headBranch === 'main') ? 'feat/xgb' : 'main';
       updatePill('Switched HEAD → ' + G.headBranch);
-      cG.redraw(); C.award('explorer');
+      (cG&&cG.redraw()); C.award('explorer');
     };
     document.getElementById('gitMergeBtn').onclick = function(){
       if(!G.hasFeat){ updatePill('Nothing to merge yet — create feat/xgb & commit first!'); return; }
@@ -108,12 +108,12 @@
       G.headBranch = 'main';
       G.nextX += 38;
       updatePill('Merged feat/xgb → main via 3-way merge commit ' + id + '!');
-      cG.redraw(); C.award('explorer');
+      (cG&&cG.redraw()); C.award('explorer');
     };
     document.getElementById('gitResetBtn').onclick = function(){
       G = initState();
       updatePill();
-      cG.redraw();
+      (cG&&cG.redraw());
     };
   }
 

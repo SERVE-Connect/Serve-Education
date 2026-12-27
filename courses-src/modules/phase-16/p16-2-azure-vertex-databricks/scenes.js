@@ -33,7 +33,7 @@
       sel = b.dataset.lkh;
       Array.prototype.slice.call(document.querySelectorAll('[data-lkh]')).forEach(function(x){ x.classList.toggle('on', x===b); });
       var info = TIERS.filter(function(x){ return x.k === sel; })[0].info;
-      document.getElementById('lkhPill').textContent = info;
+      (document.getElementById('lkhPill')||{}).textContent= info;
       cL.redraw(); C.award('explorer');
     };
   });

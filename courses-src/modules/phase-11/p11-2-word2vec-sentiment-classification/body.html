@@ -43,6 +43,28 @@
       <span class="hud-pill em" id="w2vPill">Parallel arrow: vector(man→woman) ≈ vector(king→queen)!</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep Word2Vec in 3D?</span>Seeing semantic analogy vectors (<code>king − man + woman ≈ queen</code>) float in 3D makes dense embeddings unforgettable!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Vector Analogy Cosine Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Vector Analogy Cosine Check">import math
+def cos(a,b): return sum(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
+king, man, woman, queen = [2,3,1],[1,0,1],[1,0,-1],[2,3,-1]
+res = [k-m+w for k,m,w in zip(king,man,woman)]
+print(&#x27;cos(king-man+woman, queen) =&#x27;, round(cos(res, queen), 4))</textarea>
+      <p class="try-hint" hidden>Perturb queen slightly and watch cosine similarity stay close to 1.0!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -56,6 +78,29 @@ from gensim.models import Word2Vec
 sentences = [["mumbai", "is", "in", "maharashtra"], ["pune", "is", "near", "mumbai"]]
 w2v = Word2Vec(sentences, vector_size=100, window=5, min_count=1, sg=1)  # sg=1 -> Skip-Gram
 print(w2v.wv.most_similar("mumbai", topn=3))</code></pre>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>CBOW</b><small>Tap to flip</small></div><div class="flip-back"><b>Context → Center</b>Predicts missing word from neighbors — faster & great for frequent words.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Skip-Gram</b><small>Tap to flip</small></div><div class="flip-back"><b>Center → Context</b>Predicts surrounding words — shines on rare words & smaller corpora.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Subword (FastText)</b><small>Tap to flip</small></div><div class="flip-back"><b>Handles Typos</b>Breaks words into char n-grams — understands Hinglish & unseen spellings!</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Generate Skip-Gram Pairs</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Generate Skip-Gram Pairs">toks = [&#x27;i&#x27;, &#x27;love&#x27;, &#x27;fresh&#x27;, &#x27;mangoes&#x27;]
+pairs = []
+for i, w in enumerate(toks):
+    for j in range(max(0,i-1), min(len(toks),i+2)):
+        if i != j: pairs.append((w, toks[j]))
+print(&#x27;Window=1 pairs:&#x27;, pairs)</textarea>
+      <p class="try-hint" hidden>Expand window to ±2 and count how many training pairs emerge!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -64,5 +109,26 @@ print(w2v.wv.most_similar("mumbai", topn=3))</code></pre>
   <input type="text" id="sentIn" class="blank" style="width:100%;max-width:600px" value="Chai was not cold, super fresh and delicious!" aria-label="Sample review text">
   <div class="hud-row" style="margin-top:8px">
     <span class="hud-pill em" id="sentScore">Sentiment: POSITIVE (+2.0)</span>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Mini Sentiment Lexicon Scorer</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Mini Sentiment Lexicon Scorer">pos = {&#x27;great&#x27;,&#x27;fast&#x27;,&#x27;fresh&#x27;,&#x27;love&#x27;}
+neg = {&#x27;late&#x27;,&#x27;bad&#x27;,&#x27;broken&#x27;,&#x27;worst&#x27;}
+def score(s):
+    ws = s.lower().split()
+    return sum((1 if w in pos else -1 if w in neg else 0) for w in ws)
+for t in [&#x27;Love fast fresh food&#x27;, &#x27;Late delivery worst experience&#x27;]: print(t, &#x27;→&#x27;, score(t))</textarea>
+      <p class="try-hint" hidden>Test 'not bad' — notice why naive bag-of-words gets fooled without bigrams!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>

@@ -28,7 +28,7 @@
     b.onclick=function(){
       atm=b.dataset.atm;
       Array.prototype.slice.call(document.querySelectorAll('[data-atm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('atPill').textContent = atm==='ot'?'Overtime Burnout Zone: 31% risk when paired with low satisfaction!':'Overall Attrition: 16% · Overtime = Yes jumps to 31% risk!';
+      (document.getElementById('atPill')||{}).textContent= atm==='ot'?'Overtime Burnout Zone: 31% risk when paired with low satisfaction!':'Overall Attrition: 16% · Overtime = Yes jumps to 31% risk!';
       cA.redraw(); C.award('explorer');
     };
   });

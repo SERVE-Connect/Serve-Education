@@ -27,20 +27,27 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Docker Image Layer Stack &amp; Cache Invalidation</h2>
+  <h2><span class="n">1</span>Interactive Docker Layer &amp; Cache Stack</h2>
   <p>You just edited <b>1 line in <code>app.py</code></b> and ran <code>docker build</code> again! Toggle <b>Smart Order</b> vs <b>Slow Order</b> below to see why copying <code>requirements.txt</code> first saves <b>45 seconds</b> on every single rebuild:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-dkm="smart">Smart Order (requirements first)</button>
-        <button type="button" class="mode-btn" data-dkm="slow">Slow Order (COPY . . first!)</button>
+  <div class="viz2d-box" data-viz2d="docker">
+    <p class="note" style="margin:0 0 8px">Click each Docker layer to see why COPY requirements.txt BEFORE COPY app/ keeps rebuilds under 1 second!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Estimate Image Size Savings</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-docker-3d" aria-label="Interactive 3D Docker image layer cache stack"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="dkPill">Smart Order · pip install CACHED (0s) → Rebuild = 1.8 s!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Estimate Image Size Savings">fat = 1150  # python:3.12 full
+slim = 140  # python:3.12-slim
+pkgs = 210  # fastapi + scikit-learn
+print(f&#x27;Full: {fat+pkgs} MB vs Slim: {slim+pkgs} MB (saved {fat-slim} MB!)&#x27;)</textarea>
+      <p class="try-hint" hidden>Smaller images deploy faster, cost less registry storage, and shrink attack surface!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -56,6 +63,30 @@
       <label class="chip" style="cursor:pointer"><input type="checkbox" id="dkUser" checked> Run as non-root <code>appuser</code></label>
     </div>
     <pre class="out" id="dkStats" aria-live="polite"></pre>
+  </div>
+
+  <div class="scratch-card" data-foil="🪙 Why put COPY requirements.txt BEFORE COPY . in a Dockerfile?">
+    <div class="scratch-reveal"><b>Layer Caching!</b> If you edit main.py, Docker reuses the cached pip-install layer instead of re-downloading 200 MB of packages every build!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why put COPY requirements.txt BEFORE COPY . in a Dockerfile?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Check .dockerignore Hygiene</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Check .dockerignore Hygiene">files = [&#x27;app/main.py&#x27;, &#x27;model.joblib&#x27;, &#x27;.env&#x27;, &#x27;data/raw_2gb.csv&#x27;, &#x27;__pycache__/x.pyc&#x27;]
+ignore = (&#x27;.env&#x27;, &#x27;data/&#x27;, &#x27;__pycache__&#x27;)
+ship = [f for f in files if not f.startswith(ignore)]
+print(&#x27;Shipped into container:&#x27;, ship)</textarea>
+      <p class="try-hint" hidden>Never bake .env secrets or gigabyte raw datasets into a Docker image!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -86,4 +117,26 @@ EXPOSE 8501
 CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
 # Build &amp; run: docker build -t flat-app:1.0 . &amp;&amp; docker run -p 8501:8501 flat-app:1.0</code></pre>
 <p class="note"><b>.dockerignore tip:</b> exclude <code>.git</code>, <code>__pycache__</code>, <code>.venv</code>, <code>.env</code>, and huge raw CSVs so secrets &amp; junk never sneak into your image!</p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Streamlit Cache Logic Demo</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Streamlit Cache Logic Demo">cache = {}
+def load_model(name):
+    if name not in cache:
+        print(&#x27;Loading from disk once...&#x27;)
+        cache[name] = f&#x27;Model({name})&#x27;
+    return cache[name]
+print(load_model(&#x27;v3&#x27;), load_model(&#x27;v3&#x27;))</textarea>
+      <p class="try-hint" hidden>That's exactly how @st.cache_resource stops Streamlit from reloading weights on every slider drag!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

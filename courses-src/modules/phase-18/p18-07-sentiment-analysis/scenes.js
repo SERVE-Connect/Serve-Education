@@ -31,7 +31,7 @@
     b.onclick=function(){
       snm=b.dataset.snm;
       Array.prototype.slice.call(document.querySelectorAll('[data-snm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('snPill').textContent = snm==='neg'?'Negation Flip: "not good" flips LEFT (−), "not bad" flips RIGHT (+)!' : 'Green = Positive (+weight) · Coral = Negative (−weight) · Amber = Neutral';
+      (document.getElementById('snPill')||{}).textContent= snm==='neg'?'Negation Flip: "not good" flips LEFT (−), "not bad" flips RIGHT (+)!' : 'Green = Positive (+weight) · Coral = Negative (−weight) · Amber = Neutral';
       cN.redraw(); C.award('explorer');
     };
   });

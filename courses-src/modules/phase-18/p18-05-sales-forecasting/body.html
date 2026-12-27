@@ -24,17 +24,29 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Multi-Store Seasonal Forecast Wave (Actual vs Forecast)</h2>
+  <h2><span class="n">1</span>Interactive Retail Forecast &amp; Stock Buffer</h2>
   <p>Drag to orbit! Watch Store A (Metro) vs Store B (Tier-2) surge during Oct–Nov festive peaks alongside the glowing amber forecast ribbon:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-slm="fest">Festive Peak (Diwali Oct–Nov)</button>
-        <button type="button" class="mode-btn" data-slm="flat">Compare vs Naive Mean</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="sales">
+    <p class="note" style="margin:0 0 8px">Slide Safety Stock Buffer to weigh In-Stock Rate against Warehouse Overstock Cost!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simple Exponential Smoothing</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-sales-3d" aria-label="Interactive 3D seasonal retail sales forecast wave"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="slPill">Seasonal Forecast tracks Diwali surge · WAPE = 7.4% (vs Naive 28.6%!)</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simple Exponential Smoothing">sales = [100, 118, 112, 130, 145]
+alpha, f = 0.4, sales[0]
+for y in sales[1:]:
+    f = alpha * y + (1 - alpha) * f
+    print(f&#x27;actual={y} → smoothed={f:.1f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Raise alpha to 0.8 (chases spikes) vs 0.1 (super smooth)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -44,6 +56,26 @@
       <div class="slider"><label for="slAlpha"><span>Smoothing α (0.1 smooth → 0.9 reactive)</span><b id="slAlphaV">0.50</b></label><input type="range" id="slAlpha" min="0.1" max="0.9" step="0.1" value="0.5"></div>
     </div>
     <pre class="out" id="slOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 P50 vs P90 Quantile Forecasts</span>Mean forecasts tell you the <i>average</i> day (50% chance of running out!). Stocking perishable milk uses P50; stocking high-margin electronics for Diwali uses P85–P90!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Safety Stock Formula</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Safety Stock Formula">z, sigma_demand, lead_days = 1.65, 22, 4
+ss = z * sigma_demand * (lead_days ** 0.5)
+print(f&#x27;95% service-level safety stock: {round(ss)} units&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice safety stock grows with √lead_time — cutting supplier delay pays off fast!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -55,4 +87,24 @@ df["roll_mean_14"] = (
       .transform(lambda s: s.shift(1).rolling(14).mean())
 )
 df["is_diwali_week"] = df["date"].isin(DIWALI_DATES).astype(int)</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Walk-Forward Validation Loop</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Walk-Forward Validation Loop">y = [10, 12, 14, 15, 19, 22]
+for t in range(3, len(y)):
+    trn = y[:t]
+    pred = round(sum(trn[-2:])/2, 1)
+    print(f&#x27;train={trn} → pred={pred}, actual={y[t]}, err={y[t]-pred:+.1f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Every test step sees ONLY strictly past observations — zero look-ahead leak!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

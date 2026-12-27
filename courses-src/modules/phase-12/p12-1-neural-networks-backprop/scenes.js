@@ -47,8 +47,8 @@
     b.onclick=function(){
       mode=b.dataset.mlp;
       Array.prototype.slice.call(document.querySelectorAll('[data-mlp]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('mlpPill').textContent=MINFO[mode];
-      cM.redraw(); C.award('explorer');
+      (document.getElementById('mlpPill')||{}).textContent=MINFO[mode];
+      (cM&&cM.redraw()); C.award('explorer');
     };
   });
 

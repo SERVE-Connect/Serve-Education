@@ -27,21 +27,29 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Cosine-Similarity Vector DB Search Space</h2>
+  <h2><span class="n">1</span>Interactive 5-Stage RAG Pipeline</h2>
   <p>Pick a user query below to watch the glowing gold <b>Query Vector</b> lock onto its <b>Top-2 nearest document chunks</b> (green rays!) inside a 3D knowledge index:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-rq="refund">"How do I get a refund?"</button>
-        <button type="button" class="mode-btn" data-rq="fees">"Scholarship eligibility?"</button>
-        <button type="button" class="mode-btn" data-rq="sql">"SQL Window ranking?"</button>
+  <div class="viz2d-box" data-viz2d="ragflow">
+    <p class="note" style="margin:0 0 8px">Step through all 5 stages of production RAG: Chunk → Embed → Vector Search → Ground Prompt → Cited Answer!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Cosine Top-K Vector Retrieval</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-rag-3d" aria-label="Interactive 3D vector database similarity search"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="ragPill">Top-2 Retrieved: #1 Refund Policy (0.94) · #2 Returns SLA (0.89)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Cosine Top-K Vector Retrieval">import math
+def cos(a,b): return sum(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
+db = {&#x27;refund_policy&#x27;:[0.9,0.2],&#x27;metro_faq&#x27;:[0.1,0.95],&#x27;emi_rules&#x27;:[0.82,0.35]}
+q = [0.88, 0.25]
+ranked = sorted(((cos(q,v), k) for k,v in db.items()), reverse=True)
+print([(k, round(s,3)) for s,k in ranked])</textarea>
+      <p class="try-hint" hidden>Move q to [0.2, 0.9] and confirm metro_faq jumps straight to #1!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -57,6 +65,30 @@
     </div>
     <div id="chkOut" class="sim-grid" style="margin-top:10px" aria-live="polite"></div>
   </div>
+
+  <div class="scratch-card" data-foil="🪙 Why add 10–15% overlap between consecutive PDF chunks?">
+    <div class="scratch-reveal"><b>Don't slice answers in half!</b> Overlap ensures a sentence split right across a chunk boundary stays intact in at least one vector.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why add 10–15% overlap between consecutive PDF chunks?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Sliding Text Chunker</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Sliding Text Chunker">text = &#x27;A B C D E F G H I J&#x27;.split()
+sz, ov = 4, 1
+chunks = [&#x27; &#x27;.join(text[i:i+sz]) for i in range(0, len(text)-ov, sz-ov)]
+for i, ch in enumerate(chunks, 1): print(f&#x27;Chunk {i}:&#x27;, ch)</textarea>
+      <p class="try-hint" hidden>Change ov = 0 vs ov = 2 and inspect the overlapping words!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -68,4 +100,23 @@ def rag_answer(query, vectordb, llm, k=4):
     hits = vectordb.similarity_search(query, k=k)
     context = "\n\n".join(f"[{i+1}] {d.page_content}" for i, d in enumerate(hits))
     return llm.generate(f"{SYSTEM}\n\nContext:\n{context}\n\nQuestion: {query}")</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Prompt Grounding Wrapper</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Prompt Grounding Wrapper">ctx = &#x27;[Doc p.4] Refunds process within 5 business days.&#x27;
+q = &#x27;How long do refunds take?&#x27;
+print(&#x27;Use ONLY this context:&#x27;, ctx)
+print(&#x27;Question:&#x27;, q, &#x27;| If missing, say Unknown.&#x27;)</textarea>
+      <p class="try-hint" hidden>Always include citations + an explicit escape hatch ('say Unknown') to curb hallucinations!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

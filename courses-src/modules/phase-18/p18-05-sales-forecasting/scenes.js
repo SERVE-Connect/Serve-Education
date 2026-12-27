@@ -23,7 +23,7 @@
     b.onclick=function(){
       slm=b.dataset.slm;
       Array.prototype.slice.call(document.querySelectorAll('[data-slm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('slPill').textContent = slm==='fest'?'Seasonal Forecast tracks Diwali surge · WAPE = 7.4% (vs Naive 28.6%!)':'Naive Mean completely misses Diwali peak → massive stock-out loss! WAPE = 28.6%';
+      (document.getElementById('slPill')||{}).textContent= slm==='fest'?'Seasonal Forecast tracks Diwali surge · WAPE = 7.4% (vs Naive 28.6%!)':'Naive Mean completely misses Diwali peak → massive stock-out loss! WAPE = 28.6%';
       cS.redraw(); C.award('explorer');
     };
   });

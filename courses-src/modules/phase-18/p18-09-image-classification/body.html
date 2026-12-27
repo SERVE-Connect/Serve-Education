@@ -38,6 +38,25 @@
     <div class="viz3d-stage"><canvas id="canvas-cnn-3d" aria-label="Interactive 3D CNN feature-map stack"></canvas></div>
     <div class="hud-row"><span class="hud-pill saf" id="cnPill">Input RGB · High spatial detail (224×224), shallow 3 color channels</span></div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep CNN Feature Maps in 3D?</span>Seeing spatial height × width shrink while semantic channel depth grows (<code>224×224×3 → 7×7×512</code>) makes transfer learning click instantly!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compare Scratch vs Transfer Learning</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compare Scratch vs Transfer Learning">params_total, params_head = 11_700_000, 512 * 4 + 4
+print(f&#x27;Full ResNet18: {params_total:,} vs Frozen head: {params_head:,} ({params_head/params_total:.3%}!)&#x27;)</textarea>
+      <p class="try-hint" hidden>Fine-tuning just the head works even on 300 images per class!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 <section id="s2">
   <h2><span class="n">2</span>Live Softmax Temperature Simulator</h2>
@@ -46,6 +65,28 @@
       <div class="slider"><label for="cnTemp"><span>Temperature T (0.5 sharp → 3.0 soft)</span><b id="cnTempV">1.0</b></label><input type="range" id="cnTemp" min="0.5" max="3.0" step="0.1" value="1.0"></div>
     </div>
     <pre class="out" id="cnOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Data Augmentation</b><small>Tap to flip</small></div><div class="flip-back"><b>Free Variety</b>Random flips, crops & color jitter reduce overfitting without new photos.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>ImageNet Norm</b><small>Tap to flip</small></div><div class="flip-back"><b>Match Pretrain</b>Subtract [0.485,0.456,0.406] and divide by [0.229,0.224,0.225]!</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Grad-CAM</b><small>Tap to flip</small></div><div class="flip-back"><b>See Where It Looks</b>Heatmap highlights pixels driving prediction — catches shortcut bugs!</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Softmax Top-1 Confidence</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Softmax Top-1 Confidence">import math
+logits = [4.2, 1.5, 0.8, 0.2]
+ex = [math.exp(z) for z in logits]
+probs = [round(e/sum(ex), 3) for e in ex]
+print(&#x27;Class probs:&#x27;, probs, &#x27;| Top-1 conf:&#x27;, max(probs))</textarea>
+      <p class="try-hint" hidden>Add a reject rule if max(probs) < 0.60 so blurry/unknown photos ask for a retake!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -60,4 +101,22 @@ train_tfms = transforms.Compose([
 model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
 for p in model.parameters(): p.requires_grad = False  # Freeze backbone first
 model.fc = nn.Linear(model.fc.in_features, 4)         # Replace final classification head!</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Macro Accuracy per Class</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Macro Accuracy per Class">hits = {&#x27;Normal&#x27;: 46, &#x27;Defect_A&#x27;: 19, &#x27;Defect_B&#x27;: 17}
+tots = {&#x27;Normal&#x27;: 50, &#x27;Defect_A&#x27;: 25, &#x27;Defect_B&#x27;: 25}
+for k in hits: print(f&#x27;{k:&lt;10} recall = {hits[k]/tots[k]:.0%}&#x27;)</textarea>
+      <p class="try-hint" hidden>Always check per-class recall — rare defect classes can hide inside 82% overall accuracy!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

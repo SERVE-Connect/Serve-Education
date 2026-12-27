@@ -25,7 +25,7 @@
     b.onclick=function(){
       lnm=b.dataset.lnm;
       Array.prototype.slice.call(document.querySelectorAll('[data-lnm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('lnPill').textContent=CASES[lnm].pill;
+      (document.getElementById('lnPill')||{}).textContent=CASES[lnm].pill;
       cL.redraw(); C.award('explorer');
     };
   });

@@ -27,21 +27,27 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Reproducible ML Pipeline DAG</h2>
+  <h2><span class="n">1</span>Interactive Reproducible MLOps DAG</h2>
   <p>Drag to orbit! Switch between three real team runs on an Indian Telecom Churn model to see how automated <b>Eval Gates</b> either promote a winning artifact or block a slow/broken build:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-dag="pass">Run B: Tuned LightGBM ✓</button>
-        <button type="button" class="mode-btn" data-dag="base">Run A: Baseline LogReg</button>
-        <button type="button" class="mode-btn" data-dag="fail">Run C: Schema Failure ✗</button>
+  <div class="viz2d-box" data-viz2d="mlopsdag" data-preset="mlops">
+    <p class="note" style="margin:0 0 8px">Click each DAG node from Data Check → MLflow Track → Registry → Serve & Watch!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Reproducible Seed &amp; Run Hash</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-mlops-dag" aria-label="Interactive 3D ML pipeline DAG"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="dagPill">Run B · F1 = 0.89, p95 = 14 ms → Gate PASSED → Promoted to Production v2.1.0!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Reproducible Seed &amp; Run Hash">import hashlib, json
+cfg = {&#x27;model&#x27;:&#x27;xgb&#x27;,&#x27;lr&#x27;:0.05,&#x27;max_depth&#x27;:5,&#x27;data_ver&#x27;:&#x27;2026-12&#x27;}
+run_id = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
+print(&#x27;Deterministic Run ID:&#x27;, run_id)</textarea>
+      <p class="try-hint" hidden>Change max_depth to 6 and watch the fingerprint hash mutate cleanly!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -57,6 +63,31 @@
     </div>
     <div class="tw" id="mlfTblWrap"></div>
     <pre class="out" id="mlfGateOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>MLflow Params</b><small>Tap to flip</small></div><div class="flip-back"><b>What You Chose</b>learning_rate, max_depth, train_split_date, random_seed.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>MLflow Metrics</b><small>Tap to flip</small></div><div class="flip-back"><b>What You Measured</b>CV RMSE, ROC-AUC, F1, p95 inference latency (ms).</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>MLflow Artifacts</b><small>Tap to flip</small></div><div class="flip-back"><b>What You Shipped</b>Serialized pipeline, SHAP PNGs, requirements lockfile.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Pick Champion Run by Gate</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Pick Champion Run by Gate">runs = [
+    {&#x27;id&#x27;:&#x27;r1&#x27;,&#x27;auc&#x27;:0.88,&#x27;lat_ms&#x27;:12},
+    {&#x27;id&#x27;:&#x27;r2&#x27;,&#x27;auc&#x27;:0.91,&#x27;lat_ms&#x27;:180},
+    {&#x27;id&#x27;:&#x27;r3&#x27;,&#x27;auc&#x27;:0.90,&#x27;lat_ms&#x27;:18},
+]
+eligible = [r for r in runs if r[&#x27;lat_ms&#x27;] &lt;= 50]
+best = max(eligible, key=lambda r: r[&#x27;auc&#x27;])
+print(&#x27;Promoted to Production:&#x27;, best)</textarea>
+      <p class="try-hint" hidden>r2 has slightly higher AUC yet blows the 50 ms latency SLA — always gate on BOTH!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -79,4 +110,23 @@ with mlflow.start_run(run_name="logreg-baseline"):
     mlflow.log_metric("val_f1", f1)
     mlflow.sklearn.log_model(pipe, artifact_path="model", registered_model_name="ChurnModel")</code></pre>
 <p class="note"><b>SemVer Tip:</b> <code>v1.0.0</code> → <code>v1.1.0</code> (MINOR: better retrained weights, same input schema) → <code>v2.0.0</code> (MAJOR: new required feature or breaking API contract)!</p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simple Stage Promotion Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simple Stage Promotion Check">def promote(cur_auc, new_auc, min_gain=0.005):
+    return new_auc &gt;= cur_auc + min_gain
+print(&#x27;0.880 → 0.882:&#x27;, promote(0.880, 0.882))
+print(&#x27;0.880 → 0.892:&#x27;, promote(0.880, 0.892))</textarea>
+      <p class="try-hint" hidden>Require a meaningful gain over noise before replacing a battle-tested model!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

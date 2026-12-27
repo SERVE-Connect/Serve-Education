@@ -24,18 +24,27 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Imbalanced Threshold &amp; Cost Cube</h2>
+  <h2><span class="n">1</span>Interactive Fraud Threshold &amp; Cost Tuner</h2>
   <p>Drag to orbit! Compare three operating thresholds to watch <b>Missed Fraud (FN, red)</b> trade off against <b>Extra OTP Checks (FP, amber)</b>:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-frm="bal">Balanced (t = 0.20)</button>
-        <button type="button" class="mode-btn" data-frm="strict">Strict Block (t = 0.05)</button>
-        <button type="button" class="mode-btn" data-frm="loose">Loose (t = 0.70)</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="fraud">
+    <p class="note" style="margin:0 0 8px">Tune the Block Threshold to balance Fraud Caught vs angry False Card Declines!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Class Imbalance Weight</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-fraud-3d" aria-label="Interactive 3D fraud detection cost cube"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="frPill">t = 0.20 · Catches 91% Fraud · Low OTP friction · Total Loss ₹1.9L/day</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Class Imbalance Weight">safe, fraud = 99500, 500
+scale_pos_weight = safe / fraud
+print(f&#x27;Fraud rate: {fraud/(safe+fraud):.2%} | XGB scale_pos_weight = {scale_pos_weight:.0f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Use scale_pos_weight AND optimize PR-AUC — never raw Accuracy!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -47,6 +56,28 @@
       <div class="slider"><label for="frAmt"><span>Avg Fraud Amount (₹)</span><b id="frAmtV">12000</b></label><input type="range" id="frAmt" min="2000" max="40000" step="1000" value="12000"></div>
     </div>
     <pre class="out" id="frLossOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="scratch-card" data-foil="🪙 Why prefer PR-AUC over ROC-AUC on 0.2% fraud datasets?">
+    <div class="scratch-reveal"><b>TNs overwhelm ROC!</b> Even 1,000 false alarms look tiny divided by 500,000 legit cards — PR-AUC focuses ruthlessly on real fraud alerts!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why prefer PR-AUC over ROC-AUC on 0.2% fraud datasets?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Total Rupee Loss Formula</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Total Rupee Loss Formula">fn, avg_fraud, fp, block_friction = 12, 18000, 80, 400
+print(f&#x27;Total expected loss: ₹{fn*avg_fraud + fp*block_friction:,.0f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Test raising threshold (more FN, fewer FP) to locate the minimum rupee loss!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -63,4 +94,21 @@ def route_txn(p):
     if p &gt;= 0.75: return "BLOCK"
     if p &gt;= 0.20: return "STEP_UP_OTP"
     return "APPROVE"</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — 3-Tier Risk Routing Policy</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="3-Tier Risk Routing Policy">def route(p): return &#x27;BLOCK&#x27; if p&gt;=0.85 else &#x27;OTP_CHALLENGE&#x27; if p&gt;=0.40 else &#x27;APPROVE&#x27;
+for p in [0.12, 0.55, 0.91]: print(p, &#x27;→&#x27;, route(p))</textarea>
+      <p class="try-hint" hidden>Middle-band OTP/2FA catches clever fraud without frustrating real shoppers!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

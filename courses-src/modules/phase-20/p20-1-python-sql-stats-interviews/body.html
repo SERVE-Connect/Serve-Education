@@ -24,18 +24,27 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Technical Screening Readiness Cube</h2>
+  <h2><span class="n">1</span>Interactive Screening Readiness Checklist</h2>
   <p>Drag to orbit! Inspect the 3 high-weight pillars of Round 1 screening:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-ivm="py">Python O(n)</button>
-        <button type="button" class="mode-btn" data-ivm="sql">SQL Windows</button>
-        <button type="button" class="mode-btn" data-ivm="st">Stats &amp; A/B</button>
+  <div class="viz2d-box" data-viz2d="checklist" data-preset="iv1">
+    <p class="note" style="margin:0 0 8px">Audit your core Python, SQL & Statistics screening readiness before applying!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Top-2 Frequency Counter (Python IV)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-iv1-3d" aria-label="Interactive 3D technical interview readiness cube"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="ivPill">Python · Focus: dict/Counter O(n), Two Sum, sliding window &amp; clean edge-case tests!</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Top-2 Frequency Counter (Python IV)">from collections import Counter
+nums = [4, 2, 4, 3, 2, 4, 1, 2, 2]
+print(&#x27;Top 2:&#x27;, Counter(nums).most_common(2))</textarea>
+      <p class="try-hint" hidden>Know how to write this cleanly BOTH with Counter and with a manual dict!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -47,6 +56,32 @@
       <span class="note" id="fdIdx">Card 1 / 5</span>
     </div>
     <pre class="out" id="fdOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="scratch-card" data-foil="🪙 Classic SQL Trap: difference between RANK() and DENSE_RANK()?">
+    <div class="scratch-reveal"><b>RANK() skips numbers after ties</b> (1, 1, 3); <b>DENSE_RANK() leaves zero gaps</b> (1, 1, 2)!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Classic SQL Trap: difference between RANK() and DENSE_RANK()?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Two-Sum O(n) Hash Map</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Two-Sum O(n) Hash Map">def two_sum(arr, target):
+    seen = {}
+    for i, x in enumerate(arr):
+        if target - x in seen: return (seen[target - x], i)
+        seen[x] = i
+print(two_sum([2, 7, 11, 15], 9))</textarea>
+      <p class="try-hint" hidden>Hash maps turn O(n²) nested loops into slick O(n) interview wins!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -65,4 +100,24 @@ def two_sum(nums, target):
     for i, x in enumerate(nums):
         if target - x in seen: return [seen[target - x], i]
         seen[x] = i</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Safe Dict Grouping (Interview Pattern)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Safe Dict Grouping (Interview Pattern)">rows = [(&#x27;Pune&#x27;, 10), (&#x27;Mumbai&#x27;, 20), (&#x27;Pune&#x27;, 15)]
+tot = {}
+for c, v in rows:
+    tot[c] = tot.get(c, 0) + v
+print(tot)</textarea>
+      <p class="try-hint" hidden>Clean, readable, zero imports — interviewers love idiomatic Python!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

@@ -24,20 +24,27 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D 5-Step Case-Study Framework Tower</h2>
+  <h2><span class="n">1</span>Interactive ML Case-Study Rubric</h2>
   <p>Drag to orbit! Tap any step to reveal the exact talking points interviewers reward:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-csm="0">1 Clarify</button>
-        <button type="button" class="mode-btn" data-csm="1">2 Metric</button>
-        <button type="button" class="mode-btn" data-csm="2">3 Baseline</button>
-        <button type="button" class="mode-btn" data-csm="3">4 Risks</button>
-        <button type="button" class="mode-btn" data-csm="4">5 Rollout</button>
+  <div class="viz2d-box" data-viz2d="checklist" data-preset="case">
+    <p class="note" style="margin:0 0 8px">Follow this 6-step case-study rubric so every open-ended ML answer sounds senior!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Estimate Online A/B Impact</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-case-3d" aria-label="Interactive 3D case study framework tower"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="csPill">1. Clarify · User flow, latency SLA, offline vs online decision &amp; asymmetric error costs!</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Estimate Online A/B Impact">users, base_conv, lift_pp, aov = 100_000, 0.04, 0.005, 1200
+extra_rev = users * lift_pp * aov
+print(f&#x27;Expected incremental revenue: ₹{extra_rev:,.0f}/mo&#x27;)</textarea>
+      <p class="try-hint" hidden>Translating +0.5% conversion lift into ₹60L/mo instantly impresses PMs & VPs!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -49,6 +56,26 @@
       <button type="button" class="btn light small" data-bk="ott">OTT Churn Offers</button>
     </div>
     <pre class="out" id="bkOut" aria-live="polite"></pre>
+  </div>
+
+  <div class="tree-viz"><details open><summary>🧩 5-Step Open-Ended Case Blueprint</summary><details open><summary>1. Clarify & Metric</summary><p>Nail the business KPI + offline proxy + guardrail metric BEFORE naming algorithms.</p></details><details><summary>2. Data & Leakage</summary><p>Identify tables, label lag, cold-start, and train/val time split.</p></details><details><summary>3. Baseline → Iterate</summary><p>Ship Logistic/Rule baseline first, then XGBoost/RAG only if justified.</p></details><details><summary>4. Online Test & Rollout</summary><p>Shadow mode → canary A/B test → monitor drift, latency & business KPI.</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Quick Unit Economics Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Quick Unit Economics Check">cac, monthly_margin, churn = 900, 250, 0.08
+ltv = monthly_margin / churn
+print(f&#x27;LTV = ₹{ltv:,.0f} | LTV/CAC = {ltv/cac:.2f}× (healthy &gt; 3×)&#x27;)</textarea>
+      <p class="try-hint" hidden>Connecting ML metrics to LTV/CAC separates senior data scientists from notebook coders!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s3">
@@ -63,5 +90,22 @@
         <tr><td><b>ROC-AUC vs PR-AUC?</b></td><td>Use PR-AUC on skewed rare-positive tasks (fraud); ROC-AUC can look falsely rosy when True Negatives dominate.</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Bias vs Variance Checklist</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Bias vs Variance Checklist">diag = {&#x27;High Train Err + High Val Err&#x27;: &#x27;Underfit → richer features/model&#x27;, &#x27;Low Train Err + High Val Err&#x27;: &#x27;Overfit → regularize/more data&#x27;}
+for k, v in diag.items(): print(k, &#x27;⇒&#x27;, v)</textarea>
+      <p class="try-hint" hidden>Memorize that 2-line diagnostic table for every ML system design round!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>

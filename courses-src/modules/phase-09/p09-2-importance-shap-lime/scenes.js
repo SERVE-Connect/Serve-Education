@@ -35,8 +35,8 @@
     b.onclick=function(){
       cur=b.dataset.app;
       Array.prototype.slice.call(document.querySelectorAll('[data-app]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('shapPill').textContent=APPS[cur].lbl;
-      cS.redraw(); C.award('explorer');
+      (document.getElementById('shapPill')||{}).textContent=APPS[cur].lbl;
+      (cS&&cS.redraw()); C.award('explorer');
     };
   });
 })();

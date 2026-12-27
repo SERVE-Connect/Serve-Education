@@ -38,10 +38,10 @@
     b.onclick=function(){
       aMode=b.dataset.att;
       Array.prototype.slice.call(document.querySelectorAll('[data-att]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('attPill').textContent = aMode==='it'
+      (document.getElementById('attPill')||{}).textContent= aMode==='it'
         ? 'Token "it" gives 0.68 attention weight directly to "mango"!'
         : (aMode==='ripe' ? 'Token "ripe" attends to both "mango" (0.46) and "it" (0.32)!' : 'Full 6×6 self-attention matrix computed simultaneously in parallel!');
-      cA.redraw(); C.award('explorer');
+      (cA&&cA.redraw()); C.award('explorer');
     };
   });
 

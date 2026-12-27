@@ -27,20 +27,30 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Sparse Document-Term Matrix (BoW vs TF-IDF)</h2>
+  <h2><span class="n">1</span>Interactive TF-IDF Term Weight Explorer</h2>
   <p>Toggle between raw <b>Count (BoW)</b> and <b>TF-IDF</b> across 3 real delivery reviews! Watch how the ubiquitous word <code>"order"</code> shrinks while diagnostic words like <code>"rotten"</code> &amp; <code>"fresh"</code> soar!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-tmat="tfidf">TF-IDF Weights (Signal!)</button>
-        <button type="button" class="mode-btn" data-tmat="bow">Raw Bag-of-Words Counts</button>
+  <div class="viz2d-box" data-viz2d="tfidf">
+    <p class="note" style="margin:0 0 8px">Switch documents to see common stop words sink to 0.00 while rare signal words shine bright green!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Real TF-IDF Score</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-tfidf-3d" aria-label="Interactive 3D document-term TF-IDF matrix"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="tmatPill">TF-IDF: 'order' shrinks (in all 3 docs → low IDF!) · 'rotten' &amp; 'fresh' spike!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Real TF-IDF Score">import math
+docs = [&#x27;fast fresh mango&#x27;, &#x27;fast delivery today&#x27;, &#x27;delayed late refund&#x27;]
+N = len(docs)
+for word in [&#x27;fast&#x27;, &#x27;mango&#x27;, &#x27;refund&#x27;]:
+    df = sum(1 for d in docs if word in d.split())
+    idf = math.log((N + 1) / (df + 1)) + 1
+    print(f&#x27;{word:&lt;8} df={df} → IDF={idf:.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice 'fast' appears in 2 docs so its IDF weight is lower than unique 'mango'!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -51,6 +61,32 @@
   <input type="text" id="nlpIn" class="blank" style="width:100%;max-width:640px" value="The deliveries were NOT fast, mangos arrived crushed and rotting!" aria-label="Sample text for NLP preprocessing">
   <div id="nlpOut" class="sim-grid" style="margin-top:10px" aria-live="polite"></div>
   <p class="note" style="margin-top:6px">⚠️ <b>Sentiment tip:</b> Default stopword lists often drop <code>"not"</code>! Always keep negation words for sentiment tasks.</p>
+
+  <div class="scratch-card" data-foil="🪙 Stemming vs Lemmatization: which produces real dictionary words?">
+    <div class="scratch-reveal"><b>Lemmatization!</b> Stemming chops <i>'studies' → 'studi'</i> blindly; lemmatization maps it cleanly to <i>'study'</i>.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Stemming vs Lemmatization: which produces real dictionary words?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Clean &amp; Remove Stop Words</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Clean &amp; Remove Stop Words">stop = {&#x27;the&#x27;,&#x27;is&#x27;,&#x27;was&#x27;,&#x27;a&#x27;,&#x27;and&#x27;,&#x27;to&#x27;}
+text = &#x27;The delivery was fast and fresh!&#x27;
+tokens = [w.strip(&#x27;!,.&#x27;).lower() for w in text.split()]
+clean = [w for w in tokens if w not in stop]
+print(&#x27;Before:&#x27;, tokens)
+print(&#x27;After :&#x27;, clean)</textarea>
+      <p class="try-hint" hidden>Add 'not' to stop — then pause and realize why dropping 'not' breaks sentiment!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -65,4 +101,24 @@ pipe = make_pipeline(
 )
 pipe.fit(X_train_texts, y_train)
 print("Test Accuracy:", pipe.score(X_test_texts, y_test))</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Drop Negations!</span>Standard stop-word lists delete <i>'not'</i> and <i>'never'</i> — flipping <i>'not good'</i> straight into <i>'good'</i>! Always keep negations for sentiment analysis.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Bag-of-Words Counter</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Bag-of-Words Counter">from collections import Counter
+doc = &#x27;fresh mango sweet mango cold mango&#x27;
+print(dict(Counter(doc.split())))</textarea>
+      <p class="try-hint" hidden>Add another fruit and inspect the resulting sparse vocabulary dict!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

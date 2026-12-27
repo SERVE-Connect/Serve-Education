@@ -6,8 +6,8 @@
   "heroTitle": "Explainable AI: <span style=\"color:#2dd4bf\">SHAP Waterfalls</span> &amp; LIME",
   "heroSubtitle": "Banks &amp; hospitals reject black boxes! Crack open any tree or neural net using Permutation Importance, a 3D SHAP Contribution Waterfall &amp; LIME local surrogates on an Indian loan case.",
   "heroCanvasId": "canvas-p092-hero",
-  "chips": ["Week 15", "3D SHAP Waterfall", "LIME Local Fit", "RBI Fairness Ready", "100 Pts"],
-  "nav": [["#warm","Warm-up"],["#s1","3D SHAP Waterfall"],["#s2","SHAP vs LIME"],["#s3","Python XAI Code"],["#practice","Practice"],["#score","Scoreboard"]],
+  "chips": ["Week 15", "SHAP Waterfall", "LIME Local Fit", "RBI Fairness Ready", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","SHAP Waterfall"],["#s2","SHAP vs LIME"],["#s3","Python XAI Code"],["#practice","Practice"],["#score","Scoreboard"]],
   "sections": ["goal","s1","s2","s3","practice","score"],
   "flow": [
     ["GLOBAL","Which matters overall?","Permutation importance shuffles 1 col &amp; checks drop.","#s2"],

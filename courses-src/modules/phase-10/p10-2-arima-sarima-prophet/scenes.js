@@ -28,8 +28,8 @@
   var sl=document.getElementById('fcH');
   if(sl) sl.oninput=function(){
     hz=+sl.value;
-    document.getElementById('fcHLbl').textContent=hz+(hz===1?' step ahead':' steps ahead');
-    document.getElementById('fcPill').textContent='95% Band Width at step +'+hz+': ±'+(12*Math.sqrt(hz)).toFixed(1)+' units (uncertainty grows ~√h!)';
-    cF.redraw(); C.award('explorer');
+    (document.getElementById('fcHLbl')||{}).textContent=hz+(hz===1?' step ahead':' steps ahead');
+    (document.getElementById('fcPill')||{}).textContent='95% Band Width at step +'+hz+': ±'+(12*Math.sqrt(hz)).toFixed(1)+' units (uncertainty grows ~√h!)';
+    (cF&&cF.redraw()); C.award('explorer');
   };
 })();

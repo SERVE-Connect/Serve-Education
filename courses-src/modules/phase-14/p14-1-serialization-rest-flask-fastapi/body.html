@@ -28,23 +28,10 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D ML Request → Validation → Model → Response Pipeline</h2>
+  <h2><span class="n">1</span>Interactive REST API Request/Response Flow</h2>
   <p>Drag to orbit! Switch HTTP scenarios below to watch a live packet travel from the <b>Client App</b> through <b>API Gateway</b>, <b>Pydantic Validator</b>, and <b>In-Memory Joblib Model</b> — or bounce straight back with <b>HTTP 422</b> before touching your model!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-apim="ok">POST /predict (200 OK)</button>
-        <button type="button" class="mode-btn" data-apim="bad">POST /predict (422 Invalid!)</button>
-        <button type="button" class="mode-btn" data-apim="health">GET /health (200)</button>
-      </div>
-    </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-api-3d" aria-label="Interactive 3D ML REST API pipeline"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="apiPill">200 OK · Client → Gateway → Pydantic ✓ → Joblib (3 ms) → {"price_lakh": 96.4}</span>
-    </div>
-  </div>
+  <div class="viz2d-box" data-viz2d="apiflow">
+    <p class="note" style="margin:0 0 8px">Toggle Valid Request (200) vs Bad Input (422) to see how FastAPI Pydantic stops corrupt payloads at the door!</p></div>
   <div class="tw">
     <table>
       <thead><tr><th>HTTP Code</th><th>Meaning</th><th>Typical ML API Trigger</th></tr></thead>
@@ -57,6 +44,28 @@
         <tr><td><b>500 Server Error</b></td><td>Bug/crash</td><td>Model file missing or unhandled <code>NaN</code> crash</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simulate JSON API Request Validation</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simulate JSON API Request Validation">def predict_api(payload):
+    area = payload.get(&#x27;area_sqft&#x27;)
+    if not isinstance(area, (int, float)) or area &lt;= 0:
+        return 422, {&#x27;error&#x27;: &#x27;area_sqft must be &gt; 0&#x27;}
+    return 200, {&#x27;price_lakh&#x27;: round(area * 0.064, 1)}
+print(predict_api({&#x27;area_sqft&#x27;: 1150}))
+print(predict_api({&#x27;area_sqft&#x27;: -50}))</textarea>
+      <p class="try-hint" hidden>Add validation checking bhk is an int between 1 and 6!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -100,6 +109,28 @@
         <tr><td>Best Use</td><td>Tiny legacy tools / templates</td><td>Production ML, microservices &amp; GenAI backends</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Unpickle Untrusted Files!</span>Python's <code>pickle.load()</code> can execute arbitrary code inside crafted files! Only load artifacts you trained/signed yourself — prefer ONNX or safetensors for model sharing.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Serialize Model Weights via JSON</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Serialize Model Weights via JSON">import json
+weights = {&#x27;slope&#x27;: 0.064, &#x27;intercept&#x27;: 2.1, &#x27;version&#x27;: &#x27;v3.1&#x27;}
+s = json.dumps(weights)
+loaded = json.loads(s)
+print(&#x27;Safe reload:&#x27;, loaded, &#x27;| 1000 sqft →&#x27;, loaded[&#x27;slope&#x27;]*1000 + loaded[&#x27;intercept&#x27;])</textarea>
+      <p class="try-hint" hidden>JSON is human-readable, language-agnostic, and immune to pickle code execution!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -151,4 +182,21 @@ def predict_flask():
     if data.get("area_sqft", 0) &lt;= 100:
         return jsonify({"error": "area_sqft must be &gt; 100"}), 422
     return jsonify({"price_lakh": 96.4, "model_version": bundle["version"]}), 200</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Flask vs FastAPI Status Codes</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Flask vs FastAPI Status Codes">codes = {200:&#x27;OK&#x27;, 400:&#x27;Bad Request&#x27;, 401:&#x27;Unauthorized&#x27;, 422:&#x27;Validation Error&#x27;, 500:&#x27;Server Bug&#x27;}
+for k, v in codes.items(): print(f&#x27;HTTP {k}: {v}&#x27;)</textarea>
+      <p class="try-hint" hidden>FastAPI auto-generates OpenAPI docs at /docs — huge win over plain Flask!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

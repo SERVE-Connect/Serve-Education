@@ -43,7 +43,7 @@
     b.onclick = function(){
       mode = b.dataset.awsm;
       Array.prototype.slice.call(document.querySelectorAll('[data-awsm]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('awsPill').textContent = MODES[mode].pill;
+      (document.getElementById('awsPill')||{}).textContent= MODES[mode].pill;
       cW.redraw(); C.award('explorer');
     };
   });

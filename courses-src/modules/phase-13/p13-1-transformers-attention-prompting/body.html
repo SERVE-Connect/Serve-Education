@@ -27,21 +27,30 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Self-Attention Matrix Cubes</h2>
+  <h2><span class="n">1</span>Interactive Self-Attention Token Heatmap</h2>
   <p>Sentence: <code>"The mango fell because it was ripe"</code>. Switch the <b>Query focus token</b> below to watch towering gold attention weights lock onto the exact noun <code>"it"</code> refers to!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-att="it">Query = "it" → finds "mango"!</button>
-        <button type="button" class="mode-btn" data-att="ripe">Query = "ripe" → links "mango" &amp; "it"</button>
-        <button type="button" class="mode-btn" data-att="all">Full 6×6 Attention Heatmap</button>
+  <div class="viz2d-box" data-viz2d="attn">
+    <p class="note" style="margin:0 0 8px">Tap any word token to see which context words it attends to most strongly via softmax(QKᵀ / √d)!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Scaled Dot-Product Attention</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-att-3d" aria-label="Interactive 3D self-attention QK weight cubes"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="attPill">Token "it" gives 0.68 attention weight directly to "mango"!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Scaled Dot-Product Attention">import math
+q = [1.0, 0.5]
+ks = [[1.0, 0.6], [0.0, 1.0], [-0.8, 0.2]]
+scores = [sum(a*b for a,b in zip(q,k))/math.sqrt(2) for k in ks]
+exps = [math.exp(s) for s in scores]
+probs = [round(e/sum(exps), 3) for e in exps]
+print(&#x27;Attention weights:&#x27;, probs, &#x27;sum=&#x27;, round(sum(probs),3))</textarea>
+      <p class="try-hint" hidden>Multiply q by 5 (remove √d scaling) and watch softmax saturate to [1,0,0]!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -56,6 +65,28 @@
     </div>
     <div id="tmpBars" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>
   </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Temperature = Creativity Knob</span><code>temp=0.0</code> picks the #1 token deterministically (great for JSON/SQL!). <code>temp=0.8</code> flattens the softmax so surprising creative words win.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Temperature Softmax Sampler</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Temperature Softmax Sampler">import math
+logits = [3.0, 2.2, 1.0]
+for T in [0.3, 1.0, 2.5]:
+    ex = [math.exp(l/T) for l in logits]
+    print(f&#x27;T={T}:&#x27;, [round(e/sum(ex), 3) for e in ex])</textarea>
+      <p class="try-hint" hidden>Notice low T sharpens confidence near 95%, while high T makes choices nearly uniform!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -64,5 +95,23 @@
     <div class="card"><b>1. Role + Clear Task</b><p class="note">“You are a senior Python tutor. Explain Bayes' Theorem using an Indian cricket example.”</p></div>
     <div class="card"><b>2. Few-Shot Examples</b><p class="note">Give 2–3 crisp input → output pairs to lock tone, edge-case logic &amp; reasoning style.</p></div>
     <div class="card"><b>3. Strict Output Schema</b><p class="note">Ask for JSON keys + constraints + “If unsure, say ‘I do not know’” to cut hallucinations!</p></div>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Structured JSON Prompt Builder</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Structured JSON Prompt Builder">schema = {&#x27;role&#x27;:&#x27;system&#x27;,&#x27;task&#x27;:&#x27;Extract city &amp; bhk&#x27;,&#x27;format&#x27;:{&#x27;city&#x27;:&#x27;str&#x27;,&#x27;bhk&#x27;:&#x27;int&#x27;}}
+import json
+print(json.dumps(schema, indent=2))</textarea>
+      <p class="try-hint" hidden>Explicit output schemas + 2 few-shot examples slash LLM formatting bugs dramatically!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>

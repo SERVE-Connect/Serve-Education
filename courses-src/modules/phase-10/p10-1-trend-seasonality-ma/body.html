@@ -27,18 +27,28 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Pulled-Apart Time-Series Layer Stack</h2>
+  <h2><span class="n">1</span>Interactive Time-Series Decomposition &amp; MA</h2>
   <p>Drag the <b>Explode Slider</b> to separate the combined Observed curve into 3 floating translucent ribbons: <b>Trend</b> (amber), <b>Seasonality</b> (emerald), and <b>Residual Noise</b> (rose)!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-ts-3d" aria-label="Interactive 3D time series decomposition layers"></canvas>
+  <div class="viz2d-box" data-viz2d="tsdecomp">
+    <p class="note" style="margin:0 0 8px">Toggle Raw+MA, Trend, Seasonality, and Noise — or slide the MA window to smooth away spikes!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Additive Decomposition Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="tsExp">Layer Separation: <b id="tsExpLbl">100% (Pulled Apart!)</b></label>
-      <input type="range" id="tsExp" min="0" max="100" value="100" step="5">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="tsPill">Observed = Trend (amber) + Seasonality (emerald) + Residual (rose)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Additive Decomposition Check">t = [10, 12, 14, 16]
+s = [5, -5, 5, -5]
+n = [1, 0, -1, 2]
+y = [a+b+c for a,b,c in zip(t,s,n)]
+print(&#x27;Observed y(t) =&#x27;, y)</textarea>
+      <p class="try-hint" hidden>Try multiplicative decomposition: round(a * (1 + b/100), 1)!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -51,6 +61,26 @@
       <input type="range" id="maW" min="1" max="7" value="3" step="2">
     </div>
     <p class="note" id="maOut" style="margin-top:6px">k = 3 averages 3 consecutive points — gently smooths bumps while keeping festive peaks sharp!</p>
+  </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Why Stationarity Matters</span>If sales keep climbing +10% every year, its mean keeps moving — classic ARIMA expects a <b>stationary</b> series (stable mean & variance), achieved via differencing <code>y[t] - y[t-1]</code>!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — First-Order Differencing</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="First-Order Differencing">sales = [100, 112, 125, 139, 152]
+diff1 = [sales[i] - sales[i-1] for i in range(1, len(sales))]
+print(&#x27;Diff1:&#x27;, diff1, &#x27;| Avg growth/period:&#x27;, sum(diff1)/len(diff1))</textarea>
+      <p class="try-hint" hidden>Notice diff1 turned a drifting line into a flat stationary series around +13!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -69,4 +99,23 @@ print("ADF p-value:", pval, "→ Stationary?" , pval &lt; 0.05)
 
 # First difference removes linear trend
 y_diff = y.diff().dropna()</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simple Moving Average</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simple Moving Average">y = [102, 115, 98, 120, 135, 128, 142]
+w = 3
+ma = [round(sum(y[i-w:i])/w, 1) for i in range(w, len(y)+1)]
+print(&#x27;3-period MA:&#x27;, ma)</textarea>
+      <p class="try-hint" hidden>Change w = 3 to w = 5 and watch the curve become smoother!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

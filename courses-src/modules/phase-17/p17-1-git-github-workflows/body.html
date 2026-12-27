@@ -27,23 +27,26 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>Interactive 3D Git Commit-Graph Simulator</h2>
+  <h2><span class="n">1</span>Interactive 2D Git Branch &amp; PR Graph</h2>
   <p>Drive Git live! Create a feature branch, add commits on <code>main</code> or <code>feat/xgb</code>, switch between them, and watch a <b>3D Merge Commit</b> stitch both rails back together:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" id="gitCommitBtn">+ Commit</button>
-        <button type="button" class="mode-btn" id="gitBranchBtn">⑂ Branch feat/xgb</button>
-        <button type="button" class="mode-btn" id="gitSwitchBtn">⇄ Switch HEAD</button>
-        <button type="button" class="mode-btn" id="gitMergeBtn">⤵ Merge → main</button>
-        <button type="button" class="mode-btn" id="gitResetBtn">↺ Reset</button>
+  <div class="viz2d-box" data-viz2d="gitgraph">
+    <p class="note" style="margin:0 0 8px">Click Main → Branch → Commit → PR Review → Merge to visualize safe feature-branch collaboration!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Simulate Conventional Commit Lint</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-git-3d" aria-label="Interactive 3D Git commit graph simulator"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="gitPill">HEAD → main · 2 commits · Click "Branch feat/xgb" to isolate work!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Simulate Conventional Commit Lint">msgs = [&#x27;feat: add xgb pipeline&#x27;, &#x27;wip stuff&#x27;, &#x27;fix: guard null price in loader&#x27;]
+OK = (&#x27;feat:&#x27;, &#x27;fix:&#x27;, &#x27;docs:&#x27;, &#x27;chore:&#x27;, &#x27;refactor:&#x27;)
+for m in msgs: print(&#x27;OK  &#x27; if m.startswith(OK) else &#x27;BAD &#x27;, m)</textarea>
+      <p class="try-hint" hidden>Clear prefixes make PR history, changelogs, and rollbacks effortless!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -63,6 +66,26 @@ FRAUD_THRESHOLD = 0.35  # validated +9% recall on holdout
       <button type="button" class="btn light small" data-cf="bad">Leave &lt;&lt;&lt;&lt;&lt;&lt;&lt; markers in file</button>
     </div>
     <p class="note" id="cfMsg" aria-live="polite">Pick a resolution above — then remember: <code>git add config.py &amp;&amp; git commit</code>!</p>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Commit Secrets or Huge CSVs!</span>Add <code>.env</code>, <code>*.pkl</code>, <code>data/</code>, and <code>__pycache__/</code> to <code>.gitignore</code> on Day 1. Once pushed, secrets must be rotated immediately — deleting in a new commit isn't enough!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Test .gitignore Rules</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Test .gitignore Rules">files = [&#x27;train.py&#x27;, &#x27;.env&#x27;, &#x27;data/train.csv&#x27;, &#x27;README.md&#x27;, &#x27;model.joblib&#x27;]
+keep = [f for f in files if f not in (&#x27;.env&#x27;,) and not f.startswith(&#x27;data/&#x27;) and not f.endswith(&#x27;.joblib&#x27;)]
+print(&#x27;Safe to git add:&#x27;, keep)</textarea>
+      <p class="try-hint" hidden>Notice train.py and README.md stay tracked while secrets/data/binaries stay local!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -89,4 +112,21 @@ git commit -m "feat: add SHAP waterfall chart for loan rejections"
 git push -u origin feat/add-shap-plot
 # Open Pull Request on GitHub -&gt; CI passes -&gt; Peer review -&gt; Squash &amp; Merge!</code></pre>
 <p class="note"><b>GitHub Portfolio Checklist:</b> Pin 4–6 end-to-end projects · Clear README with problem, metric table, architecture diagram &amp; screenshot · Reproducible <code>requirements.txt</code> · Zero leaked keys or giant notebooks!</p>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Build Clean PR Description</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Build Clean PR Description">pr = {&#x27;title&#x27;:&#x27;feat: add stratified CV&#x27;,&#x27;tests&#x27;:&#x27;57/57 pass&#x27;,&#x27;metrics&#x27;:&#x27;AUC 0.87 → 0.91&#x27;}
+print(f&quot;{pr[&#x27;title&#x27;]} | {pr[&#x27;metrics&#x27;]} | {pr[&#x27;tests&#x27;]}&quot;)</textarea>
+      <p class="try-hint" hidden>Reviewers love concise PRs showing exact before→after metrics and verification commands!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

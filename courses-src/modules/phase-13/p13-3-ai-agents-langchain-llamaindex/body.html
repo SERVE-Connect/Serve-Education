@@ -27,22 +27,32 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D ReAct Agent Trace Simulator</h2>
+  <h2><span class="n">1</span>Interactive ReAct AI Agent Trace</h2>
   <p>Step through a real agent answering: <i>“What is Pune's average delivery time + 10% buffer?”</i></p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-ag="0">1. Thought</button>
-        <button type="button" class="mode-btn" data-ag="1">2. Action (SQL Tool)</button>
-        <button type="button" class="mode-btn" data-ag="2">3. Observation (JSON)</button>
-        <button type="button" class="mode-btn" data-ag="3">4. Final Verified Answer</button>
+  <div class="viz2d-box" data-viz2d="agentloop">
+    <p class="note" style="margin:0 0 8px">Walk step-by-step through a ReAct AI Agent loop: Thought → Tool Call → Observation → Final Answer!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Tiny Safe Tool Router</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-agent-3d" aria-label="Interactive 3D ReAct AI Agent loop visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="agPill">Thought: "I shouldn't guess Pune's SLA — I'll query the SQLite tool first."</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Tiny Safe Tool Router">TOOLS = {
+    &#x27;calc_gst&#x27;: lambda x: round(x * 1.18, 2),
+    &#x27;is_even&#x27;: lambda x: x % 2 == 0,
+}
+def run_tool(name, arg):
+    if name not in TOOLS: return &#x27;BLOCKED: tool not in allowlist&#x27;
+    return TOOLS[name](arg)
+print(run_tool(&#x27;calc_gst&#x27;, 1000))
+print(run_tool(&#x27;delete_db&#x27;, 1))</textarea>
+      <p class="try-hint" hidden>Never give an LLM raw eval() or unrestricted shell/DROP TABLE access!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -53,6 +63,28 @@
     <div class="card"><b>LangChain / LangGraph</b><p class="note">Best for general <b>multi-step agent workflows</b>, branching graphs, tool loops, retries &amp; human-in-the-loop approvals.</p></div>
     <div class="card"><b>LlamaIndex</b><p class="note">Purpose-built superpower for <b>document indexing &amp; complex RAG</b> (PDF parsers, hierarchical indices, citation engines).</p></div>
     <div class="card"><b>Plain SDK (Zero Framework!)</b><p class="note">For simple 1-tool loops, calling the official Gemini / OpenAI tool-calling SDK directly is often cleaner &amp; easier to debug!</p></div>
+  </div>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 LangChain vs LlamaIndex</span>Use <b>LlamaIndex</b> when your core challenge is <i>indexing, parsing & retrieving complex docs</i>. Use <b>LangChain / LangGraph</b> when orchestrating <i>multi-step stateful agent workflows & tools</i>!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Guard Agent max_steps Loop</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Guard Agent max_steps Loop">max_steps, step = 3, 0
+while step &lt; max_steps:
+    step += 1
+    print(f&#x27;Step {step}/{max_steps}: checking tool output...&#x27;)
+print(&#x27;Stopped cleanly — zero infinite API bill!&#x27;)</textarea>
+      <p class="try-hint" hidden>Always cap max_steps AND token budget on autonomous loops!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -69,4 +101,23 @@ def run_tool_safely(name, kwargs, step, max_steps=5):
     if name not in ALLOWED_TOOLS:
         raise ValueError(f"Blocked unauthorized tool: {name}")
     return ALLOWED_TOOLS[name](**kwargs)</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Validate Tool JSON Args</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Validate Tool JSON Args">def validate_args(d):
+    return isinstance(d.get(&#x27;amount&#x27;), (int,float)) and d[&#x27;amount&#x27;] &gt; 0
+print(&#x27;Good:&#x27;, validate_args({&#x27;amount&#x27;: 500}))
+print(&#x27;Bad :&#x27;, validate_args({&#x27;amount&#x27;: -99}))</textarea>
+      <p class="try-hint" hidden>Schema-validate every LLM-generated tool argument before calling production APIs!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

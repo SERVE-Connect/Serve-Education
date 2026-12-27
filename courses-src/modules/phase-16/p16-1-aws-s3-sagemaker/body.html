@@ -27,21 +27,25 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D AWS S3 → SageMaker Training → Serving Architecture</h2>
+  <h2><span class="n">1</span>Interactive AWS S3 &amp; SageMaker Architecture</h2>
   <p>Drag to orbit! Switch deployment patterns below to compare <b>Real-Time Endpoint</b>, <b>Serverless Inference</b>, and <b>Batch Transform</b>:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-awsm="rt">Real-Time Endpoint</button>
-        <button type="button" class="mode-btn" data-awsm="srv">Serverless (Scale-to-0)</button>
-        <button type="button" class="mode-btn" data-awsm="batch">Batch Transform</button>
+  <div class="viz2d-box" data-viz2d="mlopsdag" data-preset="aws">
+    <p class="note" style="margin:0 0 8px">Click each AWS block from S3 Data Lake → Athena → SageMaker Training → HTTPS Endpoint → CloudWatch!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — S3 Partition Path Builder</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-aws-3d" aria-label="Interactive 3D AWS S3 and SageMaker architecture"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="awsPill">Real-Time · Always-on low latency (&lt;20 ms) · Best for UPI fraud &amp; live search</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="S3 Partition Path Builder">city, dt = &#x27;pune&#x27;, &#x27;2026-12-27&#x27;
+print(f&#x27;s3://my-ds-lake/silver/orders/dt={dt}/city={city}/part-000.parquet&#x27;)</textarea>
+      <p class="try-hint" hidden>Hive-style dt=... partitioning lets Athena scan 1 day instead of paying for a full year!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -73,6 +77,29 @@
     <pre class="out" id="awsCostOut" aria-live="polite"></pre>
   </div>
   <p class="note">Rates are illustrative approximate <code>ap-south-1</code> training estimates (~₹84 / USD) for budgeting intuition.</p>
+
+  <div class="scratch-card" data-foil="🪙 How can Spot Training cut SageMaker GPU bills by ~65–70%?">
+    <div class="scratch-reveal"><b>Use spare AWS capacity with S3 checkpoints!</b> If interrupted, training resumes from the latest checkpoint instead of starting over.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 How can Spot Training cut SageMaker GPU bills by ~65–70%?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Spot vs On-Demand Training Cost</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Spot vs On-Demand Training Cost">hrs, on_demand_usd, inr = 6, 3.06, 84
+spot_usd = on_demand_usd * 0.30
+print(f&#x27;On-Demand: ₹{hrs*on_demand_usd*inr:,.0f} vs Spot: ₹{hrs*spot_usd*inr:,.0f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Multiply by 20 training experiments/month to see huge cloud cost savings!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -94,4 +121,22 @@ est = Estimator(
 )
 est.fit({"train": "s3://serve-ml-mumbai/churn/v2/train.parquet"})</code></pre>
 <div class="callout"><b>Golden Rule:</b> NEVER commit <code>AWS_ACCESS_KEY_ID</code> or <code>AWS_SECRET_ACCESS_KEY</code> to GitHub! Use IAM Roles, SSO, or short-lived session tokens — and set a ₹1,000 billing budget alert on day one.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — IAM Least-Privilege Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="IAM Least-Privilege Check">actions = [&#x27;s3:GetObject&#x27;, &#x27;s3:PutObject&#x27;]
+forbidden = {&#x27;s3:*&#x27;, &#x27;iam:*&#x27;, &#x27;*&#x27;}
+print(&#x27;Safe policy?&#x27;, not any(a in forbidden for a in actions))</textarea>
+      <p class="try-hint" hidden>Always scope IAM roles to specific buckets & prefixes — never wildcard '*'!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

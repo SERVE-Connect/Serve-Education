@@ -11,7 +11,7 @@
   <h2><span class="n">≡</span>Project Blueprint</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. 3D Movie Embedding Space</a><a href="#s2">2. Live Top-3 Matcher</a><a href="#s3">3. Hybrid Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Recommender Diversity Tuner Space</a><a href="#s2">2. Live Top-3 Matcher</a><a href="#s3">3. Hybrid Code</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 <section id="goal">
@@ -24,18 +24,29 @@
   <div class="why" id="flowNote" aria-live="polite">Tap any station above.</div>
 </section>
 <section id="s1">
-  <h2><span class="n">1</span>3D Movie Embedding &amp; Cosine Neighbor Space</h2>
+  <h2><span class="n">1</span>Interactive Recommender Relevance vs Novelty</h2>
   <p>Pick a seed title below to watch glowing rays snap onto its <b>Top-2 nearest movies</b> across Bollywood, Sci-Fi &amp; Crime clusters:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-mv="3idiots">3 Idiots</button>
-        <button type="button" class="mode-btn" data-mv="interstellar">Interstellar</button>
-        <button type="button" class="mode-btn" data-mv="drishyam">Drishyam</button>
+  <div class="viz2d-box" data-viz2d="capstone" data-preset="rec">
+    <p class="note" style="margin:0 0 8px">Slide Catalog Diversity Weight to balance Hit@10 Relevance vs Discovery Novelty!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Content-Based Cosine Matcher</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage"><canvas id="canvas-rec-3d" aria-label="Interactive 3D movie recommendation embedding space"></canvas></div>
-    <div class="hud-row"><span class="hud-pill saf" id="mvPill">Seed: 3 Idiots → Top Matches: Taare Zameen Par (0.94) · Chhichhore (0.91)</span></div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Content-Based Cosine Matcher">import math
+def cos(a,b): return sum(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
+user = [0.9, 0.2, 0.7]  # [sci-fi, romcom, thriller]
+movies = {&#x27;Interstellar&#x27;:[0.95,0.1,0.7],&#x27;Inception&#x27;:[0.9,0.05,0.9],&#x27;3 Idiots&#x27;:[0.1,0.9,0.2]}
+print([(m, round(cos(user,v),3)) for m,v in movies.items()])</textarea>
+      <p class="try-hint" hidden>Change user vector to [0.1, 0.9, 0.3] and watch rankings flip cleanly!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 <section id="s2">
@@ -48,6 +59,29 @@
     </div>
     <pre class="out" id="mvOut" aria-live="polite"></pre>
   </div>
+
+  <div class="scratch-card" data-foil="🪙 How do streaming apps solve the Cold-Start problem?">
+    <div class="scratch-reveal"><b>Hybrid scoring!</b> Blend content tags + trending regional hits until a new user rates 3–5 items, then kick in collaborative filtering.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 How do streaming apps solve the Cold-Start problem?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Hybrid Score</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Hybrid Score">content, collab, pop = 0.85, 0.70, 0.60
+score = 0.5*content + 0.35*collab + 0.15*pop
+print(&#x27;Hybrid rank score:&#x27;, round(score, 3))</textarea>
+      <p class="try-hint" hidden>Shift weights toward collab=0.6 once the user has rich watch history!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 <section id="s3">
   <h2><span class="n">3</span>Copy-Ready Hybrid Scoring Formula (Python)</h2>
@@ -57,4 +91,23 @@ def hybrid_rank(collab_scores, content_scores, alpha=0.65):
         item: round(alpha * collab_scores.get(item, 0.0) + (1 - alpha) * content_scores.get(item, 0.0), 4)
         for item in set(collab_scores) | set(content_scores)
     }</code></pre>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Precision@3 Evaluation</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Precision@3 Evaluation">recommended = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;]
+liked = {&#x27;B&#x27;, &#x27;D&#x27;, &#x27;E&#x27;}
+hits = sum(1 for m in recommended[:3] if m in liked)
+print(f&#x27;Precision@3 = {hits}/3 = {hits/3:.2f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Always track ranking metrics (Precision@K, NDCG@K, Hit@K), never plain MSE!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

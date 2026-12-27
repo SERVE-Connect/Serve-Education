@@ -30,8 +30,8 @@
     b.onclick=function(){
       chm=b.dataset.chm;
       Array.prototype.slice.call(document.querySelectorAll('[data-chm]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('chPill').textContent = chm==='risk'?'High-Risk Cluster (p ≥ 0.6): target with priority retention!' : (chm==='safe'?'Loyal Base (p < 0.3): skip discounts to avoid margin waste!':'Showing 28 telecom accounts · Red = Churners · Green = Retained');
-      cC.redraw(); C.award('explorer');
+      (document.getElementById('chPill')||{}).textContent= chm==='risk'?'High-Risk Cluster (p ≥ 0.6): target with priority retention!' : (chm==='safe'?'Loyal Base (p < 0.3): skip discounts to avoid margin waste!':'Showing 28 telecom accounts · Red = Churners · Green = Retained');
+      (cC&&cC.redraw()); C.award('explorer');
     };
   });
   var thr=document.getElementById('chThr'),cost=document.getElementById('chCost'),ltv=document.getElementById('chLtv');

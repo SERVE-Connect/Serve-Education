@@ -39,7 +39,7 @@
       Array.prototype.slice.call(document.querySelectorAll('[data-mv]')).forEach(function(x){x.classList.toggle('on',x===b);});
       var seed=MOVS.filter(function(m){return m.k===mv;})[0];
       var nbrs=MOVS.filter(function(m){return m.k!==mv;}).map(function(m){return {n:m.n,s:cos(seed.v,m.v)};}).sort(function(a,b){return b.s-a.s;}).slice(0,2);
-      document.getElementById('mvPill').textContent='Seed: '+seed.n+' → Top Matches: '+nbrs[0].n+' ('+nbrs[0].s.toFixed(2)+') · '+nbrs[1].n+' ('+nbrs[1].s.toFixed(2)+')';
+      (document.getElementById('mvPill')||{}).textContent='Seed: '+seed.n+' → Top Matches: '+nbrs[0].n+' ('+nbrs[0].s.toFixed(2)+') · '+nbrs[1].n+' ('+nbrs[1].s.toFixed(2)+')';
       cR.redraw(); C.award('explorer');
     };
   });

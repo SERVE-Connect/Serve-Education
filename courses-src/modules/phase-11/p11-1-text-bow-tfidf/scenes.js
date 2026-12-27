@@ -46,10 +46,10 @@
     b.onclick=function(){
       mode=b.dataset.tmat;
       Array.prototype.slice.call(document.querySelectorAll('[data-tmat]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('tmatPill').textContent = mode==='tfidf'
+      (document.getElementById('tmatPill')||{}).textContent= mode==='tfidf'
         ? "TF-IDF: 'order' shrinks (in all 3 docs → low IDF!) · 'rotten' & 'fresh' spike!"
         : "Raw BoW: 'order' dominates Doc 2 (count=2) even though it tells us nothing about sentiment!";
-      cM.redraw(); C.award('explorer');
+      (cM&&cM.redraw()); C.award('explorer');
     };
   });
 
