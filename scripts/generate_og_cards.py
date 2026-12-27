@@ -51,26 +51,44 @@ def load_courses():
     if os.path.exists(catalog_path):
         with open(catalog_path, "r", encoding="utf-8") as f:
             catalog = json.load(f)
-        folder_slug_map = {fld["id"]: slugify(fld["name"]) for fld in catalog.get("folders", [])}
-        existing_ids = {c["id"] for c in courses}
-        for c in catalog.get("courses", []):
-            accent = tuple(c.get("ogAccent", [99, 102, 241]))
-            f_slug = folder_slug_map.get(c.get("folderId", ""), "")
-            c_slug = c.get("slug") or slugify(c["title"])
-            entry = {
-                "id": c["id"],
-                "title": c["title"],
-                "category": c.get("ogCategory", "DATA SCIENCE ROADMAP · 2026"),
-                "difficulty": c.get("difficulty", "Beginner"),
-                "minutes": c.get("estimatedMinutes", 45),
-                "description": c.get("description", ""),
-                "accent": accent,
-                "url": f"https://margdarshak.web.app/{f_slug}/{c_slug}" if f_slug else f"https://margdarshak.web.app/c/{c['id']}"
-            }
-            if c["id"] in existing_ids:
-                courses = [entry if x["id"] == c["id"] else x for x in courses]
-            else:
-                courses.append(entry)
+        preface = catalog.get("preface", {})
+        all_courses = catalog.get("courses", [])
+        total_mins = sum(int(c.get("estimatedMinutes", 45)) for c in all_courses)
+        # 1) Master Series OG card (opens Course Index / Preface)
+        courses.append({
+            "id": catalog.get("seriesId", "series-ds-roadmap-2026"),
+            "title": catalog.get("seriesTitle", "Complete Data Science Roadmap (2026)"),
+            "category": "INTERACTIVE E-BOOK · 5 LEVELS · 20 PHASES · 57 MODULES",
+            "difficulty": "Basic → Expert",
+            "minutes": total_mins,
+            "description": preface.get("summary", "Interactive 26-week Data Science e-book with Python, SQL, ML, DL, GenAI, MLOps, Cloud, 10 capstones & certificates."),
+            "accent": (99, 102, 241),
+            "url": f"https://margdarshak.web.app/c/{catalog.get('seriesId', 'series-ds-roadmap-2026')}"
+        })
+        # 2) One shareable OG card per Track / Level (Basic, Intermediate, Advanced, Pro, Expert)
+        by_id = {c["id"]: c for c in all_courses}
+        parent_map = {fld["id"]: fld.get("parentId") for fld in catalog.get("folders", [])}
+        def track_of(fid):
+            cur = fid
+            while cur and parent_map.get(cur) not in (None, "ds-roadmap-2026"):
+                cur = parent_map.get(cur)
+            return cur
+        for fld in catalog.get("folders", []):
+            if fld.get("level") and fld.get("entryCourseId"):
+                t_courses = [c for c in all_courses if track_of(c["folderId"]) == fld["id"]]
+                t_mins = sum(int(c.get("estimatedMinutes", 45)) for c in t_courses)
+                entry_c = by_id.get(fld["entryCourseId"], {})
+                accent = tuple(fld.get("ogAccent", [99, 102, 241]))
+                courses.append({
+                    "id": fld["id"],
+                    "title": f"{fld['level']} Level — {fld['name'].split(': ', 1)[-1]}",
+                    "category": f"DATA SCIENCE 2026 · {fld['level'].upper()} LEVEL ({len(t_courses)} MODULES)",
+                    "difficulty": fld["level"],
+                    "minutes": t_mins,
+                    "description": f"Start at {entry_c.get('title', 'Module 1')} and progress sequentially through {len(t_courses)} interactive modules to earn your {fld['level']} Level Certificate.",
+                    "accent": accent,
+                    "url": f"https://margdarshak.web.app/c/{fld['id']}"
+                })
     return courses
 
 
@@ -153,7 +171,14 @@ def create_card(course, output_path, logo_path):
         draw.text((badge_x, title_y), title_text, font=font_title, fill=(255, 255, 255))
         meta_y = title_y + 66
 
-    meta_text = f"{course['minutes']} Mins  |  {course['difficulty']} Level  |  Interactive 3D Lab"
+    if course["id"].startswith("series-"):
+        hrs = max(1, round(course["minutes"] / 60))
+        meta_text = f"~{hrs} Hrs  |  {course['difficulty']}  |  Interactive E-Book"
+    elif course["id"].startswith("ds-track-"):
+        hrs = max(1, round(course["minutes"] / 60))
+        meta_text = f"~{hrs} Hrs  |  {course['difficulty']} Level  |  Track Certificate"
+    else:
+        meta_text = f"{course['minutes']} Mins  |  {course['difficulty']} Level  |  Interactive 3D Lab"
     draw.text((badge_x, meta_y), meta_text, font=font_meta, fill=(165, 180, 252))
 
     if os.path.exists(logo_path):
@@ -190,11 +215,13 @@ def create_card(course, output_path, logo_path):
 
 
 def generate_html_landing(course, output_dirs):
-    title = f"{course['title']} | Margdarshak"
-    og_title = f"{course['title']} - Margdarshak Interactive Lab"
-    desc = course["description"]
+    import html
+    title = html.escape(f"{course['title']} | Margdarshak", quote=True)
+    og_label = "Interactive E-Book" if course["id"].startswith("series-") else "Level Track" if course["id"].startswith("ds-track-") else "Interactive Lab"
+    og_title = html.escape(f"{course['title']} - Margdarshak {og_label}", quote=True)
+    desc = html.escape(course["description"], quote=True)
     img_url = f"https://margdarshak.web.app/og-cards/{course['id']}.jpg"
-    page_url = course.get("url", f"https://margdarshak.web.app/c/{course['id']}")
+    page_url = html.escape(course.get("url", f"https://margdarshak.web.app/c/{course['id']}"), quote=True)
 
     base_html_path = os.path.join(ROOT, "dist", "index.html")
     if not os.path.exists(base_html_path):
@@ -203,16 +230,16 @@ def generate_html_landing(course, output_dirs):
     with open(base_html_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    content = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', content)
-    content = re.sub(r'<meta name="description" content=".*?" />', f'<meta name="description" content="{desc}" />', content)
-    content = re.sub(r'<meta property="og:title" content=".*?" />', f'<meta property="og:title" content="{og_title}" />', content)
-    content = re.sub(r'<meta property="og:description" content=".*?" />', f'<meta property="og:description" content="{desc}" />', content)
-    content = re.sub(r'<meta property="og:image" content=".*?" />', f'<meta property="og:image" content="{img_url}" />', content)
-    content = re.sub(r'<meta property="og:image:secure_url" content=".*?" />', f'<meta property="og:image:secure_url" content="{img_url}" />', content)
-    content = re.sub(r'<meta property="og:url" content=".*?" />', f'<meta property="og:url" content="{page_url}" />', content)
-    content = re.sub(r'<meta name="twitter:title" content=".*?" />', f'<meta name="twitter:title" content="{og_title}" />', content)
-    content = re.sub(r'<meta name="twitter:description" content=".*?" />', f'<meta name="twitter:description" content="{desc}" />', content)
-    content = re.sub(r'<meta name="twitter:image" content=".*?" />', f'<meta name="twitter:image" content="{img_url}" />', content)
+    content = re.sub(r'<title>.*?</title>', lambda _: f'<title>{title}</title>', content)
+    content = re.sub(r'<meta name="description" content=".*?" />', lambda _: f'<meta name="description" content="{desc}" />', content)
+    content = re.sub(r'<meta property="og:title" content=".*?" />', lambda _: f'<meta property="og:title" content="{og_title}" />', content)
+    content = re.sub(r'<meta property="og:description" content=".*?" />', lambda _: f'<meta property="og:description" content="{desc}" />', content)
+    content = re.sub(r'<meta property="og:image" content=".*?" />', lambda _: f'<meta property="og:image" content="{img_url}" />', content)
+    content = re.sub(r'<meta property="og:image:secure_url" content=".*?" />', lambda _: f'<meta property="og:image:secure_url" content="{img_url}" />', content)
+    content = re.sub(r'<meta property="og:url" content=".*?" />', lambda _: f'<meta property="og:url" content="{page_url}" />', content)
+    content = re.sub(r'<meta name="twitter:title" content=".*?" />', lambda _: f'<meta name="twitter:title" content="{og_title}" />', content)
+    content = re.sub(r'<meta name="twitter:description" content=".*?" />', lambda _: f'<meta name="twitter:description" content="{desc}" />', content)
+    content = re.sub(r'<meta name="twitter:image" content=".*?" />', lambda _: f'<meta name="twitter:image" content="{img_url}" />', content)
 
     for out_dir in output_dirs:
         course_dir = os.path.join(out_dir, course["id"])

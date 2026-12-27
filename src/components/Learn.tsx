@@ -12,12 +12,15 @@ import { Course, CourseFolder, UserLearningData, TestScore, Certificate, PrepIte
 import { 
   getFolders, getCourses, saveFolder, saveCourse, deleteFolder, deleteCourse, 
   getUserLearningData, saveUserLearningData, ADMIN_EMAIL, isUserAdmin,
-  isNewsFolder, isCourseExpired, uniqueCourseSlug, coursePath, courseRefFromPath, findCourseByRef
+  isNewsFolder, isCourseExpired, uniqueCourseSlug, coursePath, courseRefFromPath, findCourseByRef,
+  DATA_SCIENCE_PREFACE
 } from '../services/courseService';
 import { User, signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 import { CourseShareModal } from './CourseShareModal';
 import { InstallAppModal } from './InstallAppModal';
+import { CourseBookIndex } from './CourseBookIndex';
+import { SeriesReportCard } from './SeriesReportCard';
 import { usePwaInstall } from '../hooks/usePwaInstall';
 import { useLanguage } from '../contexts/LanguageContext';
 import { inviteLink, getJoinedCount } from '../services/referralService';
@@ -245,10 +248,25 @@ export function Learn({
   const studentDisplayName = userProfileName || user?.displayName || 'Learner';
   const studentEmail = user?.email || 'student@margdarshak.org';
 
+  // Learner e-book navigation state (admins keep the full folder hierarchy sidebar)
+  const [learnerView, setLearnerView] = useState<'catalog' | 'index' | 'reader' | 'report'>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('series')) return 'index';
+      if (courseRefFromPath(window.location.pathname)) return 'reader';
+    } catch { /* ignore */ }
+    return 'catalog';
+  });
+  const [lastReadCourseId, setLastReadCourseId] = useState<string | null>(() => {
+    try { return localStorage.getItem('serve_ds_last_course'); } catch { return null; }
+  });
+
   // Check if a course is locked for the current learner based on sequential prerequisites
+  // Track/Level entry modules (Basic/P1, Intermediate/P14, Advanced/P25, Pro/P37, Expert/P44) are ALWAYS unlocked!
   const isCourseLocked = (course: Course): boolean => {
     if (isAdmin) return false;
     if (!course.partNumber || course.partNumber <= 1) return false;
+    if (folders.some(f => f.entryCourseId === course.id)) return false;
 
     const prevPartNum = course.partNumber - 1;
     const prevCourse = courses.find(c => 
@@ -281,6 +299,11 @@ export function Learn({
     setActiveCourse(course);
     setSelectedFolderId(course.folderId);
     expandFolderAncestors(course.folderId);
+    setLearnerView('reader');
+    if (course.courseSeriesId === 'series-ds-roadmap-2026') {
+      setLastReadCourseId(course.id);
+      try { localStorage.setItem('serve_ds_last_course', course.id); } catch { /* ignore */ }
+    }
     const path = coursePath(course, folders);
     if (window.location.pathname !== path) window.history.pushState(null, '', path);
     setTimeout(() => {
@@ -451,6 +474,38 @@ export function Learn({
     return () => window.removeEventListener('popstate', onPopState);
   }, [courses, folders, isAdmin]);
 
+  // Honor shared ?track=<ds-track-id> and ?series= deep links once courses & folders load
+  const trackHandledRef = useRef(false);
+  useEffect(() => {
+    if (trackHandledRef.current || !courses.length || !folders.length) return;
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const trackId = p.get('track');
+      const seriesId = p.get('series');
+      if (!trackId && !seriesId) return;
+      trackHandledRef.current = true;
+      if (trackId) {
+        const track = folders.find(f => f.id === trackId);
+        const entry = track?.entryCourseId ? listedCourses.find(c => c.id === track.entryCourseId) : undefined;
+        if (entry) {
+          openCourseNow(entry);
+          return;
+        }
+      }
+      if (seriesId === 'series-ds-roadmap-2026') {
+        setLearnerView('index');
+      }
+    } catch { /* ignore */ }
+  }, [courses, folders]);
+
+  const copyShareUrl = (url: string, label: string) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => notify(`Copied ${label} link!`)).catch(() => notify(url));
+    } else {
+      notify(url);
+    }
+  };
+
   // Load user learning data
   useEffect(() => {
     loadUserProgress();
@@ -475,12 +530,25 @@ export function Learn({
     }
     if (c.length > 0) {
       if (!activeCourse) {
-        const found = initialCourseId ? findCourseByRef(initialCourseId, c, f) : null;
+        if (initialCourseId === 'series-ds-roadmap-2026') {
+          const entryId = f.find(item => item.id === 'ds-track-1')?.entryCourseId;
+          const target = (entryId && c.find(item => item.id === entryId)) || c[0];
+          setActiveCourse(target);
+          expandFolderAncestors(target.folderId, f);
+          setSelectedFolderId(target.folderId);
+          setLearnerView('index');
+          return;
+        }
+        const trackFolder = initialCourseId ? f.find(item => item.id === initialCourseId && item.entryCourseId) : undefined;
+        const found = trackFolder?.entryCourseId
+          ? c.find(item => item.id === trackFolder.entryCourseId)
+          : (initialCourseId ? findCourseByRef(initialCourseId, c, f) : null);
         const target = found || c[0];
         setActiveCourse(target);
         expandFolderAncestors(target.folderId, f);
         if (found) {
           setSelectedFolderId(found.folderId);
+          setLearnerView('reader');
           scrollOnLoadRef.current = true;
         }
       }
@@ -518,11 +586,12 @@ export function Learn({
 
       if (event.data.type === 'serve-tutorial-invite-request') {
         if (!user) return;
+        const sid = activeCourse?.courseSeriesId || 'series-ds-roadmap-2026';
         let joined = 0;
-        try { joined = await getJoinedCount(user.uid); } catch (err) { console.warn('Invite count failed:', err); }
+        try { joined = await getJoinedCount(user.uid, sid); } catch (err) { console.warn('Invite count failed:', err); }
         (event.source as Window | null)?.postMessage({
           type: 'serve-invite-status',
-          link: inviteLink(user.uid),
+          link: inviteLink(user.uid, sid),
           joined,
           need: { exp: 2 }
         }, '*');
@@ -553,14 +622,19 @@ export function Learn({
       }
 
       if (event.data.type === 'serve-nav-index') {
-        const dash = document.getElementById('course-dashboard') || document.getElementById('course-player-view');
-        if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!isAdmin && activeCourse?.courseSeriesId === 'series-ds-roadmap-2026') {
+          setLearnerView('index');
+        } else {
+          const dash = document.getElementById('course-dashboard') || document.getElementById('course-player-view');
+          if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
       if (event.data.type === 'serve-nav-report') {
-        setActiveTab('scoreboard');
+        if (!isAdmin) setLearnerView('report');
+        else setActiveTab('scoreboard');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -1580,11 +1654,170 @@ export function Learn({
       </section>
 
       {/* TAB 1: CATALOG & LABS */}
-      {activeTab === 'catalog' && (
+      {activeTab === 'catalog' && (() => {
+        const dsCourses = listedCourses.filter(c => c.courseSeriesId === 'series-ds-roadmap-2026');
+        const standaloneCourses = listedCourses.filter(c => c.courseSeriesId !== 'series-ds-roadmap-2026');
+        const dsPassed = dsCourses.filter(c => learningData?.testScores?.some(s => s.courseId === c.id && (s.passed || s.percentage >= 50))).length;
+        const dsPct = dsCourses.length ? Math.round((dsPassed / dsCourses.length) * 100) : 0;
+        const dsResume = (lastReadCourseId && dsCourses.find(c => c.id === lastReadCourseId))
+          || dsCourses.find(c => !learningData?.testScores?.some(s => s.courseId === c.id && (s.passed || s.percentage >= 50)) && (isAdmin || !isCourseLocked(c)))
+          || dsCourses[0];
+        const shareSeries = () => copyShareUrl(`${window.location.origin}/c/series-ds-roadmap-2026`, 'Course');
+        const shareTrack = (track: CourseFolder) => copyShareUrl(`${window.location.origin}/c/${encodeURIComponent(track.id)}`, `${track.level || 'Level'} Track`);
+
+        if (!isAdmin && learnerView === 'index') {
+          return (
+            <CourseBookIndex
+              seriesId="series-ds-roadmap-2026"
+              seriesTitle="Complete Data Science Roadmap (2026)"
+              preface={DATA_SCIENCE_PREFACE}
+              folders={folders}
+              courses={dsCourses}
+              testScores={learningData?.testScores || []}
+              isAdmin={isAdmin}
+              isSignedIn={Boolean(user)}
+              lastReadCourseId={lastReadCourseId}
+              isCourseLocked={isCourseLocked}
+              onOpenCourse={handleSelectCourse}
+              onOpenReportCard={() => { setLearnerView('report'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onBackToCatalog={() => setLearnerView('catalog')}
+              onShareTrack={shareTrack}
+              onShareSeries={shareSeries}
+            />
+          );
+        }
+
+        if (!isAdmin && learnerView === 'report') {
+          return (
+            <SeriesReportCard
+              seriesTitle="Complete Data Science Roadmap (2026)"
+              recipientName={studentDisplayName}
+              folders={folders}
+              courses={dsCourses}
+              testScores={learningData?.testScores || []}
+              isSignedIn={Boolean(user)}
+              onBackToIndex={() => { setLearnerView('index'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onOpenCourse={handleSelectCourse}
+            />
+          );
+        }
+
+        if (!isAdmin && learnerView === 'catalog') {
+          return (
+            <div className="space-y-8">
+              {/* Flagship Single Course Card for Learners (no overwhelming 20-phase folder tree!) */}
+              {dsCourses.length > 0 && (
+                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-6 md:p-8 border border-indigo-500/35 shadow-xl">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div className="space-y-3 max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider">
+                          Interactive E-Book · Flagship Track
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-white/10 text-sky-200 text-[11px] font-bold">
+                          5 Levels (Basic → Expert) · 20 Phases · {dsCourses.length} Modules
+                        </span>
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-black tracking-tight">
+                        Complete Data Science Roadmap (2026)
+                      </h3>
+                      <p className="text-sm text-slate-200 leading-relaxed">
+                        {DATA_SCIENCE_PREFACE?.summary || 'Interactive 26-week e-book covering Python, SQL, Math, ML, Deep Learning, GenAI/RAG, Deployment, MLOps, Cloud, Git, 10 capstones & interviews.'}
+                      </p>
+                      <div className="flex flex-wrap gap-2 text-[11px] font-bold text-slate-200 pt-1">
+                        <span className="px-2.5 py-1 rounded-lg bg-white/10">~48 hrs self-paced</span>
+                        <span className="px-2.5 py-1 rounded-lg bg-white/10">EN · HI · MR · UR</span>
+                        <span className="px-2.5 py-1 rounded-lg bg-white/10">5 Level + Master Certificates</span>
+                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Module 1 Free Open Practice</span>
+                      </div>
+                    </div>
+
+                    <div className="w-full lg:w-72 shrink-0 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5 space-y-3">
+                      <div className="flex items-center justify-between text-xs font-bold">
+                        <span className="text-slate-200">Overall Progress</span>
+                        <span className="text-amber-300 font-black">{user ? `${dsPct}%` : 'Start Free'}</span>
+                      </div>
+                      <div className="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-amber-400 to-sky-400 transition-all" style={{ width: `${user ? dsPct : 0}%` }} />
+                      </div>
+                      <div className="text-[11px] text-slate-300">
+                        {user ? `${dsPassed} of ${dsCourses.length} modules passed` : 'Jump into any Level from the Course Index'}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => { setLearnerView('index'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                        className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <BookOpen size={16} /> Open Preface &amp; Index
+                      </button>
+                      {dsResume && (
+                        <button
+                          type="button"
+                          onClick={() => handleSelectCourse(dsResume)}
+                          className="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/15 transition-colors"
+                        >
+                          <Play size={13} fill="currentColor" /> {dsPassed > 0 ? `Resume Part ${dsResume.partNumber}` : 'Start Part 1'}
+                        </button>
+                      )}
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => { setLearnerView('report'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                          className="flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-bold text-slate-200 border border-white/10"
+                        >
+                          Report Card
+                        </button>
+                        <button
+                          type="button"
+                          onClick={shareSeries}
+                          className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-bold text-slate-200 border border-white/10 inline-flex items-center gap-1"
+                        >
+                          <Share2 size={12} /> Share
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Standalone Interactive Labs */}
+              {standaloneCourses.length > 0 && (
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-lg font-black text-slate-900 dark:text-white">Explore Standalone Interactive Labs</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Single-session visual labs you can jump into anytime.</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {standaloneCourses.map(course => (
+                      <div
+                        key={course.id}
+                        onClick={() => handleSelectCourse(course)}
+                        className="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 hover:border-indigo-400 transition-all shadow-xs"
+                      >
+                        <div className="flex items-center justify-between text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                          <span>{course.difficulty}</span>
+                          <span className="text-slate-400">{course.estimatedMinutes} mins</span>
+                        </div>
+                        <h4 className="font-black text-base text-slate-900 dark:text-white">{course.title}</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{course.description}</p>
+                        <div className="pt-1 text-xs font-extrabold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1">
+                          Launch Lab <ChevronRight size={14} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        }
+
+        return (
         <div className="space-y-8">
-          {/* Main 2-Column: Hierarchy Tree on Left, Course Player on Right */}
+          {/* Main 2-Column: Admins see Hierarchy Tree on Left; Learners read Full-Width e-Book! */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* LEFT COLUMN: Folders & Course Hierarchy */}
+            {/* LEFT COLUMN: Folders & Course Hierarchy (Admin Only) */}
+            {isAdmin && (
             <div className={`${isFocusMode ? 'hidden' : 'lg:col-span-4'} lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -1649,9 +1882,34 @@ export function Learn({
                 </div>
               )}
             </div>
+            )}
 
             {/* RIGHT COLUMN: Active Interactive Course Viewer & Scoreboard */}
-            <div id="course-player-view" className={`${isFocusMode ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6 transition-all duration-300`}>
+            <div id="course-player-view" className={`${(!isAdmin || isFocusMode) ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6 transition-all duration-300`}>
+              {!isAdmin && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLearnerView(activeCourse?.courseSeriesId === 'series-ds-roadmap-2026' ? 'index' : 'catalog');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors"
+                  >
+                    <BookOpen size={14} className="text-indigo-500" />
+                    {activeCourse?.courseSeriesId === 'series-ds-roadmap-2026' ? '← Preface & Course Index' : '← All Courses'}
+                  </button>
+                  {activeCourse?.courseSeriesId === 'series-ds-roadmap-2026' && (
+                    <button
+                      type="button"
+                      onClick={() => { setLearnerView('report'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors"
+                    >
+                      <BarChart2 size={14} /> Report Card &amp; Certs
+                    </button>
+                  )}
+                </div>
+              )}
               {activeCourse ? (
                 <div className="-mx-4 sm:mx-0 bg-white dark:bg-slate-900 sm:rounded-3xl border-y sm:border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
                   {/* Course series dashboard */}
@@ -1716,6 +1974,7 @@ export function Learn({
                     </div>
 
                     <div className="flex items-center gap-2">
+                      {isAdmin && (
                       <button
                         onClick={() => setIsFocusMode(!isFocusMode)}
                         className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
@@ -1733,6 +1992,7 @@ export function Learn({
                           </>
                         )}
                       </button>
+                      )}
 
                       <button
                         onClick={() => {
@@ -1873,7 +2133,8 @@ export function Learn({
             </div>
           </div>
 
-          {/* Latest Courses Highlight Cards with Filenames */}
+          {/* Latest Courses Highlight Cards (Admin Only; learners use the e-Book Index) */}
+          {isAdmin && (
           <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between mb-6">
               <div>
@@ -1946,8 +2207,9 @@ export function Learn({
               })}
             </div>
           </div>
+          )}
         </div>
-      )}
+      );})()}
 
       {/* TAB 2: MY SCOREBOARD & RECORDS */}
       {activeTab === 'scoreboard' && (

@@ -22,18 +22,40 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
 
   if (!isOpen || !course) return null;
 
+  // Resolve parent Track/Level folder for series courses (individual locked modules share their Track entry)
+  const trackFolder = (() => {
+    if (!course.courseSeriesId) return undefined;
+    let cur = folders.find(f => f.id === course.folderId);
+    while (cur) {
+      if (cur.level && cur.entryCourseId) return cur;
+      cur = cur.parentId ? folders.find(f => f.id === cur!.parentId) : undefined;
+    }
+    return undefined;
+  })();
+
   // Build the permanent shareable direct link
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://margdarshak.web.app';
-  const shareUrl = `${origin}${coursePath(course, folders)}`;
+  const shareUrl = trackFolder
+    ? `${origin}/c/${encodeURIComponent(trackFolder.id)}`
+    : course.courseSeriesId
+      ? `${origin}/c/${encodeURIComponent(course.courseSeriesId)}`
+      : `${origin}${coursePath(course, folders)}`;
+  const shareTitle = trackFolder
+    ? `${trackFolder.level} Level — ${trackFolder.name.split(': ').slice(-1)[0]}`
+    : course.title;
+  const ogCardId = trackFolder?.id || course.courseSeriesId || course.id;
 
   // Rich description text for social sharing
-  const shortDesc = course.description.length > 180 
-    ? `${course.description.slice(0, 180)}...` 
+  const shareDesc = trackFolder
+    ? `Start at the beginning of the ${trackFolder.level} Level track on Margdarshak and progress sequentially to earn your ${trackFolder.level} Level Certificate.`
     : course.description;
+  const shortDesc = shareDesc.length > 180 
+    ? `${shareDesc.slice(0, 180)}...` 
+    : shareDesc;
 
   // News and article pages have no duration or level
   const isNews = isNewsFolder(folders.find(f => f.id === course.folderId));
-  const socialCaption = `📚 *${course.title}*\n${shortDesc}\n\n${isNews ? '' : `⏱️ Duration: ${course.estimatedMinutes} mins | 🎯 Level: ${course.difficulty}\n\n`}👉 Learn free with hands-on practice on Margdarshak:\n${shareUrl}`;
+  const socialCaption = `📚 *${shareTitle}*\n${shortDesc}\n\n${isNews ? '' : trackFolder ? `🎯 Level: ${trackFolder.level} | Direct Entry + Level Certificate\n\n` : `⏱️ Duration: ${course.estimatedMinutes} mins | 🎯 Level: ${course.difficulty}\n\n`}👉 Learn free with hands-on practice on Margdarshak:\n${shareUrl}`;
 
   // Copy Link to clipboard
   const handleCopyLink = async () => {
@@ -64,12 +86,12 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
   const handleShare = (platform: 'whatsapp' | 'telegram' | 'linkedin' | 'twitter' | 'facebook' | 'threads' | 'native') => {
     switch (platform) {
       case 'whatsapp': {
-        const text = encodeURIComponent(`📚 *${course.title}*\n${shortDesc}\n\n${isNews ? '' : `⏱️ ${course.estimatedMinutes} mins | ${course.difficulty} Level\n`}👉 Start learning now:\n${shareUrl}`);
+        const text = encodeURIComponent(`📚 *${shareTitle}*\n${shortDesc}\n\n${isNews ? '' : trackFolder ? `🎯 ${trackFolder.level} Level Track\n` : `⏱️ ${course.estimatedMinutes} mins | ${course.difficulty} Level\n`}👉 Start learning now:\n${shareUrl}`);
         window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener,noreferrer');
         break;
       }
       case 'telegram': {
-        const text = encodeURIComponent(`📚 ${course.title}\n${shortDesc}\n\nStart learning on Margdarshak:`);
+        const text = encodeURIComponent(`📚 ${shareTitle}\n${shortDesc}\n\nStart learning on Margdarshak:`);
         window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${text}`, '_blank', 'noopener,noreferrer');
         break;
       }
@@ -78,7 +100,7 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
         break;
       }
       case 'twitter': {
-        const tweetText = encodeURIComponent(`Master "${course.title}" on Margdarshak! 🚀\n\n${shortDesc.slice(0, 120)}...\n\n#Learning #TechEducation #Margdarshak`);
+        const tweetText = encodeURIComponent(`Master "${shareTitle}" on Margdarshak! 🚀\n\n${shortDesc.slice(0, 120)}...\n\n#Learning #TechEducation #Margdarshak`);
         window.open(`https://twitter.com/intent/tweet?text=${tweetText}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
         break;
       }
@@ -87,15 +109,15 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
         break;
       }
       case 'threads': {
-        const threadsText = encodeURIComponent(`📚 ${course.title} - ${shortDesc}\n\nStart now on Margdarshak:\n${shareUrl}`);
+        const threadsText = encodeURIComponent(`📚 ${shareTitle} - ${shortDesc}\n\nStart now on Margdarshak:\n${shareUrl}`);
         window.open(`https://threads.net/intent/post?text=${threadsText}`, '_blank', 'noopener,noreferrer');
         break;
       }
       case 'native': {
         if (navigator.share) {
           navigator.share({
-            title: course.title,
-            text: `${course.title} - ${shortDesc}`,
+            title: shareTitle,
+            text: `${shareTitle} - ${shortDesc}`,
             url: shareUrl,
           }).catch(() => {});
         } else {
@@ -122,10 +144,12 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
-                Share Interactive Course
+                {trackFolder ? `Share ${trackFolder.level} Level Track` : 'Share Interactive Course'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Direct link with social card preview & description
+                {trackFolder
+                  ? 'Shares the open Track entry so friends can start immediately without prerequisites'
+                  : 'Direct link with social card preview & description'}
               </p>
             </div>
           </div>
@@ -148,11 +172,14 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
               {/* Banner Image Preview - uses actual generated OG Card */}
               <div className="relative w-full aspect-[1200/630] overflow-hidden bg-slate-900">
                 <img 
-                  src={`/og-cards/${course.id}.jpg`} 
-                  alt={course.title} 
+                  src={`/og-cards/${ogCardId}.jpg`} 
+                  alt={shareTitle} 
                   onError={(e) => {
-                    // Fallback to og-preview.jpg if specific course card is not found
-                    (e.target as HTMLImageElement).src = '/og-preview.jpg';
+                    // Fallback to og-preview.jpg if specific card is not found
+                    const img = e.target as HTMLImageElement;
+                    if (!img.src.endsWith('/og-preview.jpg')) {
+                      img.src = '/og-preview.jpg';
+                    }
                   }}
                   className="w-full h-full object-cover" 
                 />
@@ -161,10 +188,10 @@ export function CourseShareModal({ course, folders, isOpen, onClose, onNotify }:
               {/* Text Snippet Preview */}
               <div className="p-4 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
                 <div className="text-xs font-semibold text-slate-900 dark:text-white line-clamp-1 mb-1">
-                  {course.title} - Margdarshak Interactive Lab
+                  {shareTitle} - Margdarshak {trackFolder ? 'Level Track' : 'Interactive Lab'}
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                  {course.description}
+                  {shareDesc}
                 </p>
                 <div className="flex items-center gap-1.5 mt-2.5 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
                   <Globe size={12} />
