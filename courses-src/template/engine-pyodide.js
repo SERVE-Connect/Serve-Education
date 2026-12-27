@@ -55,7 +55,14 @@ window.SERVE_PY = (function(){
       }
     };
   }
-  var PY = { worker: null, ready: null, id: 0 };
+  var PY = { worker: null, ready: null, id: 0, pending: {} };
+  function rejectAllPending(msg){
+    Object.keys(PY.pending).forEach(function(k){
+      var item = PY.pending[k];
+      delete PY.pending[k];
+      if(item){ clearTimeout(item.t); item.res({ error: msg }); }
+    });
+  }
   function ensureReady(){
     if(PY.ready) return PY.ready;
     PY.ready = new Promise(function(res, rej){
@@ -64,10 +71,12 @@ window.SERVE_PY = (function(){
         var blob = new Blob(['(' + workerMain.toString() + ')()'], { type: 'text/javascript' });
         PY.worker = new Worker(URL.createObjectURL(blob));
         PY.worker.onmessage = function(e){
-          if(e.data.type === 'ready'){ clearTimeout(to); res(); }
-          else if(e.data.type === 'initerror'){ clearTimeout(to); rej(new Error(e.data.message)); }
+          if(e.data.type === 'ready'){ clearTimeout(to); res(); return; }
+          if(e.data.type === 'initerror'){ clearTimeout(to); rej(new Error(e.data.message)); return; }
+          var p = PY.pending[e.data.id];
+          if(p){ delete PY.pending[e.data.id]; clearTimeout(p.t); p.res(e.data); }
         };
-        PY.worker.onerror = function(){ clearTimeout(to); rej(new Error('worker failed')); };
+        PY.worker.onerror = function(){ clearTimeout(to); rejectAllPending('Worker crashed — retrying on next run.'); rej(new Error('worker failed')); };
         PY.worker.postMessage({ type: 'init', url: PYO_URL });
       } catch(err){ clearTimeout(to); rej(err); }
     });
@@ -82,16 +91,16 @@ window.SERVE_PY = (function(){
     var timeoutMs = (opts.packages && opts.packages.length) ? 25000 : 8000;
     return ensureReady().then(function(){
       return new Promise(function(res){
-        var id = ++PY.id, done = false;
+        var id = ++PY.id;
         var t = setTimeout(function(){
-          if(done) return; done = true;
-          PY.worker.terminate(); PY.worker = null; PY.ready = null;
+          if(!PY.pending[id]) return;
+          delete PY.pending[id];
+          rejectAllPending('Timed out — check for infinite loops.');
+          if(PY.worker){ PY.worker.terminate(); PY.worker = null; }
+          PY.ready = null;
           res({ timeout: true });
         }, timeoutMs);
-        PY.worker.onmessage = function(e){
-          if(e.data.id !== id || done) return;
-          done = true; clearTimeout(t); res(e.data);
-        };
+        PY.pending[id] = { res: res, t: t };
         PY.worker.postMessage({
           type: 'run', id: id, code: code, tests: tests || '',
           prelude: opts.prelude || '', packages: opts.packages || []

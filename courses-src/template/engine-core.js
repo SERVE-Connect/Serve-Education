@@ -93,15 +93,41 @@
     $$('section[id]').forEach(function(s){ nObs.observe(s); });
   }
 
-  /* Copy buttons on pre.code */
+  /* Reader font size (sm / md / lg) */
+  var FS_LIST = ['sm', 'md', 'lg'];
+  var curFs = lsGet('serve_fs') || 'md';
+  function applyFs(fs, save){
+    if(FS_LIST.indexOf(fs) < 0) fs = 'md';
+    curFs = fs;
+    if(fs === 'md') root.removeAttribute('data-fs'); else root.setAttribute('data-fs', fs);
+    if(save) lsSet('serve_fs', fs);
+  }
+  applyFs(curFs, false);
+  var fsDec = $('#fsDec'), fsInc = $('#fsInc');
+  if(fsDec) fsDec.onclick = function(){ var i = FS_LIST.indexOf(curFs); applyFs(FS_LIST[Math.max(0, i-1)], true); };
+  if(fsInc) fsInc.onclick = function(){ var i = FS_LIST.indexOf(curFs); applyFs(FS_LIST[Math.min(FS_LIST.length-1, i+1)], true); };
+
+  /* Copy buttons on pre.code — pinned in non-scrolling .code-wrap header! */
+  function detectCodeLang(txt){
+    if(/^\s*(SELECT|WITH|CREATE TABLE|INSERT|ALTER)\b/im.test(txt)) return 'SQL';
+    if(/^\s*(FROM\s+\S+|WORKDIR|COPY\s+|EXPOSE|CMD\s+\[)/m.test(txt)) return 'DOCKERFILE';
+    if(/^\s*(name:|on:|jobs:|steps:|uses:)/m.test(txt)) return 'YAML';
+    if(/^\s*(git\s+|pip\s+|docker\s+|uvicorn\s+)/m.test(txt)) return 'SHELL';
+    return 'PYTHON';
+  }
   $$('pre.code').forEach(function(pre){
+    var txtForLang = pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent;
+    var wrap = document.createElement('div'); wrap.className = 'code-wrap';
+    var bar = document.createElement('div'); bar.className = 'code-bar';
+    var lg = document.createElement('span'); lg.className = 'code-lang'; lg.textContent = detectCodeLang(txtForLang);
     var b = document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='Copy';
     b.setAttribute('aria-label','Copy code');
     b.onclick = function(){
-      var txt = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText.replace(/^Copy\n?/,'');
+      var txt = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
       copyText(txt).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy'; }, 1500); });
     };
-    pre.appendChild(b);
+    bar.appendChild(lg); bar.appendChild(b);
+    if(pre.parentNode){ pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(bar); wrap.appendChild(pre); }
   });
 
   /* Language switcher (en, hi, mr, ur RTL) */
@@ -360,9 +386,119 @@
   }
   addEventListener('scroll', checkRead, { passive: true }); setInterval(checkRead, 1800);
 
-  /* Auth, guest 1-free-item gate, invites & bonus tier locks */
+  /* Auth, guest gate (Part 1 core practice unrestricted!), invites & bonus tier locks */
   var learnerName = '', signedIn = false, profileOk = false, adminMode = false, invJoined = 0, invLink = '', lastFocus = null;
+  var isFirstMod = !!CFG.isFirstModule || CFG.partNumber === 1;
+  var isAppInstalled = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!navigator.standalone;
+  var navState = { partNumber: CFG.partNumber || 0, totalParts: CFG.totalParts || 57, prevId: null, nextId: null, nextUnlocked: false, isConcluding: !!CFG.isConcludingPart };
   function isGuest(){ return !signedIn; }
+  function updatePzCopy(){
+    var pn = $('#pzNote');
+    if(pn){
+      pn.innerHTML = isFirstMod
+        ? '🎉 <b>Module 1 is completely open!</b> Try all 100 core exercises free — sign in only when you are ready to <b>submit &amp; save your score</b>.'
+        : 'Guests get <b>1 free graded check</b> — sign in to Margdarshak to complete all exercises, save your score, and unlock the next module.';
+    }
+    var bt = $('#pzBannerTitle'), bs = $('#pzBannerSub'), bi = $('#pzInstallBtn'), ab = $('#audioBookBtn');
+    if(bt && bs && bi){
+      if(isAppInstalled){
+        bt.textContent = '✅ App Installed — Audio Book & Offline Speed Active!';
+        bs.textContent = 'Tap 🎧 in the top bar anytime to listen to chapter takeaways (runs locally — 0 cloud data used).';
+        bi.hidden = true;
+      } else {
+        bt.textContent = '📲 Install the App to freely access Phase 1 + Audio Book mode!';
+        bs.textContent = 'One-tap install unlocks our built-in Audio Book reader (client-side speech, 0 cloud data used) & instant full-screen lessons.';
+        bi.hidden = false;
+      }
+    }
+    if(ab){
+      ab.classList.toggle('locked-perk', !isAppInstalled && !adminMode);
+      ab.title = (isAppInstalled || adminMode) ? 'Audio Book mode — tap to listen / stop' : 'Install the Margdarshak app to unlock Audio Book mode';
+    }
+    var siT = $('#siT'), siP = $('#signinDlg p');
+    if(siT && siP && isFirstMod){
+      siT.textContent = '🔐 Sign in to submit your score';
+      siP.textContent = 'Great work practising Module 1! Sign in to Margdarshak to save your verified score, unlock Module 2, and track your certificates.';
+    }
+  }
+  function updateEbookFooter(){
+    var efPrev = $('#efPrev'), efIdx = $('#efIndex'), efSub = $('#efSubmit'), efNext = $('#efNext'), efMeta = $('#efMeta');
+    if(efMeta){
+      efMeta.textContent = navState.partNumber ? ('Part ' + navState.partNumber + ' of ' + navState.totalParts) : 'Interactive Module';
+    }
+    if(efPrev){
+      efPrev.textContent = navState.prevId ? '← Previous' : '← Preface & Index';
+      efPrev.onclick = function(){
+        if(parent !== window){
+          try { parent.postMessage({ type: navState.prevId ? 'serve-nav-prev' : 'serve-nav-index', targetId: navState.prevId || null }, '*'); } catch(e){}
+        } else { location.href = 'https://margdarshak.web.app/learn'; }
+      };
+    }
+    if(efIdx){
+      efIdx.onclick = function(){
+        if(parent !== window){ try { parent.postMessage({ type: 'serve-nav-index' }, '*'); } catch(e){} }
+        else { location.href = 'https://margdarshak.web.app/learn'; }
+      };
+    }
+    if(efSub){
+      efSub.onclick = function(){
+        var sb = $('#submitApp'), box = $('#submitBox');
+        if(box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if(sb && !sb.disabled) sb.click();
+      };
+    }
+    if(efNext){
+      if(navState.isConcluding && corePct() >= 50){
+        efNext.hidden = false;
+        efNext.className = 'ef-btn grad';
+        efNext.textContent = '🎓 Report Card & Certificate →';
+        efNext.onclick = function(){
+          if(parent !== window){ try { parent.postMessage({ type: 'serve-nav-report' }, '*'); } catch(e){} }
+        };
+      } else if(navState.nextId && navState.nextUnlocked){
+        efNext.hidden = false;
+        efNext.className = 'ef-btn next';
+        efNext.textContent = 'Next Module →';
+        efNext.onclick = function(){
+          if(parent !== window){ try { parent.postMessage({ type: 'serve-nav-next', targetId: navState.nextId }, '*'); } catch(e){} }
+        };
+      } else {
+        // Strictly hide forward seek button when on the latest unlocked module!
+        efNext.hidden = true;
+      }
+    }
+  }
+  var pzInstBtn = $('#pzInstallBtn');
+  if(pzInstBtn){
+    pzInstBtn.onclick = function(){
+      if(parent !== window){ try { parent.postMessage({ type: 'serve-install-request' }, '*'); } catch(e){} }
+      else { toast('Open margdarshak.web.app in Chrome/Safari to install the app!'); }
+    };
+  }
+  /* Audio Book reader (100% browser speechSynthesis — 0 Firebase Spark cost!) */
+  var audioBtn = $('#audioBookBtn'), speaking = false;
+  if(audioBtn){
+    audioBtn.onclick = function(){
+      if(!isAppInstalled && !adminMode){
+        toast('📲 Install the Margdarshak app to unlock Audio Book mode!');
+        if(parent !== window){ try { parent.postMessage({ type: 'serve-install-request' }, '*'); } catch(e){} }
+        return;
+      }
+      if(!('speechSynthesis' in window)){ toast('Audio reading is not supported on this browser.'); return; }
+      if(speaking){ window.speechSynthesis.cancel(); speaking = false; audioBtn.textContent = '🎧'; return; }
+      var lang = root.getAttribute('data-lang') || 'en';
+      var parts = $$('section h2, section > p, .kl[lang="' + lang + '"]').slice(0, 14).map(function(el){ return el.textContent.trim(); }).filter(Boolean);
+      if(!parts.length) return;
+      var u = new SpeechSynthesisUtterance(parts.join('. '));
+      u.lang = lang === 'hi' ? 'hi-IN' : (lang === 'mr' ? 'mr-IN' : (lang === 'ur' ? 'ur-PK' : 'en-IN'));
+      u.rate = 0.98;
+      u.onend = u.onerror = function(){ speaking = false; audioBtn.textContent = '🎧'; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      speaking = true; audioBtn.textContent = '⏹';
+      toast('🎧 Audio Book reading aloud (0 cloud data used)');
+    };
+  }
   function openSignin(){
     var d = $('#signinDlg'); if(!d || d.hidden === false) return;
     lastFocus = document.activeElement; d.hidden = false; var go = $('#siGo'); if(go) go.focus();
@@ -379,10 +515,17 @@
     if(e.key === 'Escape'){
       if(siDlg && !siDlg.hidden) closeSignin();
       var gl = $('#glSheet'); if(gl && !gl.hidden) gl.hidden = true;
+      return;
     }
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if(e.key === 'i' || e.key === 'I'){
+      if(parent !== window){ try { parent.postMessage({ type: 'serve-nav-index' }, '*'); } catch(err){} }
+    } else if(e.key === 'ArrowLeft' && $('#efPrev')){ $('#efPrev').click(); }
+    else if(e.key === 'ArrowRight' && $('#efNext') && !$('#efNext').hidden){ $('#efNext').click(); }
   });
   document.addEventListener('click', function(e){
-    if(!isGuest() || adminMode) return;
+    if(!isGuest() || adminMode || isFirstMod) return;
     var t = e.target.closest && e.target.closest('.opt,.chk,.run,.todo input[type=checkbox]'); if(!t) return;
     var box = t.closest('.ex[data-id],.todo[data-id]'); if(!box || !byId[box.dataset.id]) return;
     var fin = EX.filter(function(o){ return o.status !== 'new'; }).length;
@@ -390,6 +533,8 @@
       e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); openSignin();
     }
   }, true);
+  updatePzCopy();
+  updateEbookFooter();
 
   function corePct(){ var g=0, m=0; EX.forEach(function(o){ if(!o.bonus){ g+=o.got; m+=o.max; } }); return m ? g/m*100 : 0; }
   function unlockState(){
@@ -413,7 +558,7 @@
     updateLocks();
     var ib=$('#invBar'), it=$('#invTxt');
     if(ib) ib.style.width = Math.min(100, invJoined/NEED.exp*100) + '%';
-    if(it) it.textContent = invLink ? invJoined + ' friend' + (invJoined===1?'':'s') + ' joined through your link. Expert needs ' + NEED.exp + '.' : 'Sign in to get your invite link.';
+    if(it) it.textContent = invLink ? invJoined + ' friend' + (invJoined===1?'':'s') + ' joined through your link (counts across ALL modules!). Expert needs ' + NEED.exp + ' total.' : 'Sign in to get your invite link (2 lifetime invites unlock Expert across all modules).';
     var iS=$('#invShare'), iC=$('#invCopy'), iG=$('#invGet');
     if(iS) iS.hidden = !invLink; if(iC) iC.hidden = !invLink; if(iG) iG.hidden = !!invLink;
     if(invJoined >= 1) award('connector');
@@ -441,8 +586,15 @@
       signedIn = d.authenticated !== undefined ? !!d.authenticated : !!learnerName;
       adminMode = signedIn && !!d.isAdmin;
       profileOk = signedIn && (!!d.profileComplete || adminMode);
+      if(d.partNumber !== undefined) { isFirstMod = (+d.partNumber === 1); navState.partNumber = +d.partNumber; }
+      if(d.totalParts !== undefined) navState.totalParts = +d.totalParts;
+      if(d.prevId !== undefined) navState.prevId = d.prevId || null;
+      if(d.nextId !== undefined) navState.nextId = d.nextId || null;
+      if(d.nextUnlocked !== undefined) navState.nextUnlocked = !!d.nextUnlocked;
+      if(d.isConcluding !== undefined) navState.isConcluding = !!d.isConcluding;
+      if(d.isInstalled !== undefined) isAppInstalled = !!d.isInstalled;
       if(!lsGet('serve_lang') && /^(en|hi|mr|ur)$/.test(d.language || '')) setLang(d.language, false);
-      updateLocks(); root.classList.add('embed');
+      updateLocks(); updatePzCopy(); updateEbookFooter(); root.classList.add('embed');
       if(signedIn){ closeSignin(); try { parent.postMessage({ type: 'serve-tutorial-invite-request' }, '*'); } catch(err){} }
     } else if(d.type === 'serve-invite-status'){
       invJoined = Math.max(0, +d.joined || 0); invLink = String(d.link || '');
@@ -455,6 +607,8 @@
         $('#appMsg').className='msg ok';
         $('#appMsg').textContent='Saved & passed' + pctLbl + '! Attempt #' + (d.attempt || 1) + ' synced to your Margdarshak profile.';
         $('#submitApp').disabled = true;
+        if(navState.nextId) navState.nextUnlocked = true;
+        updateEbookFooter();
       } else {
         $('#appMsg').className='msg bad';
         $('#appMsg').innerHTML='Attempt #' + (d.attempt || 1) + ' saved' + pctLbl + '. At least <b>50%</b> is required to unlock the next module — review your weak spots and <button type="button" class="btn light small" id="retryBtnMsg" style="margin-left:6px">🔁 Reset &amp; Retry</button>';
@@ -556,7 +710,7 @@
     var allDone = core.length > 0 && fin === core.length && pc >= 50;
     var badge = $('#badge'); if(badge) badge.hidden = !allDone;
     if(allDone && !doneBadge){ doneBadge = true; lsSet(K('done'), String(Date.now())); }
-    renderBadges(); checkBadges(); renderNext(); renderProg();
+    renderBadges(); checkBadges(); renderNext(); renderProg(); updateEbookFooter();
   }
 
   /* Second Look & Recall Bank */

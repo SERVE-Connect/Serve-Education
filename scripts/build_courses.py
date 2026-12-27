@@ -198,7 +198,7 @@ def validate_js(module_id, js_code, label):
         os.unlink(tmp_path)
 
 
-def build_module(mod_path, tpl, shared):
+def build_module(mod_path, tpl, shared, cat_map):
     meta = json.loads(read_text(os.path.join(mod_path, "meta.json")))
     practice = json.loads(read_text(os.path.join(mod_path, "practice.json")))
     body_html = read_text(os.path.join(mod_path, "body.html"))
@@ -208,6 +208,7 @@ def build_module(mod_path, tpl, shared):
     banks = json.loads(read_text(banks_path)) if os.path.exists(banks_path) else {}
 
     mod_id = meta["id"]
+    cat_entry = cat_map.get(mod_id, {})
     core_items = practice.get("core", [])
     adv_items = practice.get("advanced", [])
     exp_items = practice.get("expert", [])
@@ -246,9 +247,15 @@ def build_module(mod_path, tpl, shared):
         f'<span class="chip">{html.escape(c)}</span>' for c in meta.get("chips", [])
     )
 
+    part_num = cat_entry.get("partNumber")
+    total_parts = cat_entry.get("totalParts")
     cfg = {
         "id": mod_id,
         "title": meta["title"],
+        "partNumber": part_num,
+        "totalParts": total_parts,
+        "isFirstModule": (part_num == 1),
+        "isConcludingPart": bool(cat_entry.get("isConcludingPart", False)),
         "concepts": meta.get("concepts", {}),
         "glossary": meta.get("glossary", []),
         "recallBank": practice.get("recallBank", []),
@@ -282,6 +289,7 @@ def build_module(mod_path, tpl, shared):
         "{{ENGINE_PYODIDE_JS}}": shared["engine_pyodide"],
         "{{ENGINE_CORE_JS}}": shared["engine_core"],
         "{{ENGINE_BANKS_JS}}": shared["engine_banks"],
+        "{{ENGINE_WIDGETS_JS}}": shared["engine_widgets"],
         "{{SCENES_JS}}": scenes_js,
     }
     for k, v in replacements.items():
@@ -324,11 +332,18 @@ def main():
         "engine_pyodide": read_text(os.path.join(TPL_DIR, "engine-pyodide.js")),
         "engine_core": read_text(os.path.join(TPL_DIR, "engine-core.js")),
         "engine_banks": read_text(os.path.join(TPL_DIR, "engine-banks.js")),
+        "engine_widgets": read_text(os.path.join(TPL_DIR, "engine-widgets.js")),
     }
     tpl = read_text(os.path.join(TPL_DIR, "shell.html"))
 
+    cat_path = os.path.join(ROOT, "src", "data", "dataScienceCatalog.json")
+    cat_map = {}
+    if os.path.exists(cat_path):
+        cat_data = json.loads(read_text(cat_path))
+        cat_map = {c["id"]: c for c in cat_data.get("courses", [])}
+
     # Validate shared engine JS first
-    for k in ("host_bridge", "engine_3d", "engine_pyodide", "engine_core", "engine_banks"):
+    for k in ("host_bridge", "engine_3d", "engine_pyodide", "engine_core", "engine_banks", "engine_widgets"):
         validate_js("template", shared[k], f"{k}.js")
 
     built = 0
@@ -337,7 +352,7 @@ def main():
         if "meta.json" in files:
             if args.module and args.module not in root:
                 continue
-            build_module(root, tpl, shared)
+            build_module(root, tpl, shared, cat_map)
             built += 1
 
     if built == 0:

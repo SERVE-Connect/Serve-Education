@@ -390,6 +390,19 @@ export function Learn({
       const targetUser = overrideUser !== undefined ? overrideUser : user;
       const targetAdmin = Boolean(targetUser && targetUser.email && isUserAdmin(targetUser));
       const targetName = targetUser ? (userProfileName || targetUser.displayName || 'Learner') : '';
+      let prevId: string | null = null;
+      let nextId: string | null = null;
+      let nextUnlocked = false;
+      if (activeCourse?.partNumber) {
+        const seriesMatch = (c: Course) => activeCourse.courseSeriesId
+          ? c.courseSeriesId === activeCourse.courseSeriesId
+          : c.folderId === activeCourse.folderId;
+        const prevC = listedCourses.find(c => seriesMatch(c) && c.partNumber === (activeCourse.partNumber || 0) - 1);
+        const nextC = listedCourses.find(c => seriesMatch(c) && c.partNumber === (activeCourse.partNumber || 0) + 1);
+        prevId = prevC?.id || null;
+        nextId = nextC?.id || null;
+        nextUnlocked = Boolean(nextC && (targetAdmin || !isCourseLocked(nextC)));
+      }
       courseIframeRef.current?.contentWindow?.postMessage({
         type: 'serve-learner',
         authenticated: Boolean(targetUser),
@@ -397,7 +410,14 @@ export function Learn({
         name: targetName,
         email: targetUser?.email || '',
         language,
-        profileComplete: targetAdmin || (Boolean(targetUser) && profileComplete)
+        profileComplete: targetAdmin || (Boolean(targetUser) && profileComplete),
+        partNumber: activeCourse?.partNumber,
+        totalParts: activeCourse?.totalParts,
+        prevId,
+        nextId,
+        nextUnlocked,
+        isConcluding: Boolean(activeCourse?.isConcludingPart),
+        isInstalled: pwa.isInstalled
       }, '*');
     } catch (err) {
       console.warn("Handshake message error:", err);
@@ -410,7 +430,7 @@ export function Learn({
       const timer = setTimeout(() => sendLearnerHandshake(user), 350);
       return () => clearTimeout(timer);
     }
-  }, [activeCourse, user, isAdmin, studentDisplayName, language, profileComplete]);
+  }, [activeCourse, user, isAdmin, studentDisplayName, language, profileComplete, pwa.isInstalled, learningData?.testScores]);
 
   // Load folders & courses
   useEffect(() => {
@@ -514,6 +534,34 @@ export function Learn({
           if (activeCourse) setAuthGateTargetCourse(activeCourse);
           setShowAuthGateModal(true);
         }
+        return;
+      }
+
+      if (event.data.type === 'serve-install-request') {
+        setPwaModalState({ isOpen: true, pendingCourse: undefined });
+        return;
+      }
+
+      if (event.data.type === 'serve-nav-prev' || event.data.type === 'serve-nav-next') {
+        const tid = event.data.targetId;
+        const target = tid ? listedCourses.find(c => c.id === tid) : undefined;
+        if (target) {
+          handleSelectCourse(target);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      if (event.data.type === 'serve-nav-index') {
+        const dash = document.getElementById('course-dashboard') || document.getElementById('course-player-view');
+        if (dash) dash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (event.data.type === 'serve-nav-report') {
+        setActiveTab('scoreboard');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 

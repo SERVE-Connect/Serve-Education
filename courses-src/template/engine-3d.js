@@ -17,14 +17,44 @@ window.SERVE3D = (function(){
     var canvas = document.getElementById(canvasId);
     if(!canvas) return null;
     var ctx = canvas.getContext('2d');
+    var baseZoom = opts.zoom != null ? Math.max(1.12, opts.zoom) : 1.18;
     var st = {
       yaw: opts.yaw != null ? opts.yaw : 0.52,
       pitch: opts.pitch != null ? opts.pitch : 0.34,
       tyaw: opts.yaw != null ? opts.yaw : 0.52,
       tpitch: opts.pitch != null ? opts.pitch : 0.34,
+      uzoom: 1.0,
       time: 0, drag: false, lx: 0, ly: 0,
       w: 500, h: 280, dpr: 1, visible: true, raf: null, last: performance.now()
     };
+    function setUZoom(z){
+      st.uzoom = Math.max(0.65, Math.min(2.25, Math.round(z * 100) / 100));
+      var lbl = canvas.parentElement && canvas.parentElement.querySelector('.viz3d-zlbl');
+      if(lbl) lbl.textContent = Math.round(st.uzoom * 100) + '%';
+      draw(0);
+    }
+    if(canvas.parentElement && canvas.parentElement.classList && canvas.parentElement.classList.contains('viz3d-stage') && !canvas.parentElement.querySelector('.viz3d-zoom')){
+      var zBar = document.createElement('div');
+      zBar.className = 'viz3d-zoom';
+      zBar.setAttribute('role', 'group');
+      zBar.setAttribute('aria-label', '3D view zoom controls');
+      zBar.innerHTML = '<button type="button" data-z="-1" aria-label="Zoom out" title="Zoom out">−</button><span class="viz3d-zlbl">100%</span><button type="button" data-z="1" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="0" aria-label="Reset zoom" title="Reset view">⟲</button>';
+      zBar.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
+      zBar.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var btn = ev.target.closest && ev.target.closest('button[data-z]');
+        if(!btn) return;
+        var act = +btn.dataset.z;
+        if(act === 0){ st.tyaw = opts.yaw != null ? opts.yaw : 0.52; st.tpitch = opts.pitch != null ? opts.pitch : 0.34; setUZoom(1.0); }
+        else setUZoom(st.uzoom + act * 0.2);
+      });
+      canvas.parentElement.appendChild(zBar);
+    }
+    canvas.addEventListener('wheel', function(e){
+      if(!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      setUZoom(st.uzoom + (e.deltaY < 0 ? 0.12 : -0.12));
+    }, { passive: false });
     function resize(){
       var parent = canvas.parentElement;
       var w = parent ? parent.clientWidth : canvas.getBoundingClientRect().width;
@@ -59,7 +89,7 @@ window.SERVE3D = (function(){
       var x1=x*cy-z*sy, z1=x*sy+z*cy;
       var y2=y*cp-z1*sp, z2=y*sp+z1*cp;
       var fov = opts.fov || 560, denom = fov + z2 + 390;
-      var zoom = opts.zoom || 1;
+      var zoom = baseZoom * st.uzoom;
       var s = (denom > 40 ? fov / denom : 0.01) * zoom;
       return { x: st.w*0.5 + x1*s, y: st.h*(opts.cy || 0.5) + y2*s, z: z2, s: s };
     }
@@ -95,7 +125,9 @@ window.SERVE3D = (function(){
     var ctrl = {
       redraw: function(){ draw(0); if(!userPaused) start(); },
       setPaused: function(p){ if(p){ stop(); draw(0); } else start(); },
-      setAngle: function(y, p){ st.tyaw = y; st.tpitch = p; if(userPaused){ st.yaw = y; st.pitch = p; } draw(0); }
+      setAngle: function(y, p){ st.tyaw = y; st.tpitch = p; if(userPaused){ st.yaw = y; st.pitch = p; } draw(0); },
+      setZoom: setUZoom,
+      getZoom: function(){ return st.uzoom; }
     };
     ctrls.push(ctrl);
     return ctrl;

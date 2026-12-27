@@ -18,6 +18,9 @@
   <nav class="v3-nav" aria-label="Course sections">
     <div class="v3-nav-links">{{NAV_LINKS}}</div>
     <div class="v3-nav-tools">
+      <button type="button" class="icon-btn" id="fsDec" aria-label="Decrease text size" title="Smaller text">A−</button>
+      <button type="button" class="icon-btn" id="fsInc" aria-label="Increase text size" title="Larger text">A+</button>
+      <button type="button" class="icon-btn audio-btn" id="audioBookBtn" aria-label="Read key takeaways aloud" title="Audio Book mode (installed app)">🎧</button>
       <button type="button" class="icon-btn" id="v3MotionBtn" aria-label="Toggle 3D motion">⏯ <span id="v3MotionLbl">Pause</span></button>
       <button type="button" class="icon-btn" id="theme" aria-label="Toggle light/dark theme">☀️</button>
     </div>
@@ -58,7 +61,19 @@
 
   <section id="practice">
     <h2><span class="n">★</span>Practice Zone <span class="ctag">100 Core Pts</span></h2>
-    <p class="note">Guests get <b>1 free graded check</b> — sign in to Margdarshak to complete all exercises, save your score, and unlock the next module.</p>
+    <p class="note" id="pzNote">Guests get <b>1 free graded check</b> — sign in to Margdarshak to complete all exercises, save your score, and unlock the next module.</p>
+    <div class="pz-install-banner" id="pzInstallBanner">
+      <div>
+        <b id="pzBannerTitle">📲 Install the Margdarshak App for the full experience!</b>
+        <p class="pz-sub" id="pzBannerSub">Get instant full-screen access to Phase 1, faster offline loading, and unlock our <b>Audio Book reader</b> (0 cloud data used).</p>
+        <div class="pz-perks">
+          <span>✅ Free Full Phase 1</span>
+          <span>🎧 Audio Book Mode</span>
+          <span>⚡ Offline-Ready Speed</span>
+        </div>
+      </div>
+      <button type="button" class="btn saf small" id="pzInstallBtn">Install App</button>
+    </div>
     {{PRACTICE_CORE_HTML}}
 
     <div id="tiers" style="margin-top:20px">
@@ -108,6 +123,18 @@
     </div>
   </section>
 
+  <nav class="ebook-footer" id="ebookFooter" aria-label="Module navigation">
+    <div class="ef-group">
+      <button type="button" class="ef-btn" id="efPrev">← Previous</button>
+      <button type="button" class="ef-btn" id="efIndex">≡ Course Index</button>
+    </div>
+    <span class="ef-meta" id="efMeta">Interactive Chapter</span>
+    <div class="ef-group">
+      <button type="button" class="ef-btn primary" id="efSubmit">Submit Score</button>
+      <button type="button" class="ef-btn next" id="efNext" hidden>Next Module →</button>
+    </div>
+  </nav>
+
   <p class="note" style="text-align:center;margin-top:18px">Official interactive course hosted on <b>margdarshak.web.app</b> · SERVE Education &amp; Counselling</p>
 </div>
 
@@ -143,6 +170,9 @@ window.SERVE_BANKS = {{BANKS_JSON}};
 </script>
 <script>
 {{ENGINE_BANKS_JS}}
+</script>
+<script>
+{{ENGINE_WIDGETS_JS}}
 </script>
 <script>
 {{SCENES_JS}}
