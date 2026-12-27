@@ -28,27 +28,32 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Sliding Window Frame Ribbon</h2>
+  <h2><span class="n">1</span>Interactive SQL Window Function Explorer</h2>
   <p>Drag the <b>Active Row Slider</b> and switch window modes to watch the glowing 3D glass window frame glide across the <b>real top 8 Quick-Commerce payments</b> (including the famous 3-way tie at ₹2,249.10!).</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-wmode="rank">Tie Check: RN / RANK / DENSE</button>
-        <button type="button" class="mode-btn" data-wmode="running">Running SUM Frame</button>
-        <button type="button" class="mode-btn" data-wmode="lag">LAG / LEAD Delta</button>
-        <button type="button" class="mode-btn" data-wmode="part">PARTITION BY City</button>
+  <div class="viz2d-box" data-viz2d="window">
+    <p class="note" style="margin:0 0 8px">Compare how ROW_NUMBER, RANK, DENSE_RANK, LAG, and running SUM behave on tied sales — without collapsing rows!</p></div>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Zomato / Swiggy Interview Staple</span>“Find the top 2 highest-value orders per city.” Use <code>DENSE_RANK() OVER (PARTITION BY city ORDER BY amount_inr DESC)</code> inside a CTE, then filter <code>WHERE rnk &lt;= 2</code>!</div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Rank Payments Per City</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-win-3d" aria-label="Interactive 3D SQL sliding window frame visualizer"></canvas>
-    </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="winSlider">Active Row: <b id="winRowLbl">#4 (Order 1002 · ₹2,249.1)</b></label>
-      <input type="range" id="winSlider" min="0" max="7" value="3" step="1" aria-label="Active row index">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="winMetric">ROW_NUMBER=4 · RANK=4 · DENSE_RANK=4</span>
-      <span class="hud-pill saf" id="winNote">3 orders tie at ₹2,249.10 — drag slider to row #7 (₹1,767) to watch RANK jump to 7!</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Rank Payments Per City">SELECT c.city, p.order_id, p.amount_inr,
+  RANK() OVER (PARTITION BY c.city ORDER BY p.amount_inr DESC) AS rnk
+FROM payments p
+JOIN orders o ON p.order_id = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
+WHERE p.paid_status = &#x27;Success&#x27;
+LIMIT 10;</textarea>
+      <p class="try-hint" hidden>Replace RANK() with DENSE_RANK() or ROW_NUMBER() and compare ties!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -92,6 +97,29 @@ ORDER BY depth, name;</code></pre>
     </div>
   </div>
   <div class="note"><b>Subquery rule of thumb:</b> Use <code>EXISTS</code> for fast existence checks (stops at first match!), scalar subqueries for comparing to <code>AVG()</code>, and <b>CTEs</b> whenever logic has 2+ steps.</div>
+
+  <div class="tree-viz"><details open><summary>🧩 When to Use Subquery vs CTE vs Recursive CTE</summary><details open><summary>Subquery</summary><p>Quick one-off filter inside WHERE/FROM — fine under 5 lines.</p></details><details><summary>CTE (WITH ... AS)</summary><p>Readable named building blocks chained top-to-bottom like Python steps!</p></details><details><summary>Recursive CTE</summary><p>Walks trees & graphs: org charts, BOM parts, or generating calendar dates 1..30.</p></details></details></div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Recursive Org / Numbers CTE</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Recursive Org / Numbers CTE">WITH RECURSIVE nums(n) AS (
+  SELECT 1
+  UNION ALL
+  SELECT n + 1 FROM nums WHERE n &lt; 7
+)
+SELECT n AS day_num, n * 100 AS target_inr FROM nums;</textarea>
+      <p class="try-hint" hidden>Try walking employees (emp_id, name, manager_id) recursively for an org chart!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">

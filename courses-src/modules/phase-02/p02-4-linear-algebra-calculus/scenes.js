@@ -10,35 +10,7 @@
     E3.label3(ctx,'∇f',ev.x+10,ev.y,'#ffbe55',11,'left');
   }});
 
-  /* 3D Matrix Transform Grid with Eigenvector axis */
-  var aEl=document.getElementById('matA'), bEl=document.getElementById('matB'), dEl=document.getElementById('matD');
-  var cMat=E3.make3D('canvas-mat-3d',{yaw:0.22,pitch:0.42,orbit:0.06,cy:0.55,render:function(ctx,st,proj,u){
-    var a=+aEl.value, b=+bEl.value, d=+dEl.value, s=38*u;
-    function T(x,y){ return proj((a*x+b*y)*s, 0, (d*y)*s); }
-    for(var i=-3;i<=3;i++){
-      E3.line3(ctx,T(i,-3),T(i,3),'rgba(103,232,249,0.35)',1.1);
-      E3.line3(ctx,T(-3,i),T(3,i),'rgba(167,139,250,0.35)',1.1);
-    }
-    var o=T(0,0);
-    // Transformed basis i-hat, j-hat
-    E3.line3(ctx,o,T(1.8,0),'#67e8f9',3.2);
-    E3.sphere3(ctx,T(1.8,0),4.5*u,'#67e8f9');
-    E3.line3(ctx,o,T(0,1.8),'#c084fc',3.2);
-    E3.sphere3(ctx,T(0,1.8),4.5*u,'#c084fc');
-    // Upper triangular matrix [[a,b],[0,d]] ALWAYS has eigenvector [1, 0] with λ1 = a!
-    E3.line3(ctx,T(-2.4,0),T(2.4,0),'#ffbe55',2);
-    E3.label3(ctx,'eigenvector (λ₁='+a.toFixed(1)+')',T(2.2,0).x,T(2.2,0).y-10,'#ffbe55',10);
-  }});
-  function updMat(){
-    var a=+aEl.value, b=+bEl.value, d=+dEl.value;
-    document.getElementById('matAV').textContent=a.toFixed(1);
-    document.getElementById('matBV').textContent=b.toFixed(1);
-    document.getElementById('matDV').textContent=d.toFixed(1);
-    document.getElementById('matInfo').textContent='Eigenvalues: λ₁ = '+a.toFixed(2)+', λ₂ = '+d.toFixed(2)+' · det = '+(a*d).toFixed(2);
-    cMat.redraw();
-  }
-  [aEl,bEl,dEl].forEach(function(el){ el.addEventListener('input',function(){ updMat(); C.award('explorer'); }); });
-  updMat();
+  /* 2D Matrix Transform handled by engine-widgets.js [data-viz2d="mat2d"] */
 
   /* 3D Gradient Surface Walker */
   var gx=2.2, gy=1.8, eta=0.22;

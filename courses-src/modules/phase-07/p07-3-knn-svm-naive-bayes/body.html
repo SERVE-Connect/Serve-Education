@@ -43,6 +43,27 @@
       <span class="hud-pill em" id="svmPill">Linear SVM: Only the highlighted Support Vectors define the hyperplane!</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep SVM Kernel Lift in 3D?</span>Points tangled in a flat 2D ring become <b>cleanly separable by a flat sheet</b> once lifted into 3D via the RBF kernel trick!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — SVM Margin Width</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="SVM Margin Width">import math
+for w in [(1, 1), (0.5, 0.5), (2, 2)]:
+    norm = math.sqrt(w[0]**2 + w[1]**2)
+    print(f&#x27;w={w} → ||w||={norm:.2f} → street margin = {2/norm:.2f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Smaller ||w|| produces a WIDER maximum-margin street!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -53,6 +74,28 @@
       <input type="range" id="knnK" min="1" max="25" value="5" step="2">
     </div>
     <p class="note" id="knnNote" style="margin-top:6px">k = 5 balances local accuracy and noise resistance (use odd k for binary ties!). Always StandardScale first.</p>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ KNN Needs Scaling + Odd k</span>With unscaled features, <code>salary=80000</code> completely drowns out <code>age=25</code> in Euclidean distance! Always scale first and pick an odd <code>k</code> for binary tie-breaking.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Tiny KNN Classifier</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Tiny KNN Classifier">import math
+train = [(1,1,&#x27;A&#x27;),(2,2,&#x27;A&#x27;),(8,8,&#x27;B&#x27;),(9,7,&#x27;B&#x27;)]
+q = (2.5, 1.8)
+dists = sorted((math.hypot(x-q[0], y-q[1]), lbl) for x,y,lbl in train)
+print(&#x27;Nearest 3:&#x27;, [(round(d,2), l) for d,l in dists[:3]])</textarea>
+      <p class="try-hint" hidden>Move q to (5.5, 5.0) and see how k=1 vs k=3 picks the winner!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -68,4 +111,29 @@ from sklearn.preprocessing import StandardScaler
 knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
 svm = make_pipeline(StandardScaler(), SVC(kernel="rbf", C=1.0, probability=True))
 nb  = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1.0))  # alpha=1 = Laplace!</code></pre>
+
+  <div class="scratch-card" data-foil="🪙 Why is Naive Bayes called &#x27;Naive&#x27; — yet crushes spam filtering?">
+    <div class="scratch-reveal"><b>It assumes words are conditionally independent given the class!</b> Even when false, log-likelihoods rank spam vs ham extraordinarily fast & well.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Why is Naive Bayes called &#x27;Naive&#x27; — yet crushes spam filtering?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Naive Bayes Word Log-Odds</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Naive Bayes Word Log-Odds">import math
+p_spam, p_ham = 0.30, 0.70
+score_spam = math.log(p_spam) + math.log(0.60) + math.log(0.45)
+score_ham  = math.log(p_ham)  + math.log(0.05) + math.log(0.08)
+print(f&#x27;log spam={score_spam:.2f} vs log ham={score_ham:.2f} →&#x27;, &#x27;SPAM!&#x27; if score_spam &gt; score_ham else &#x27;HAM&#x27;)</textarea>
+      <p class="try-hint" hidden>Lower p_spam to 0.05 and watch whether the prior overrides the two spammy words!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

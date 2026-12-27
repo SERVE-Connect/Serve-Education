@@ -4,10 +4,10 @@
   "title": "Probability, Bayes' Theorem & Random Variables",
   "phaseBadge": "PHASE 2 · MODULE 3 OF 4 (PART 6/57)",
   "heroTitle": "Probability &amp; <span style=\"color:#f472b6\">Bayes in 3D</span>",
-  "heroSubtitle": "See why a 99% accurate medical test can STILL be wrong 90% of the time! Slice our interactive 3D Bayes' Belief Cube, explore Binomial & Poisson distributions, and compute expected value in Python.",
+  "heroSubtitle": "See why a 99% accurate medical test can STILL be wrong 90% of the time! Slice our interactive Bayes' Belief Cube, explore Binomial & Poisson distributions, and compute expected value in Python.",
   "heroCanvasId": "canvas-p023-hero",
-  "chips": ["Week 4", "3D Bayes Cube", "Random Variables", "Distributions", "100 Pts"],
-  "nav": [["#warm","Warm-up"],["#s1","Basics & Conditional"],["#s2","3D Bayes Cube"],["#s3","Distributions & EV"],["#s4","Python"],["#practice","Practice"],["#score","Scoreboard"]],
+  "chips": ["Week 4", "Bayes Cube", "Random Variables", "Distributions", "100 Pts"],
+  "nav": [["#warm","Warm-up"],["#s1","Basics & Conditional"],["#s2","Bayes Cube"],["#s3","Distributions & EV"],["#s4","Python"],["#practice","Practice"],["#score","Scoreboard"]],
   "sections": ["goal","s1","s2","s3","s4","practice","score"],
   "flow": [
     ["Odds","Probability basics","0 (impossible) to 1 (certain).","#s1"],

@@ -34,7 +34,7 @@
     b.onclick=function(){
       sMode=b.dataset.srch;
       Array.prototype.slice.call(document.querySelectorAll('[data-srch]')).forEach(function(x){x.classList.toggle('on',x===b);});
-      document.getElementById('srchPill').textContent = sMode==='grid'
+      (document.getElementById('srchPill')||{}).textContent= sMode==='grid'
         ? 'Grid Search: Best Val Loss = 0.21 (tested only 3 values along critical X axis!)'
         : 'Random Search: Best Val Loss = 0.12 (nailed the narrow optimum valley in 9 fits!)';
       cS.redraw(); C.award('explorer');

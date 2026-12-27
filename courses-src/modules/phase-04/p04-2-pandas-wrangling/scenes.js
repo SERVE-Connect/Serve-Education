@@ -63,7 +63,7 @@
     b.onclick = function(){
       gbStage = +b.dataset.gb;
       Array.prototype.slice.call(document.querySelectorAll('[data-gb]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('gbStageLbl').textContent = MSG[gbStage];
+      (document.getElementById('gbStageLbl')||{}).textContent= MSG[gbStage];
       cG.redraw(); C.award('explorer');
     };
   });

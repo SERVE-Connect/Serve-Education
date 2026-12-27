@@ -44,6 +44,27 @@
       <span class="hud-pill saf" id="hlxNote">Drag to orbit! Gold peak = festive Diwali surge (Oct–Nov).</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep the Month Helix in 3D?</span>Time loops cyclically! Mapping month 1..12 around a 3D helix puts <b>December (12) right beside January (1)</b> instead of pretending they are 11 units apart.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Cyclical Sin/Cos Encoding</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Cyclical Sin/Cos Encoding">import math
+for m in [1, 6, 12]:
+    ang = 2 * math.pi * (m - 1) / 12
+    print(f&#x27;Month {m:2d}: sin={math.sin(ang):+.3f}, cos={math.cos(ang):+.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Compare the Euclidean distance between Month 12 & Month 1 — almost identical!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -57,6 +78,29 @@
 df["lag_1"] = df["sales"].shift(1)
 df["roll_3_prev"] = df["sales"].shift(1).rolling(3).mean()</code></pre>
   <p class="note" id="lagExplain" aria-live="polite">Row t only sees sales from [t-3, t-2, t-1] — 100% realistic at prediction time!</p>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Shift BEFORE Rolling!</span>Calling <code>df['y'].rolling(3).mean()</code> includes <i>today's</i> target <code>y[t]</code> — instant future leakage! Always call <code>df['y'].shift(1).rolling(3).mean()</code>.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Leak-Free Lag-1 &amp; Rolling Mean</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Leak-Free Lag-1 &amp; Rolling Mean">sales = [100, 120, 110, 140, 160, 150]
+for t in range(len(sales)):
+    lag1 = sales[t-1] if t &gt;= 1 else None
+    past = sales[max(0,t-3):t]
+    roll3 = round(sum(past)/len(past), 1) if len(past) == 3 else None
+    print(f&#x27;t={t}: y={sales[t]}, lag1={lag1}, prev3_avg={roll3}&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice t=3 uses only [100, 120, 110] — NEVER 140!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -64,4 +108,29 @@ df["roll_3_prev"] = df["sales"].shift(1).rolling(3).mean()</code></pre>
   <p>Type or tweak an Indian delivery review below to watch engineered text features update live:</p>
   <input type="text" id="txtFeatIn" class="blank" style="width:100%;max-width:600px" value="Not very fast delivery, but fresh Alphonso mangoes!" aria-label="Sample customer review">
   <div id="txtFeatOut" class="sim-grid" style="margin-top:10px" aria-live="polite"></div>
+
+  <div class="scratch-card" data-foil="🪙 What is a bigram in the review &#x27;super fast delivery&#x27;?">
+    <div class="scratch-reveal"><b>'super fast'</b> and <b>'fast delivery'</b> — consecutive 2-word pairs that catch phrases like <i>'not good'</i>!</div>
+    <canvas class="scratch-canvas" aria-label="🪙 What is a bigram in the review &#x27;super fast delivery&#x27;?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Extract Text Features &amp; Bigrams</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Extract Text Features &amp; Bigrams">rev = &#x27;Super fast delivery, fresh Alphonso!&#x27;
+tokens = [w.strip(&#x27;,.!&#x27;) for w in rev.lower().split()]
+bigrams = [f&#x27;{tokens[i]} {tokens[i+1]}&#x27; for i in range(len(tokens)-1)]
+print(&#x27;Chars:&#x27;, len(rev), &#x27;| Words:&#x27;, len(tokens), &#x27;| Exclamations:&#x27;, rev.count(&#x27;!&#x27;))
+print(&#x27;Bigrams:&#x27;, bigrams)</textarea>
+      <p class="try-hint" hidden>Try a negative review like 'Not good quality at all' and inspect its bigrams!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

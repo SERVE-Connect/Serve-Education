@@ -27,19 +27,27 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>Interactive Threshold → 3D Confusion Matrix Blocks</h2>
+  <h2><span class="n">1</span>Interactive 2×2 Confusion Matrix &amp; Threshold Tuner</h2>
   <p>Slide the <b>Decision Threshold <code>τ</code></b> across a real 20-case fraud probability list! Watch <b>TP / FP / FN / TN</b> towers resize live and observe the Precision vs Recall tradeoff:</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-cm-3d" aria-label="Interactive 3D confusion matrix blocks"></canvas>
+  <div class="viz2d-box" data-viz2d="confmat">
+    <p class="note" style="margin:0 0 8px">Slide Decision Threshold 0.10 → 0.90 to feel the Precision vs Recall tug-of-war in crisp 2D (far faster to read than 3D blocks!).</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Accuracy Trap on Imbalanced Fraud</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="thSl">Threshold <code>τ</code>: <b id="thLbl">0.50</b></label>
-      <input type="range" id="thSl" min="0.1" max="0.9" value="0.5" step="0.05">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="cmCounts">TP=7 · FP=2 · FN=1 · TN=10</span>
-      <span class="hud-pill saf" id="cmMetrics">Precision=78% · Recall=88% · F1=0.82 · Acc=85%</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Accuracy Trap on Imbalanced Fraud">tp, fp, fn, tn = 0, 0, 10, 990  # dumb model always predicts Safe!
+acc = (tp + tn) / (tp + fp + fn + tn)
+rec = tp / (tp + fn)
+print(f&#x27;Accuracy: {acc:.1%} 😱 | Fraud Recall: {rec:.1%} (useless!)&#x27;)</textarea>
+      <p class="try-hint" hidden>Set tp=9, fn=1, fp=25, tn=965 to see how real fraud models trade precision for recall!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -55,6 +63,31 @@
       <tr><td><b>R²</b></td><td><code>1 − SSE/SST</code></td><td>Share of variance explained (1.0 = perfect, &lt;0 = worse than mean!)</td></tr>
     </tbody>
   </table></div>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>MAE</b><small>Tap to flip</small></div><div class="flip-back"><b>Average |Error|</b>Robust to outliers — same units as your target (e.g. ₹ Lakhs).</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>RMSE</b><small>Tap to flip</small></div><div class="flip-back"><b>Root Mean Squared</b>Punishes giant blunders heavily — catches rare catastrophic misses!</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>R² Score</b><small>Tap to flip</small></div><div class="flip-back"><b>Variance Explained</b>1.0 = perfect, 0.0 = dummy mean baseline, <0 = worse than guessing mean!</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — MAE vs RMSE vs R²</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="MAE vs RMSE vs R²">import math
+y = [40, 55, 70, 85, 100]
+p = [42, 53, 68, 86, 130]  # one big miss of +30!
+mae = sum(abs(a-b) for a,b in zip(y,p))/len(y)
+rmse = math.sqrt(sum((a-b)**2 for a,b in zip(y,p))/len(y))
+mu = sum(y)/len(y)
+r2 = 1 - sum((a-b)**2 for a,b in zip(y,p)) / sum((a-mu)**2 for a in y)
+print(f&#x27;MAE={mae:.2f} | RMSE={rmse:.2f} (spike!) | R²={r2:.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Change 130 to 103 and watch RMSE collapse right next to MAE!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -71,4 +104,24 @@ print("ROC-AUC:", roc_auc_score(y_te, y_prob))
 print("MAE:", mean_absolute_error(y_true, y_hat))
 print("RMSE:", root_mean_squared_error(y_true, y_hat))
 print("R²:", r2_score(y_true, y_hat))</code></pre>
+
+  <div class="callout-india"><span class="callout-lbl">🇮🇳 Medical vs Spam Thresholds</span>Cancer screening optimizes <b>Recall</b> (don't miss sick patients!). Spam filters optimize <b>Precision</b> (never bury your boss's email in Junk!).</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — F1 Harmonic Mean</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="F1 Harmonic Mean">def f1(p, r): return 2*p*r/(p+r)
+print(&#x27;Balanced (0.8, 0.8):&#x27;, round(f1(0.8, 0.8), 3))
+print(&#x27;Lopsided (1.0, 0.1):&#x27;, round(f1(1.0, 0.1), 3))</textarea>
+      <p class="try-hint" hidden>Notice the harmonic mean punishes lopsided models far harder than a plain average!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

@@ -27,22 +27,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Split → Apply → Combine Visualizer</h2>
+  <h2><span class="n">1</span>Interactive Split → Apply → Combine Flow</h2>
   <p>Step through the three stages of <code>df.groupby('city')['revenue'].sum()</code> to see mixed order rows split into glowing city towers, summed up, and combined back into a tidy summary table!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-gb="0">0. Raw Orders (Mixed)</button>
-        <button type="button" class="mode-btn" data-gb="1">1. SPLIT by City</button>
-        <button type="button" class="mode-btn" data-gb="2">2. APPLY sum()</button>
-        <button type="button" class="mode-btn" data-gb="3">3. COMBINE Summary</button>
+  <div class="viz2d-box" data-viz2d="groupby">
+    <p class="note" style="margin:0 0 8px">Click SUM / MEAN / COUNT / MAX to watch Split → Apply → Combine transform grouped buckets live!</p></div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — GroupBy Revenue on Kirana Data</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-gb-3d" aria-label="Interactive 3D Pandas Split-Apply-Combine GroupBy visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="gbStageLbl">Stage 0: 18 raw Kirana orders stacked in one unsorted DataFrame</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="GroupBy Revenue on Kirana Data">from collections import defaultdict
+rev = defaultdict(float)
+for r in RAW_ORDERS:
+    if r[&#x27;price&#x27;] is None: continue
+    city = r[&#x27;city&#x27;].strip().title()
+    rev[city] += r[&#x27;price&#x27;] * r[&#x27;qty&#x27;]
+for c, v in sorted(rev.items(), key=lambda x: -x[1]):
+    print(f&#x27;{c:&lt;12} ₹{v:,.0f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Group by r['cat'] instead of r['city'] to rank categories by revenue!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -72,6 +81,26 @@ summary = (df.groupby("city", as_index=False)
 merged = df.merge(cities_meta_df, on="city", how="left")
 piv = pd.pivot_table(df, values="rev", index="city",
                      columns="cat", aggfunc="sum", fill_value=0)</code></pre>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>merge(..., how='left')</b><small>Tap to flip</small></div><div class="flip-back"><b>SQL JOIN</b>Attaches matching lookup columns while preserving every left row.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>fillna(median)</b><small>Tap to flip</small></div><div class="flip-back"><b>Safe Impute</b>Replaces missing numbers without letting huge outliers skew the fill.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>pivot_table()</b><small>Tap to flip</small></div><div class="flip-back"><b>2D Summary</b>Cross-tabulates rows × columns with aggregation & optional margins=True.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Missing Ratings Audit</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Missing Ratings Audit">missing = [r[&#x27;id&#x27;] for r in RAW_ORDERS if r[&#x27;rating&#x27;] is None]
+valid = [r[&#x27;rating&#x27;] for r in RAW_ORDERS if r[&#x27;rating&#x27;] is not None]
+print(&#x27;Missing IDs:&#x27;, missing, &#x27;| Mean rating:&#x27;, round(sum(valid)/len(valid), 2))</textarea>
+      <p class="try-hint" hidden>Try finding the median rating by sorting valid and picking the middle element!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -83,4 +112,26 @@ piv = pd.pivot_table(df, values="rev", index="city",
     <button type="button" class="mode-btn" data-piv="avg">aggfunc = mean (Avg Delivery Min)</button>
   </div>
   <div id="pivHost" class="tw" aria-live="polite"></div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Mini Pivot: City × Category</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Mini Pivot: City × Category">from collections import defaultdict
+piv = defaultdict(int)
+for r in RAW_ORDERS:
+    key = (r[&#x27;city&#x27;].strip().title(), r[&#x27;cat&#x27;])
+    piv[key] += 1
+for k, cnt in sorted(piv.items()):
+    print(k, &#x27;→&#x27;, cnt, &#x27;orders&#x27;)</textarea>
+      <p class="try-hint" hidden>Sum r['price']*r['qty'] (skipping None!) to turn it into a revenue pivot!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

@@ -27,21 +27,30 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Correlation Matrix Surface</h2>
+  <h2><span class="n">1</span>Interactive 2D Correlation Heatmap</h2>
   <p>Every tower height equals the strength and sign of Pearson <code>r</code> across Kirana order features (<code>price</code>, <code>qty</code>, <code>mins</code>, <code>rating</code>). Toggle the <b>Extreme Outlier Glitch</b> (order #17: ₹99,999!) to watch how one bad row sabotages correlation!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-cmode="clean">Clean Data (True Signals)</button>
-        <button type="button" class="mode-btn" data-cmode="glitch">With ₹99,999 Typo Outlier!</button>
+  <div class="viz2d-box" data-viz2d="heatmap">
+    <p class="note" style="margin:0 0 8px">Tap any cell in this 2D heatmap to read correlation strength r and spot multicollinearity (way sharper than 3D bars!).</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compute Pearson Correlation r</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-corr-3d" aria-label="Interactive 3D correlation matrix bar surface"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="corrPill">mins ↔ rating: r = −0.84 (faster delivery → happier customer!)</span>
-      <span class="hud-pill saf" id="corrSub">Green/Cyan = positive r · Rose = negative r · Diagonal = +1.00</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compute Pearson Correlation r">import math
+area = [600, 800, 1000, 1200, 1500, 1800]
+price = [38, 52, 66, 78, 98, 120]
+mx, my = sum(area)/len(area), sum(price)/len(price)
+num = sum((x-mx)*(y-my) for x,y in zip(area,price))
+den = math.sqrt(sum((x-mx)**2 for x in area) * sum((y-my)**2 for y in price))
+print(&#x27;Pearson r =&#x27;, round(num/den, 4))</textarea>
+      <p class="try-hint" hidden>Reverse price to simulate a negative relationship and check r!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -57,6 +66,25 @@
     <button type="button" class="mode-btn" data-ch="multi">3+ Variables (Multivariate)</button>
   </div>
   <div class="card" id="chartCard" aria-live="polite"></div>
+
+  <div class="tree-viz"><details open><summary>📊 Fast Chart-Chooser Tree</summary><details open><summary>1 variable (Distribution)</summary><p>Histogram / KDE / Box Plot — never a pie chart for 10+ categories!</p></details><details><summary>2 variables (Relationship)</summary><p>Scatter Plot (num vs num) or Grouped Bar / Box Plot (cat vs num).</p></details><details><summary>Time series (Trend)</summary><p>Line Chart with consistent time axis & zero misleading truncated y-axis.</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Kirana Univariate Profile</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Kirana Univariate Profile">mins = [r[&#x27;mins&#x27;] for r in RAW_ORDERS if r[&#x27;mins&#x27;] is not None]
+print(f&#x27;n={len(mins)} min={min(mins)} max={max(mins)} avg={sum(mins)/len(mins):.1f} mins&#x27;)</textarea>
+      <p class="try-hint" hidden>Profile non-null r['price'] values the exact same way — notice the wide spread!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -86,6 +114,26 @@ fig = px.scatter(df, x="mins", y="rating",
                  color="cat", size="price",
                  hover_data=["city"])
 fig.show()</code></pre>
+    </div>
+  </div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Correlation ≠ Causation</span>Ice-cream sales and drowning rates correlate strongly — the hidden confounder is <b>summer heat</b>! Always ask what third variable drives both.</div>
+
+  <div class="try-it" data-try-mode="python" data-prelude="kirana">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Detect Outlier Rows (EDA)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Detect Outlier Rows (EDA)">thresh = 2000
+high = [(r[&#x27;id&#x27;], r[&#x27;cat&#x27;], r[&#x27;price&#x27;]) for r in RAW_ORDERS if r[&#x27;price&#x27;] is not None and r[&#x27;price&#x27;] &gt;= thresh]
+print(&#x27;High-ticket orders:&#x27;, high)</textarea>
+      <p class="try-hint" hidden>Raise thresh or check delivery mins > 30 to catch slow-delivery outliers!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>

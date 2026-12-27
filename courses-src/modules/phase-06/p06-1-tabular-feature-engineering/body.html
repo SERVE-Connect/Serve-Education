@@ -27,18 +27,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Polynomial Surface Lifting (Watch the Magic!)</h2>
+  <h2><span class="n">1</span>Interactive Polynomial Fit: Bias vs Variance</h2>
   <p>Imagine cyan “inside” dots surrounded by orange “outside” ring dots. In flat 2D, <b>no straight line can separate them!</b> Drag the <b>Lift Slider</b> (<code>z = x² + y²</code>) to lift points into 3D — suddenly a flat glass sheet slices them apart with <b>100% accuracy!</b></p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage">
-      <canvas id="canvas-poly-3d" aria-label="Interactive 3D polynomial feature lifting paraboloid"></canvas>
+  <div class="viz2d-box" data-viz2d="poly">
+    <p class="note" style="margin:0 0 8px">Slide Polynomial Degree 1 → 8 to watch Underfit (high bias), Sweet Spot, and wild Overfit (high variance)!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Polynomial &amp; Interaction Terms</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
     </div>
-    <div class="ctrl-row" style="margin-top:8px">
-      <label class="note" for="liftSl">Polynomial Lift <code>z = α·(x² + y²)</code>: <b id="liftLbl">100% (3D Separable!)</b></label>
-      <input type="range" id="liftSl" min="0" max="100" value="100" step="2" aria-label="Polynomial lift amount">
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="polyAcc">Linear Plane Accuracy: 100% (Clean Slice!)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Polynomial &amp; Interaction Terms">area, bhk, age = 1200, 3, 5
+feats = {
+    &#x27;area_per_bhk&#x27;: area / bhk,
+    &#x27;area_sq&#x27;: area ** 2,
+    &#x27;area_x_bhk&#x27;: area * bhk,
+    &#x27;is_new&#x27;: int(age &lt;= 3),
+}
+print(feats)</textarea>
+      <p class="try-hint" hidden>Add a distance_km variable and engineer a proximity ratio feature!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -60,6 +73,27 @@ X_poly = poly.fit_transform(df[["x", "y"]])
 # 3. Binning: equal-width vs balanced quantile bins
 df["age_bin_width"] = pd.cut(df["age"], bins=[18, 30, 45, 65])
 df["income_decile"] = pd.qcut(df["income"], q=4, labels=["Q1","Q2","Q3","Q4"])</code></pre>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Ratios Beat Raw Counts</span>Total debt (₹5L) sounds scary — until you divide by income (₹50L → 10% ratio)! Domain ratios often lift tree & linear models far more than switching algorithms.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Equal-Width Binning</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Equal-Width Binning">ages = [19, 24, 31, 42, 55, 63]
+def bin_age(a):
+    return &#x27;GenZ&#x27; if a &lt; 26 else &#x27;Millennial&#x27; if a &lt; 42 else &#x27;Senior&#x27;
+print([(a, bin_age(a)) for a in ages])</textarea>
+      <p class="try-hint" hidden>Adjust the cutoffs or add a 'Mid-Career' bucket for ages 30–45!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -74,5 +108,29 @@ df["income_decile"] = pd.qcut(df["income"], q=4, labels=["Q1","Q2","Q3","Q4"])</
   <div class="hud-row">
     <span class="hud-pill em" id="fabScore">CV R² = 0.72 · Train R² = 0.74 (Baseline)</span>
     <span class="hud-pill saf" id="fabNote">Always validate every new feature with CV — drop anything that hurts!</span>
+  </div>
+
+  <div class="scratch-card" data-foil="🪙 One good feature vs hyperparameter tuning — what usually lifts Kaggle R² more?">
+    <div class="scratch-reveal"><b>A strong domain feature!</b> Feature engineering typically delivers 5–10× bigger gains than tuning max_depth by ±1.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 One good feature vs hyperparameter tuning — what usually lifts Kaggle R² more?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Mini Feature Ablation Check</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Mini Feature Ablation Check">scores = {&#x27;base&#x27;: 0.72, &#x27;+ratio&#x27;: 0.81, &#x27;+log_price&#x27;: 0.85, &#x27;+poly2&#x27;: 0.87, &#x27;+noise_col&#x27;: 0.84}
+for name, r2 in scores.items():
+    delta = r2 - scores[&#x27;base&#x27;]
+    print(f&#x27;{name:&lt;12} R²={r2:.2f} ({delta:+.2f})&#x27;)</textarea>
+      <p class="try-hint" hidden>Always drop any feature whose ablation delta turns negative on validation!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>

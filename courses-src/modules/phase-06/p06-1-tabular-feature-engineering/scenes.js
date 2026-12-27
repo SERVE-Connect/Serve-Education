@@ -42,9 +42,9 @@
   var sl = document.getElementById('liftSl');
   if(sl) sl.oninput = function(){
     lift = (+sl.value)/100;
-    document.getElementById('liftLbl').textContent = sl.value + '% (' + (lift<0.2?'2D Flat':lift<0.6?'Lifting…':'3D Separable!') + ')';
+    (document.getElementById('liftLbl')||{}).textContent= sl.value + '% (' + (lift<0.2?'2D Flat':lift<0.6?'Lifting…':'3D Separable!') + ')';
     var acc = lift < 0.2 ? 50 : Math.min(100, Math.round(50 + lift*50));
-    document.getElementById('polyAcc').textContent = 'Linear Plane Accuracy: ' + acc + '%' + (acc===100?' (Clean Slice!)':'');
+    (document.getElementById('polyAcc')||{}).textContent= 'Linear Plane Accuracy: ' + acc + '%' + (acc===100?' (Clean Slice!)':'');
     cP.redraw(); C.award('explorer');
   };
 

@@ -53,7 +53,7 @@
     b.onclick = function(){
       cMode = b.dataset.cmode;
       Array.prototype.slice.call(document.querySelectorAll('[data-cmode]')).forEach(function(x){ x.classList.toggle('on', x===b); });
-      document.getElementById('corrPill').textContent = cMode==='clean'
+      (document.getElementById('corrPill')||{}).textContent= cMode==='clean'
         ? 'mins ↔ rating: r = −0.84 · price ↔ rating: r = +0.34'
         : 'Outlier Alert! price ↔ rating collapsed from +0.34 → −0.02 due to one ₹99,999 typo!';
       cM.redraw(); C.award('explorer');

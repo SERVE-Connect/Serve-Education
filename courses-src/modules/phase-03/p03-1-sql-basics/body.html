@@ -38,22 +38,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D SQL Logical Execution Pipeline</h2>
+  <h2><span class="n">1</span>Interactive SQL Execution Order Pipeline</h2>
   <p>Click through the stages below to see why <b>SQL executes clauses differently from the order you type them!</b></p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-sqp="0">1. FROM orders</button>
-        <button type="button" class="mode-btn" data-sqp="1">2. WHERE Delivered</button>
-        <button type="button" class="mode-btn" data-sqp="2">3. SELECT cols</button>
-        <button type="button" class="mode-btn" data-sqp="3">4. DISTINCT / ORDER</button>
-        <button type="button" class="mode-btn" data-sqp="4">5. LIMIT 5</button>
+  <div class="viz2d-box" data-viz2d="sqlpipe">
+    <p class="note" style="margin:0 0 8px">SQL writes SELECT first — yet runs FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT! Tap each step to trace rows.</p></div>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Interview Classic: Why WHERE Can't Use SELECT Alias</span>Because <code>WHERE</code> runs at Step 2 — <i>before</i> column aliases exist! Filter raw columns in <code>WHERE</code>, or wrap in a CTE/subquery first.</div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Filter &amp; Sort Orders</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-sqlpipe-3d" aria-label="Interactive 3D SQL clause execution pipeline"></canvas>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Filter &amp; Sort Orders">SELECT order_id, payment_method, delivery_mins, qty
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+ORDER BY delivery_mins ASC
+LIMIT 5;</textarea>
+      <p class="try-hint" hidden>Change 'Delivered' to 'Cancelled' or sort DESC to find the slowest deliveries!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
-    <div class="hud-row"><span class="hud-pill saf" id="sqpInfo">FROM orders: loads all 30 raw rows into memory</span></div>
   </div>
 </section>
 
@@ -67,6 +76,26 @@ WHERE category IN ('Electronics', 'Fitness')
   AND product_name LIKE '%Pro%'
 ORDER BY price_inr DESC
 LIMIT 5;</code></pre>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>DISTINCT</b><small>Tap to flip</small></div><div class="flip-back"><b>Deduplicate</b>Removes repeated values — pair with COUNT(DISTINCT customer_id) for unique buyers!</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>ORDER BY ... DESC</b><small>Tap to flip</small></div><div class="flip-back"><b>Sort Top First</b>Runs near the very end; supports multi-column tie-breakers.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>LIMIT n</b><small>Tap to flip</small></div><div class="flip-back"><b>Cap Output</b>Prevents dumping millions of rows — essential for quick sanity previews.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="sql" data-prelude="qc_db">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Distinct Cities &amp; States</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Distinct Cities &amp; States">SELECT DISTINCT city, state
+FROM customers
+ORDER BY state, city;</textarea>
+      <p class="try-hint" hidden>Try SELECT DISTINCT payment_method FROM orders;</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">

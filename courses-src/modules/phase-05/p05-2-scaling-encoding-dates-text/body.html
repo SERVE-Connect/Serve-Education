@@ -27,23 +27,31 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Feature-Space Rescaling Morph</h2>
+  <h2><span class="n">1</span>Interactive Before/After Feature Scaler</h2>
   <p>Switch scalers to watch an elongated, skewed cloud (price ₹240–₹99k × qty 1–5 × rating 1–5) morph smoothly into balanced coordinates — and watch why <b>RobustScaler</b> stays centered when an extreme outlier shows up!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-smode="raw">Raw (Price dwarfs Stars!)</button>
-        <button type="button" class="mode-btn" data-smode="std">StandardScaler (μ=0, σ=1)</button>
-        <button type="button" class="mode-btn" data-smode="mm">MinMaxScaler ([0, 1])</button>
-        <button type="button" class="mode-btn" data-smode="rob">RobustScaler (Median / IQR)</button>
+  <div class="viz2d-box" data-viz2d="scaler">
+    <p class="note" style="margin:0 0 8px">Toggle Outlier ON/OFF and switch scalers to watch MinMax crush normal points while RobustScaler stays immune!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — StandardScaler vs MinMax</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-scale-3d" aria-label="Interactive 3D feature scaling morph visualizer"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="scPill">Raw: X-axis (Price) is 500× wider than Z-axis (Rating)!</span>
-      <span class="hud-pill saf" id="scTip">Orange dot = outlier! Watch MinMax squash normal points into one tiny corner.</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="StandardScaler vs MinMax">x = [12, 18, 22, 28, 120]
+mu = sum(x)/len(x)
+sd = (sum((v-mu)**2 for v in x)/len(x))**0.5
+z = [round((v-mu)/sd, 2) for v in x]
+mn, mx = min(x), max(x)
+mm = [round((v-mn)/(mx-mn), 2) for v in x]
+print(&#x27;Z-score:&#x27;, z)
+print(&#x27;MinMax :&#x27;, mm)</textarea>
+      <p class="try-hint" hidden>Remove 120 and replace with 32 — see MinMax suddenly spread cleanly across 0..1!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -69,6 +77,28 @@ def clean_text(s):
 
 # Log transform (safe for 0)
 df["log_price"] = np.log1p(df["price"])</code></pre>
+
+  <div class="callout-clue"><span class="callout-lbl">🃏 Quick-Recall Flip Cards</span><div class="flip-grid"><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>One-Hot Encoding</b><small>Tap to flip</small></div><div class="flip-back"><b>Nominal Categories</b>Mumbai/Pune/Delhi → separate 0/1 columns (no fake ordering!).</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>Ordinal Encoding</b><small>Tap to flip</small></div><div class="flip-back"><b>Ordered Ranks</b>Low=0, Med=1, High=2 — only when real order exists.</div></div></button><button type="button" class="flip-card"><div class="flip-inner"><div class="flip-front"><b>log1p(x)</b><small>Tap to flip</small></div><div class="flip-back"><b>Skew Tamer</b>Compresses long revenue tails while staying safe at x = 0.</div></div></button></div></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — One-Hot Encode Categories</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="One-Hot Encode Categories">cats = [&#x27;Pune&#x27;, &#x27;Mumbai&#x27;, &#x27;Delhi&#x27;, &#x27;Pune&#x27;]
+vocab = sorted(set(cats))
+ohe = [[1 if c == v else 0 for v in vocab] for c in cats]
+print(&#x27;Vocab:&#x27;, vocab)
+for c, row in zip(cats, ohe): print(c, &#x27;→&#x27;, row)</textarea>
+      <p class="try-hint" hidden>Add 'Chennai' to cats and watch a 4th indicator column appear automatically!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -91,4 +121,26 @@ prep = ColumnTransformer([
 pipe = Pipeline([("prep", prep), ("clf", LogisticRegression())])
 pipe.fit(X_tr, y_tr)          # learns medians, IQRs &amp; categories ONLY from train!
 score = pipe.score(X_te, y_te)</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Fit on Train, Transform on Test</span>Always wrap scalers and encoders inside <code>sklearn.pipeline.Pipeline</code> / <code>ColumnTransformer</code> so test rows only call <code>.transform()</code>!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Extract Date Parts</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Extract Date Parts">from datetime import datetime
+dates = [&#x27;2025-09-01&#x27;, &#x27;2025-09-06&#x27;, &#x27;2025-09-07&#x27;]
+for ds in dates:
+    d = datetime.strptime(ds, &#x27;%Y-%m-%d&#x27;)
+    print(ds, &#x27;→ weekday:&#x27;, d.strftime(&#x27;%a&#x27;), &#x27;| is_weekend:&#x27;, int(d.weekday() &gt;= 5))</textarea>
+      <p class="try-hint" hidden>Add today's date string and extract d.month and d.day too!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

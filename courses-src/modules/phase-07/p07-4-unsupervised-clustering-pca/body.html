@@ -45,6 +45,32 @@
       <span class="hud-pill em" id="clPill">Iter 0: 3 random centroids dropped — points await assignment!</span>
     </div>
   </div>
+
+  <div class="callout-hint"><span class="callout-lbl">💡 Why Keep Clusters & PCA in 3D?</span>Seeing centroids snap through a 3D cloud — and how DBSCAN flags isolated outliers as noise (-1) — teaches geometry no flat table can match.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — One K-Means Update Step</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="One K-Means Update Step">import math
+pts = [(1,1),(2,1),(8,8),(9,7)]
+c1, c2 = (1,0), (8,9)
+g1, g2 = [], []
+for p in pts:
+    (g1 if math.dist(p,c1) &lt;= math.dist(p,c2) else g2).append(p)
+mean_pt = lambda g: (sum(x for x,_ in g)/len(g), sum(y for _,y in g)/len(g))
+print(&#x27;Cluster 1:&#x27;, g1, &#x27;→ new centroid:&#x27;, mean_pt(g1))
+print(&#x27;Cluster 2:&#x27;, g2, &#x27;→ new centroid:&#x27;, mean_pt(g2))</textarea>
+      <p class="try-hint" hidden>Move initial c1 to (4, 4) and notice how cluster assignment changes!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
@@ -52,6 +78,29 @@
   <div class="sim-grid">
     <div class="card"><b>Hierarchical (Agglomerative)</b><p class="note">No need to pick <code>k</code> up front! Merge closest pairs step-by-step, plot a <b>dendrogram</b>, and slice horizontally wherever gap height jumps.</p></div>
     <div class="card"><b>PCA (Variance Compression)</b><p class="note"><b>Always StandardScale first!</b> Keep enough Principal Components (PC1, PC2…) to explain <b>90–95% cumulative variance</b>.</p></div>
+  </div>
+
+  <div class="tree-viz"><details open><summary>🧭 Choosing the Right Clustering Algorithm</summary><details open><summary>K-Means</summary><p>Fast & clean for round, equal-sized blobs when you know k.</p></details><details><summary>DBSCAN</summary><p>Finds arbitrary shapes & automatically tags outliers as label = -1!</p></details><details><summary>Hierarchical (Agglomerative)</summary><p>Gives a dendrogram tree so you can cut at ANY number of clusters later.</p></details></details></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — PCA Explained Variance Ratio</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="PCA Explained Variance Ratio">eigvals = [4.2, 1.3, 0.35, 0.15]
+total = sum(eigvals)
+cum = 0
+for i, v in enumerate(eigvals, 1):
+    r = v / total; cum += r
+    print(f&#x27;PC{i}: {r:.1%} (cumulative {cum:.1%})&#x27;)</textarea>
+      <p class="try-hint" hidden>Notice the top 2 principal components already preserve >91% of total variance!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -68,4 +117,27 @@ hc_labels = AgglomerativeClustering(n_clusters=3).fit_predict(Xs)
 
 pca = PCA(n_components=0.95).fit(Xs)  # keep 95% variance automatically!
 print("Components kept:", pca.n_components_, "Ratio:", pca.explained_variance_ratio_)</code></pre>
+
+  <div class="scratch-card" data-foil="🪙 What does label -1 mean in DBSCAN?">
+    <div class="scratch-reveal"><b>Noise / Outlier!</b> Points that don't have enough neighbors within radius <code>eps</code> stay unclustered — handy for anomaly detection.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 What does label -1 mean in DBSCAN?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Silhouette Intuition</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Silhouette Intuition">a, b = 0.25, 0.85  # intra-cluster dist vs nearest-other-cluster dist
+sil = (b - a) / max(a, b)
+print(f&#x27;Silhouette score = {sil:.3f} (range -1 to +1; higher is sharper!)&#x27;)</textarea>
+      <p class="try-hint" hidden>Try a = 0.70, b = 0.75 (overlapping blobs) and watch silhouette plunge near 0!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

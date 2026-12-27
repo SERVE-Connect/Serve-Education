@@ -6,7 +6,7 @@
   "heroTitle": "Modules, OOP &amp; <span style=\"color:#818cf8\">55 Python Drills</span>",
   "heroSubtitle": "Organize real projects with modules, isolated virtual environments, and OOP classes — build 2 mini Python projects, then sharpen your interview muscles on 55 live auto-graded coding questions.",
   "heroCanvasId": "canvas-p013-hero",
-  "chips": ["Week 2", "3D OOP Lab", "2 Mini Projects", "55 Coding Drills", "Pyodide Live"],
+  "chips": ["Week 2", "2D OOP Lab", "2 Mini Projects", "55 Coding Drills", "Pyodide Live"],
   "nav": [["#warm","Warm-up"],["#s1","Modules & venv"],["#s2","OOP & 3D Blueprint"],["#s3","Mini Projects"],["#drills","55 Drills"],["#practice","Practice"],["#score","Scoreboard"]],
   "sections": ["goal","s1","s2","s3","drills","practice","score"],
   "flow": [

@@ -35,7 +35,7 @@
     b.onclick=function(){
       stkStep=+b.dataset.stk;
       Array.prototype.slice.call(document.querySelectorAll('[data-stk]')).forEach(function(x){ x.classList.toggle('on',x===b); });
-      document.getElementById('stkInfo').textContent=STK_MSG[stkStep];
+      (document.getElementById('stkInfo')||{}).textContent=STK_MSG[stkStep];
       cStk.redraw(); C.award('explorer');
     };
   });

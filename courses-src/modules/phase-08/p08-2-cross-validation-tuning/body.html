@@ -27,20 +27,28 @@
 </section>
 
 <section id="s1">
-  <h2><span class="n">1</span>3D Hyperparameter Loss Surface: Grid vs Random Race</h2>
+  <h2><span class="n">1</span>Interactive K-Fold CV &amp; Grid vs Random Search</h2>
   <p>Toggle between <b>Grid (3×3)</b> and <b>Random (9 samples)</b> — see how Random Search probes far closer to the narrow green optimum valley (minimum loss!) using the exact same 9 trials!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-top">
-      <div class="viz3d-modes">
-        <button type="button" class="mode-btn on" data-srch="grid">Grid Search (3×3 = 9 fits)</button>
-        <button type="button" class="mode-btn" data-srch="rand">Random Search (9 fits)</button>
+  <div class="viz2d-box" data-viz2d="kfold">
+    <p class="note" style="margin:0 0 8px">Step through every Fold or flip to Grid vs Random Search to see why Random Search explores 3× more unique values!</p></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Grid vs Random Distinct Coverage</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
       </div>
     </div>
-    <div class="viz3d-stage">
-      <canvas id="canvas-cv-3d" aria-label="Interactive 3D hyperparameter search surface"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill em" id="srchPill">Grid Search: Best Val Loss = 0.42 (missed narrow valley!)</span>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Grid vs Random Distinct Coverage">grid = [(a, b) for a in [1,2,3] for b in [10,20,30]]
+import random; random.seed(7)
+rand = [(random.uniform(1,3), random.uniform(10,30)) for _ in range(9)]
+print(&#x27;Grid unique A values:&#x27;, len({a for a,_ in grid}))
+print(&#x27;Random unique A values:&#x27;, len({round(a,2) for a,_ in rand}))</textarea>
+      <p class="try-hint" hidden>With 9 trials, Random Search tests 9 distinct learning rates vs only 3 in a 3×3 Grid!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
     </div>
   </div>
 </section>
@@ -55,6 +63,32 @@
     <button type="button" class="mode-btn" data-fold="4">Fold 5 Val</button>
   </div>
   <div id="foldBar" style="display:flex;gap:8px;margin-top:8px"></div>
+
+  <div class="scratch-card" data-foil="🪙 Standard K-Fold or Stratified K-Fold for 2% fraud data?">
+    <div class="scratch-reveal"><b>Stratified K-Fold!</b> It guarantees EVERY fold keeps the exact same 2% fraud ratio instead of risking an empty validation fold.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Standard K-Fold or Stratified K-Fold for 2% fraud data?"></canvas>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Manual 5-Fold Split Indices</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Manual 5-Fold Split Indices">data = list(range(10))
+k = 5; sz = len(data)//k
+for f in range(k):
+    val = data[f*sz:(f+1)*sz]
+    trn = [x for x in data if x not in val]
+    print(f&#x27;Fold {f+1}: VAL={val} | TRN={trn}&#x27;)</textarea>
+      <p class="try-hint" hidden>Change k = 5 to k = 2 or k = 10 (Leave-One-Out!) and inspect the splits!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s3">
@@ -74,4 +108,26 @@ search = RandomizedSearchCV(
     n_iter=20, cv=cv, scoring="f1", n_jobs=-1, random_state=42
 ).fit(X_train, y_train)
 print("Best CV F1:", search.best_score_, "Params:", search.best_params_)</code></pre>
+
+  <div class="callout-trap"><span class="callout-lbl">⚠️ Never Tune on the Final Test Set!</span>Keep a locked 15–20% holdout test set untouched until AFTER Cross-Validation picks your champion hyperparameters.</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Compare CV Mean ± SD</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Compare CV Mean ± SD">model_a = [0.81, 0.82, 0.81, 0.80, 0.81]
+model_b = [0.88, 0.72, 0.85, 0.70, 0.89]
+import statistics as st
+print(f&#x27;A: {st.mean(model_a):.3f} ± {st.stdev(model_a):.3f}&#x27;)
+print(f&#x27;B: {st.mean(model_b):.3f} ± {st.stdev(model_b):.3f}&#x27;)</textarea>
+      <p class="try-hint" hidden>Model A is far steadier in production even though Model B got lucky on Fold 5!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>

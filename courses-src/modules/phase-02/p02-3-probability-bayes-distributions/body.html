@@ -12,7 +12,7 @@
   <h2><span class="n">≡</span>Lesson Map</h2>
   <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
   <p class="note" id="progTxt" aria-live="polite">Course progress: 0%</p>
-  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Conditional Prob</a><a href="#s2">2. 3D Bayes Cube</a><a href="#s3">3. Distributions &amp; EV</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
+  <div class="toc"><a href="#goal">Goal</a><a href="#s1">1. Conditional Prob</a><a href="#s2">2. Bayes Cube</a><a href="#s3">3. Distributions &amp; EV</a><a href="#s4">4. Python Lab</a><a href="#practice">Practice (100 pts)</a><a href="#score">Scoreboard</a></div>
   <details class="help" id="glossary"><summary>📖 Glossary</summary><div id="glList"></div></details>
 </section>
 
@@ -29,23 +29,59 @@
 <section id="s1">
   <h2><span class="n">1</span>Probability Basics &amp; Conditional Probability</h2>
   <p>Two events A and B are <b>independent</b> if knowing B tells you nothing about A: <code>P(A and B) = P(A) · P(B)</code>. Otherwise we use <b>conditional probability</b>: <code>P(A | B) = P(A and B) / P(B)</code>.</p>
+
+  <div class="callout-analogy"><span class="callout-lbl">🧠 Conditional Probability Rule</span><code>P(A|B)</code> shrinks the entire universe down to ONLY rows where <code>B</code> happened — like filtering a SQL table with <code>WHERE B = true</code> before dividing!</div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Conditional Probability</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Conditional Probability">total, paid, mobile_and_paid = 1000, 320, 240
+print(&#x27;P(Paid):&#x27;, paid/total)
+print(&#x27;P(Mobile | Paid):&#x27;, round(mobile_and_paid / paid, 3))</textarea>
+      <p class="try-hint" hidden>Try computing P(Paid | Mobile) if 600 orders came from mobile!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
+  </div>
 </section>
 
 <section id="s2">
-  <h2><span class="n">2</span>3D Bayes' Belief Cube (Visualizing True vs False Positives)</h2>
+  <h2><span class="n">2</span>Interactive 100-Case Bayes Grid</h2>
   <p>Drag <b>Prevalence (Prior)</b> and <b>False Positive Rate</b>. Compare the glowing <b>green True Positive volume</b> against the <b>red False Positive crowd</b> — <code>Posterior = Green / (Green + Red)</code>!</p>
-  <div class="viz3d-panel">
-    <div class="viz3d-stage tall">
-      <canvas id="canvas-bayes-3d" aria-label="Interactive 3D Bayes probability cube comparing true positive vs false positive volumes"></canvas>
-    </div>
-    <div class="hud-row">
-      <span class="hud-pill saf" id="bayesOut">P(Disease | Positive) = --%</span>
-    </div>
+  <div class="viz2d-box" data-viz2d="bayes">
+    <p class="note" style="margin:0 0 8px">Watch the Base-Rate Fallacy in action: even with 90% sensitivity, a rare 5% condition produces mostly false alarms!</p></div>
+
+  <div class="scratch-card" data-foil="🪙 Rare disease = 1% prevalence, 99% accurate test. Positive result: ~99% sick or ~50%?">
+    <div class="scratch-reveal"><b>~50%!</b> Out of 1,000 people: 10 are sick (≈10 true +) and 990 are healthy (≈10 false +) → 10/20 = 50%.</div>
+    <canvas class="scratch-canvas" aria-label="🪙 Rare disease = 1% prevalence, 99% accurate test. Positive result: ~99% sick or ~50%?"></canvas>
   </div>
-  <div class="sliders-grid">
-    <div class="slider"><label for="byPrev"><b>Prevalence / Prior %</b><span class="mono" id="byPrevV">1.0%</span></label><input id="byPrev" type="range" min="0.1" max="30" step="0.1" value="1"></div>
-    <div class="slider"><label for="bySens"><b>Sensitivity P(+ | Sick) %</b><span class="mono" id="bySensV">99%</span></label><input id="bySens" type="range" min="50" max="100" step="1" value="99"></div>
-    <div class="slider"><label for="byFpr"><b>False Alarm P(+ | Healthy) %</b><span class="mono" id="byFprV">1.0%</span></label><input id="byFpr" type="range" min="0.5" max="20" step="0.5" value="1"></div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Bayes Theorem Function</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Bayes Theorem Function">def bayes(prior, sens, fpr):
+    num = prior * sens
+    den = num + (1 - prior) * fpr
+    return num / den
+
+print(&#x27;Rare (1%):&#x27;, f&#x27;{bayes(0.01, 0.95, 0.05):.1%}&#x27;)
+print(&#x27;Common (30%):&#x27;, f&#x27;{bayes(0.30, 0.95, 0.05):.1%}&#x27;)</textarea>
+      <p class="try-hint" hidden>Change prior to 0.50 (coin flip) and confirm how high the posterior climbs!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
@@ -70,6 +106,24 @@
     </div>
     <div class="svg-wrap"><svg id="binSvg" viewBox="0 0 420 120" style="background:rgba(5,12,28,.82);border-radius:10px"></svg></div>
     <p class="note" id="binEV">Expected value E[X] = n·p = 3.60</p>
+  </div>
+
+  <div class="try-it" data-try-mode="python">
+    <div class="try-head">
+      <span class="try-title">🧪 Try It Yourself — Expected Value (EV)</span>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn small" data-try-run>▶ Run</button>
+        <button type="button" class="btn light small" data-try-reset>Reset</button>
+        <button type="button" class="btn light small" data-try-hint>💡 Hint</button>
+      </div>
+    </div>
+    <div class="try-body">
+      <textarea class="try-ed" spellcheck="false" aria-label="Expected Value (EV)">outcomes = [(0.70, 200), (0.20, 0), (0.10, -500)]
+ev = sum(p * v for p, v in outcomes)
+print(&#x27;Expected value per ticket: ₹&#x27;, ev)</textarea>
+      <p class="try-hint" hidden>Tweak the -500 penalty to -1500 to see the business bet flip negative!</p>
+      <div class="try-out" aria-live="polite">Click "▶ Run" to execute live in your browser…</div>
+    </div>
   </div>
 </section>
 
