@@ -484,15 +484,34 @@ export const DEFAULT_COURSES: Course[] = [
   }
 ];
 
-export const DATA_SCIENCE_FOLDERS: CourseFolder[] = dsCatalog.folders.map((f, idx) => ({
-  id: f.id,
-  name: f.name,
-  description: f.description,
-  icon: f.icon,
-  parentId: f.parentId,
-  order: f.order ?? idx,
-  createdAt: 1735100000000 + idx
-}));
+export const DATA_SCIENCE_PREFACE = (dsCatalog as {
+  preface?: {
+    subtitle: string;
+    summary: string;
+    durationLabel: string;
+    totalPhases: number;
+    languages: string[];
+    prerequisites: string;
+    techStack: string[];
+    outcomes: string[];
+  };
+}).preface;
+
+export const DATA_SCIENCE_FOLDERS: CourseFolder[] = dsCatalog.folders.map((f, idx) => {
+  const rec = f as typeof f & { level?: CourseFolder['level']; ogAccent?: [number, number, number]; entryCourseId?: string };
+  return {
+    id: f.id,
+    name: f.name,
+    description: f.description,
+    icon: f.icon,
+    parentId: f.parentId,
+    order: f.order ?? idx,
+    level: rec.level,
+    ogAccent: rec.ogAccent,
+    entryCourseId: rec.entryCourseId,
+    createdAt: 1735100000000 + idx
+  };
+});
 
 type DsCatalogCourse = (typeof dsCatalog.courses)[number];
 

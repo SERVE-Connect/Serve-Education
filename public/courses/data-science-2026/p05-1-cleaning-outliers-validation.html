@@ -1137,7 +1137,23 @@ window.SERVE_PY = (function(){
     touch(); lastAt = Date.now(); refresh();
   }
 
+  /* Shuffle helper (Fisher-Yates) so MCQ answers are never stuck in a predictable slot */
+  function shuffleArr(arr){
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function shuffleOptsDom(container){
+    if(!container) return;
+    var btns = $$('.opt', container);
+    if(btns.length < 2) return;
+    shuffleArr(btns).forEach(function(b){ container.appendChild(b); });
+  }
+
   /* Warm-up */
+  shuffleOptsDom($('#wm'));
   $$('#wm .opt').forEach(function(b){
     b.addEventListener('click', function(){
       $$('#wm .opt').forEach(function(x){ x.classList.remove('ok'); });
@@ -1151,6 +1167,7 @@ window.SERVE_PY = (function(){
   /* MCQ, Fill, Todo, Code Tasks */
   $$('.ex[data-type=mcq]').forEach(function(el){
     var o = byId[el.dataset.id]; if(!o) return;
+    shuffleOptsDom($('.opts', el));
     $$('.opt', el).forEach(function(b){
       b.onclick = function(){
         if(o.status !== 'new') return;
@@ -1471,7 +1488,7 @@ window.SERVE_PY = (function(){
     updateLocks();
     var ib=$('#invBar'), it=$('#invTxt');
     if(ib) ib.style.width = Math.min(100, invJoined/NEED.exp*100) + '%';
-    if(it) it.textContent = invLink ? invJoined + ' friend' + (invJoined===1?'':'s') + ' joined through your link (counts across ALL modules!). Expert needs ' + NEED.exp + ' total.' : 'Sign in to get your invite link (2 lifetime invites unlock Expert across all modules).';
+    if(it) it.textContent = invLink ? invJoined + ' friend' + (invJoined===1?'':'s') + ' joined through your link for this course. Expert needs ' + NEED.exp + ' total.' : 'Sign in to get your invite link (2 invites unlock Expert across all modules in this course).';
     var iS=$('#invShare'), iC=$('#invCopy'), iG=$('#invGet');
     if(iS) iS.hidden = !invLink; if(iC) iC.hidden = !invLink; if(iG) iG.hidden = !!invLink;
     if(invJoined >= 1) award('connector');
@@ -1541,6 +1558,7 @@ window.SERVE_PY = (function(){
       var el = o.el; if(!el) return;
       if(o.type==='mcq'){
         $$('.opt', el).forEach(function(b){ b.disabled=false; b.classList.remove('ok','bad'); });
+        shuffleOptsDom($('.opts', el));
         var w=$('.why', el); if(w) w.hidden=true;
       } else if(o.type==='fill'){
         var inp=$('.blank', el), btn=$('.chk', el), msg=$('.msg', el), w=$('.why', el);
@@ -1630,7 +1648,8 @@ window.SERVE_PY = (function(){
   function qCard(q, idx, total, onDone){
     var d = document.createElement('div'); d.className='ex';
     var cName = CONCEPTS[q.c] ? CONCEPTS[q.c].name : 'Review';
-    d.innerHTML = '<p class="note">Question '+(idx+1)+' of '+total+' · '+esc(cName)+'</p><p><b>'+esc(q.q)+'</b></p><div class="opts">'+q.o.map(function(t,k){ return '<button class="opt" type="button" data-k="'+k+'">'+esc(t)+'</button>'; }).join('')+'</div><div class="why" hidden>'+esc(q.w)+'</div>';
+    var order = shuffleArr(q.o.map(function(_, k){ return k; }));
+    d.innerHTML = '<p class="note">Question '+(idx+1)+' of '+total+' · '+esc(cName)+'</p><p><b>'+esc(q.q)+'</b></p><div class="opts">'+order.map(function(origK){ return '<button class="opt" type="button" data-k="'+origK+'">'+esc(q.o[origK])+'</button>'; }).join('')+'</div><div class="why" hidden>'+esc(q.w)+'</div>';
     $$('.opt', d).forEach(function(b){
       b.onclick = function(){
         var ok = +b.dataset.k === q.a;

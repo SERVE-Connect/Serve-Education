@@ -17,7 +17,14 @@
       "description": "Weeks 1–7: Python programming, Statistics, Probability, Linear Algebra, SQL & Data Analysis",
       "icon": "Code2",
       "parentId": "ds-roadmap-2026",
-      "order": 10
+      "order": 10,
+      "level": "Basic",
+      "ogAccent": [
+        56,
+        189,
+        248
+      ],
+      "entryCourseId": "course-ds-p01-1"
     },
     {
       "id": "ds-track-2",
@@ -25,7 +32,14 @@
       "description": "Weeks 8–13: Preprocessing, Feature Engineering, Supervised/Unsupervised ML & Evaluation",
       "icon": "Sliders",
       "parentId": "ds-roadmap-2026",
-      "order": 20
+      "order": 20,
+      "level": "Intermediate",
+      "ogAccent": [
+        245,
+        158,
+        11
+      ],
+      "entryCourseId": "course-ds-p05-1"
     },
     {
       "id": "ds-track-3",
@@ -33,7 +47,14 @@
       "description": "Weeks 14–20: Boosting, SHAP/LIME, Time Series, NLP, Deep Learning & Generative AI / LLMs",
       "icon": "Sparkles",
       "parentId": "ds-roadmap-2026",
-      "order": 30
+      "order": 30,
+      "level": "Advanced",
+      "ogAccent": [
+        168,
+        85,
+        247
+      ],
+      "entryCourseId": "course-ds-p09-1"
     },
     {
       "id": "ds-track-4",
@@ -41,7 +62,14 @@
       "description": "Weeks 21–24: Deployment APIs, Docker, MLflow, Drift Monitoring, Cloud ML & Git/GitHub",
       "icon": "Server",
       "parentId": "ds-roadmap-2026",
-      "order": 40
+      "order": 40,
+      "level": "Pro",
+      "ogAccent": [
+        16,
+        185,
+        129
+      ],
+      "entryCourseId": "course-ds-p14-1"
     },
     {
       "id": "ds-track-5",
@@ -49,7 +77,14 @@
       "description": "Weeks 25–26+: 10 end-to-end capstone projects, portfolio building & interview mastery",
       "icon": "Trophy",
       "parentId": "ds-roadmap-2026",
-      "order": 50
+      "order": 50,
+      "level": "Expert",
+      "ogAccent": [
+        234,
+        179,
+        8
+      ],
+      "entryCourseId": "course-ds-p18-01-house-price"
     },
     {
       "id": "ds-phase-01",
@@ -2059,5 +2094,50 @@
       ],
       "ogCategory": "PART 57/57 · GRAND FINALE"
     }
-  ]
+  ],
+  "preface": {
+    "subtitle": "Interactive 26-Week e-Book · Zero to Production-Ready Data Scientist",
+    "summary": "A self-paced, hands-on e-book designed for complete beginners through career switchers. Learn every pillar of modern Data Science—Python, Statistics, real in-browser SQLite, Feature Engineering, Classical & Boosting ML, NLP, Deep Learning, Transformers/RAG, FastAPI/Docker, MLOps, Cloud, Git, 10 end-to-end Capstones, Portfolio, and Interviews—through visual 2D/3D labs, scratch & flip cards, live Try-It-Yourself sandboxes, and auto-graded coding checks.",
+    "durationLabel": "~48 hrs self-paced (26-week plan)",
+    "totalPhases": 20,
+    "languages": [
+      "English",
+      "हिन्दी",
+      "मराठी",
+      "اردو (RTL)"
+    ],
+    "prerequisites": "No prior coding or calculus required for Basic (Track 1). Start directly at Intermediate, Advanced, Pro, or Expert if you already know the foundations!",
+    "techStack": [
+      "Python 3.12",
+      "SQL & SQLite3",
+      "NumPy",
+      "Pandas",
+      "Matplotlib / Seaborn / Plotly",
+      "Scikit-learn",
+      "XGBoost / LightGBM / CatBoost",
+      "SHAP / LIME",
+      "ARIMA / Prophet",
+      "NLP & TF-IDF",
+      "PyTorch / Keras",
+      "Transformers & RAG",
+      "LangChain / LlamaIndex",
+      "FastAPI / Flask / Streamlit",
+      "Docker",
+      "MLflow",
+      "GitHub Actions",
+      "AWS SageMaker",
+      "Azure ML",
+      "Vertex AI",
+      "Databricks Delta",
+      "Git & GitHub"
+    ],
+    "outcomes": [
+      "Write clean Python & advanced SQL (265+ built-in coding/SQLite interview drills)",
+      "Clean, analyze, visualize & engineer leak-free features on real messy datasets",
+      "Train, evaluate, explain (SHAP/LIME) & tune supervised, unsupervised & time-series models",
+      "Build NLP, CNN/LSTM & grounded RAG GenAI apps with safety guardrails",
+      "Deploy Dockerized FastAPI/Streamlit APIs with MLflow tracking, PSI drift checks & CI/CD",
+      "Graduate with 10 end-to-end capstone blueprints, XYZ resume bullets & mock interview mastery"
+    ]
+  }
 }

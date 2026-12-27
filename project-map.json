@@ -90,6 +90,18 @@
     "purpose": "UI Component"
   },
   {
+    "path": "src/components/CourseBookIndex.tsx",
+    "exports": [
+      "SeriesPreface",
+      "CourseBookIndex"
+    ],
+    "imports": [
+      "react",
+      "../types"
+    ],
+    "purpose": "UI Component"
+  },
+  {
     "path": "src/components/CourseShareModal.tsx",
     "exports": [
       "CourseShareModal"
@@ -192,6 +204,8 @@
       "../firebase",
       "./CourseShareModal",
       "./InstallAppModal",
+      "./CourseBookIndex",
+      "./SeriesReportCard",
       "../hooks/usePwaInstall",
       "../contexts/LanguageContext",
       "../services/referralService"
@@ -369,6 +383,17 @@
       "../lib/utils",
       "lucide-react",
       "../contexts/LanguageContext"
+    ],
+    "purpose": "UI Component"
+  },
+  {
+    "path": "src/components/SeriesReportCard.tsx",
+    "exports": [
+      "SeriesReportCard"
+    ],
+    "imports": [
+      "react",
+      "../types"
     ],
     "purpose": "UI Component"
   },
@@ -621,6 +646,7 @@
       "findCourseByRef",
       "DEFAULT_FOLDERS",
       "DEFAULT_COURSES",
+      "DATA_SCIENCE_PREFACE",
       "DATA_SCIENCE_FOLDERS",
       "DATA_SCIENCE_COURSES",
       "INITIAL_PREPS",
@@ -657,6 +683,7 @@
       "CareerDetailInfo",
       "CareerSlide",
       "GuidanceResult",
+      "CourseLevel",
       "CourseFolder",
       "Course",
       "TestScore",

@@ -113,10 +113,12 @@ export interface GuidanceResult {
   }[];
 }
 
+export type CourseLevel = 'Basic' | 'Intermediate' | 'Advanced' | 'Pro' | 'Expert';
+
 export interface CourseFolder {
   id: string;
   name: string;
-  description?: string;
+  description: string;
   icon?: string;
   createdAt: number;
   createdBy?: string;
@@ -125,6 +127,12 @@ export interface CourseFolder {
   parentId?: string | null;
   /** Optional explicit sort order inside its parent folder (or root) */
   order?: number;
+  /** Optional canonical skill level for track folders (Basic..Expert) */
+  level?: CourseLevel;
+  /** Optional accent RGB for Track OG cards */
+  ogAccent?: [number, number, number];
+  /** Optional entry course ID when sharing a Track/Level directly */
+  entryCourseId?: string;
 }
 
 export interface Course {
@@ -194,6 +202,8 @@ export interface Certificate {
   score: number;
   certificateNumber: string;
   seriesId?: string;
+  level?: CourseLevel;
+  scope?: 'module' | 'track' | 'series';
   partScores?: { partNumber: number; score: number; maxScore: number; quizTitle: string }[];
 }
 

@@ -62,13 +62,21 @@ service cloud.firestore {
     // ===============================================================
     // Referrals: doc id = the invited learner; written once by them
     // ===============================================================
-    match /referrals/{userId} {
+    match /referrals/{refId} {
       allow read: if isAuthenticated() &&
-        (request.auth.uid == userId || resource.data.inviterUid == request.auth.uid);
-      allow create: if isOwner(userId) &&
-        request.resource.data.keys().hasOnly(['inviterUid', 'createdAt']) &&
+        (refId == request.auth.uid ||
+          refId.matches('^' + request.auth.uid + '_.*') ||
+          (resource != null && (resource.data.invitedUid == request.auth.uid || resource.data.inviterUid == request.auth.uid)));
+      allow create: if isAuthenticated() &&
         request.resource.data.inviterUid is string &&
-        request.resource.data.inviterUid != userId;
+        request.resource.data.inviterUid != request.auth.uid &&
+        (
+          (refId == request.auth.uid && request.resource.data.keys().hasOnly(['inviterUid', 'createdAt'])) ||
+          (request.resource.data.keys().hasOnly(['inviterUid', 'invitedUid', 'seriesId', 'createdAt']) &&
+            request.resource.data.invitedUid == request.auth.uid &&
+            request.resource.data.seriesId is string &&
+            refId == request.auth.uid + '_' + request.resource.data.seriesId)
+        );
       allow update, delete: if false;
     }
   }
